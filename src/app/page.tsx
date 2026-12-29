@@ -1,18 +1,14 @@
 import { Catalogue } from '@/components/Catalogue';
-import { Hero } from '@/components/Hero';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 export default function HomePage() {
   return (
-    <>
-      <SiteHeader onHero />
-      <main>
-        <Hero />
-        <div className="site-wrap py-16 sm:py-24">
-          <Catalogue />
-        </div>
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
+      <main className="site-wrap flex flex-1 flex-col py-2 lg:pb-4">
+        <Catalogue />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

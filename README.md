@@ -22,7 +22,8 @@ pnpm build    # static site in out/
      a missing language falls back to it.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
-4. Add its picture as `public/games/<slug>.webp` (960×720) and `<slug>.jpg` (1200×630, for link previews). See below.
+4. Add its pictures to `public/games/`: `<slug>.webp` (960×720), `<slug>-tall.webp` (930×1100, for the homepage) and
+   `<slug>.jpg` (1200×630, for link previews). See below.
 
 The list, the page at `/<slug>/`, the sitemap and offline play follow from that.
 
@@ -41,7 +42,7 @@ new game, add its shape and a scene number there, add the game to `SCENES` in `a
 
 ```sh
 node art/render.mjs <slug> 30   # quick draft in art/draft/
-node art/render.mjs <slug>      # final picture in public/games/
+node art/render.mjs <slug>      # final pictures in public/games/
 ```
 
 This needs Google Chrome. Set `CHROME` to its path if it is not in the usual place on a Mac.

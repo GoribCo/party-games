@@ -140,12 +140,15 @@ vec3 trace(vec3 o,vec3 d){vec3 L=vec3(0),th=vec3(1);bool sp=true,df=false;for(in
  d=cosd(n);o=p;sp=false;df=true;if(b>2){float k=max(th.x,max(th.y,th.z));if(rnd()>k)break;th/=k;}}
  return min(L,vec3(12.));}
 void main(){sd=uint(gl_FragCoord.x)*1973u+uint(gl_FragCoord.y)*9277u+uint(F)*26699u+1u;rnd();rnd();
- vec2 uv=(gl_FragCoord.xy+vec2(rnd(),rnd())-.5*R)/R.y;vec3 ro=CAM,ta=TGT;vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);
+ vec2 uv=(gl_FragCoord.xy+vec2(rnd(),rnd())-.5*R)/R.y;uv.y-=LIFT;vec3 ro=CAM,ta=TGT;vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);
  vec3 d=normalize(f*FOC+r*uv.x+u*uv.y);float fd=length(ta-ro)*DF;vec3 fp=ro+d*fd/dot(d,f);float a=6.2832*rnd(),k=sqrt(rnd())*APR;ro+=(r*cos(a)+u*sin(a))*k;d=normalize(fp-ro);
  O=vec4(trace(ro,d),1);}`;
 const cams={0:['vec3(0,4.6,8.4)','vec3(.15,.75,0)',2.9,.05,0,1],1:['vec3(0,5.6,6.2)','vec3(0,.12,0)',2.5,.05,0,1],2:['vec3(0,5.4,6.6)','vec3(0,.35,0)',2.45,.05,0,1],3:['vec3(0,5.4,10.8)','vec3(0,1.9,0)',2.35,.05,0,1],4:['vec3(0,6.8,6.6)','vec3(0,.2,.1)',2.45,.05,0,1],5:['vec3(0,5.6,17.)','vec3(0,4.15,0)',1.52,.05,0,1],6:['vec3(.25,8.6,17.)','vec3(.25,5.6,0)',1.16,.05,0,1]}[SC];
+// the tall pictures: camera further back, objects higher to leave room for text
+const tall=q.get('tall')==='1';
+if(tall)cams[2]*=[.6,.66,.66,.86,.74][SC];
 let F=fs.replace('ro=CAM','ro='+cams[0]).replace('ta=TGT','ta='+cams[1]).replace('f*FOC','f*float('+cams[2]+')').replace('*APR','*float('+cams[3]+')').replace('FOCX','float('+cams[4]+')').replace('*DF','*float('+cams[5]+')');
-F=F.replace('p.z+WALL',SC==3?'p.z+12.':SC<5?'p.z+60.':'p.z+7.');
+F=F.replace('LIFT',tall?'.07':'0.').replace('p.z+WALL',SC==3?'p.z+12.':SC<5?'p.z+60.':'p.z+7.');
 function pr(v,f){const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))document.title='ERR '+g.getShaderInfoLog(x);g.attachShader(p,x)}g.linkProgram(p);return p}
 const P=pr(vs,F),Q=pr(vs,`#version 300 es
 precision highp float;uniform sampler2D T;out vec4 O;

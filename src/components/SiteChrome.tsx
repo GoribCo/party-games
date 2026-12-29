@@ -20,11 +20,10 @@ export function BrandMark({ className }: { className?: string }) {
 
 const navLink = 'py-2 font-medium underline-offset-4 hover:underline';
 
-/** `onHero` lays the header over the picture at the top of the homepage. */
-export function SiteHeader({ onHero = false }: { onHero?: boolean }) {
+export function SiteHeader() {
   const { t } = useText();
   return (
-    <header className={onHero ? 'absolute inset-x-0 top-0 z-20' : 'border-b border-line'}>
+    <header>
       <div className="site-wrap flex min-h-18 items-center gap-3 sm:gap-5">
         <Link href="/" className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap">
           <BrandMark className="h-8 w-8" />
@@ -43,8 +42,8 @@ export function SiteHeader({ onHero = false }: { onHero?: boolean }) {
 export function SiteFooter() {
   const { t } = useText();
   return (
-    <footer className="border-t border-line">
-      <div className="site-wrap flex flex-wrap items-center gap-x-7 gap-y-2 py-8 text-dim">
+    <footer>
+      <div className="site-wrap flex flex-wrap items-center gap-x-7 gap-y-2 py-5 text-dim">
         <p className="mr-auto">
           © {new Date().getFullYear()} GoribCo. {t('footer')}
         </p>

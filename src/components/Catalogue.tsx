@@ -9,33 +9,30 @@ import { BASE_PATH } from '@/site';
 
 const MOST_PLAYERS = Math.max(...GAMES.map((g) => g.players.max));
 
-const suits = ({ players, computer }: GameInfo, people: number) =>
-  (players.min <= people && people <= players.max) || (people === 1 && computer === true);
+/** The fewest people a game needs; the computer can be the second player. */
+const fewest = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
 
-/** Three per row. When the last row would have gaps, the first games are wider instead. */
-function span(index: number, count: number) {
-  const extra = count % 3;
-  if (extra === 1 && index === 0) return 'lg:col-span-6 lg:[--shape:21/9]';
-  if (extra === 2 && index < 2) return 'lg:col-span-3 lg:[--shape:3/2]';
-  return 'lg:col-span-2';
-}
-
+/** The list of games. On wide screens a large picture beside it shows the game being pointed at. */
 export function Catalogue() {
   const [people, setPeople] = useState<number | null>(null);
-  const { t, num } = useText();
-  const shown = GAMES.filter((game) => people === null || suits(game, people));
+  const [pointed, setPointed] = useState<string>(GAMES[0].slug);
+  const { lang, t, num, game: texts } = useText();
+  const shown = GAMES.filter((g) => people === null || (fewest(g) <= people && people <= g.players.max));
+  const active = shown.find((g) => g.slug === pointed) ?? shown[0];
 
   return (
-    <>
-      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-        <h2 className="text-4xl font-medium tracking-[-0.03em] sm:text-5xl in-lang-indic:tracking-normal">{t('games')}</h2>
-        <fieldset className="max-sm:w-full">
-          <legend className="mb-1 text-lg text-dim">{t('people')}</legend>
-          <div className="-mx-2 flex max-sm:justify-between">
+    <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(47%,38.75rem))] lg:gap-14 xl:gap-20">
+      <div className="flex flex-col">
+        <h1 className="max-w-[21em] text-2xl leading-[1.3] tracking-[-0.01em] text-balance lg:mt-4 lg:text-[1.65rem] in-lang-indic:leading-normal in-lang-indic:tracking-normal">
+          {t('headline')}
+        </h1>
+        <fieldset className="mt-4 mb-3">
+          <legend className="text-dim sm:float-left sm:mr-3 sm:flex sm:h-11 sm:items-center">{t('people')}</legend>
+          <div className="-mx-2 flex max-sm:justify-between sm:mx-0">
             {[null, ...Array.from({ length: MOST_PLAYERS }, (_, i) => i + 1)].map((n) => (
               <label
                 key={n ?? 'any'}
-                className="relative grid h-12 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 pb-1 text-xl text-dim tabular-nums after:absolute after:bottom-1 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2 sm:min-w-12"
+                className="relative grid h-11 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 text-lg text-dim tabular-nums after:absolute after:bottom-0.5 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2"
               >
                 <input type="radio" name="people" className="sr-only" checked={people === n} onChange={() => setPeople(n)} />
                 {n ? num(n) : t('any')}
@@ -43,56 +40,73 @@ export function Catalogue() {
             ))}
           </div>
         </fieldset>
+        <p className="sr-only" aria-live="polite">
+          {t('shown', { n: shown.length })}
+        </p>
+
+        <ul className="lg:mt-auto">
+          {shown.map((game) => {
+            const { name, about } = texts(game);
+            const { max } = game.players;
+            return (
+              <li key={game.slug} className="border-t border-line">
+                <Link
+                  href={`/${game.slug}/`}
+                  onPointerEnter={() => setPointed(game.slug)}
+                  onFocus={() => setPointed(game.slug)}
+                  className={`grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-x-4 py-3.5 transition-colors lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-6 lg:pt-2 lg:pb-1.5 ${
+                    game === active ? '' : 'lg:text-dim'
+                  }`}
+                >
+                  <span className="picture isolate row-span-2 aspect-square overflow-hidden rounded-md lg:hidden">
+                    <img src={`${BASE_PATH}/games/${game.slug}.webp`} alt="" className="h-full w-full object-cover" />
+                  </span>
+                  <span
+                    className={`self-end text-[2rem] leading-[1.1] tracking-[-0.03em] lg:self-auto lg:text-[clamp(3rem,5vw,4.5rem)] lg:leading-[1.12] lg:tracking-[-0.045em] in-lang-indic:leading-[1.35] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(2.5rem,4.2vw,3.75rem)] ${
+                      game === active ? '' : 'lg:opacity-75'
+                    }`}
+                  >
+                    {name}
+                    {lang !== 'bn' && (
+                      <span lang="bn" className="ml-[0.35em] inline-block text-[0.6em] tracking-normal text-dim lg:hidden lg:text-[0.42em] lg:text-inherit xl:inline-block">
+                        {game.bangla}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-0.5 self-start lg:mt-0 lg:self-auto lg:text-right max-lg:text-dim">
+                    {max === 1 ? t('onePlayer') : t('players', { min: fewest(game), max })}
+                  </span>
+                  <span className="sr-only">{about}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <p className="sr-only" aria-live="polite">
-        {t('shown', { n: shown.length })}
-      </p>
-      <ul className="mt-8 grid gap-x-6 gap-y-10 sm:mt-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-y-14">
-        {shown.map((game, i) => (
-          <li key={game.slug} className={span(i, shown.length)}>
-            <GameCard game={game} />
-          </li>
+      {/* the same link again for the mouse, so it is hidden from keyboards and screen readers */}
+      <Link
+        href={`/${active.slug}/`}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="picture group relative isolate flex min-h-[37rem] flex-col justify-end overflow-hidden rounded-lg max-lg:hidden"
+      >
+        {GAMES.map((g) => (
+          <img
+            key={g.slug}
+            src={`${BASE_PATH}/games/${g.slug}-tall.webp`}
+            alt=""
+            loading="lazy"
+            className={`absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${g === active ? '' : 'opacity-0'}`}
+          />
         ))}
-      </ul>
-    </>
-  );
-}
-
-function GameCard({ game }: { game: GameInfo }) {
-  const { lang, t, game: texts } = useText();
-  const { name, about, players } = texts(game);
-  return (
-    <article className="group relative">
-      <div className="aspect-(--shape,4/3) overflow-hidden rounded-lg bg-tint">
-        <img
-          src={`${BASE_PATH}/games/${game.slug}.webp`}
-          alt=""
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
-        />
-      </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.025em] in-lang-indic:tracking-normal">
-          {/* the link covers the whole card */}
-          <Link href={`/${game.slug}/`} className="after:absolute after:inset-0 after:rounded-lg">
-            {name}
-          </Link>
-          {lang !== 'bn' && (
-            <span lang="bn" className="ml-2.5 text-lg font-normal tracking-normal text-dim">
-              {game.bangla}
-            </span>
-          )}
-        </h3>
-        <span
-          aria-hidden="true"
-          className="grid min-h-9 shrink-0 place-items-center rounded-full border border-ink/25 px-4 font-medium transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
-        >
-          {t('play')}
+        <span className="flex items-end justify-between gap-8 p-7">
+          <span className="max-w-[33ch] text-xl leading-snug text-balance in-lang-indic:leading-normal">{texts(active).about}</span>
+          <span className="shrink-0 rounded-full bg-ink px-7 py-3 text-lg font-semibold text-paper transition-opacity group-hover:opacity-90">
+            {t('play')}
+          </span>
         </span>
-      </div>
-      <p className="mt-1.5 max-w-[44ch] text-[1.0625rem] text-dim">{about}</p>
-      <p className="mt-1.5 text-[0.9375rem] font-medium">{players}</p>
-    </article>
+      </Link>
+    </div>
   );
 }

@@ -133,7 +133,7 @@
 }
 
 @utility site-wrap {
-  width: min(76rem, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  width: min(82.5rem, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
   margin-inline: auto;
 }
 @utility no-select {
@@ -141,21 +141,9 @@
   -webkit-user-select: none;
 }
 
-/* ---------- The picture on the homepage ---------- */
-/* Its lower part holds the games and the rest is empty sky, so it is always cut off at the top. */
-.hero {
-  /* white leaves the picture as it is; in the dark theme the blue turns day into dusk */
-  background: light-dark(#ffffff, #46587f) url('../assets/hero-phone.webp') bottom / cover no-repeat;
-  background-blend-mode: multiply;
-  padding-bottom: 98vw;
-}
-@media (min-width: 40rem) {
-  .hero {
-    background-image: url('../assets/hero.webp');
-    min-height: clamp(30rem, 50vw, 56rem);
-    padding-bottom: max(20vw, 13rem);
-  }
-}
+/* ---------- Pictures on the homepage: day in the light theme, dusk in the dark one ---------- */
+.picture { background: light-dark(#ffffff, #46587f); }
+.picture img { mix-blend-mode: multiply; }
 
 /* ---------- The page around a game ---------- */
 .game-page {
