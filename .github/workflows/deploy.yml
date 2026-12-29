@@ -1,0 +1,25 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A called workflow cannot get more than the caller grants, so Pages permissions live here.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: GoribCo/gh_actions_static_pages/.github/workflows/deploy.yml@main
+    with:
+      # PAGES_BASE_PATH comes from the repository's Pages settings: "/games" now, empty on an own domain.
+      # On another domain, also put SITE_ORIGIN=https://example.com in front of "npm run build".
+      build-command: npm run check && npm run build
+      output-dir: out

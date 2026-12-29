@@ -1,0 +1,79 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, CircleHelp, X } from 'lucide-react';
+import { findGame, type GameSlug } from '@/games/catalogue';
+import { GAME_COMPONENTS } from '@/games/components';
+import { GameBarContext } from '@/games/shared/GameActions';
+
+const barButton = 'flex h-10 items-center gap-2 rounded-lg px-2.5 text-[0.9375rem] font-medium hover:bg-white/10';
+
+/** The bar every game shares, with the game filling the screen under it. */
+export function GamePage({ slug }: { slug: GameSlug }) {
+  const game = findGame(slug)!;
+  const Game = GAME_COMPONENTS[slug];
+  const rules = useRef<HTMLDialogElement>(null);
+  const [bar, setBar] = useState<HTMLElement | null>(null);
+  const [unsaved, setUnsaved] = useState(false);
+  const barContext = useMemo(() => ({ bar, setUnsaved }), [bar]);
+
+  // some games go full screen; the list of games should not
+  useEffect(
+    () => () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    },
+    []
+  );
+
+  const leave = (e: React.MouseEvent) => {
+    if (unsaved && !window.confirm('Leave this game? It will not be saved.')) e.preventDefault();
+  };
+
+  return (
+    <div className="game-page bg-navy">
+      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-2 text-white">
+        <Link href="/" onClick={leave} className={barButton}>
+          <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
+          <span className="max-sm:sr-only">All games</span>
+        </Link>
+        <h1 className="mr-auto truncate text-lg font-semibold sm:ml-2">{game.name}</h1>
+        <div ref={setBar} className="flex items-center gap-1" />
+        <button type="button" onClick={() => rules.current?.showModal()} className={barButton}>
+          <CircleHelp className="h-4.5 w-4.5" aria-hidden="true" />
+          <span className="max-sm:sr-only">How to play</span>
+        </button>
+
+        <dialog
+          ref={rules}
+          aria-labelledby="rules-title"
+          onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+          className="m-auto w-[min(34rem,100vw-2rem)] rounded-xl bg-paper text-ink [color-scheme:light_dark] backdrop:bg-navy/70"
+        >
+          <div className="p-6 sm:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <h2 id="rules-title" className="text-2xl font-semibold tracking-tight">
+                How to play {game.name}
+              </h2>
+              <button type="button" onClick={() => rules.current?.close()} aria-label="Close" className="-mt-1 -mr-2 rounded-lg p-2 hover:bg-tint">
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-1 font-medium text-dim">{game.playersLabel}</p>
+            <ol className="mt-5 list-decimal space-y-2 pl-5 text-[1.0625rem]">
+              {game.rules.map((rule) => (
+                <li key={rule}>{rule}</li>
+              ))}
+            </ol>
+          </div>
+        </dialog>
+      </header>
+
+      <main className="min-h-(--screen) font-sans">
+        <GameBarContext value={barContext}>
+          <Game />
+        </GameBarContext>
+      </main>
+    </div>
+  );
+}
