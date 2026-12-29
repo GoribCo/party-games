@@ -8,7 +8,7 @@
     "lint": "eslint src scripts art",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -28,6 +28,7 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
+  "packageManager": "pnpm@12.15.0",
   "engines": {
     "node": ">=22"
   }

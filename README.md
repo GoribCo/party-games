@@ -5,13 +5,13 @@ Built with Next.js (static export), TypeScript and Tailwind CSS. The site lives 
 
 ## Work on it
 
-Use Node.js 22 or newer.
+Use Node.js 22 or newer and [pnpm](https://pnpm.io/installation).
 
 ```sh
-npm install
-npm run dev      # http://localhost:3000
-npm run check    # lint, types and tests
-npm run build    # static site in out/
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm check    # lint, types and tests
+pnpm build    # static site in out/
 ```
 
 ## Add a game
@@ -60,5 +60,5 @@ The repository must be `GoribCo/games`, with **Settings → Pages → Source** s
 Each push to `main` runs the checks, builds and deploys.
 
 On another domain, set it in **Settings → Pages**; the base path follows by itself. Then add
-`SITE_ORIGIN=https://example.com` to the build command in `.github/workflows/deploy.yml`, for link previews and the sitemap.
-To host it under a path somewhere else, build with `PAGES_BASE_PATH=/some/path npm run build` and upload `out/`.
+`SITE_ORIGIN: https://example.com` to the build step in `.github/workflows/deploy.yml`, for link previews and the sitemap.
+To host it under a path somewhere else, build with `PAGES_BASE_PATH=/some/path pnpm build` and upload `out/`.
