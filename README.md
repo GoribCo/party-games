@@ -36,12 +36,12 @@ Useful parts for a game:
 
 ## Pictures
 
-`art/scene.html` draws the pictures: real 3D shapes on a green felt table, all in the same light. To make one for a
+`art/scene.html` draws the pictures: real 3D shapes in one blue studio, all in the same daylight. To make one for a
 new game, add its shape and a scene number there, add the game to `SCENES` in `art/render.mjs`, then run:
 
 ```sh
 node art/render.mjs <slug> 30   # quick draft in art/draft/
-node art/render.mjs <slug>      # final picture in public/
+node art/render.mjs <slug>      # final picture in public/games/
 ```
 
 This needs Google Chrome. Set `CHROME` to its path if it is not in the usual place on a Mac.

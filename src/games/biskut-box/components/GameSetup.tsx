@@ -41,21 +41,21 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   };
 
   return (
-    <div className="min-h-(--screen) bg-linear-to-b from-felt-800 via-felt-900 to-felt-950 px-4 py-6">
+    <div className="min-h-(--screen) bg-paper px-4 py-6">
       <div className="mx-auto flex max-w-lg flex-col gap-5">
         <header className="flex items-center justify-between">
           <button
             onClick={onCancel}
-            className="flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-sm font-bold text-white transition hover:bg-white/20 active:scale-95"
+            className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
-          <h1 className="font-display text-2xl font-bold text-white">Game Setup</h1>
+          <h1 className="font-display text-2xl font-bold text-ink">Game Setup</h1>
           <span className="w-16" />
         </header>
 
         {/* Players */}
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-4">
+        <section className="rounded-2xl border border-line bg-tint p-4">
           <SectionTitle icon={<Users className="h-4 w-4" />} title="Players">
             <Stepper value={playerCount} min={MIN_PLAYERS} max={MAX_PLAYERS} onDec={() => adjustPlayers(-1)} onInc={() => adjustPlayers(1)} />
           </SectionTitle>
@@ -71,14 +71,14 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
                   maxLength={14}
                   aria-label={`Name of player ${i + 1}`}
                   placeholder={defaultName(i, seat.kind)}
-                  className="w-full min-w-0 rounded-xl border border-white/10 bg-white/10 px-3 py-2 text-base font-semibold text-white placeholder:text-white/60 outline-none transition focus:border-white/40 focus:bg-white/15"
+                  className="w-full min-w-0 rounded-xl border border-ink/25 bg-paper px-3 py-2 text-base font-semibold text-ink placeholder:text-ink/70 outline-none transition focus:border-accent"
                 />
                 {i > 0 && (
                   <select
                     value={seat.kind}
                     onChange={(e) => updateSeat(i, { kind: e.target.value as SeatKind })}
                     aria-label={`Who plays seat ${i + 1}`}
-                    className="w-[7.75rem] shrink-0 rounded-xl border border-white/10 bg-felt-800 px-2 py-2 text-base font-semibold text-white outline-none focus:border-white/40"
+                    className="w-[7.75rem] shrink-0 rounded-xl border border-ink/15 bg-paper px-2 py-2 text-base font-semibold text-ink outline-none focus:border-accent"
                   >
                     <option value="human">Person</option>
                     <option value="easy">Easy bot</option>
@@ -91,23 +91,23 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
         </section>
 
         {/* Board size */}
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-4">
+        <section className="rounded-2xl border border-line bg-tint p-4">
           <SectionTitle icon={<LayoutGrid className="h-4 w-4" />} title="Board" />
           <div role="radiogroup" aria-label="Board" className="mt-3 grid grid-cols-3 gap-2">
             {SIZE_NAMES.map((name) => (
               <label
                 key={name}
-                className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3 text-white transition has-[:checked]:border-gold-300 has-[:checked]:bg-white/20 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white"
+                className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-line bg-tint p-3 text-ink transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
               >
                 <input type="radio" name="size" value={name} checked={size === name} onChange={() => setSize(name)} className="sr-only" />
                 <SizePicture name={name} />
                 <span className="text-sm font-extrabold capitalize">{name}</span>
-                <span className="text-xs font-semibold text-white/70">{boxCount(BOARD_SIZES[name])} cookies</span>
+                <span className="text-xs font-semibold text-ink/70">{boxCount(BOARD_SIZES[name])} cookies</span>
               </label>
             ))}
           </div>
           {playerCount > 2 && size !== 'large' && (
-            <p className="mt-3 text-xs font-semibold text-gold-200">
+            <p className="mt-3 text-xs font-semibold text-accent">
               With {playerCount} players, Large gives everyone more turns.
             </p>
           )}
@@ -115,7 +115,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
         <button
           onClick={start}
-          className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-lucky-400 to-lucky-600 px-6 py-4 text-lg font-extrabold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95"
+          className="mt-2 flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
         >
           <Play className="h-5 w-5" />
           Start Game

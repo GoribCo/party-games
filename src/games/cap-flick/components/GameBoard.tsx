@@ -14,7 +14,7 @@ export function GameBoard({ state, onFlick, onQuit }: GameBoardProps) {
   };
 
   return (
-    <div className="flex min-h-(--screen) flex-col bg-linear-to-b from-felt-800 via-felt-900 to-felt-950">
+    <div className="flex min-h-(--screen) flex-col bg-paper">
       <GameActions unsaved>
         <QuitButton onClick={quit} />
       </GameActions>

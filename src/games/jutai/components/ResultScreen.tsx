@@ -35,7 +35,7 @@ export function ResultScreen({ stats, best, isNew, onAgain, onHome }: ResultScre
 
       <div className="w-full max-w-xs rounded-3xl bg-white/70 p-5 shadow-pop">
         <div className="font-display text-7xl font-bold">{stats.score}</div>
-        <div className="text-sm font-bold uppercase tracking-wide opacity-70">
+        <div className="text-sm font-bold opacity-70">
           {isNew ? '🏆 New best!' : `Best ${best}`}
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-semibold">
@@ -68,7 +68,7 @@ function Cell({ label, value }: { label: string; value: string | number }) {
   return (
     <div>
       <div className="font-display text-2xl font-bold">{value}</div>
-      <div className="text-xs uppercase opacity-70">{label}</div>
+      <div className="text-xs opacity-70">{label}</div>
     </div>
   );
 }

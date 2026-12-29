@@ -12,20 +12,20 @@ const MEDAL: Record<number, { icon: React.ReactNode; label: string; ring: string
   1: {
     icon: <Crown className="h-6 w-6" />,
     label: '1st Place',
-    ring: 'ring-gold-400',
-    chip: 'bg-gold-400/20 text-gold-300',
+    ring: 'ring-accent',
+    chip: 'bg-accent/15 text-accent',
   },
   2: {
     icon: <Medal className="h-6 w-6" />,
     label: '2nd Place',
     ring: 'ring-slate-300',
-    chip: 'bg-slate-300/20 text-slate-200',
+    chip: 'bg-ink/10 text-dim',
   },
   3: {
     icon: <Medal className="h-6 w-6" />,
     label: '3rd Place',
     ring: 'ring-amber-600',
-    chip: 'bg-amber-600/20 text-amber-400',
+    chip: 'bg-amber-600/20 text-warn',
   },
 };
 
@@ -34,13 +34,12 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
   const wColor = playerColor(winner.player.colorIndex);
 
   return (
-    <div className="relative min-h-(--screen) overflow-hidden bg-linear-to-b from-felt-800 via-felt-900 to-felt-950 px-4 py-8">
-      <div className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-gold-500/25 blur-3xl" />
+    <div className="relative min-h-(--screen) overflow-hidden bg-paper px-4 py-8">
 
       <div className="relative z-10 mx-auto flex max-w-md flex-col items-center gap-6">
-        <div className="flex items-center gap-2 text-gold-300 animate-bannerIn">
+        <div className="flex items-center gap-2 text-accent animate-bannerIn">
           <Trophy className="h-7 w-7" />
-          <h1 className="font-display text-3xl font-bold text-white">Game Over!</h1>
+          <h1 className="font-display text-3xl font-bold text-ink">Game Over!</h1>
         </div>
 
         {/* Winner card */}
@@ -50,7 +49,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
           <div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl font-extrabold no-select">
             {winner.player.name.charAt(0).toUpperCase()}
           </div>
-          <div className="text-xs font-bold uppercase tracking-widest text-white/80">Winner</div>
+          <div className="text-xs font-bold text-white/80">Winner</div>
           <div className="font-display text-3xl font-bold">{winner.player.name}</div>
           <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/25 px-3 py-1 text-sm font-bold">
             <Crown className="h-4 w-4" /> 1st Place
@@ -59,8 +58,8 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
 
         {/* Full ranking */}
         <div className="flex w-full flex-col gap-2">
-          <h2 className="px-1 text-xs font-extrabold uppercase tracking-wider text-white/50">
-            Final Ranking
+          <h2 className="px-1 text-xs font-extrabold text-ink/70">
+            Final ranking
           </h2>
           {rankings.map((r) => {
             const color = playerColor(r.player.colorIndex);
@@ -68,20 +67,20 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
             return (
               <div
                 key={r.player.id}
-                className={`flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 animate-slideInRight`}
+                className={`flex items-center gap-3 rounded-2xl border border-line bg-tint p-3 animate-slideInRight`}
                 style={{ animationDelay: `${r.rank * 60}ms` }}
               >
                 <div
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                    medal ? `${color.bg} text-white` : 'bg-white/10 text-white/80'
+                    medal ? `${color.bg} text-white` : 'bg-ink/10 text-ink/80'
                   } font-extrabold no-select`}
                 >
                   {r.rank <= 3 ? medal?.icon : r.rank}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-extrabold text-white">{r.player.name}</div>
+                  <div className="truncate font-extrabold text-ink">{r.player.name}</div>
                   <div className="mt-1 flex items-center gap-2">
-                    <div className="h-1.5 w-full max-w-[140px] overflow-hidden rounded-full bg-white/10">
+                    <div className="h-1.5 w-full max-w-[140px] overflow-hidden rounded-full bg-ink/10">
                       <div
                         className={`h-full rounded-full bg-linear-to-r ${color.gradient}`}
                         style={{
@@ -89,7 +88,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
                         }}
                       />
                     </div>
-                    <span className="text-[10px] font-bold tabular-nums text-white/60">
+                    <span className="text-[10px] font-bold tabular-nums text-ink/70">
                       {r.filledSlots}/{r.totalSlots}
                     </span>
                   </div>
@@ -120,13 +119,13 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
         <div className="flex w-full flex-col gap-3 sm:flex-row">
           <button
             onClick={onPlayAgain}
-            className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-lucky-400 to-lucky-600 px-6 py-4 text-base font-extrabold text-white shadow-pop transition-all hover:scale-[1.02] active:scale-95"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-base font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
           >
             <RotateCcw className="h-5 w-5" /> Play Again
           </button>
           <button
             onClick={onNewGame}
-            className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-4 text-base font-extrabold text-white transition-all hover:bg-white/20 active:scale-95"
+            className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-ink/20 bg-ink/10 px-6 py-4 text-base font-extrabold text-ink transition-all hover:bg-ink/20 active:scale-95"
           >
             <Home className="h-5 w-5" /> New Game
           </button>
@@ -138,9 +137,9 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 p-3 text-center">
-      <div className="text-2xl font-extrabold tabular-nums text-white">{value}</div>
-      <div className="text-[10px] font-bold uppercase tracking-wider text-white/50">{label}</div>
+    <div className="rounded-2xl border border-line bg-tint p-3 text-center">
+      <div className="text-2xl font-extrabold tabular-nums text-ink">{value}</div>
+      <div className="text-[10px] font-bold text-ink/70">{label}</div>
     </div>
   );
 }

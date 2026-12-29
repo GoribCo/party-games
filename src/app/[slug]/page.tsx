@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Double taps and pinches are moves in a game, so they must not zoom the page.
-export const viewport: Viewport = { themeColor: '#0c3527', viewportFit: 'cover', maximumScale: 1, userScalable: false };
+export const viewport: Viewport = { themeColor: '#17203a', viewportFit: 'cover', maximumScale: 1, userScalable: false };
 
 export default async function Page({ params }: Props) {
   const game = findGame((await params).slug);

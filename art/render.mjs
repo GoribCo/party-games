@@ -1,4 +1,4 @@
-// Draws the pictures of the games with art/scene.html in Chrome, then saves them in public/.
+// Draws the pictures of the games with art/scene.html in Chrome, then saves them in public/games/ and src/assets/.
 //   node art/render.mjs            every picture (some minutes)
 //   node art/render.mjs jutai      one picture
 //   node art/render.mjs jutai 30   a quick, grainy draft in art/draft/ (the number is the quality)
@@ -10,7 +10,8 @@ import sharp from 'sharp';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // the numbers are the scenes (SC) in scene.html
-const SCENES = { 'lucky-ludu': 0, 'cap-flick': 1, 'biskut-box': 2, 'dice-race': 3, jutai: 4, hero: 5 };
+const SCENES = { 'lucky-ludu': 0, 'cap-flick': 1, 'biskut-box': 2, 'dice-race': 3, jutai: 4, hero: 5, 'hero-phone': 6 };
+const SIZES = { hero: [2000, 1400], 'hero-phone': [860, 1815] };
 
 const [only, quality] = process.argv.slice(2);
 if (only && !(only in SCENES)) throw new Error(`Unknown picture "${only}". Choose from: ${Object.keys(SCENES).join(', ')}`);
@@ -18,9 +19,9 @@ if (only && !(only in SCENES)) throw new Error(`Unknown picture "${only}". Choos
 const work = mkdtempSync(join(tmpdir(), 'goribco-art-'));
 try {
   for (const name of only ? [only] : Object.keys(SCENES)) {
-    const [w, h] = name === 'hero' ? [2200, 1034] : [960, 720];
+    const [w, h] = SIZES[name] ?? [960, 720];
     const png = join(work, `${name}.png`);
-    const page = `file://${resolve('art/scene.html')}?s=${SCENES[name]}&w=${w}&h=${h}&n=${quality ?? 220}`;
+    const page = `file://${resolve('art/scene.html')}?s=${SCENES[name]}&w=${w}&h=${h}&n=${quality ?? 150}`;
     execFileSync(
       CHROME,
       ['--headless=new', `--user-data-dir=${join(work, 'chrome')}`, '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=${w},${h}`, `--screenshot=${png}`, page],
@@ -37,8 +38,8 @@ try {
 }
 
 async function save(name, png) {
-  if (name === 'hero') {
-    for (const width of [1200, 2200]) await sharp(png).resize(width).webp({ quality: 82 }).toFile(`public/hero-${width}.webp`);
+  if (name in SIZES) {
+    await sharp(png).webp({ quality: 82 }).toFile(`src/assets/${name}.webp`);
     return;
   }
   mkdirSync('public/games', { recursive: true });

@@ -63,7 +63,7 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
         : `Draw ${count(game.linesLeft)}`;
 
   return (
-    <div ref={rootRef} className="flex min-h-(--screen) flex-col bg-linear-to-b from-felt-800 via-felt-900 to-felt-950">
+    <div ref={rootRef} className="flex min-h-(--screen) flex-col bg-paper">
       <GameActions>
         <MuteButton muted={muted} onToggle={onToggleMute} />
         <QuitButton onClick={quit} />
@@ -78,14 +78,14 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
           </div>
 
           <div className="flex flex-col items-center gap-2" style={{ width: 'var(--side)' }}>
-            <p aria-live="polite" className="text-center text-white">
+            <p aria-live="polite" className="text-center text-ink">
               <span
                 className="block max-w-full truncate font-display text-2xl font-bold"
                 style={{ color: over ? undefined : playerStyle(game.turn).name }}
               >
                 {over ? 'Game over' : `${seat.name}'s turn`}
               </span>
-              <span className={`block text-sm font-bold ${tooBig ? 'text-lucky-200' : 'text-gold-200'}`}>{message}</span>
+              <span className={`block text-sm font-bold ${tooBig ? 'text-warn' : 'text-accent'}`}>{message}</span>
             </p>
             {/* the turn changes with every card, so each turn starts with a fresh one on the deck */}
             <FlipCard
@@ -101,7 +101,7 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
               {Array.from({ length: over || drawing ? 0 : game.turnLines.length + game.linesLeft }, (_, i) => (
                 <span
                   key={i}
-                  className={`h-3 w-3 rounded-full border-2 border-gold-300 ${i < game.turnLines.length ? 'bg-gold-300' : ''}`}
+                  className={`h-3 w-3 rounded-full border-2 border-accent ${i < game.turnLines.length ? 'bg-accent' : ''}`}
                 />
               ))}
             </span>

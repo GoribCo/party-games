@@ -56,7 +56,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
     <svg
       ref={svgRef}
       viewBox={`${-PAD} ${-PAD} ${width} ${height}`}
-      className="block w-full rounded-2xl shadow-[0_18px_40px_rgba(0,0,0,0.35)] no-select"
+      className="block w-full rounded-2xl shadow-[0_8px_24px_rgb(23_32_58/0.14)] no-select"
       style={{ touchAction: 'none', cursor: canPlay ? 'pointer' : 'default' }}
       role="group"
       aria-label={`Board, ${boxes.filter((b) => b === null).length} cookies left`}

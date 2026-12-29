@@ -20,7 +20,7 @@ export function ScoreBar({ seats, scores, active }: ScoreBarProps) {
           data-score={i}
           aria-current={i === active || undefined}
           className={`flex flex-col items-center rounded-2xl border px-1 py-1.5 transition-colors ${
-            i === active ? 'border-gold-300 bg-felt-950/80 name-glow text-gold-300' : 'border-white/10 bg-white/5'
+            i === active ? 'border-accent bg-accent/10 name-glow' : 'border-line bg-tint'
           }`}
         >
           <span className="flex w-full items-center justify-center gap-1 text-sm font-bold" style={{ color: playerStyle(i).name }}>
@@ -29,7 +29,7 @@ export function ScoreBar({ seats, scores, active }: ScoreBarProps) {
           </span>
           <span className="mt-0.5 flex items-center gap-1.5">
             <MarkBadge player={i} className="h-6 w-6" />
-            <span key={scores[i]} className="animate-floatUp font-hand text-2xl leading-none text-white tabular-nums">
+            <span key={scores[i]} className="animate-floatUp font-hand text-2xl leading-none text-ink tabular-nums">
               {scores[i]}
             </span>
             <CookieIcon className="h-4 w-4" />

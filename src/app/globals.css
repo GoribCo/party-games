@@ -12,11 +12,13 @@
 :root[data-theme='light'] { --scheme: light; color-scheme: light; }
 :root[data-theme='dark'] { --scheme: dark; color-scheme: dark; }
 :root, .site-theme {
-  --paper: light-dark(#f4f5f2, #0a1410);
-  --tint: light-dark(#e8ebe6, #14221c);
-  --ink: light-dark(#10291f, #eeeade);
-  --dim: light-dark(#52655c, #a3b1a9);
-  --line: light-dark(#d5dbd5, #25362e);
+  --paper: light-dark(#ffffff, #0d1626);
+  --tint: light-dark(#eef4fa, #17233a);
+  --ink: light-dark(#17203a, #edf2f8);
+  --dim: light-dark(#53627c, #a3b2c8);
+  --line: light-dark(#dbe4ee, #28374f);
+  --accent: light-dark(#1f55b5, #93bdf0);
+  --warn: light-dark(#a83219, #ffc8bb);
 }
 /* the rules inside a game follow the setting, while the game stays dark */
 .site-theme { color-scheme: var(--scheme, light dark); }
@@ -32,6 +34,8 @@
   --color-ink: var(--ink);
   --color-dim: var(--dim);
   --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
   --font-site: var(--font-text);
   --font-display: var(--font-fredoka), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
   --font-sans: var(--font-nunito), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
@@ -39,22 +43,15 @@
 }
 
 @theme {
-  --color-felt-table: #0c3527;
-  --color-ivory: #f3eedf;
-  --color-red: #d0402b;
+  --color-navy: #17203a;
+  --color-coral: #e5563a;
 
   /* ---------- Shared by the games ---------- */
-  --color-felt-50: #effaf3;
-  --color-felt-100: #d8f3e3;
-  --color-felt-200: #b3e7c9;
-  --color-felt-300: #80d3a8;
-  --color-felt-400: #48b885;
-  --color-felt-500: #229c6a;
-  --color-felt-600: #157d54;
-  --color-felt-700: #126345;
-  --color-felt-800: #114f39;
-  --color-felt-900: #0e4231;
-  --color-felt-950: #052519;
+  --color-leaf-100: #d8f3e3;
+  --color-leaf-300: #80d3a8;
+  --color-leaf-400: #48b885;
+  --color-leaf-500: #229c6a;
+  --color-leaf-600: #157d54;
 
   --color-gold-50: #fffbeb;
   --color-gold-100: #fff3c4;
@@ -67,18 +64,18 @@
   --color-gold-800: #94480d;
   --color-gold-900: #7a3a0f;
 
-  --color-lucky-50: #fff1f2;
-  --color-lucky-100: #ffe4e6;
-  --color-lucky-200: #fecdd3;
-  --color-lucky-300: #fda4af;
-  --color-lucky-400: #fb6f84;
-  --color-lucky-500: #f43f6a;
-  --color-lucky-600: #e11d4f;
-  --color-lucky-700: #be1142;
-  --color-lucky-800: #9f1240;
-  --color-lucky-900: #881338;
+  --color-lucky-50: #fff3f0;
+  --color-lucky-100: #ffe3dc;
+  --color-lucky-200: #ffc8bb;
+  --color-lucky-300: #ffa48f;
+  --color-lucky-400: #f97c62;
+  --color-lucky-500: #ee5f43;
+  --color-lucky-600: #d8472b;
+  --color-lucky-700: #b53820;
+  --color-lucky-800: #932f1c;
+  --color-lucky-900: #792b1b;
 
-  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.18);
+  --shadow-pop: 0 6px 18px rgb(23 32 58 / 0.14);
 
   --animate-popIn: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-floatUp: floatUp 0.3s ease-out both;
@@ -105,8 +102,8 @@
     80% { transform: translateX(4px); }
   }
   @keyframes glow {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(247 201 72 / 0.55); }
-    50% { box-shadow: 0 0 0 12px rgb(247 201 72 / 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgb(90 147 201 / 0.55); }
+    50% { box-shadow: 0 0 0 12px rgb(90 147 201 / 0); }
   }
   @keyframes confettiFall {
     0% { transform: translateY(-10vh) rotate(0); opacity: 1; }
@@ -145,15 +142,20 @@
 }
 
 /* ---------- The picture on the homepage ---------- */
-.hero-picture {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: -1;
-  height: 25rem;
-  mask-image: linear-gradient(transparent, #000 9%);
+/* Its lower part holds the games and the rest is empty sky, so it is always cut off at the top. */
+.hero {
+  /* white leaves the picture as it is; in the dark theme the blue turns day into dusk */
+  background: light-dark(#ffffff, #46587f) url('../assets/hero-phone.webp') bottom / cover no-repeat;
+  background-blend-mode: multiply;
+  padding-bottom: 98vw;
 }
-@media (min-width: 40rem) { .hero-picture { height: 32rem; } }
-@media (min-width: 68rem) { .hero-picture { inset: 0; height: auto; mask-image: none; } }
+@media (min-width: 40rem) {
+  .hero {
+    background-image: url('../assets/hero.webp');
+    min-height: clamp(30rem, 50vw, 56rem);
+    padding-bottom: max(20vw, 13rem);
+  }
+}
 
 /* ---------- The page around a game ---------- */
 .game-page {
@@ -162,7 +164,6 @@
   --screen: calc(100dvh - var(--bar) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  color-scheme: dark;
   overscroll-behavior: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -211,7 +212,7 @@
 
 .scroll-area {
   scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+  scrollbar-color: rgb(128 145 170 / 0.5) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

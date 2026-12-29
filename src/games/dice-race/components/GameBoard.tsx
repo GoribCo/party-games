@@ -33,7 +33,7 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
   }, [onRoll]);
 
   return (
-    <div className="flex min-h-(--screen) flex-col bg-linear-to-b from-felt-800 via-felt-900 to-felt-950">
+    <div className="flex min-h-(--screen) flex-col bg-paper">
       <GameActions unsaved>
         <QuitButton onClick={onQuit} />
       </GameActions>
@@ -55,13 +55,13 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
           />
         </div>
 
-        <p className="mt-3 text-center text-[11px] font-semibold text-white/45">
+        <p className="mt-3 text-center text-[11px] font-semibold text-ink/70">
           Roll, add it to your last scoop, write the new total. Full cones? Biggest total wins!
         </p>
       </main>
 
       {/* Dice + roll button stay in thumb reach */}
-      <div className="sticky bottom-0 z-20 border-t border-white/10 bg-felt-950/85 px-3 py-3 backdrop-blur-md">
+      <div className="sticky bottom-0 z-20 border-t border-ink/15 bg-paper/90 px-3 py-3 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center gap-3 sm:gap-5">
           <div className="shrink-0">
             <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 6} size={64} showLabel={false} />
@@ -69,21 +69,21 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div
               key={state.message}
-              className="min-h-[1.5rem] text-center font-hand text-lg leading-tight text-white animate-floatUp"
+              className="min-h-[1.5rem] text-center font-hand text-lg leading-tight text-ink animate-floatUp"
             >
               {state.message}
             </div>
             <button
               onClick={onRoll}
               disabled={!canRoll}
-              className={`flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-xl font-extrabold text-white shadow-pop transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-xl font-extrabold shadow-pop transition-all ${
                 canRoll
-                  ? `bg-linear-to-r ${color.gradient} hover:scale-[1.02] active:scale-95 animate-glow`
-                  : 'cursor-not-allowed bg-white/10 opacity-60'
+                  ? `text-white bg-linear-to-r ${color.gradient} hover:scale-[1.02] active:scale-95 animate-glow`
+                  : 'cursor-not-allowed bg-ink/10 opacity-60'
               }`}
             >
               <Dices className="h-6 w-6" />
-              {state.rolling ? 'Rolling…' : `ROLL, ${active.name.toUpperCase()}`}
+              {state.rolling ? 'Rolling…' : `Roll, ${active.name}`}
             </button>
           </div>
         </div>

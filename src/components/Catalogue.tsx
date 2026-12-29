@@ -35,7 +35,7 @@ export function Catalogue() {
             {[null, ...Array.from({ length: MOST_PLAYERS }, (_, i) => i + 1)].map((n) => (
               <label
                 key={n ?? 'any'}
-                className="relative grid h-12 min-w-10 cursor-pointer place-items-center rounded-md px-2 pb-1 text-xl text-dim tabular-nums after:absolute after:bottom-1 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-red after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2 sm:min-w-12"
+                className="relative grid h-12 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 pb-1 text-xl text-dim tabular-nums after:absolute after:bottom-1 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2 sm:min-w-12"
               >
                 <input type="radio" name="people" className="sr-only" checked={people === n} onChange={() => setPeople(n)} />
                 {n ? num(n) : t('any')}
@@ -64,7 +64,7 @@ function GameCard({ game }: { game: GameInfo }) {
   const { name, about, players } = texts(game);
   return (
     <article className="group relative">
-      <div className="aspect-(--shape,4/3) overflow-hidden rounded-lg bg-felt-table">
+      <div className="aspect-(--shape,4/3) overflow-hidden rounded-lg bg-tint">
         <img
           src={`${BASE_PATH}/games/${game.slug}.webp`}
           alt=""
@@ -86,7 +86,7 @@ function GameCard({ game }: { game: GameInfo }) {
         </h3>
         <span
           aria-hidden="true"
-          className="grid min-h-9 shrink-0 place-items-center rounded-md border border-ink/30 px-4 font-medium transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
+          className="grid min-h-9 shrink-0 place-items-center rounded-full border border-ink/25 px-4 font-medium transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
         >
           {t('play')}
         </span>

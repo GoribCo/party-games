@@ -64,13 +64,13 @@ export const PLAYER_COLORS: PlayerColor[] = [
   },
   {
     name: 'Emerald',
-    text: 'text-felt-600',
-    bg: 'bg-felt-500',
-    bgSoft: 'bg-felt-100',
-    ring: 'ring-felt-400',
-    gradient: 'from-felt-400 to-felt-600',
+    text: 'text-leaf-600',
+    bg: 'bg-leaf-500',
+    bgSoft: 'bg-leaf-100',
+    ring: 'ring-leaf-400',
+    gradient: 'from-leaf-400 to-leaf-600',
     solid: '#229c6a',
-    border: 'border-felt-300'
+    border: 'border-leaf-300'
   },
   {
     name: 'Gold',

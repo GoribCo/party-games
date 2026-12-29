@@ -6,8 +6,8 @@ function CardBack() {
   return (
     <svg viewBox="0 0 60 84" className="block w-full" aria-hidden="true">
       <rect x={0.5} y={0.5} width={59} height={83} rx={5} fill="#fff" stroke="#c9c2b4" strokeWidth={0.6} />
-      <rect x={4} y={4} width={52} height={76} rx={3} fill="#a33b20" />
-      <rect x={6.5} y={6.5} width={47} height={71} rx={2} fill="none" stroke="#e9b97a" strokeWidth={0.7} />
+      <rect x={4} y={4} width={52} height={76} rx={3} fill="#8fbbdc" />
+      <rect x={6.5} y={6.5} width={47} height={71} rx={2} fill="none" stroke="#ffffff" strokeWidth={0.7} />
       {[17, 42, 67].map((y, r) =>
         (r === 1 ? [30] : [18, 42]).map((x) => (
           <g key={`${x},${y}`} transform={`translate(${x} ${y}) scale(${r === 1 ? 1.35 : 0.8})`}>

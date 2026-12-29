@@ -46,11 +46,11 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
       : `${seats[next!].name}, flip a card`;
 
   return (
-    <div className="flex min-h-(--screen) flex-col items-center gap-6 bg-linear-to-b from-felt-800 via-felt-900 to-felt-950 px-4 py-6 text-white">
+    <div className="flex min-h-(--screen) flex-col items-center gap-6 bg-paper px-4 py-6 text-ink">
       <header className="flex w-full max-w-lg items-center justify-between">
         <button
           onClick={onCancel}
-          className="flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-2 text-sm font-bold transition hover:bg-white/20 active:scale-95"
+          className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold transition hover:bg-ink/20 active:scale-95"
         >
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
@@ -71,7 +71,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   onFlip={flip}
                   label={i < shown ? `${seats[player].name} drew ${card}` : `Flip a card for ${seats[player].name}`}
                   className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.5rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
-                    won ? 'ring-4 ring-gold-400' : ''
+                    won ? 'ring-4 ring-accent' : ''
                   } ${allShown && !won ? 'opacity-50' : ''}`}
                 />
                 <span className="mt-1 flex max-w-full items-center gap-1.5 text-base font-bold">
@@ -85,7 +85,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
           })}
         </div>
 
-        <p aria-live="polite" className="text-center font-display text-2xl font-bold text-gold-200">
+        <p aria-live="polite" className="text-center font-display text-2xl font-bold text-accent">
           {message}
         </p>
 
@@ -100,7 +100,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   setShown(0);
                 }
           }
-          className={`flex items-center gap-2 rounded-2xl bg-linear-to-r from-lucky-400 to-lucky-600 px-8 py-4 text-lg font-extrabold shadow-pop transition active:scale-95 ${
+          className={`flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-lg font-extrabold text-paper transition active:scale-95 ${
             allShown ? '' : 'invisible'
           }`}
         >

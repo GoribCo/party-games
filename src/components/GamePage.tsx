@@ -34,8 +34,8 @@ export function GamePage({ slug }: { slug: GameSlug }) {
   };
 
   return (
-    <div className="game-page bg-felt-table">
-      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-2 font-site text-ivory">
+    <div className="game-page bg-navy">
+      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-2 font-site text-white">
         <Link href="/" onClick={leave} className={barButton}>
           <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
           <span className="max-sm:sr-only">{t('allGames')}</span>

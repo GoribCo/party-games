@@ -27,28 +27,28 @@ function TurnIndicatorBase({ player, turnNumber, rolling }: TurnIndicatorProps) 
         <div className="flex items-center gap-2">
           <span className="truncate text-base font-extrabold sm:text-lg">{player.name}</span>
           {rolling && (
-            <span className="hidden text-xs font-bold uppercase tracking-wide text-white/80 sm:inline">
+            <span className="hidden text-xs font-bold text-white sm:inline">
               rolling…
             </span>
           )}
         </div>
         <div className="mt-1 flex items-center gap-2">
-          <div className="h-1.5 w-full max-w-[160px] overflow-hidden rounded-full bg-white/30">
+          <div className="h-1.5 w-full max-w-[160px] overflow-hidden rounded-full bg-white/25">
             <div
               className="h-full rounded-full bg-white transition-all duration-500"
               style={{ width: `${pct}%` }}
             />
           </div>
-          <span className="text-[11px] font-bold tabular-nums text-white/90">
+          <span className="text-[11px] font-bold tabular-nums text-white">
             {filled}/{total}
           </span>
         </div>
       </div>
       <div className="hidden shrink-0 flex-col items-end sm:flex">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-white/70">Turn</span>
+        <span className="text-[10px] font-bold text-white">Turn</span>
         <span className="text-lg font-extrabold leading-none tabular-nums">{turnNumber}</span>
       </div>
-      <ChevronRight className="h-5 w-5 shrink-0 text-white/80" />
+      <ChevronRight className="h-5 w-5 shrink-0 text-white" />
     </div>
   );
 }

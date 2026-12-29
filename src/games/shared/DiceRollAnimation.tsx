@@ -26,7 +26,7 @@ function DiceRollAnimationBase({ rolling, value, size = 140, showLabel = true }:
         <Dice value={rolling ? shuffled : value} rolling={rolling} size={size} />
       </div>
       {showLabel && (
-        <div className="flex items-center gap-2 text-sm font-semibold text-white/70">
+        <div className="flex items-center gap-2 text-sm font-semibold text-ink/70">
           <Dices className="h-4 w-4" />
           <span>{rolling ? 'Rolling…' : `Showing ${value}`}</span>
         </div>

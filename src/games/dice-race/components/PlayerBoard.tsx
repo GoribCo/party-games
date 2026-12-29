@@ -145,7 +145,7 @@ interface PaperBoardProps {
 export function PaperBoard({ players, stackSize, activeId, freshId, winnerIds = [] }: PaperBoardProps) {
   const size = scoopSize(stackSize, players.length, useViewportWidth());
   return (
-    <div className="scroll-area overflow-x-auto rounded-3xl bg-[#fdfcf8] shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-black/5">
+    <div className="scroll-area overflow-x-auto rounded-3xl bg-[#fdfcf8] shadow-[0_8px_24px_rgb(23_32_58/0.14)] ring-1 ring-black/5">
       <div className="mx-auto flex w-max items-end gap-0.5 px-2 py-4 sm:gap-4 sm:px-6">
         {players.map((p) => (
           <ScoopStack

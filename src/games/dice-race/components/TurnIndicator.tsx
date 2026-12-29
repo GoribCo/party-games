@@ -26,12 +26,12 @@ function TurnIndicatorBase({ player, stackSize, turnNumber, rolling }: TurnIndic
         <div className="truncate text-base font-extrabold sm:text-lg">
           {player.name}&apos;s turn{rolling ? ' · rolling…' : ''}
         </div>
-        <div className="text-xs font-bold text-white/85">
+        <div className="text-xs font-bold text-white">
           Scoop {Math.min(filled + 1, stackSize)} of {stackSize} · Round {turnNumber}
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-white/75">Total</span>
+        <span className="text-[10px] font-bold text-white">Total</span>
         <span className="font-hand text-3xl leading-none tabular-nums">{currentTotal(player)}</span>
       </div>
     </div>

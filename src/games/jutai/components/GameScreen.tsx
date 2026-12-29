@@ -108,7 +108,7 @@ export function GameScreen({ best, onFinish, onQuit }: GameScreenProps) {
 function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-wide opacity-70">{label}</div>
+      <div className="text-[11px] font-semibold opacity-70">{label}</div>
       <div className="font-display text-2xl font-bold leading-tight">{value}</div>
       {sub && <div className="text-[10px] opacity-60">{sub}</div>}
     </div>

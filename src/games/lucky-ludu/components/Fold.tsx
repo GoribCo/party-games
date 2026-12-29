@@ -17,7 +17,7 @@ function FoldBase({ fold, colorIndex, freshSlot, foldIndex, label }: FoldProps) 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <span className="text-[11px] font-bold uppercase tracking-wider text-white/55">
+        <span className="text-[11px] font-bold text-ink/70">
           {label}
         </span>
       )}
@@ -29,8 +29,8 @@ function FoldBase({ fold, colorIndex, freshSlot, foldIndex, label }: FoldProps) 
               key={s}
               className={`relative flex h-9 w-9 items-center justify-center rounded-lg border-2 text-sm font-extrabold sm:h-11 sm:w-11 ${
                 slot.filled
-                  ? `${color.border} bg-white/10 text-transparent`
-                  : 'border-white/20 bg-white/5 text-white/70'
+                  ? `${color.border} bg-ink/10 text-transparent`
+                  : 'border-ink/20 bg-ink/6 text-ink/70'
               }`}
             >
               {!slot.filled && <span>{slot.value}</span>}

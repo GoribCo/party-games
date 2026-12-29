@@ -31,10 +31,10 @@ export interface PlayerStyle {
 }
 
 export const PLAYER_STYLES: PlayerStyle[] = [
-  { mark: 'circle', solid: '#db2777', name: '#f9a8d4', gradient: 'from-pink-500 to-pink-700' },
-  { mark: 'cross', solid: '#1f2937', name: '#c4b5fd', gradient: 'from-slate-600 to-slate-800' },
-  { mark: 'triangle', solid: '#0369a1', name: '#7dd3fc', gradient: 'from-sky-500 to-sky-700' },
-  { mark: 'star', solid: '#15803d', name: '#bef264', gradient: 'from-green-600 to-green-800' },
+  { mark: 'circle', solid: '#db2777', name: 'light-dark(#be1868, #f9a8d4)', gradient: 'from-pink-500 to-pink-700' },
+  { mark: 'cross', solid: '#1f2937', name: 'light-dark(#1f2937, #c4b5fd)', gradient: 'from-slate-600 to-slate-800' },
+  { mark: 'triangle', solid: '#0369a1', name: 'light-dark(#0369a1, #7dd3fc)', gradient: 'from-sky-500 to-sky-700' },
+  { mark: 'star', solid: '#15803d', name: 'light-dark(#15703a, #bef264)', gradient: 'from-green-600 to-green-800' },
 ];
 
 export function playerStyle(player: number): PlayerStyle {

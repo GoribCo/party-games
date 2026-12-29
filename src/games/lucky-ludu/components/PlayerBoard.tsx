@@ -21,8 +21,8 @@ function PlayerBoardBase({ player, active, freshSlot, compact = false }: PlayerB
 
   return (
     <div
-      className={`rounded-2xl border-2 bg-white/5 p-3 transition-all sm:p-4 ${
-        active ? `${color.border} ring-2 ${color.ring} shadow-pop` : 'border-white/10'
+      className={`rounded-2xl border-2 bg-ink/6 p-3 transition-all sm:p-4 ${
+        active ? `${color.border} ring-2 ${color.ring} shadow-pop` : 'border-ink/15'
       } ${done ? 'opacity-90' : ''}`}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -32,16 +32,16 @@ function PlayerBoardBase({ player, active, freshSlot, compact = false }: PlayerB
           >
             {player.name.charAt(0).toUpperCase()}
           </span>
-          <span className="truncate text-sm font-extrabold text-white sm:text-base">
+          <span className="truncate text-sm font-extrabold text-ink sm:text-base">
             {player.name}
           </span>
           {done && (
-            <span className="flex items-center gap-1 rounded-full bg-gold-400/20 px-2 py-0.5 text-[10px] font-bold text-gold-300">
+            <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-bold text-accent">
               <Crown className="h-3 w-3" /> Done
             </span>
           )}
         </div>
-        <span className="shrink-0 text-xs font-bold tabular-nums text-white/70">
+        <span className="shrink-0 text-xs font-bold tabular-nums text-ink/70">
           {filled}/{total}
         </span>
       </div>
@@ -62,7 +62,7 @@ function PlayerBoardBase({ player, active, freshSlot, compact = false }: PlayerB
         ))}
       </div>
 
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
         <div
           className={`h-full rounded-full bg-linear-to-r ${color.gradient} transition-all duration-500`}
           style={{ width: `${pct}%` }}
@@ -92,11 +92,11 @@ function PlayerSummaryBase({
   return (
     <div
       className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 transition-all ${
-        active ? `${color.border} bg-white/10` : 'border-white/10 bg-white/[0.03]'
+        active ? `${color.border} bg-ink/10` : 'border-line bg-tint'
       }`}
     >
       {rank ? (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-extrabold text-white">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink/10 text-xs font-extrabold text-ink">
           {rank}
         </span>
       ) : (
@@ -106,9 +106,9 @@ function PlayerSummaryBase({
           {player.name.charAt(0).toUpperCase()}
         </span>
       )}
-      <span className="min-w-0 flex-1 truncate text-xs font-bold text-white">{player.name}</span>
-      {player.finished && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold-300" />}
-      <span className="shrink-0 text-[10px] font-bold tabular-nums text-white/60">{pct}%</span>
+      <span className="min-w-0 flex-1 truncate text-xs font-bold text-ink">{player.name}</span>
+      {player.finished && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent" />}
+      <span className="shrink-0 text-[10px] font-bold tabular-nums text-ink/70">{pct}%</span>
     </div>
   );
 }

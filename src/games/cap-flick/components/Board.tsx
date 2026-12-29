@@ -78,7 +78,7 @@ export function Board({ state, onFlick }: BoardProps) {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${BOARD_W} ${BOARD_H}`}
-        className="block w-full rounded-2xl shadow-[0_18px_40px_rgba(0,0,0,0.35)] no-select"
+        className="block w-full rounded-2xl shadow-[0_8px_24px_rgb(23_32_58/0.14)] no-select"
         style={{ touchAction: 'none' }}
         role="img"
         aria-label={`Board. ${players.map((p) => `${p.name} ${p.hits} of ${targetScore}`).join(', ')}`}
