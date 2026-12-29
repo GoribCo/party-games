@@ -1,19 +1,22 @@
-import type { ComponentType } from 'react';
+import type { Lang } from '@/i18n/strings';
 
-/** What the site needs to know about a game to list it. */
+export interface GameText {
+  /** One or two short sentences for the list. */
+  about: string;
+  rules: string[];
+}
+
+/** What the site needs to know about a game to list it. Its picture is public/games/<slug>.webp. */
 export interface GameInfo {
   /** The address of the game: /slug/ */
   slug: string;
   name: string;
-  bangla?: string;
-  /** One or two short sentences for the list. */
-  about: string;
-  /** How many people can play, for the filter. Count 1 when there is a computer player. */
+  /** The name in Bangla letters. */
+  bangla: string;
+  /** How many people can play together. */
   players: { min: number; max: number };
-  playersLabel: string;
-  rules: string[];
-  /** Behind the cover drawing. */
-  colour: string;
-  /** An svg that fills its box. */
-  Cover: ComponentType;
+  /** True when one person can play against the computer. */
+  computer?: boolean;
+  /** English is needed; it is also shown where another language is missing. */
+  text: { en: GameText } & Partial<Record<Lang, GameText>>;
 }

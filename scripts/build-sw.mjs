@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const OUT = 'out';
-const SKIP = /(^|\/)(404|_not-found)(\/|\.html|$)|\.map$|^(sw\.js|og\.png|sitemap\.xml)$|\.DS_Store$/;
+const SKIP = /(^|\/)(404|_not-found)(\/|\.html|$)|\.map$|^(sw\.js|og\.png|sitemap\.xml|games\/.*\.jpg)$|\.DS_Store$/;
 
 const entries = await readdir(OUT, { recursive: true, withFileTypes: true });
 const files = entries

@@ -1,12 +1,16 @@
 import { Catalogue } from '@/components/Catalogue';
+import { Hero } from '@/components/Hero';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
-      <main className="site-wrap pt-10 pb-20 sm:pt-16">
-        <Catalogue />
+      <SiteHeader onHero />
+      <main>
+        <Hero />
+        <div className="site-wrap py-16 sm:py-24">
+          <Catalogue />
+        </div>
       </main>
       <SiteFooter />
     </>

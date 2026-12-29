@@ -18,10 +18,11 @@ npm run build    # static site in out/
 
 1. Make a folder `src/games/<slug>/` with:
    - `Game.tsx`: the game, as the default export. It runs only in the browser.
-   - `info.ts`: name, rules, player count and colour. Copy one from another game.
-   - `Cover.tsx`: a 400×240 svg for the list.
+   - `info.ts`: name, player count, and the description and rules in each language. English is needed;
+     a missing language falls back to it.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
+4. Add its picture as `public/games/<slug>.webp` (960×720) and `<slug>.jpg` (1200×630, for link previews). See below.
 
 The list, the page at `/<slug>/`, the sitemap and offline play follow from that.
 
@@ -32,6 +33,26 @@ Useful parts for a game:
 - `shared/`: dice, confetti and setup controls.
 - Keep rules in `logic/`, free of React, with tests next to them.
 - Give localStorage keys the game's name as a prefix, because all games share one origin.
+
+## Pictures
+
+`art/scene.html` draws the pictures: real 3D shapes on a green felt table, all in the same light. To make one for a
+new game, add its shape and a scene number there, add the game to `SCENES` in `art/render.mjs`, then run:
+
+```sh
+node art/render.mjs <slug> 30   # quick draft in art/draft/
+node art/render.mjs <slug>      # final picture in public/
+```
+
+This needs Google Chrome. Set `CHROME` to its path if it is not in the usual place on a Mac.
+
+## Settings and languages
+
+The button at the top right sets theme, font size and language. It saves them as `theme`, `fontSize` and `uiLang`,
+the same names as gorib.tech, so on goribco.github.io both sites share the choice.
+
+The site's texts are in `src/i18n/strings.ts`. To add a language, add it to `LANGUAGES` and `STRINGS` there.
+The screens inside the games are in English only for now.
 
 ## Deploy
 

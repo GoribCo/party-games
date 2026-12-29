@@ -4,11 +4,13 @@ import { GAMES } from './catalogue';
 
 test('every game has its own address, a sensible player count and a folder', () => {
   expect(new Set(GAMES.map((g) => g.slug)).size).toBe(GAMES.length);
-  for (const { slug, players, rules } of GAMES) {
+  for (const { slug, players, text } of GAMES) {
     expect(slug).toMatch(/^[a-z0-9-]+$/);
     expect(players.min).toBeGreaterThanOrEqual(1);
     expect(players.max).toBeGreaterThanOrEqual(players.min);
-    expect(rules.length).toBeGreaterThan(0);
+    for (const { rules } of Object.values(text)) expect(rules).toHaveLength(text.en.rules.length);
     expect(existsSync(`src/games/${slug}/Game.tsx`)).toBe(true);
+    expect(existsSync(`public/games/${slug}.webp`)).toBe(true);
+    expect(existsSync(`public/games/${slug}.jpg`)).toBe(true);
   }
 });

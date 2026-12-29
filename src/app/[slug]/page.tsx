@@ -15,14 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${BASE_PATH}/${game.slug}/`;
   return {
     title: game.name,
-    description: `${game.about} ${game.playersLabel}. Free, in the browser.`,
+    description: `${game.text.en.about} Free, in the browser.`,
     alternates: { canonical: url },
-    openGraph: { title: game.name, description: game.about, url, images: [`${BASE_PATH}/og.png`] },
+    openGraph: { title: game.name, description: game.text.en.about, url, images: [`${BASE_PATH}/games/${game.slug}.jpg`] },
   };
 }
 
 // Double taps and pinches are moves in a game, so they must not zoom the page.
-export const viewport: Viewport = { themeColor: '#17203a', viewportFit: 'cover', maximumScale: 1, userScalable: false };
+export const viewport: Viewport = { themeColor: '#0c3527', viewportFit: 'cover', maximumScale: 1, userScalable: false };
 
 export default async function Page({ params }: Props) {
   const game = findGame((await params).slug);

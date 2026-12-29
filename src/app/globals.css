@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
-/* ---------- Site colours, the same as goribco.github.io ---------- */
+/* languages whose words are longer than in English */
+@custom-variant in-lang-longer (&:is(:lang(es), :lang(pt)));
+@custom-variant in-lang-indic (&:is(:lang(bn), :lang(hi)));
+
+/* ---------- Site colours. The theme setting only switches color-scheme. ---------- */
 :root {
-  --paper: #ffffff;
-  --tint: #f4f5f8;
-  --ink: #17203a;
-  --dim: #535b70;
-  --line: #dcdfe6;
+  --font-text: var(--font-hind), var(--font-hindi), system-ui, sans-serif;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0e1322;
-    --tint: #161c30;
-    --ink: #eceef4;
-    --dim: #a3aac0;
-    --line: #2a3250;
-  }
+:root[data-theme='light'] { --scheme: light; color-scheme: light; }
+:root[data-theme='dark'] { --scheme: dark; color-scheme: dark; }
+:root, .site-theme {
+  --paper: light-dark(#f4f5f2, #0a1410);
+  --tint: light-dark(#e8ebe6, #14221c);
+  --ink: light-dark(#10291f, #eeeade);
+  --dim: light-dark(#52655c, #a3b1a9);
+  --line: light-dark(#d5dbd5, #25362e);
 }
+/* the rules inside a game follow the setting, while the game stays dark */
+.site-theme { color-scheme: var(--scheme, light dark); }
+
+/* font size setting; games fit the screen exactly, so they keep the normal size */
+:root[data-font='small'] { font-size: 15px; }
+:root[data-font='large'] { font-size: 18px; }
+:root:has(.game-page) { font-size: 16px; }
 
 @theme inline {
   --color-paper: var(--paper);
@@ -25,15 +32,16 @@
   --color-ink: var(--ink);
   --color-dim: var(--dim);
   --color-line: var(--line);
-  --font-site: var(--font-hind), system-ui, sans-serif;
-  --font-display: var(--font-fredoka), var(--font-hind), system-ui, sans-serif;
-  --font-sans: var(--font-nunito), var(--font-hind), system-ui, sans-serif;
+  --font-site: var(--font-text);
+  --font-display: var(--font-fredoka), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
+  --font-sans: var(--font-nunito), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
   --font-hand: var(--font-patrick), "Comic Sans MS", cursive;
 }
 
 @theme {
-  --color-navy: #17203a;
-  --color-marigold: #ffbf1f;
+  --color-felt-table: #0c3527;
+  --color-ivory: #f3eedf;
+  --color-red: #d0402b;
 
   /* ---------- Shared by the games ---------- */
   --color-felt-50: #effaf3;
@@ -120,7 +128,7 @@
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-hind), system-ui, sans-serif;
+    font-family: var(--font-hind), var(--font-hindi), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   button:not(:disabled) { cursor: pointer; }
@@ -135,6 +143,17 @@
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ---------- The picture on the homepage ---------- */
+.hero-picture {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 25rem;
+  mask-image: linear-gradient(transparent, #000 9%);
+}
+@media (min-width: 40rem) { .hero-picture { height: 32rem; } }
+@media (min-width: 68rem) { .hero-picture { inset: 0; height: auto; mask-image: none; } }
 
 /* ---------- The page around a game ---------- */
 .game-page {

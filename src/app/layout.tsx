@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Fredoka, Hind_Siliguri, Nunito, Patrick_Hand } from 'next/font/google';
+import { Fredoka, Hind, Hind_Siliguri, Nunito, Patrick_Hand } from 'next/font/google';
+import { ApplySettings, SETTINGS_SCRIPT } from '@/components/ApplySettings';
 import { ServiceWorker } from '@/components/ServiceWorker';
 import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from '@/site';
 import './globals.css';
 
 // next/font downloads these at build time and serves them from this site
 const hind = Hind_Siliguri({ subsets: ['latin', 'bengali'], weight: ['400', '500', '600', '700'], variable: '--font-hind' });
+// the same design for Hindi letters
+const hindi = Hind({ subsets: ['devanagari'], weight: ['400', '500', '600', '700'], variable: '--font-hindi', preload: false });
 // used inside the games, so only loaded when a game needs them
 const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', preload: false });
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', preload: false });
@@ -31,12 +34,16 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#17203a' };
+export const viewport: Viewport = { themeColor: '#0c3527' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${hind.variable} ${fredoka.variable} ${nunito.variable} ${patrick.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${hind.variable} ${hindi.variable} ${fredoka.variable} ${nunito.variable} ${patrick.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SETTINGS_SCRIPT }} />
+      </head>
       <body>
+        <ApplySettings />
         {children}
         <ServiceWorker />
       </body>

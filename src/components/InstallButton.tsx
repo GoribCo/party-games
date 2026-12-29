@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useText } from '@/i18n/settings';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -8,6 +9,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 /** Shown only when the browser offers to install the site as an app. */
 export function InstallButton() {
+  const { t } = useText();
   const [offer, setOffer] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
@@ -31,9 +33,9 @@ export function InstallButton() {
         void offer.prompt();
         setOffer(null);
       }}
-      className="min-h-10 rounded-lg border border-ink px-4 font-semibold hover:bg-tint"
+      className="min-h-10 rounded-md border border-current px-3 font-medium hover:bg-current/10"
     >
-      Install app
+      {t('install')}
     </button>
   );
 }
