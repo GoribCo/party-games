@@ -10,7 +10,7 @@ import sharp from 'sharp';
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 // the numbers are the scenes (SC) in scene.html
-const SCENES = { 'lucky-ludu': 0, 'cap-flick': 1, 'biskut-box': 2, 'dice-race': 3, jutai: 4 };
+const SCENES = { 'lucky-ludu': 0, 'cap-flick': 1, 'biskut-box': 2, 'dice-race': 3, jutai: 4, 'chor-dakat': 7 };
 const SHAPES = { '': [960, 720], '-tall': [930, 1100] };
 
 const [only, quality] = process.argv.slice(2);

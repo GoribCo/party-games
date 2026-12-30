@@ -64,7 +64,7 @@ export function Catalogue() {
                     <img src={`${BASE_PATH}/games/${game.slug}.webp`} alt="" className="h-full w-full object-cover object-[50%_38%]" />
                   </span>
                   <span
-                    className={`text-xl leading-tight font-semibold tracking-[-0.02em] max-lg:block max-lg:px-3.5 max-lg:pt-2.5 lg:text-[clamp(3rem,5vw,4.5rem)] lg:leading-[1.12] lg:font-normal lg:tracking-[-0.045em] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(2.5rem,4.2vw,3.75rem)] lg:in-lang-indic:leading-[1.35] ${
+                    className={`text-xl leading-tight font-semibold tracking-[-0.02em] max-lg:block max-lg:px-3.5 max-lg:pt-2.5 lg:text-[clamp(2.85rem,4.8vw,4.3rem)] lg:leading-[1.12] lg:font-normal lg:tracking-[-0.045em] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(2.35rem,3.9vw,3.5rem)] lg:in-lang-indic:leading-[1.35] ${
                       game === active ? '' : 'lg:opacity-75'
                     }`}
                   >

@@ -1,0 +1,76 @@
+/* Slips of lined paper. Everything on a slip is sized from the slip (cqmin), so it fits at any size. */
+.chits {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 0.8rem;
+  width: 100%;
+  height: 100%;
+  max-width: 34rem;
+  max-height: 30rem;
+  margin: auto;
+}
+.chit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  overflow: hidden;
+  rotate: var(--tilt);
+  border-radius: 3px;
+  background-color: #fdfcf7;
+  box-shadow: 0 1px 2px rgb(23 32 58 / 0.25), 0 8px 18px rgb(23 32 58 / 0.16);
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* the crease in the middle and the lines of the exercise book */
+.chit-open {
+  background-image:
+    linear-gradient(90deg, transparent 47%, rgb(23 32 58 / 0.09) 50%, rgb(255 255 255 / 0.9) 50.6%, transparent 54%),
+    repeating-linear-gradient(transparent 0 calc(14% - 1px), rgb(70 120 200 / 0.2) calc(14% - 1px) 14%);
+  animation: chit-unfold 0.35s ease-out;
+}
+.chit-folded {
+  color: #53627c;
+  background-image:
+    linear-gradient(200deg, rgb(23 32 58 / 0.13), transparent 46%),
+    linear-gradient(20deg, transparent 49.6%, rgb(23 32 58 / 0.16) 50%, transparent 50.6%),
+    linear-gradient(-24deg, rgb(23 32 58 / 0.07) 38%, transparent 38.4%);
+}
+.chit-word { font-size: 33cqmin; line-height: 1.35; }
+.chit-name { font-size: max(0.75rem, 11cqmin); line-height: 1.1; }
+.chit-icon { width: 15cqmin; height: 15cqmin; min-width: 1rem; min-height: 1rem; }
+.chit-back { font-size: 30cqmin; line-height: 1; }
+.chit-big { width: min(100%, 22rem); height: min(100%, 17rem); margin: auto; }
+
+button.chit-button { min-width: 0; min-height: 0; border-radius: 6px; transition: transform 0.15s, translate 0.15s; }
+button.chit-button:not(:disabled):active { transform: scale(0.95); }
+@media (hover: hover) { button.chit-button:not(:disabled):hover { translate: 0 -4px; } }
+.chit-taken { opacity: 0.35; }
+
+.stamp {
+  position: absolute;
+  inset: 6% 5% auto auto;
+  rotate: 8deg;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0 0.4em;
+  background: #fdfcf7;
+  color: #b3261e;
+  font-size: max(0.75rem, 11cqmin);
+  font-weight: 800;
+  animation: stamp 0.3s 0.25s ease-in both;
+}
+
+@keyframes chit-unfold { from { transform: perspective(40rem) rotateY(-80deg); } }
+@keyframes stamp { from { opacity: 0; transform: scale(2.2); } }
+@media (orientation: landscape) and (max-height: 500px) {
+  .chits { grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); max-width: 46rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chit-open, .stamp { animation: none; }
+}
+.chit-suspect .chit { outline: 3px solid var(--accent); outline-offset: 2px; }
