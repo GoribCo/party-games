@@ -1,0 +1,60 @@
+# New games: plan
+
+The games come from the short videos listed in `party-games-reels.csv`. The numbers in "Videos" are its `no` column.
+45 different videos show 17 games: 2 are already on the site and get new ways to play, 15 are new.
+What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
+
+## Rules for every game
+
+**The game**
+
+- One phone for everyone: either all watch it, or it is handed over in secret (`shared/PassPhone`).
+- One game is one card on the homepage. Its variations are "Ways to play" in Game Setup.
+- Two or more people. The computer plays only where that is useful.
+- Every game ends. No rule may allow an endless game; a test plays many random games to the end.
+- Own drawings, names and card design. No UNO name, logo or card design.
+
+**The code**
+
+- Rules live in `logic/engine.ts`: plain TypeScript, no React, no change to the object passed in, and chance passed
+  in as `random` so that tests can repeat it. An illegal move returns the same game.
+- Screens live in `components/`, texts in `texts.ts`, the description in `info.ts`.
+- Use the shared parts first. Something needed by a second game moves to `src/games/shared/`.
+- All five languages (English, Bangla, Spanish, Portuguese, Hindi) from the start.
+- Buttons are real buttons with a name for screen readers, colour is never the only sign, and reduced motion is respected.
+
+**Done means**
+
+1. `pnpm check` and `pnpm build` pass, with tests for each way to play.
+2. A whole game was played in the browser for each way to play.
+3. No scrolling on the board at 375×667, 390×844, 844×390 and on a computer; light and dark; all five languages.
+4. The cover pictures are made with `art/render.mjs`.
+5. The task list is updated.
+
+Not covered by these checks, and still to be done by a person: a real phone, and a native speaker for each language.
+
+## The games, in order
+
+| # | Game | Videos | Type | Ways to play | Main work |
+|---|---|---|---|---|---|
+| 1 | Poison Candy | 31, 33 | Bluff | Secret poison; Nobody knows | Hand-over, choosing in secret |
+| 2 | Swap Sides | 5, 42, 43, 44 | Strategy | Line; V; Three rows; Star | Boards as points and links; no player may get stuck |
+| 3 | Lucky Ludu: number cards | 2, 4, 7, 8, 10–13, 15, 17, 22, 23, 25, 34, 35, 39 | Luck | Number cards; Face-down cards; Secret number | New ways to play in the existing game |
+| 4 | Push | 6, 20, 27, 38 | Dice luck | Dice (1–6); Cards (1–10) | Sliding animation |
+| 5 | Find in Order | 26, 37 | Memory | Together; Against each other | Face-down cards, start again after a mistake |
+| 6 | Guess My Number | 21 | Logic | 3 digits; 4 digits | Hand-over, number pad, notes of earlier guesses |
+| 7 | Number Tic-Tac-Toe | 36, 40 | Luck | 3×3 numbers; Colours and numbers | Draws, full boards |
+| 8 | Empty Your Hand | 16, 29, 32 | Luck | Draw on a miss; No drawing | Limit on hand size, so the game ends |
+| 9 | Biskut Box: new boards | 19, 45 | Strategy | Triangles; Lines without cards | New ways to play in the existing game |
+| 10 | Remember the Pictures | 14 | Memory | 6 or 9 pictures | Choosing the pictures instead of drawing them |
+| 11 | Number Hunt | 28 | Speed | Fill the grid; Against the clock | Turns on one phone |
+| 12 | Ink Fold | 41 | Aim | 3 or 5 men | Touch drawing, mirrored hit |
+| 13 | Empty Your Side | 3 | Luck | Dice; Choose one of two dice | The second way adds a choice |
+| 14 | Spiral Race | 9 | Luck | Short; Long board | Board drawing |
+| 15 | Connect the Numbers | 30 | Strategy | 6 or 8 pairs | Drawing with a finger, crossing lines, zoom |
+| 16 | Draw and Remember | 24 | Drawing | 10 or 20 words | Word list in five languages; people judge |
+| 17 | Guess the Word | 1, 18 | Words | One chooses, others guess | Letters and word length differ by language |
+
+The last three are the hardest to make good on one phone. Each starts with a small trial before the full game.
+
+Videos 46–64 are not downloaded yet. They are sorted into this table once they are.
