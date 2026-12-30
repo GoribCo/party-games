@@ -1,4 +1,4 @@
-# GoribCo Games
+# Gorib Party Games
 
 All GoribCo games on one site: browse them, then play in the browser. No server, database or account.
 Built with Next.js (static export), TypeScript and Tailwind CSS. The site lives at https://goribco.github.io/games/.

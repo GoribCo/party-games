@@ -1,6 +1,6 @@
 {
-  "name": "GoribCo Games",
-  "short_name": "Games",
+  "name": "Gorib Party Games",
+  "short_name": "Party Games",
   "description": "Free games to play in the browser, on one phone.",
   "start_url": "./",
   "scope": "./",
