@@ -1,0 +1,30 @@
+.guess-slot {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.5rem;
+  border: 2.5px solid color-mix(in srgb, var(--ink) 25%, transparent);
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #17203a;
+  font: 700 1.9rem/1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+}
+.guess-key {
+  display: grid;
+  place-items: center;
+  min-height: 2.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--tint);
+  font: 700 1.35rem/1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+  transition: transform 0.1s;
+}
+.guess-key:active { transform: scale(0.94); }
+.guess-key:disabled { opacity: 0.3; }
+.guess-mark { flex: none; display: inline-block; width: 0.75rem; height: 0.75rem; border: 2.5px solid #157d62; border-radius: 50%; }
+.guess-place { background: #157d62; }
+.guess-other { border-color: #b0660a; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .guess-slot { width: 2.75rem; height: 2.75rem; font-size: 1.6rem; }
+  .guess-key { min-height: 2.6rem; }
+}
