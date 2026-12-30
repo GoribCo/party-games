@@ -14,6 +14,9 @@ pnpm check    # lint, types and tests
 pnpm build    # static site in out/
 ```
 
+To try it on a phone in the same Wi-Fi, run `pnpm dev` and open the "Network" address it prints. After changing to
+another Wi-Fi, start `pnpm dev` again.
+
 ## Add a game
 
 1. Make a folder `src/games/<slug>/` with:
