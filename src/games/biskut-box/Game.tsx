@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Game, GameConfig, GameStatus, HighCard, Player } from './logic/types';
 import { BOARD_SIZES, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
 import { defaultConfig, drawCard, drawHighCard, drawLine, newGame, passTurn, rematchStarter } from './logic/engine';
@@ -12,6 +12,8 @@ import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './biskut-box.css';
 import { Confetti } from '../shared/Confetti';
+import { useGameTexts } from '../shared/texts';
+import { TEXTS } from './texts';
 
 export default function BiskutBox() {
   const [status, setStatus] = useState<GameStatus>('home');
@@ -123,6 +125,13 @@ export default function BiskutBox() {
     toSetup();
   };
 
+  const { s, fill, playerName } = useGameTexts(TEXTS);
+  // what the screens show: seats without a name of their own get one in the site's language
+  const seats = useMemo(
+    () => config.seats.map((seat, i) => ({ ...seat, name: seat.name || (seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })) })),
+    [config, s, fill, playerName]
+  );
+
   return (
     <>
       {status === 'home' && (
@@ -131,7 +140,7 @@ export default function BiskutBox() {
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={startSetup} />}
       {status === 'highcard' && highCard && (
         <HighCardScreen
-          seats={config.seats}
+          seats={seats}
           highCard={highCard}
           onFlip={flipSound}
           onCancel={toSetup}
@@ -141,7 +150,7 @@ export default function BiskutBox() {
       {status === 'playing' && game && (
         <GameBoard
           game={game}
-          seats={config.seats}
+          seats={seats}
           muted={muted}
           onToggleMute={toggleMute}
           onCard={() => takeCard(game)}
@@ -152,7 +161,7 @@ export default function BiskutBox() {
       {status === 'results' && game && (
         <>
           <Confetti />
-          <GameResults game={game} seats={config.seats} onPlayAgain={() => startGame(rematchStarter(game))} onNewGame={goHome} />
+          <GameResults game={game} seats={seats} onPlayAgain={() => startGame(rematchStarter(game))} onNewGame={goHome} />
         </>
       )}
     </>

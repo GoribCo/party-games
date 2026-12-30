@@ -1,5 +1,9 @@
 import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { useText } from '@/i18n/settings';
 import { GameHome } from '../../shared/GameHome';
+import { COMMON, useGameTexts } from '../../shared/texts';
+import { biskutBox } from '../info';
+import { TEXTS } from '../texts';
 
 interface HomeScreenProps {
   muted: boolean;
@@ -9,16 +13,16 @@ interface HomeScreenProps {
   onContinue?: () => void;
 }
 
-const STEPS = ['Draw a card', 'Draw that many lines', 'Close a box, win its cookie'];
-
 export function HomeScreen({ muted, onToggleMute, onNewGame, onContinue }: HomeScreenProps) {
+  const { game } = useText();
+  const { s } = useGameTexts(TEXTS);
   return (
     <div className="relative">
       <MuteButton muted={muted} onToggle={onToggleMute} className="absolute right-4 top-4 z-20 bg-paper!" />
       <GameHome
         slug="biskut-box"
-        title="Biskut Box"
-        facts={['2–4 players', 'Or play the computer', '3 board sizes', 'Works offline']}
+        title={game(biskutBox).name}
+        facts={[...s.facts, s.offline]}
         onNewGame={onNewGame}
         extra={
           onContinue && (
@@ -27,17 +31,17 @@ export function HomeScreen({ muted, onToggleMute, onNewGame, onContinue }: HomeS
               className="flex items-center gap-2 rounded-full border border-ink/25 px-6 py-4 text-lg font-extrabold transition-transform active:scale-95"
             >
               <RotateCcw className="h-5 w-5" />
-              Continue
+              {s.resume}
             </button>
           )
         }
       >
         <ol className="mt-2 flex list-decimal flex-col pl-6 sm:text-lg sm:gap-1 font-semibold text-ink/80 marker:font-bold marker:text-accent">
-          {STEPS.map((step) => (
+          {s.steps.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-        <p className="font-semibold sm:mt-2 sm:text-lg sideways:hidden text-ink/80">Most cookies wins!</p>
+        <p className="font-semibold sm:mt-2 sm:text-lg sideways:hidden text-ink/80">{s.most}</p>
       </GameHome>
     </div>
   );
@@ -52,10 +56,11 @@ export function MuteButton({
   onToggle: () => void;
   className?: string;
 }) {
+  const { lang } = useText();
   return (
     <button
       onClick={onToggle}
-      aria-label="Sound"
+      aria-label={COMMON[lang].sound}
       aria-pressed={!muted}
       className={`flex h-10 w-10 items-center justify-center rounded-xl bg-ink/10 text-ink transition hover:bg-ink/20 active:scale-95 ${className}`}
     >

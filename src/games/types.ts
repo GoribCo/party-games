@@ -1,6 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 export interface GameText {
+  /** Only where the game's own name says nothing in that language. */
+  name?: string;
   /** One or two short sentences for the list. */
   about: string;
   rules: string[];

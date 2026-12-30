@@ -8,6 +8,7 @@ export type DiceResult = DiceFace;
 
 export interface Player {
   id: string;
+  /** Empty for a player without a name of their own, such as "Player 2". */
   name: string;
   colorIndex: number;
   /** Running totals, one per filled scoop, bottom (next to the cone) first. */
@@ -23,6 +24,11 @@ export interface PlayerRanking {
   total: number;
 }
 
+/** What to tell the players; the screen says it in their language. Players are given by their place in the list. */
+export type Message =
+  | { kind: 'start'; player: number }
+  | { kind: 'rolled'; player: number; roll: DiceResult; before: number; next: number };
+
 export interface GameState {
   status: GameStatus;
   players: Player[];
@@ -31,8 +37,7 @@ export interface GameState {
   rankings: PlayerRanking[];
   /** Latest dice value rolled, null at the start of a turn. */
   lastRoll: DiceResult | null;
-  /** Human-readable feedback for the most recent action. */
-  message: string;
+  message: Message | null;
   /** Whether the dice is currently animating. */
   rolling: boolean;
   /** Scoops per cone for this game. */

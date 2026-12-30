@@ -39,7 +39,10 @@ export function validConfig(value: unknown): GameConfig | null {
     c.seats.length <= MAX_PLAYERS &&
     c.seats.every(isSeat) &&
     Object.keys(BOARD_SIZES).includes(c.size);
-  return ok ? c : null;
+  if (!ok) return null;
+  // earlier versions wrote the English default name down; without it the name follows the language
+  const own = (s: Seat, i: number) => s.name !== `${s.kind === 'human' ? 'Player' : 'Bot'} ${i + 1}`;
+  return { ...c, seats: c.seats.map((s, i) => (own(s, i) ? s : { ...s, name: '' })) };
 }
 
 /** Guards against data from an older version of the game. */

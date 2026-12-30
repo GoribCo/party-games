@@ -1,6 +1,8 @@
 import { memo } from 'react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { currentTotal } from '../logic/engine';
 
 interface TurnIndicatorProps {
@@ -11,6 +13,7 @@ interface TurnIndicatorProps {
 }
 
 function TurnIndicatorBase({ player, stackSize, turnNumber, rolling }: TurnIndicatorProps) {
+  const { s, fill, num } = useGameTexts(TEXTS);
   const color = playerColor(player.colorIndex);
   const filled = player.scoops.length;
 
@@ -24,15 +27,15 @@ function TurnIndicatorBase({ player, stackSize, turnNumber, rolling }: TurnIndic
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-base font-extrabold sm:text-lg">
-          {player.name}&apos;s turn{rolling ? ' · rolling…' : ''}
+          {rolling ? s.rolling : fill(s.turn, { name: player.name })}
         </div>
         <div className="text-xs font-bold text-white">
-          Scoop {Math.min(filled + 1, stackSize)} of {stackSize} · Round {turnNumber}
+          {fill(s.progress, { n: Math.min(filled + 1, stackSize), total: stackSize, round: turnNumber })}
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end">
-        <span className="text-[10px] font-bold text-white">Total</span>
-        <span className="font-hand text-3xl leading-none tabular-nums">{currentTotal(player)}</span>
+        <span className="text-[10px] font-bold text-white">{s.total}</span>
+        <span className="font-hand text-3xl leading-none tabular-nums">{num(currentTotal(player))}</span>
       </div>
     </div>
   );

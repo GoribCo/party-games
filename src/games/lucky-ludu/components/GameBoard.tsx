@@ -1,8 +1,9 @@
 import { Dices } from 'lucide-react';
-import { useMemo } from 'react';
-import type { GameState } from '../logic/types';
+import type { GameState, Message } from '../logic/types';
 import { playerColor } from '../logic/constants';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { TurnIndicator } from './TurnIndicator';
 import { PlayerBoard, PlayerSummary } from './PlayerBoard';
 import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
@@ -20,7 +21,17 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
   const color = playerColor(active.colorIndex);
   const finishedCount = state.players.filter((p) => p.finished).length;
   const stillPlaying = state.players.filter((p) => !p.finished);
-  const messageKind = useMemo(() => classifyMessage(state.message), [state.message]);
+  const { s, fill } = useGameTexts(TEXTS);
+  const { message, players } = state;
+  const text = !message
+    ? ''
+    : message.kind === 'turn'
+      ? fill(s.startTurn, { name: players[message.player].name })
+      : message.kind === 'filled'
+        ? fill(s.filled, { n: message.roll })
+        : message.kind === 'taken'
+          ? fill(s.taken, { n: message.roll, name: players[message.next].name })
+          : `${fill(s.complete, { name: players[message.player].name })} ${fill(s.startTurn, { name: players[message.next].name })}`;
 
   const canRoll = !state.rolling && !active.finished;
   const canPass = !state.rolling && !state.lastRoll && !active.finished;
@@ -38,7 +49,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
         <div
           className="grid gap-1.5 sideways:col-start-2"
           style={{ gridTemplateColumns: `repeat(${state.players.length}, minmax(0, 1fr))` }}
-          aria-label={`All players, ${finishedCount} of ${state.players.length} finished`}
+          aria-label={fill(s.finishedCount, { n: finishedCount, total: state.players.length })}
         >
           {state.players.map((p, i) => (
             <PlayerSummary key={p.id} player={p} active={i === state.activePlayerIndex} narrow={state.players.length > 2} />
@@ -49,9 +60,9 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
         <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-tint p-3 sm:p-4 sideways:col-start-2 sideways:justify-between sideways:gap-1.5 sideways:p-2">
           <div className="flex items-center gap-4 sideways:gap-3">
-            <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 1} size={64} showLabel={false} />
+            <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 1} size={64} />
             <div aria-live="polite" className="min-w-0 flex-1">
-              <MessageBanner kind={messageKind} text={state.message} />
+              <MessageBanner kind={message ? KIND[message.kind] : 'idle'} text={text} />
             </div>
           </div>
           <div className="flex gap-2.5">
@@ -60,7 +71,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
               disabled={!canPass}
               className="rounded-2xl border border-ink/20 px-4 text-sm font-bold text-ink/80 transition active:scale-95 disabled:opacity-30"
             >
-              Pass
+              {s.pass}
             </button>
             <button
               onClick={onRoll}
@@ -72,7 +83,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
               }`}
             >
               <Dices className="h-6 w-6" />
-              {state.rolling ? 'Rolling…' : 'Roll the dice'}
+              {state.rolling ? s.rolling : s.roll}
             </button>
           </div>
         </div>
@@ -81,7 +92,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
       {/* on wide screens, the finished game's other boards are under it */}
       {stillPlaying.length < state.players.length && (
         <div className="mx-auto max-w-3xl px-4 pb-6 max-md:hidden sideways:hidden">
-          <h3 className="mb-2 px-1 text-xs font-extrabold text-ink/70">Other boards</h3>
+          <h3 className="mb-2 px-1 text-xs font-extrabold text-ink/70">{s.otherBoards}</h3>
           <div className="grid gap-3 sm:grid-cols-2">
             {state.players
               .filter((p) => p.id !== active.id)
@@ -97,13 +108,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
 type MessageKind = 'idle' | 'good' | 'bad' | 'win';
 
-function classifyMessage(msg: string): MessageKind {
-  if (!msg) return 'idle';
-  if (msg.includes('complete') || msg.includes('finished')) return 'win';
-  if (msg.includes('ends') || msg.includes('already')) return 'bad';
-  if (msg.includes('filled') || msg.includes('Roll again')) return 'good';
-  return 'idle';
-}
+const KIND: Record<Message['kind'], MessageKind> = { turn: 'idle', filled: 'good', taken: 'bad', complete: 'win' };
 
 function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
   if (!text) return <div className="min-h-[2.5rem]" />;

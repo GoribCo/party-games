@@ -3,6 +3,8 @@ import { Dices } from 'lucide-react';
 import type { GameState } from '../logic/types';
 import { playerColor } from '../logic/constants';
 import { GameActions, isBarKey, QuitButton } from '../../shared/GameActions';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { TurnIndicator } from './TurnIndicator';
 import { PaperBoard } from './PlayerBoard';
 import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
@@ -18,6 +20,13 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
   const active = state.players[state.activePlayerIndex];
   const color = playerColor(active.colorIndex);
   const canRoll = !state.rolling;
+  const { s, fill } = useGameTexts(TEXTS);
+  const { message, players } = state;
+  const text = !message
+    ? ''
+    : message.kind === 'start'
+      ? fill(s.startTurn, { name: players[message.player].name })
+      : `${fill(s.rolled, { name: players[message.player].name, roll: message.roll, before: message.before, after: message.before + message.roll })}. ${fill(s.turn, { name: players[message.next].name })}`;
 
   // Space or Enter rolls, so a shared device needs no aiming.
   useEffect(() => {
@@ -48,23 +57,23 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
       <div className="sideways:col-start-2 sideways:self-end">
         <div className="flex items-center gap-3 sm:gap-5">
           <div className="shrink-0">
-            <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 6} size={64} showLabel={false} />
+            <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 6} size={64} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <div key={state.message} className="flex min-h-10 items-center justify-center text-center font-hand text-lg leading-tight text-ink animate-floatUp">
-              {state.message}
+            <div key={text} className="flex min-h-10 items-center justify-center text-center font-hand text-lg leading-tight text-ink animate-floatUp">
+              {text}
             </div>
             <button
               onClick={onRoll}
               disabled={!canRoll}
-              className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xl font-extrabold transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xl font-extrabold transition-all sideways:px-2 sideways:text-base ${
                 canRoll
                   ? `text-white bg-linear-to-r ${color.gradient} hover:scale-[1.02] active:scale-95 animate-glow`
                   : 'cursor-not-allowed bg-ink/10 opacity-60'
               }`}
             >
-              <Dices className="h-6 w-6 shrink-0" />
-              <span className="truncate">{state.rolling ? 'Rolling…' : `Roll, ${active.name}`}</span>
+              <Dices className="h-6 w-6 shrink-0 sideways:hidden" />
+              <span className="truncate">{state.rolling ? s.rolling : fill(s.roll, { name: active.name })}</span>
             </button>
           </div>
         </div>

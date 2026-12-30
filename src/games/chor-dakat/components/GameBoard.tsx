@@ -6,7 +6,6 @@ import {
   isLastRound,
   nextPicker,
   playerWith,
-  POINTS,
   roleOf,
   suspects,
   target,
@@ -15,7 +14,8 @@ import {
   type GameConfig,
   type Player,
 } from '../logic/engine';
-import { Chit, PlayerBadge, ROLE_LOOK } from './Chit';
+import { useTexts } from '../texts';
+import { Chit, PlayerBadge } from './Chit';
 
 interface GameBoardProps {
   game: Game;
@@ -35,16 +35,17 @@ const mainButton =
   'flex w-full max-w-md items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-lg font-extrabold text-paper transition active:scale-95 sideways:py-2';
 
 export function GameBoard({ game, config, viewing, muted, onToggleMute, onTake, onHide, onAccuse, onNext, onQuit }: GameBoardProps) {
+  const { s } = useTexts();
   const { seats } = config;
   const picker = nextPicker(game, seats);
   const quit = () => {
-    if (window.confirm('Quit this game?')) onQuit();
+    if (window.confirm(s.quit)) onQuit();
   };
 
   return (
     <div className="bg-paper text-ink">
       <GameActions>
-        <button onClick={onToggleMute} aria-label="Sound" aria-pressed={!muted} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10">
+        <button onClick={onToggleMute} aria-label={s.sound} aria-pressed={!muted} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10">
           {muted ? <VolumeX className="h-4.5 w-4.5" /> : <Volume2 className="h-4.5 w-4.5" />}
         </button>
         <QuitButton onClick={quit} />
@@ -76,14 +77,13 @@ function Message({ title, children }: { title: React.ReactNode; children: React.
 
 /** The folded chits, for the next player to take one. */
 function Table({ game, config, picker, onTake }: { game: Game; config: GameConfig; picker: Player; onTake: (chit: number) => void }) {
+  const { s, fill } = useTexts();
   const { name, kind } = config.seats[picker];
   const human = kind === 'human';
-  const alone = config.seats.filter((s) => s.kind === 'human').length === 1;
+  const alone = config.seats.filter((seat) => seat.kind === 'human').length === 1;
   return (
     <>
-      <Message title={human ? `${name}, take a chit` : `${name} takes a chit`}>
-        {!human ? 'The computer cannot see the others either.' : alone ? 'Tap one to open it.' : `Only ${name} may look at the phone now.`}
-      </Message>
+      <Message title={fill(human ? s.take : s.takes, { name })}>{!human ? s.computerFair : alone ? s.takeAlone : fill(s.takeSecret, { name })}</Message>
       <div className="chits">
         {game.chits.map((_, chit) => {
           const owner = game.picks.indexOf(chit);
@@ -93,43 +93,41 @@ function Table({ game, config, picker, onTake }: { game: Game; config: GameConfi
               key={`${game.round}-${chit}`}
               className="chit-button"
               disabled={taken || !human}
-              aria-label={taken ? `Chit ${chit + 1}, taken by ${config.seats[owner].name}` : `Take chit ${chit + 1}`}
+              aria-label={taken ? fill(s.takenBy, { n: chit + 1, name: config.seats[owner].name }) : fill(s.takeChit, { n: chit + 1 })}
               onClick={() => onTake(chit)}
             >
               <span className={`block h-full transition-opacity ${taken ? 'chit-taken' : ''}`}>
-                <Chit role={null} tilt={chit} back={taken ? <PlayerBadge player={owner} name={config.seats[owner].name} className="h-9 w-9 text-lg" /> : null} />
+                <Chit
+                  role={null}
+                  tilt={chit}
+                  back={taken ? <PlayerBadge player={owner} name={config.seats[owner].name} className="h-9 w-9 text-lg" /> : null}
+                />
               </span>
             </button>
           );
         })}
       </div>
-      <p className="text-center text-sm font-semibold text-dim">
-        Round {game.round} of {config.rounds}: the Police look for the {ROLE_LOOK[target(game)].name}
-      </p>
+      <p className="text-center text-sm font-semibold text-dim">{fill(s.round[target(game)], { n: game.round, total: config.rounds })}</p>
     </>
   );
 }
 
 /** One person's own chit. */
 function Peek({ game, name, player, onHide }: { game: Game; name: string; player: Player; onHide: () => void }) {
+  const { s, fill } = useTexts();
   const role = roleOf(game, player)!;
-  const hunted = role === target(game);
-  const advice = {
-    babu: 'You are safe. You will show your chit.',
-    police: `You will look for the ${ROLE_LOOK[target(game)].name}.`,
-    dakat: hunted ? 'The Police look for you. Keep a straight face!' : 'The Police look for the Chor, not for you.',
-    chor: hunted ? 'The Police look for you. Keep a straight face!' : 'The Police look for the Dakat, not for you.',
-  }[role];
+  const wanted = target(game);
+  const advice = role === 'babu' ? s.safe : role === 'police' ? s.youLookFor[wanted] : role === wanted ? s.hunted : s.notYou[wanted];
   return (
     <>
-      <Message title={`${name}, you are ${ROLE_LOOK[role].name}, ${ROLE_LOOK[role].meaning}`}>{advice}</Message>
+      <Message title={fill(s.youAre[role], { name })}>{advice}</Message>
       <div className="grid">
         <div className="chit-big">
           <Chit role={role} tilt={player} />
         </div>
       </div>
       <button onClick={onHide} className={`${mainButton} justify-self-center`}>
-        <EyeOff className="h-5 w-5" /> Hide my chit
+        <EyeOff className="h-5 w-5" /> {s.hide}
       </button>
     </>
   );
@@ -137,9 +135,10 @@ function Peek({ game, name, player, onHide }: { game: Game; name: string; player
 
 /** Babu and Police are open; the Police choose between the other two. Then everything is open. */
 function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: GameConfig; onAccuse: (suspect: Player) => void; onNext: () => void }) {
+  const { s, fill, num } = useTexts();
   const { seats } = config;
   const police = playerWith(game, 'police');
-  const hunted = ROLE_LOOK[target(game)].name;
+  const wanted = target(game);
   const done = game.guess !== null;
   const right = isCorrect(game);
   const human = seats[police].kind === 'human';
@@ -149,13 +148,11 @@ function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: Game
   return (
     <>
       {done ? (
-        <Message title={right ? `${seats[police].name} found the ${hunted}!` : `Wrong! The ${hunted} got away`}>
-          {right ? `${seats[game.guess!].name} gets nothing this round.` : `It was ${seats[playerWith(game, target(game))].name}. The Police get nothing.`}
+        <Message title={right ? fill(s.found[wanted], { name: seats[police].name }) : s.escaped[wanted]}>
+          {right ? fill(s.nothing, { name: seats[game.guess!].name }) : fill(s.itWas, { name: seats[playerWith(game, wanted)].name })}
         </Message>
       ) : (
-        <Message title={`${seats[police].name}, find the ${hunted}!`}>
-          {human ? 'Show everyone the phone, then tap the one you suspect.' : `${seats[police].name} is thinking…`}
-        </Message>
+        <Message title={fill(s.find[wanted], { name: seats[police].name })}>{human ? s.showAll : fill(s.thinking, { name: seats[police].name })}</Message>
       )}
       <div className="chits">
         {seats.map((seat, p) => {
@@ -165,17 +162,19 @@ function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: Game
           const face = (
             <span className="grid h-full grid-rows-[minmax(0,1fr)_auto] gap-1.5">
               <Chit role={open ? role : null} tilt={p} back="?">
-                {done && game.guess === p && <span className="stamp">{right ? 'Caught!' : 'Not me!'}</span>}
+                {done && game.guess === p && <span className="stamp">{right ? s.caught : s.notMe}</span>}
               </Chit>
               <span className="flex min-w-0 items-center justify-center gap-1.5 text-base font-bold">
                 <PlayerBadge player={p} name={seat.name} className="h-6 w-6 text-xs" />
                 <span className="truncate">{seat.name}</span>
-                {points && <span className={`font-extrabold tabular-nums ${points[p] ? 'text-accent' : 'text-warn'}`}>{points[p] ? `+${points[p]}` : 0}</span>}
+                {points && (
+                  <span className={`font-extrabold tabular-nums ${points[p] ? 'text-accent' : 'text-warn'}`}>{points[p] ? `+${num(points[p])}` : num(0)}</span>
+                )}
               </span>
             </span>
           );
           return canAccuse ? (
-            <button key={p} className="chit-button chit-suspect" aria-label={`Accuse ${seat.name}`} onClick={() => onAccuse(p)}>
+            <button key={p} className="chit-button chit-suspect" aria-label={fill(s.accuse, { name: seat.name })} onClick={() => onAccuse(p)}>
               {face}
             </button>
           ) : (
@@ -187,21 +186,20 @@ function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: Game
       </div>
       {done ? (
         <button onClick={onNext} className={`${mainButton} justify-self-center`}>
-          {isLastRound(game, config) ? 'See the winner' : 'Next round'} <ArrowRight className="h-5 w-5" />
+          {isLastRound(game, config) ? s.seeWinner : s.nextRound} <ArrowRight className="h-5 w-5" />
         </button>
       ) : (
-        <p className="text-center text-sm font-semibold text-dim">
-          Right: Police {POINTS.police}, {hunted} 0. Wrong: Police 0.
-        </p>
+        <p className="text-center text-sm font-semibold text-dim">{s.scoring[wanted]}</p>
       )}
     </>
   );
 }
 
 function ScoreBar({ game, seats, active }: { game: Game; seats: GameConfig['seats']; active: Player }) {
+  const { s, num } = useTexts();
   const sums = totals(game);
   return (
-    <ul className="grid grid-cols-4 gap-1.5" aria-label="Points">
+    <ul className="grid grid-cols-4 gap-1.5" aria-label={s.total}>
       {seats.map((seat, p) => (
         <li
           key={p}
@@ -209,7 +207,7 @@ function ScoreBar({ game, seats, active }: { game: Game; seats: GameConfig['seat
           className={`flex min-w-0 flex-col items-center rounded-xl border px-1 py-1 sm:flex-row sm:gap-2 sm:px-2.5 sideways:flex-row sideways:gap-2 sideways:px-2 ${p === active ? 'border-accent bg-accent/10' : 'border-line bg-tint'}`}
         >
           <span className="max-w-full min-w-0 flex-1 truncate text-xs font-bold sm:text-sm">{seat.name}</span>
-          <span className="text-lg leading-tight font-extrabold tabular-nums">{sums[p]}</span>
+          <span className="text-lg leading-tight font-extrabold tabular-nums">{num(sums[p])}</span>
         </li>
       ))}
     </ul>

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, Play } from 'lucide-react';
 import type { HighCard, Seat } from '../logic/types';
 import { COMPUTER_CARD_MS, playerStyle } from '../logic/constants';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { FlipCard } from './Card';
 import { MarkBadge } from './Mark';
 
@@ -15,6 +17,7 @@ interface HighCardScreenProps {
 
 /** Everyone flips a card; the highest starts. Tied players go again. */
 export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: HighCardScreenProps) {
+  const { s, fill } = useGameTexts(TEXTS);
   const [roundNo, setRoundNo] = useState(0);
   const [shown, setShown] = useState(0);
   const round = highCard.rounds[roundNo];
@@ -40,10 +43,10 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
   }, [computerNext, shown, roundNo, onFlip]);
 
   const message = done
-    ? `${seats[highCard.starter].name} starts!`
+    ? fill(s.starts, { name: seats[highCard.starter].name })
     : allShown
-      ? "It's a tie! Draw again."
-      : `${seats[next!].name}, flip a card`;
+      ? s.tieAgain
+      : fill(s.flipName, { name: seats[next!].name });
 
   return (
     <div className="flex min-h-(--screen) flex-col items-center gap-3 bg-paper px-4 py-4 sideways:gap-1 sideways:py-2 text-ink">
@@ -52,9 +55,9 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
           onClick={onCancel}
           className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold transition hover:bg-ink/20 active:scale-95"
         >
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {s.back}
         </button>
-        <h1 className="whitespace-nowrap font-display text-xl font-bold min-[360px]:text-2xl">High card starts</h1>
+        <h1 className="whitespace-nowrap font-display text-xl font-bold min-[360px]:text-2xl">{s.highCard}</h1>
         <span className="w-4 min-[360px]:w-16" />
       </header>
 
@@ -69,7 +72,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   value={i < shown ? card : null}
                   canFlip={isNext && !computerNext}
                   onFlip={flip}
-                  label={i < shown ? `${seats[player].name} drew ${card}` : `Flip a card for ${seats[player].name}`}
+                  label={i < shown ? fill(s.drew, { name: seats[player].name, card }) : fill(s.flipFor, { name: seats[player].name })}
                   className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.5rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28 sideways:w-20'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
                     won ? 'ring-4 ring-accent' : ''
                   } ${allShown && !won ? 'opacity-50' : ''}`}
@@ -104,7 +107,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
             allShown ? '' : 'invisible'
           }`}
         >
-          <Play className="h-5 w-5" /> {done ? 'Play' : 'Draw again'}
+          <Play className="h-5 w-5" /> {done ? s.play : s.again}
         </button>
       </div>
     </div>

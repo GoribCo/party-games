@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import type { Game } from '../logic/types';
 import { playerStyle } from '../logic/constants';
 import { lineAt, linePlace } from '../logic/board';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { CookieShape } from './Cookie';
 import { MarkShape } from './Mark';
 
@@ -27,6 +29,7 @@ function linePath(game: Game, line: number) {
 }
 
 export function Board({ game, canPlay, onLine }: BoardProps) {
+  const { s, fill, num, count } = useGameTexts(TEXTS);
   const svgRef = useRef<SVGSVGElement>(null);
   const [aim, setAim] = useState<number | null>(null);
   const { rows, cols, lines, boxes, turnLines } = game;
@@ -49,7 +52,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
 
   const describe = (line: number) => {
     const { row, col, across } = linePlace(game, line);
-    return `${across ? 'Across' : 'Down'} from dot ${col + 1} in row ${row + 1}`;
+    return fill(across ? s.across : s.down, { col: col + 1, row: row + 1 });
   };
 
   return (
@@ -59,7 +62,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
       className="block w-full rounded-2xl shadow-[0_8px_24px_rgb(23_32_58/0.14)] no-select"
       style={{ touchAction: 'none', cursor: canPlay ? 'pointer' : 'default' }}
       role="group"
-      aria-label={`Board, ${boxes.filter((b) => b === null).length} cookies left`}
+      aria-label={count(s.boardLeft, boxes.filter((b) => b === null).length)}
       onPointerDown={(e) => setAim(aimAt(e))}
       onPointerMove={(e) => setAim(aimAt(e))}
       onPointerUp={onUp}
@@ -95,7 +98,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
           <g
             key={line}
             role="button"
-            aria-label={open ? describe(line) : `${describe(line)}, drawn`}
+            aria-label={open ? describe(line) : fill(s.drawn, { line: describe(line) })}
             aria-disabled={!open || !canPlay}
             tabIndex={open && canPlay ? 0 : -1}
             className="board-line"
@@ -152,7 +155,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
               className="count-pop font-hand"
               aria-hidden="true"
             >
-              {turnLines.length}
+              {num(turnLines.length)}
             </text>
           );
         })()}

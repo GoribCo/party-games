@@ -8,7 +8,6 @@ import {
   MIN_DRAG,
   MIN_PLAYERS,
   MIN_TARGET,
-  PLAYER_COLORS,
   POWER,
   START_X,
   START_Y,
@@ -26,19 +25,15 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
-export function defaultName(i: number): string {
-  return PLAYER_COLORS[i].name;
-}
-
 export function defaultConfig(): GameConfig {
-  return { playerNames: [defaultName(0), defaultName(1)], targetScore: DEFAULT_TARGET };
+  return { playerNames: ['', ''], targetScore: DEFAULT_TARGET };
 }
 
 export function createPlayers(cfg: GameConfig): Player[] {
   const count = clamp(cfg.playerNames.length, MIN_PLAYERS, MAX_PLAYERS);
   return Array.from({ length: count }, (_, i) => ({
     id: uid('p'),
-    name: cfg.playerNames[i]?.trim() || defaultName(i),
+    name: cfg.playerNames[i]?.trim() ?? '',
     colorIndex: i,
     hits: 0,
     flicks: 0,

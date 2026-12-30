@@ -2,6 +2,8 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
+import { nameWidth, useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { currentTotal } from '../logic/engine';
 
 /** Hand-drawn waffle cone, like the marker drawing in the video. */
@@ -49,6 +51,7 @@ function scoopSize(stackSize: number, playerCount: number, paper: { width: numbe
 }
 
 function ScoopStackBase({ player, stackSize, active = false, fresh = false, winner = false, size }: ScoopStackProps) {
+  const { s, fill, num } = useGameTexts(TEXTS);
   const color = playerColor(player.colorIndex);
   const h = size;
   const w = Math.round(h * 1.35);
@@ -58,14 +61,14 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
   return (
     <div
       className={`relative flex flex-col items-center rounded-2xl px-1 pt-2 pb-1 transition-colors ${active ? 'bg-black/[0.04]' : ''}`}
-      aria-label={`${player.name}: ${filled} of ${stackSize} scoops, total ${currentTotal(player)}`}
+      aria-label={fill(s.cone, { name: player.name, n: filled, of: stackSize, total: currentTotal(player) })}
     >
       <span
-        className="mb-1.5 truncate font-hand leading-none"
+        className="mb-1.5 truncate font-hand leading-none in-lang-indic:leading-normal"
         style={{
           maxWidth: Math.max(w * 1.15, 40),
           // smaller letters rather than a name cut short
-          fontSize: Math.max(11, Math.min(18, (w * 1.15) / (player.name.length * 0.46))),
+          fontSize: Math.max(8, Math.min(18, Math.max(w * 1.15, 40) / nameWidth(player.name, 0.46))),
           color: color.solid,
           // highlighter stroke under the active player's name
           backgroundImage: active ? `linear-gradient(transparent 55%, ${color.solid}33 55%)` : undefined,
@@ -102,7 +105,7 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
                 boxShadow: isWin ? '0 0 0 4px #ef4444' : undefined,
               }}
             >
-              {isFilled ? value : ''}
+              {isFilled ? num(value) : ''}
             </div>
           );
         })}
@@ -112,7 +115,7 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
         {winner && <Star className="absolute -right-5 -top-3 h-8 w-8 animate-popIn fill-orange-400 text-orange-500" strokeWidth={1.5} />}
       </div>
       <span className="mt-1 font-hand text-lg leading-none text-slate-500">
-        = <span className="text-2xl text-slate-800">{currentTotal(player)}</span>
+        = <span className="text-2xl text-slate-800">{num(currentTotal(player))}</span>
       </span>
     </div>
   );

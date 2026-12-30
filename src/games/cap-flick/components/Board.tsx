@@ -10,6 +10,8 @@ import {
   TARGET_R,
   playerColor,
 } from '../logic/constants';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { startPos } from '../logic/engine';
 
 interface BoardProps {
@@ -20,6 +22,12 @@ interface BoardProps {
 const SLOT_R = 3;
 const SLOT_TOP = 36;
 const SLOT_BOTTOM = 142;
+
+/** Cut by whole letters, as a Bangla or Hindi letter can be several characters. */
+function shortName(name: string) {
+  const letters = Array.from(new Intl.Segmenter().segment(name), (part) => part.segment);
+  return letters.length > 8 ? `${letters.slice(0, 7).join('')}…` : name;
+}
 
 /** Score column x: even players along the left edge, odd along the right, inward per extra seat. */
 function columnX(i: number) {
@@ -34,6 +42,7 @@ function slotY(i: number, j: number, n: number) {
 }
 
 export function Board({ state, onFlick }: BoardProps) {
+  const { s, fill } = useGameTexts(TEXTS);
   const svgRef = useRef<SVGSVGElement>(null);
   const [drag, setDrag] = useState<Vec | null>(null);
   const { players, active, cap, lastResult, targetScore } = state;
@@ -81,7 +90,7 @@ export function Board({ state, onFlick }: BoardProps) {
         className="block w-full rounded-2xl shadow-[0_8px_24px_rgb(23_32_58/0.14)] no-select"
         style={{ touchAction: 'none' }}
         role="img"
-        aria-label={`Board. ${players.map((p) => `${p.name} ${p.hits} of ${targetScore}`).join(', ')}`}
+        aria-label={fill(s.board, { list: players.map((p) => fill(s.score, { name: p.name, n: p.hits, total: targetScore })).join(', ') })}
       >
         <rect width={BOARD_W} height={BOARD_H} rx={3} fill="#fdfcf8" />
         <circle cx={TARGET.x} cy={TARGET.y} r={TARGET_R} fill="none" stroke="#efad1f" strokeWidth={1.2} className="target-glow" />
@@ -129,7 +138,7 @@ export function Board({ state, onFlick }: BoardProps) {
                 style={{ color }}
               >
                 {/* shortcut: names cut at 8 chars so side-by-side seats do not overlap */}
-                {p.name.length > 8 ? `${p.name.slice(0, 7)}…` : p.name}
+                {shortName(p.name)}
               </text>
             </g>
           );
@@ -176,7 +185,7 @@ export function Board({ state, onFlick }: BoardProps) {
             className="font-display animate-popIn"
             style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
           >
-            {lastResult === 'hit' ? 'Hit!' : 'Miss'}
+            {lastResult === 'hit' ? s.hit : s.miss}
           </text>
           </g>
         )}

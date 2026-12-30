@@ -18,6 +18,7 @@ export interface Fold {
 
 export interface Player {
   id: string;
+  /** Empty for a player without a name of their own, such as "Player 2". */
   name: string;
   colorIndex: number;
   folds: Fold[];
@@ -39,6 +40,13 @@ export interface PlayerRanking {
   filledSlots: number;
 }
 
+/** What to tell the players; the screen says it in their language. Players are given by their place in the list. */
+export type Message =
+  | { kind: 'turn'; player: number }
+  | { kind: 'filled'; roll: DiceResult }
+  | { kind: 'taken'; roll: DiceResult; next: number }
+  | { kind: 'complete'; player: number; next: number };
+
 export interface GameState {
   status: GameStatus;
   players: Player[];
@@ -48,7 +56,7 @@ export interface GameState {
   /** Latest dice value rolled, null at the start of a turn. */
   lastRoll: DiceResult | null;
   /** Human-readable feedback for the most recent action. */
-  message: string;
+  message: Message | null;
   /** Whether the dice is currently animating. */
   rolling: boolean;
   /** The number of folds configured for this game. */

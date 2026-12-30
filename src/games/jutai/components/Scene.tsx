@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameEvent, Spitter } from '../logic/engine';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { Head, Sandal, type CharState } from './Character';
 
 // Top-down view of an auto-rickshaw driving up the screen. 360x500 view, drawn with `meet`; the road,
@@ -40,6 +42,7 @@ interface SceneProps {
 }
 
 export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
+  const { s } = useGameTexts(TEXTS);
   // On a hit the arm swings at once; the face reacts when the sandal lands. Both end with the swing.
   const [phase, setPhase] = useState({ id: 0, landed: false, done: false });
   const hitId = event?.type === 'hit' ? event.id : null;
@@ -148,7 +151,7 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
         preserveAspectRatio="xMidYMid meet"
         className="absolute inset-0 h-full w-full overflow-visible"
         role="img"
-        aria-label="Top view of an auto-rickshaw: a driver and a passenger in front, three passengers behind"
+        aria-label={s.scene}
       >
         <defs>
           <clipPath id="tire-r">
@@ -228,7 +231,7 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
 
           {/* tap the spitting head (drawn last so nothing sits on top of it) */}
           {spitter && (
-            <rect x={FRONT[spitter].x - 46} y={FRONT[spitter].y - 46} width="92" height="92" fill="transparent" style={{ cursor: 'pointer' }} onPointerDown={onSpitterTap} aria-label="Jutai!" />
+            <rect x={FRONT[spitter].x - 46} y={FRONT[spitter].y - 46} width="92" height="92" fill="transparent" style={{ cursor: 'pointer' }} onPointerDown={onSpitterTap} aria-label={s.shout} />
           )}
         </g>
       </svg>

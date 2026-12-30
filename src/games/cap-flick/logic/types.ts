@@ -7,6 +7,7 @@ export interface Vec {
 
 export interface Player {
   id: string;
+  /** Empty for a player without a name of their own, who is then called by the colour of the cap. */
   name: string;
   colorIndex: number;
   hits: number;

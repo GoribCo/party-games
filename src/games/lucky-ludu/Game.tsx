@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { GameConfig, GameState, Player } from './logic/types';
 import {
   applyRoll,
@@ -12,7 +12,9 @@ import { GameSetup } from './components/GameSetup';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { Confetti } from '../shared/Confetti';
+import { useGameTexts } from '../shared/texts';
 import { useDelay } from '../shared/useDelay';
+import { TEXTS } from './texts';
 
 const ROLL_MS = 1000;
 
@@ -24,7 +26,7 @@ function freshInitialState(): GameState {
     turnNumber: 1,
     rankings: [],
     lastRoll: null,
-    message: '',
+    message: null,
     rolling: false,
     foldCount: 3,
   };
@@ -60,7 +62,7 @@ export default function LuckyLudu() {
       turnNumber: 1,
       rankings: [],
       lastRoll: null,
-      message: `${players[0].name}'s turn — roll the dice!`,
+      message: { kind: 'turn', player: 0 },
       rolling: false,
       foldCount: cfg.foldCount,
     });
@@ -72,7 +74,7 @@ export default function LuckyLudu() {
     if (state.rolling || !active || active.finished) return;
 
     const roll = rollDice();
-    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: '' }));
+    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: null }));
 
     // nothing else can change the game while the dice rolls, so the result is worked out from this state
     rollEnd.run(() => {
@@ -83,19 +85,19 @@ export default function LuckyLudu() {
         target.finishedAtTurn = state.turnNumber;
       }
       const players = state.players.map((p) => (p.id === target.id ? target : p));
-      const rolled = { ...state, players, rolling: false, lastRoll: roll, message: outcome.message };
+      const rolled = { ...state, players, rolling: false, lastRoll: roll, message: null };
       setFreshSlot(outcome.slot);
 
       if (players.every((p) => p.finished)) {
         setState({ ...rolled, rankings: computeRankings(players), status: 'results' });
       } else if (outcome.rollAgain) {
-        setState(rolled);
+        setState({ ...rolled, message: { kind: 'filled', roll } });
       } else {
         const from = state.activePlayerIndex;
         const next = nextActiveIndex(players, from);
         setState({
           ...rolled,
-          message: `${outcome.message} ${players[next].name}, you're up!`,
+          message: outcome.finished ? { kind: 'complete', player: from, next } : { kind: 'taken', roll, next },
           activePlayerIndex: next,
           turnNumber: next <= from ? state.turnNumber + 1 : state.turnNumber,
         });
@@ -113,7 +115,7 @@ export default function LuckyLudu() {
       return {
         ...s,
         lastRoll: null,
-        message: `${s.players[nextIdx].name}'s turn — roll the dice!`,
+        message: { kind: 'turn', player: nextIdx },
         activePlayerIndex: nextIdx,
         turnNumber: advancedTurn,
       };
@@ -135,6 +137,13 @@ export default function LuckyLudu() {
     setState((s) => ({ ...s, status: 'setup' }));
   };
 
+  const { playerName } = useGameTexts(TEXTS);
+  // what the screens show: players without a name of their own get one in the site's language
+  const named = useMemo(() => {
+    const name = (p: Player) => ({ ...p, name: playerName(p.name, p.colorIndex) });
+    return { ...state, players: state.players.map(name), rankings: state.rankings.map((r) => ({ ...r, player: name(r.player) })) };
+  }, [state, playerName]);
+
   const screen = state.status;
   const activePlayer = state.players[state.activePlayerIndex];
 
@@ -146,7 +155,7 @@ export default function LuckyLudu() {
       )}
       {screen === 'playing' && activePlayer && (
         <GameBoard
-          state={state}
+          state={named}
           freshSlot={freshSlot}
           onRoll={handleRoll}
           onPass={handlePass}
@@ -156,7 +165,7 @@ export default function LuckyLudu() {
       {screen === 'results' && state.rankings.length > 0 && (
         <>
           <Confetti />
-          <GameResults rankings={state.rankings} onPlayAgain={playAgain} onNewGame={newGame} />
+          <GameResults rankings={named.rankings} onPlayAgain={playAgain} onNewGame={newGame} />
         </>
       )}
     </>

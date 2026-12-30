@@ -1,11 +1,15 @@
+import { useText } from '@/i18n/settings';
 import { GameHome } from '../../shared/GameHome';
+import { useGameTexts } from '../../shared/texts';
+import { capFlick } from '../info';
+import { TEXTS } from '../texts';
 
 export function HomeScreen({ onNewGame }: { onNewGame: () => void }) {
+  const { game } = useText();
+  const { s } = useGameTexts(TEXTS);
   return (
-    <GameHome slug="cap-flick" title="Cap Flick" facts={['2–6 players', '6–12 circles', 'One phone', 'Works offline']} onNewGame={onNewGame}>
-      <p className="mt-2 max-w-md font-semibold sm:text-lg text-ink/80">
-        Take turns flicking your cap at the big circle. Stop inside it to fill one of your circles. First to fill them all wins!
-      </p>
+    <GameHome slug="cap-flick" title={game(capFlick).name} facts={[...s.facts, s.onePhone, s.offline]} onNewGame={onNewGame}>
+      <p className="mt-2 max-w-md font-semibold sm:text-lg text-ink/80">{s.intro}</p>
     </GameHome>
   );
 }

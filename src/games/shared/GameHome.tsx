@@ -1,5 +1,7 @@
 import { Play } from 'lucide-react';
+import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
+import { COMMON } from './texts';
 
 interface GameHomeProps {
   slug: string;
@@ -14,6 +16,7 @@ interface GameHomeProps {
 
 /** The first screen of a game: its picture, what it is, and the button to start. */
 export function GameHome({ slug, title, children, facts, onNewGame, extra }: GameHomeProps) {
+  const { lang } = useText();
   return (
     <div className="flex h-(--screen) flex-col bg-paper text-ink md:grid md:h-auto md:min-h-(--screen) md:grid-cols-2 sideways:grid sideways:h-(--screen) sideways:min-h-0 sideways:grid-cols-[2fr_3fr]">
       <img
@@ -30,7 +33,7 @@ export function GameHome({ slug, title, children, facts, onNewGame, extra }: Gam
             className="flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-lg font-extrabold text-paper transition-transform active:scale-95"
           >
             <Play className="h-5 w-5" />
-            New Game
+            {COMMON[lang].newGame}
           </button>
           {extra}
         </div>

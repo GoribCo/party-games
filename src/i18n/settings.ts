@@ -60,9 +60,10 @@ export function useText() {
     const game = (info: GameInfo) => {
       const { min, max } = info.players;
       const players = max === 1 ? t('onePlayer') : t('players', { min, max });
+      const texts = info.text[lang] ?? info.text.en;
       return {
-        ...(info.text[lang] ?? info.text.en),
-        name: lang === 'bn' ? info.bangla : info.name,
+        ...texts,
+        name: texts.name ?? (lang === 'bn' ? info.bangla : info.name),
         players: info.computer ? t('orComputer', { players }) : players,
       };
     };

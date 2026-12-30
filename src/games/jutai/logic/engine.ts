@@ -116,12 +116,13 @@ export function tap(r: Round, now: number, rng: Rng = Math.random): Round {
 
 export const accuracy = (s: Stats) => (s.spits ? Math.round((s.hits / s.spits) * 100) : 0);
 
-export function verdict(s: Stats): { title: string; message: string } {
+/** How the round went; the words for it are in texts.ts. */
+export function verdict(s: Stats) {
   const a = accuracy(s);
-  if (!s.spits) return { title: 'Quiet ride', message: 'Nobody spat this time.' };
-  if (a >= 90) return { title: 'Jutai Master', message: 'Not a single spitter escaped!' };
-  if (a >= 70) return { title: 'Shoe Sniper', message: 'Spitters fear your sandal.' };
-  if (a >= 50) return { title: 'Decent Slapper', message: 'Half of them got what they deserved.' };
-  if (a >= 30) return { title: 'Sleepy Sandal', message: 'Wake up, the road is full of spitters!' };
-  return { title: 'Too slow!', message: 'Your shoe stayed in your bag.' };
+  if (!s.spits) return 'quiet';
+  if (a >= 90) return 'master';
+  if (a >= 70) return 'sniper';
+  if (a >= 50) return 'decent';
+  if (a >= 30) return 'sleepy';
+  return 'slow';
 }

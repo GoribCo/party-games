@@ -23,6 +23,7 @@ another Wi-Fi, start `pnpm dev` again.
    - `Game.tsx`: the game, as the default export. It runs only in the browser.
    - `info.ts`: name, player count, and the description and rules in each language. English is needed;
      a missing language falls back to it.
+   - `texts.ts`: the words on the game's screens, in each language. Add it to the list in `src/games/shared/texts.test.ts`.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
 4. Add its pictures to `public/games/`: `<slug>.webp` (960×720), `<slug>-tall.webp` (930×1100, for the homepage) and
@@ -56,7 +57,8 @@ The button at the top right sets theme, font size and language. It saves them as
 the same names as gorib.tech, so on goribco.github.io both sites share the choice.
 
 The site's texts are in `src/i18n/strings.ts`. To add a language, add it to `LANGUAGES` and `STRINGS` there.
-The screens inside the games are in English only for now.
+The screens inside the games follow the language too: each game has its words in `src/games/<slug>/texts.ts`, and the words
+they share are in `src/games/shared/texts.ts`. A test checks that no language misses a text.
 
 ## Deploy
 

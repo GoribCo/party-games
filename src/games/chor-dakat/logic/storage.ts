@@ -1,8 +1,8 @@
 // Best effort: with storage blocked (private mode etc.) the game still works, it just forgets.
 import { PLAYERS, ROLES, ROUND_CHOICES, type Game, type GameConfig } from './engine';
 
-const CONFIG = 'chor-dakat:config';
-const SAVED = 'chor-dakat:game';
+const CONFIG = 'chor-dakat:setup';
+const SAVED = 'chor-dakat:saved';
 const MUTED = 'chor-dakat:muted';
 
 export interface SavedGame {

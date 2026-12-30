@@ -11,7 +11,7 @@ export function createPlayers(config: GameConfig): Player[] {
   const safeCount = clamp(config.playerCount, MIN_PLAYERS, MAX_PLAYERS);
   return Array.from({ length: safeCount }, (_, i) => ({
     id: uid('p'),
-    name: config.playerNames[i]?.trim() || `Player ${i + 1}`,
+    name: config.playerNames[i]?.trim() ?? '',
     colorIndex: i,
     scoops: [],
     finished: false,
@@ -50,6 +50,6 @@ export function defaultConfig(): GameConfig {
   return {
     playerCount: MIN_PLAYERS,
     stackSize: clamp(DEFAULT_STACK, MIN_STACK, MAX_STACK),
-    playerNames: ['Player 1', 'Player 2'],
+    playerNames: ['', ''],
   };
 }

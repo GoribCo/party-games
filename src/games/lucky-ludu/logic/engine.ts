@@ -29,7 +29,7 @@ export function createPlayers(config: GameConfig): Player[] {
   const safeFolds = clamp(config.foldCount, MIN_FOLDS, MAX_FOLDS);
   return Array.from({ length: safeCount }, (_, i) => ({
     id: uid('p'),
-    name: config.playerNames[i]?.trim() || `Player ${i + 1}`,
+    name: config.playerNames[i]?.trim() ?? '',
     colorIndex: i,
     folds: createFolds(safeFolds),
     finished: false,
@@ -90,7 +90,6 @@ export interface RollOutcome {
   rollAgain: boolean;
   /** true when the board was completed by this roll */
   finished: boolean;
-  message: string;
   /** [foldIndex, slotIndex] of the placed coin, or null if not placed */
   slot: [number, number] | null;
 }
@@ -105,7 +104,6 @@ export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
       placed: false,
       rollAgain: false,
       finished: false,
-      message: `All ${roll}s are already filled. Turn ends.`,
       slot: null,
     };
   }
@@ -122,7 +120,6 @@ export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
       placed: true,
       rollAgain: false,
       finished: true,
-      message: `Board complete! ${player.name} finished!`,
       slot: placedSlot,
     };
   }
@@ -132,7 +129,6 @@ export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
     placed: true,
     rollAgain: true,
     finished: false,
-    message: `${roll} filled! Roll again`,
     slot: placedSlot,
   };
 }
@@ -169,6 +165,6 @@ export function defaultConfig(): GameConfig {
   return {
     playerCount: 2,
     foldCount: 3,
-    playerNames: ['Player 1', 'Player 2'],
+    playerNames: ['', ''],
   };
 }

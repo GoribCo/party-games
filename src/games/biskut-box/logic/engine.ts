@@ -1,6 +1,6 @@
 // The rules as plain functions: no React, no timers, and the random source is passed in.
 // A move that is not allowed returns the same game object, so a mis-tap changes nothing.
-import type { BoardSize, Game, GameConfig, HighCard, Player, Rng, SeatKind } from './types';
+import type { BoardSize, Game, GameConfig, HighCard, Player, Rng } from './types';
 import { BOARD_SIZES, MAX_PLAYERS, MIN_PLAYERS } from './constants';
 import { boxCount, boxesOfLine, lineCount, linesOfBox } from './board';
 import { shuffledDeck, takeCard } from './deck';
@@ -9,13 +9,9 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
-export function defaultName(i: number, kind: SeatKind = 'human'): string {
-  return `${kind === 'human' ? 'Player' : 'Bot'} ${i + 1}`;
-}
-
 export function defaultConfig(): GameConfig {
   return {
-    seats: Array.from({ length: MIN_PLAYERS }, (_, i) => ({ name: defaultName(i), kind: 'human' as const })),
+    seats: Array.from({ length: MIN_PLAYERS }, () => ({ name: '', kind: 'human' as const })),
     size: 'medium',
   };
 }

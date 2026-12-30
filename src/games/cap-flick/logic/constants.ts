@@ -31,7 +31,6 @@ export const DT = 1 / 120;
 export const RESULT_MS = 800;
 
 export interface PlayerColor {
-  name: string;
   text: string;
   bg: string;
   bgSoft: string;
@@ -43,7 +42,6 @@ export interface PlayerColor {
 
 export const PLAYER_COLORS: PlayerColor[] = [
   {
-    name: 'Yellow',
     text: 'text-gold-700',
     bg: 'bg-gold-500',
     bgSoft: 'bg-gold-100',
@@ -53,7 +51,6 @@ export const PLAYER_COLORS: PlayerColor[] = [
     border: 'border-gold-300',
   },
   {
-    name: 'Red',
     text: 'text-red-600',
     bg: 'bg-red-500',
     bgSoft: 'bg-red-100',
@@ -63,7 +60,6 @@ export const PLAYER_COLORS: PlayerColor[] = [
     border: 'border-red-300',
   },
   {
-    name: 'Blue',
     text: 'text-sky-600',
     bg: 'bg-sky-500',
     bgSoft: 'bg-sky-100',
@@ -73,7 +69,6 @@ export const PLAYER_COLORS: PlayerColor[] = [
     border: 'border-sky-300',
   },
   {
-    name: 'Green',
     text: 'text-leaf-600',
     bg: 'bg-leaf-500',
     bgSoft: 'bg-leaf-100',
@@ -83,7 +78,6 @@ export const PLAYER_COLORS: PlayerColor[] = [
     border: 'border-leaf-300',
   },
   {
-    name: 'Violet',
     text: 'text-violet-600',
     bg: 'bg-violet-500',
     bgSoft: 'bg-violet-100',
@@ -93,7 +87,6 @@ export const PLAYER_COLORS: PlayerColor[] = [
     border: 'border-violet-300',
   },
   {
-    name: 'Orange',
     text: 'text-orange-600',
     bg: 'bg-orange-500',
     bgSoft: 'bg-orange-100',

@@ -54,7 +54,7 @@ describe('engine', () => {
   it('computes accuracy and verdict', () => {
     const s = { spits: 10, hits: 9, escaped: 1, score: 0, bestReaction: null };
     expect(accuracy(s)).toBe(90);
-    expect(verdict(s).title).toBe('Jutai Master');
-    expect(verdict({ ...s, hits: 1 }).title).toBe('Too slow!');
+    expect(verdict(s)).toBe('master');
+    expect(verdict({ ...s, hits: 1 })).toBe('slow');
   });
 });

@@ -1,5 +1,7 @@
 import { Home, RotateCcw, Trophy, Crown, Medal } from 'lucide-react';
 import type { PlayerRanking } from '../logic/types';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { playerColor } from '../logic/constants';
 
 interface GameResultsProps {
@@ -8,28 +10,26 @@ interface GameResultsProps {
   onNewGame: () => void;
 }
 
-const MEDAL: Record<number, { icon: React.ReactNode; label: string; ring: string; chip: string }> = {
+const MEDAL: Record<number, { icon: React.ReactNode; ring: string; chip: string }> = {
   1: {
     icon: <Crown className="h-6 w-6" />,
-    label: '1st Place',
     ring: 'ring-accent',
     chip: 'bg-accent/15 text-accent',
   },
   2: {
     icon: <Medal className="h-6 w-6" />,
-    label: '2nd Place',
     ring: 'ring-slate-300',
     chip: 'bg-ink/10 text-dim',
   },
   3: {
     icon: <Medal className="h-6 w-6" />,
-    label: '3rd Place',
     ring: 'ring-amber-600',
     chip: 'bg-amber-600/20 text-warn',
   },
 };
 
 export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsProps) {
+  const { s, num } = useGameTexts(TEXTS);
   const winner = rankings[0];
   const wColor = playerColor(winner.player.colorIndex);
 
@@ -39,7 +39,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
       <div className="relative z-10 mx-auto flex max-w-md flex-col items-center gap-6">
         <div className="flex items-center gap-2 text-accent animate-bannerIn">
           <Trophy className="h-7 w-7" />
-          <h1 className="font-display text-3xl font-bold text-ink">Game Over!</h1>
+          <h1 className="font-display text-3xl font-bold text-ink">{s.over}</h1>
         </div>
 
         {/* Winner card */}
@@ -49,17 +49,17 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
           <div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl font-extrabold no-select">
             {winner.player.name.charAt(0).toUpperCase()}
           </div>
-          <div className="text-xs font-bold text-white/80">Winner</div>
+          <div className="text-xs font-bold text-white/80">{s.winner}</div>
           <div className="font-display text-3xl font-bold">{winner.player.name}</div>
           <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/25 px-3 py-1 text-sm font-bold">
-            <Crown className="h-4 w-4" /> 1st Place
+            <Crown className="h-4 w-4" /> {s.places[0]}
           </div>
         </div>
 
         {/* Full ranking */}
         <div className="flex w-full flex-col gap-2">
           <h2 className="px-1 text-xs font-extrabold text-ink/70">
-            Final ranking
+            {s.ranking}
           </h2>
           {rankings.map((r) => {
             const color = playerColor(r.player.colorIndex);
@@ -75,7 +75,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
                     medal ? `${color.bg} text-white` : 'bg-ink/10 text-ink/80'
                   } font-extrabold no-select`}
                 >
-                  {r.rank <= 3 ? medal?.icon : r.rank}
+                  {r.rank <= 3 ? medal?.icon : num(r.rank)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-extrabold text-ink">{r.player.name}</div>
@@ -88,14 +88,14 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
                         }}
                       />
                     </div>
-                    <span className="text-[10px] font-bold tabular-nums text-ink/70">
-                      {r.filledSlots}/{r.totalSlots}
+                    <span className="shrink-0 text-[10px] font-bold tabular-nums text-ink/70">
+                      {num(r.filledSlots)}/{num(r.totalSlots)}
                     </span>
                   </div>
                 </div>
                 {medal && (
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${medal.chip}`}>
-                    {medal.label}
+                    {s.places[r.rank - 1]}
                   </span>
                 )}
               </div>
@@ -106,12 +106,12 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
         {/* Stats summary */}
         <div className="grid w-full grid-cols-2 gap-3">
           <StatCard
-            label="Total rolls"
-            value={rankings.reduce((s, r) => s + r.player.rollsTaken, 0).toString()}
+            label={s.rolls}
+            value={num(rankings.reduce((sum, r) => sum + r.player.rollsTaken, 0))}
           />
           <StatCard
-            label="Coins placed"
-            value={rankings.reduce((s, r) => s + r.player.coinsPlaced, 0).toString()}
+            label={s.coins}
+            value={num(rankings.reduce((sum, r) => sum + r.player.coinsPlaced, 0))}
           />
         </div>
 
@@ -121,13 +121,13 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
             onClick={onPlayAgain}
             className="flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-base font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
           >
-            <RotateCcw className="h-5 w-5" /> Play Again
+            <RotateCcw className="h-5 w-5" /> {s.playAgain}
           </button>
           <button
             onClick={onNewGame}
             className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-ink/20 bg-ink/10 px-6 py-4 text-base font-extrabold text-ink transition-all hover:bg-ink/20 active:scale-95"
           >
-            <Home className="h-5 w-5" /> New Game
+            <Home className="h-5 w-5" /> {s.newGame}
           </button>
         </div>
       </div>

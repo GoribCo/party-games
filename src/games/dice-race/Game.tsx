@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import type { GameConfig, GameState } from './logic/types';
+import { useMemo, useState } from 'react';
+import type { GameConfig, GameState, Player } from './logic/types';
 import {
   applyRoll,
   computeRankings,
@@ -13,7 +13,9 @@ import { GameSetup } from './components/GameSetup';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { Confetti } from '../shared/Confetti';
+import { useGameTexts } from '../shared/texts';
 import { useDelay } from '../shared/useDelay';
+import { TEXTS } from './texts';
 
 const ROLL_MS = 1000;
 
@@ -25,7 +27,7 @@ function freshInitialState(): GameState {
     turnNumber: 1,
     rankings: [],
     lastRoll: null,
-    message: '',
+    message: null,
     rolling: false,
     stackSize: defaultConfig().stackSize,
   };
@@ -50,7 +52,7 @@ export default function DiceRace() {
       turnNumber: 1,
       rankings: [],
       lastRoll: null,
-      message: `${players[0].name}, roll the dice!`,
+      message: { kind: 'start', player: 0 },
       rolling: false,
       stackSize: cfg.stackSize,
     });
@@ -63,7 +65,7 @@ export default function DiceRace() {
     const roller = state.players[idx];
     const roll = rollDice();
 
-    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: '' }));
+    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: null }));
     setFreshId(null);
 
     rollEnd.run(() => {
@@ -71,10 +73,9 @@ export default function DiceRace() {
       setState((s) => {
         const players = s.players.map((p, i) => (i === idx ? applyRoll(p, roll, s.stackSize) : p));
         const before = currentTotal(s.players[idx]);
-        const math = `${roller.name} rolled ${roll}: ${before} + ${roll} = ${before + roll}`;
 
         if (players.every((p) => p.finished)) {
-          return { ...s, players, rolling: false, message: math, rankings: computeRankings(players), status: 'results' };
+          return { ...s, players, rolling: false, message: null, rankings: computeRankings(players), status: 'results' };
         }
 
         const nextIdx = (idx + 1) % players.length;
@@ -82,7 +83,7 @@ export default function DiceRace() {
           ...s,
           players,
           rolling: false,
-          message: `${math} · ${players[nextIdx].name}'s turn`,
+          message: { kind: 'rolled', player: idx, roll, before, next: nextIdx },
           activePlayerIndex: nextIdx,
           turnNumber: nextIdx === 0 ? s.turnNumber + 1 : s.turnNumber,
         };
@@ -96,6 +97,13 @@ export default function DiceRace() {
     setState((s) => ({ ...s, status: 'setup' }));
   };
 
+  const { playerName } = useGameTexts(TEXTS);
+  // what the screens show: players without a name of their own get one in the site's language
+  const named = useMemo(() => {
+    const name = (p: Player) => ({ ...p, name: playerName(p.name, p.colorIndex) });
+    return { ...state, players: state.players.map(name), rankings: state.rankings.map((r) => ({ ...r, player: name(r.player) })) };
+  }, [state, playerName]);
+
   const screen = state.status;
   const activePlayer = state.players[state.activePlayerIndex];
 
@@ -104,14 +112,14 @@ export default function DiceRace() {
       {screen === 'home' && <HomeScreen onNewGame={startSetup} />}
       {screen === 'setup' && <GameSetup initial={config} onCancel={cancelSetup} onStart={startGame} />}
       {screen === 'playing' && activePlayer && (
-        <GameBoard state={state} freshId={freshId} onRoll={handleRoll} onQuit={quitToSetup} />
+        <GameBoard state={named} freshId={freshId} onRoll={handleRoll} onQuit={quitToSetup} />
       )}
       {screen === 'results' && state.rankings.length > 0 && (
         <>
           <Confetti />
           <GameResults
-            rankings={state.rankings}
-            players={state.players}
+            rankings={named.rankings}
+            players={named.players}
             stackSize={state.stackSize}
             onPlayAgain={() => startGame(config)}
             onNewGame={newGame}

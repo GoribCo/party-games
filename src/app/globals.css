@@ -41,7 +41,7 @@
   --font-site: var(--font-text);
   --font-display: var(--font-fredoka), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
   --font-sans: var(--font-nunito), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
-  --font-hand: var(--font-patrick), "Comic Sans MS", cursive;
+  --font-hand: var(--font-patrick), var(--font-hind), var(--font-hindi), "Comic Sans MS", cursive;
 }
 
 @theme {

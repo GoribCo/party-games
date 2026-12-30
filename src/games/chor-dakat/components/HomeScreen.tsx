@@ -1,12 +1,23 @@
 import { RotateCcw } from 'lucide-react';
+import { useText } from '@/i18n/settings';
 import { GameHome } from '../../shared/GameHome';
+import { chorDakat } from '../info';
+import { useTexts } from '../texts';
 
-export function HomeScreen({ onNewGame, onContinue }: { onNewGame: () => void; /** Set when an unfinished game can be picked up again. */ onContinue?: () => void }) {
+export function HomeScreen({
+  onNewGame,
+  onContinue,
+}: {
+  onNewGame: () => void;
+  /** Set when an unfinished game can be picked up again. */ onContinue?: () => void;
+}) {
+  const { game } = useText();
+  const { s } = useTexts();
   return (
     <GameHome
       slug="chor-dakat"
-      title="Chor Dakat"
-      facts={['1–4 people', 'Computer fills empty seats', 'One phone', 'Works offline']}
+      title={game(chorDakat).name}
+      facts={s.facts}
       onNewGame={onNewGame}
       extra={
         onContinue && (
@@ -15,14 +26,12 @@ export function HomeScreen({ onNewGame, onContinue }: { onNewGame: () => void; /
             className="flex items-center gap-2 rounded-full border border-ink/25 px-6 py-4 text-lg font-extrabold transition-transform active:scale-95"
           >
             <RotateCcw className="h-5 w-5" />
-            Continue
+            {s.continueGame}
           </button>
         )
       }
     >
-      <p className="mt-2 max-w-md font-semibold text-ink/80 sm:text-lg">
-        Take a folded chit and keep it secret. Babu and Police show theirs. Can the Police find the thief?
-      </p>
+      <p className="mt-2 max-w-md font-semibold text-ink/80 sm:text-lg">{s.intro}</p>
     </GameHome>
   );
 }

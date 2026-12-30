@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ArrowLeft, Bot, Play, Repeat, Users } from 'lucide-react';
 import { SectionTitle, Stepper } from '../../shared/SetupControls';
-import { defaultName, PLAYERS, POINTS, ROLES, ROUND_CHOICES, type GameConfig } from '../logic/engine';
-import { PlayerBadge, ROLE_LOOK } from './Chit';
+import { PLAYERS, POINTS, ROLES, ROUND_CHOICES, type GameConfig } from '../logic/engine';
+import { useText } from '@/i18n/settings';
+import { useTexts } from '../texts';
+import { PlayerBadge } from './Chit';
 
 interface GameSetupProps {
   initial: GameConfig;
@@ -11,17 +13,15 @@ interface GameSetupProps {
 }
 
 export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
-  const [people, setPeople] = useState(() => initial.seats.filter((s) => s.kind === 'human').length);
+  const { t } = useText();
+  const { s, fill, num, defaultName } = useTexts();
+  const [people, setPeople] = useState(() => initial.seats.filter((seat) => seat.kind === 'human').length);
   const [rounds, setRounds] = useState(initial.rounds);
-  // names left at their default stay empty, so the field shows them as a hint
-  const [names, setNames] = useState(() => initial.seats.map((s, i) => (s.kind === 'computer' || s.name === defaultName(i, 'human') ? '' : s.name)));
+  const [names, setNames] = useState(() => initial.seats.map((seat) => seat.name));
 
   const start = () => {
     onStart({
-      seats: names.map((name, i) => {
-        const kind = i < people ? 'human' : 'computer';
-        return { kind, name: (kind === 'human' && name.trim()) || defaultName(i, kind) };
-      }),
+      seats: names.map((name, i) => (i < people ? { kind: 'human', name: name.trim() } : { kind: 'computer', name: '' })),
       rounds,
     });
   };
@@ -34,14 +34,14 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
             onClick={onCancel}
             className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
           >
-            <ArrowLeft className="h-4 w-4" /> Back
+            <ArrowLeft className="h-4 w-4" /> {s.back}
           </button>
-          <h1 className="font-display text-2xl font-bold text-ink">Game Setup</h1>
+          <h1 className="font-display text-2xl font-bold text-ink">{s.setup}</h1>
           <span className="w-16" />
         </header>
 
         <section className="rounded-2xl border border-line bg-tint p-4">
-          <SectionTitle icon={<Users className="h-4 w-4" />} title="People">
+          <SectionTitle icon={<Users className="h-4 w-4" />} title={t('people')}>
             <Stepper value={people} min={1} max={PLAYERS} onDec={() => setPeople((n) => n - 1)} onInc={() => setPeople((n) => n + 1)} />
           </SectionTitle>
           <div className="mt-3 flex flex-col gap-2">
@@ -54,7 +54,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
                     value={name}
                     onChange={(e) => setNames((all) => all.map((n, j) => (j === i ? e.target.value : n)))}
                     maxLength={14}
-                    aria-label={`Name of player ${i + 1}`}
+                    aria-label={fill(s.nameOf, { n: i + 1 })}
                     placeholder={defaultName(i, 'human')}
                     className="w-full min-w-0 rounded-xl border border-ink/25 bg-paper px-3 py-2 text-base font-semibold text-ink outline-none transition placeholder:text-ink/70 focus:border-accent"
                   />
@@ -69,22 +69,22 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
         </section>
 
         <section className="rounded-2xl border border-line bg-tint p-4">
-          <SectionTitle icon={<Repeat className="h-4 w-4" />} title="Rounds" />
-          <div role="radiogroup" aria-label="Rounds" className="mt-3 grid grid-cols-4 gap-2">
+          <SectionTitle icon={<Repeat className="h-4 w-4" />} title={s.rounds} />
+          <div role="radiogroup" aria-label={s.rounds} className="mt-3 grid grid-cols-4 gap-2">
             {ROUND_CHOICES.map((n) => (
               <label
                 key={n}
                 className="grid h-11 cursor-pointer place-items-center rounded-xl border border-line bg-paper text-lg font-extrabold text-ink tabular-nums transition has-checked:border-accent has-checked:bg-accent/15 has-focus-visible:ring-2 has-focus-visible:ring-accent"
               >
                 <input type="radio" name="rounds" checked={rounds === n} onChange={() => setRounds(n)} className="sr-only" />
-                {n}
+                {num(n)}
               </label>
             ))}
           </div>
           <ul className="mt-3 flex flex-wrap justify-between gap-x-3 text-sm font-semibold text-dim">
             {ROLES.map((role) => (
               <li key={role}>
-                {ROLE_LOOK[role].name} <b className="text-ink">{POINTS[role]}</b>
+                {s.roles[role]} <b className="text-ink">{num(POINTS[role])}</b>
               </li>
             ))}
           </ul>
@@ -97,7 +97,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
           >
             <Play className="h-5 w-5" />
-            Start Game
+            {s.start}
           </button>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import type { Game, Seat } from './types';
-import { scores, winners } from './engine';
+import type { Game } from './types';
+import { scores } from './engine';
 
 /** Final standings, most cookies first. Tied players share a place. */
 export function ranking(game: Game): { player: number; cookies: number; place: number }[] {
@@ -9,16 +9,9 @@ export function ranking(game: Game): { player: number; cookies: number; place: n
     .sort((a, b) => a.place - b.place);
 }
 
-export function shareText(game: Game, seats: Seat[]): string {
-  const won = winners(game).map((p) => seats[p].name);
-  const title = won.length > 1 ? `${won.join(' and ')} shared the cookies` : `${won[0]} won`;
-  const list = ranking(game).map(({ player, cookies }) => `${seats[player].name} ${cookies}`);
-  return `🍪 ${title} in Biskut Box!\n${list.join(', ')}`;
-}
-
 /** Opens the phone's share sheet, or copies the text where there is none. */
-export async function shareResult(game: Game, seats: Seat[]): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
-  const data = { title: 'Biskut Box', text: shareText(game, seats), url: location.href };
+export async function shareResult(title: string, text: string): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
+  const data = { title, text, url: location.href };
   if (navigator.share) {
     try {
       await navigator.share(data);

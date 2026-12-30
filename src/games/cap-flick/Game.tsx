@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { GameConfig, GameState, Vec } from './logic/types';
 import { applyResult, defaultConfig, isHit, launchVelocity, newGame, restingCap } from './logic/engine';
 import { step } from './logic/physics';
@@ -9,6 +9,8 @@ import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './cap-flick.css';
 import { Confetti } from '../shared/Confetti';
+import { useGameTexts } from '../shared/texts';
+import { TEXTS } from './texts';
 
 function homeState(): GameState {
   return {
@@ -80,15 +82,22 @@ export default function CapFlick() {
     setState((s) => ({ ...s, status: 'setup', cap: restingCap(0), lastResult: null }));
   };
 
+  const { s: texts } = useGameTexts(TEXTS);
+  // what the screens show: players without a name of their own are called by the colour of their cap
+  const named = useMemo(
+    () => ({ ...state, players: state.players.map((p) => ({ ...p, name: p.name || texts.colorNames[p.colorIndex] })) }),
+    [state, texts]
+  );
+
   return (
     <>
       {state.status === 'home' && <HomeScreen onNewGame={toSetup} />}
       {state.status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={startGame} />}
-      {state.status === 'playing' && <GameBoard state={state} onFlick={handleFlick} onQuit={toSetup} />}
+      {state.status === 'playing' && <GameBoard state={named} onFlick={handleFlick} onQuit={toSetup} />}
       {state.status === 'results' && (
         <>
           <Confetti />
-          <GameResults state={state} onPlayAgain={() => startGame(config)} onNewGame={goHome} />
+          <GameResults state={named} onPlayAgain={() => startGame(config)} onNewGame={goHome} />
         </>
       )}
     </>

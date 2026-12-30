@@ -1,5 +1,7 @@
 import type { GameState, Vec } from '../logic/types';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { Board } from './Board';
 
 interface GameBoardProps {
@@ -9,8 +11,9 @@ interface GameBoardProps {
 }
 
 export function GameBoard({ state, onFlick, onQuit }: GameBoardProps) {
+  const { s, fill } = useGameTexts(TEXTS);
   const quit = () => {
-    if (window.confirm('Quit this game?')) onQuit();
+    if (window.confirm(s.quitAsk)) onQuit();
   };
 
   return (
@@ -21,7 +24,7 @@ export function GameBoard({ state, onFlick, onQuit }: GameBoardProps) {
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-3 py-3">
         <p className="sr-only" aria-live="polite">
-          {state.players[state.active].name}&apos;s turn
+          {fill(s.turn, { name: state.players[state.active].name })}
         </p>
         <Board state={state} onFlick={onFlick} />
       </main>

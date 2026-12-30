@@ -7,6 +7,7 @@ export type Player = number;
 export type SeatKind = 'human' | 'easy' | 'normal';
 
 export interface Seat {
+  /** Empty for a player without a name of their own, such as "Player 2" or "Bot 2". */
   name: string;
   kind: SeatKind;
 }

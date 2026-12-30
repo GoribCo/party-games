@@ -1,17 +1,18 @@
 import { memo } from 'react';
 
 interface CoinProps {
+  label: string;
   /** highlight as freshly placed */
   fresh?: boolean;
   color: string;
 }
 
 /** A glossy token that fills most of its slot. */
-function CoinBase({ fresh = false, color }: CoinProps) {
+function CoinBase({ label, fresh = false, color }: CoinProps) {
   return (
     <span
       role="img"
-      aria-label="coin placed"
+      aria-label={label}
       className={`relative h-[82%] w-[82%] rounded-full no-select ${fresh ? 'animate-popIn' : ''}`}
       style={{
         background: `radial-gradient(circle at 35% 28%, #ffffff 0%, ${color} 55%, rgba(0,0,0,0.35) 100%)`,

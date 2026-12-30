@@ -22,12 +22,14 @@ import {
 } from './logic/engine';
 import { playSound } from './logic/sound';
 import { loadConfig, loadGame, loadMuted, saveConfig, saveGame, saveMuted } from './logic/storage';
+import { useTexts } from './texts';
 import './chor-dakat.css';
 
 const COMPUTER_CHIT_MS = 900;
 const COMPUTER_GUESS_MS = 2200;
 
 export default function ChorDakat() {
+  const { defaultName } = useTexts();
   const [status, setStatus] = useState<'home' | 'setup' | 'playing' | 'results'>('home');
   const [config, setConfig] = useState<GameConfig>(() => loadConfig() ?? defaultConfig());
   const [game, setGame] = useState<Game | null>(null);
@@ -114,6 +116,9 @@ export default function ChorDakat() {
     } else setGame(nextRound(game));
   };
 
+  // seats without a name of their own get one in the site's language
+  const named = { ...config, seats: config.seats.map((seat, i) => ({ ...seat, name: seat.name || defaultName(i, seat.kind) })) };
+
   return (
     <>
       {status === 'home' && <HomeScreen onNewGame={() => setStatus('setup')} onContinue={saved ? continueGame : undefined} />}
@@ -121,7 +126,7 @@ export default function ChorDakat() {
       {status === 'playing' && game && (
         <GameBoard
           game={game}
-          config={config}
+          config={named}
           viewing={viewing}
           muted={muted}
           onToggleMute={toggleMute}
@@ -140,7 +145,7 @@ export default function ChorDakat() {
       {status === 'results' && game && (
         <>
           <Confetti />
-          <GameResults game={game} seats={config.seats} onPlayAgain={() => start(config)} onNewGame={goHome} />
+          <GameResults game={game} seats={named.seats} onPlayAgain={() => start(config)} onNewGame={goHome} />
         </>
       )}
     </>

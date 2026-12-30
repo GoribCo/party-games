@@ -5,6 +5,7 @@ export type Target = 'chor' | 'dakat';
 export type Player = number;
 
 export interface Seat {
+  /** Empty for a seat without a name of its own, such as "Player 2". */
   name: string;
   kind: 'human' | 'computer';
 }
@@ -44,10 +45,8 @@ function shuffled<T>(items: readonly T[], random: Random): T[] {
   return all;
 }
 
-export const defaultName = (i: number, kind: Seat['kind']) => (kind === 'human' ? `Player ${i + 1}` : `Computer ${i + 1}`);
-
 export const defaultConfig = (): GameConfig => ({
-  seats: Array.from({ length: PLAYERS }, (_, i) => ({ name: defaultName(i, 'human'), kind: 'human' })),
+  seats: Array.from({ length: PLAYERS }, () => ({ name: '', kind: 'human' })),
   rounds: 10,
 });
 

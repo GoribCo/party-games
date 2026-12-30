@@ -3,6 +3,8 @@ import { ROUND_MS, startRound, tap, tick, type Round, type Stats } from '../logi
 import { Confetti } from '../../shared/Confetti';
 import { GameActions, isBarKey, QuitButton } from '../../shared/GameActions';
 import { useDelay } from '../../shared/useDelay';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { Scene } from './Scene';
 
 interface GameScreenProps {
@@ -12,6 +14,7 @@ interface GameScreenProps {
 }
 
 export function GameScreen({ best, onFinish, onQuit }: GameScreenProps) {
+  const { s, fill, num } = useGameTexts(TEXTS);
   const [round, setRound] = useState<Round>(() => startRound(performance.now()));
   const roundRef = useRef(round);
   const [shaking, setShaking] = useState(false);
@@ -71,10 +74,10 @@ export function GameScreen({ best, onFinish, onQuit }: GameScreenProps) {
         <QuitButton onClick={onQuit} />
       </GameActions>
       <div className="z-10 grid grid-cols-4 gap-2 bg-amber-950 px-3 py-2 text-center text-amber-50">
-        <Stat label="Time" value={`${secondsLeft}s`} />
-        <Stat label="Jutai" value={stats.hits} />
-        <Stat label="Spits" value={stats.spits} />
-        <Stat label="Score" value={stats.score} sub={`best ${Math.max(best, stats.score)}`} />
+        <Stat label={s.time} value={fill(s.seconds, { n: secondsLeft })} />
+        <Stat label={s.hits} value={num(stats.hits)} />
+        <Stat label={s.spits} value={num(stats.spits)} />
+        <Stat label={s.score} value={num(stats.score)} sub={fill(s.best, { n: Math.max(best, stats.score) })} />
       </div>
 
       <div className={`relative min-h-0 flex-1 ${shaking ? 'hit-shake' : ''}`}>
@@ -86,7 +89,7 @@ export function GameScreen({ best, onFinish, onQuit }: GameScreenProps) {
               event.type === 'hit' ? 'text-red-600' : 'text-slate-700'
             }`}
           >
-            {event.type === 'hit' ? 'জুতাই!' : 'Escaped…'}
+            {event.type === 'hit' ? s.shout : s.escaped}
           </div>
         )}
         {event?.type === 'hit' && <Confetti key={`confetti-${event.id}`} count={16} />}
@@ -95,17 +98,17 @@ export function GameScreen({ best, onFinish, onQuit }: GameScreenProps) {
       <div className="z-10 bg-amber-950 p-3">
         <button
           onPointerDown={onTap}
-          aria-label="Jutai! (Space)"
+          aria-label={fill(s.shoe, { shout: s.shout })}
           className="flex h-24 w-full items-center justify-center gap-3 rounded-3xl bg-red-600 font-display text-4xl font-bold text-white shadow-pop active:scale-95 active:bg-red-700"
         >
-          <span aria-hidden="true">🩴</span> JUTAI!
+          <span aria-hidden="true">🩴</span> <span className="uppercase">{s.shout}</span>
         </button>
       </div>
     </div>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
+function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div>
       <div className="text-[11px] font-semibold opacity-70">{label}</div>

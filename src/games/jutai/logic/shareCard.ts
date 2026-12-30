@@ -1,19 +1,27 @@
-import { accuracy, verdict, type Stats } from './engine';
-
 const W = 1080;
 const H = 1350;
 
-export function shareText(s: Stats) {
-  return `I landed ${s.hits} jutais out of ${s.spits} spits and scored ${s.score} in Jutai! ${verdict(s).title} 🩴`;
+/** Everything written on the card, already in the player's language. */
+export interface CardTexts {
+  name: string;
+  /** The name in Bangla, where the name above is not. */
+  bangla?: string;
+  edition: string;
+  score: string;
+  scoreLabel: string;
+  line: string;
+  title: string;
+  message: string;
+  /** Goes along with the picture. */
+  share: string;
 }
 
 /** Draws the share card to a canvas and returns it as a PNG. */
-export function renderCard(s: Stats): Promise<Blob> {
+export function renderCard(s: CardTexts): Promise<Blob> {
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
   const g = c.getContext('2d')!;
-  const v = verdict(s);
 
   const bg = g.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#fbbf24');
@@ -22,47 +30,35 @@ export function renderCard(s: Stats): Promise<Blob> {
   g.fillRect(0, 0, W, H);
 
   g.textAlign = 'center';
-  g.fillStyle = '#451a03';
-  g.font = '700 140px system-ui, sans-serif';
-  g.fillText('Jutai', W / 2, 230);
-  g.fillStyle = '#b91c1c';
-  g.font = '700 80px system-ui, sans-serif';
-  g.fillText('জুতাই', W / 2, 330);
+  /** One centred line, in smaller letters where it would not fit the card. */
+  const write = (text: string, y: number, weight: number, size: number, color = '#451a03') => {
+    const font = (px: number) => `${weight} ${px}px system-ui, sans-serif`;
+    g.fillStyle = color;
+    g.font = font(size);
+    g.font = font(Math.min(size, (size * (W - 100)) / g.measureText(text).width));
+    g.fillText(text, W / 2, y);
+  };
 
-  g.fillStyle = '#451a03';
-  g.font = '600 44px system-ui, sans-serif';
-  g.fillText('🛺 Auto-rickshaw edition', W / 2, 410);
-
-  g.font = '200px system-ui, sans-serif';
-  g.fillText('🩴', W / 2, 620);
-
-  g.fillStyle = '#451a03';
-  g.font = '700 260px system-ui, sans-serif';
-  g.fillText(String(s.score), W / 2, 860);
-  g.font = '600 48px system-ui, sans-serif';
-  g.fillText('SCORE', W / 2, 920);
-
-  g.font = '700 56px system-ui, sans-serif';
-  g.fillText(`${s.hits} jutais · ${s.spits} spits · ${accuracy(s)}% accuracy`, W / 2, 1020);
-
-  g.fillStyle = '#b91c1c';
-  g.font = '800 96px system-ui, sans-serif';
-  g.fillText(v.title, W / 2, 1160);
-  g.fillStyle = '#451a03';
-  g.font = '600 46px system-ui, sans-serif';
-  g.fillText(v.message, W / 2, 1230);
+  write(s.name, 230, 700, 140);
+  if (s.bangla) write(s.bangla, 330, 700, 80, '#b91c1c');
+  write(`🛺 ${s.edition}`, 410, 600, 44);
+  write('🩴', 620, 400, 200);
+  write(s.score, 860, 700, 260);
+  write(s.scoreLabel, 920, 600, 48);
+  write(s.line, 1020, 700, 56);
+  write(s.title, 1160, 800, 96, '#b91c1c');
+  write(s.message, 1230, 600, 46);
 
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
 }
 
 /** Shares the card via the Web Share API; falls back to a PNG download + copied text. */
-export async function shareResult(s: Stats): Promise<'shared' | 'downloaded' | 'cancelled'> {
+export async function shareResult(s: CardTexts): Promise<'shared' | 'downloaded' | 'cancelled'> {
   const blob = await renderCard(s);
   const file = new File([blob], 'jutai-score.png', { type: 'image/png' });
-  const text = shareText(s);
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text, title: 'Jutai' });
+      await navigator.share({ files: [file], text: s.share, title: s.name });
       return 'shared';
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
@@ -76,7 +72,7 @@ export async function shareResult(s: Stats): Promise<'shared' | 'downloaded' | '
   a.click();
   URL.revokeObjectURL(url);
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(s.share);
   } catch {
     // clipboard may be blocked; the download still worked
   }

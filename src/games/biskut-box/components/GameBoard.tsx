@@ -3,6 +3,8 @@ import type { Game, Seat } from '../logic/types';
 import { openLines, scores } from '../logic/engine';
 import { MAX_CARD, playerStyle } from '../logic/constants';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
 import { Board } from './Board';
 import { FlipCard } from './Card';
 import { FlyingCookie, type Flight } from './FlyingCookie';
@@ -20,6 +22,7 @@ interface GameBoardProps {
 }
 
 export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, onQuit }: GameBoardProps) {
+  const { s, fill, count } = useGameTexts(TEXTS);
   const rootRef = useRef<HTMLDivElement>(null);
   const boxesRef = useRef(game.boxes);
   const [flights, setFlights] = useState<Flight[]>([]);
@@ -40,7 +43,7 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
   }, [game.boxes]);
 
   const quit = () => {
-    if (window.confirm('Quit this game?')) onQuit();
+    if (window.confirm(s.quitAsk)) onQuit();
   };
 
   const seat = seats[game.turn];
@@ -48,19 +51,18 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
   const over = game.phase === 'over';
   const drawing = game.phase === 'draw';
   const tooBig = game.phase === 'toobig';
-  const count = (n: number) => `${n} ${n === 1 ? 'line' : 'lines'}`;
   const open = openLines(game).length;
   const message = over
-    ? 'All the cookies are gone!'
+    ? s.gone
     : tooBig
-      ? `${game.card} is too big! Only ${count(open)} left`
+      ? fill(open === 1 ? s.tooBig.one : s.tooBig.many, { card: game.card!, n: open })
       : drawing
         ? !human
-          ? 'Drawing a card…'
+          ? s.drawing
           : open < MAX_CARD
-            ? `Flip a card: ${open === 1 ? 'only a 1' : `${open} or less`} counts`
-            : 'Flip the card'
-        : `Draw ${count(game.linesLeft)}`;
+            ? count(s.only, open)
+            : s.flip
+        : count(s.draw, game.linesLeft);
 
   return (
     <div ref={rootRef} className="flex min-h-(--screen) flex-col bg-paper">
@@ -83,7 +85,7 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
                 className="block max-w-full truncate font-display text-2xl font-bold"
                 style={{ color: over ? undefined : playerStyle(game.turn).name }}
               >
-                {over ? 'Game over' : `${seat.name}'s turn`}
+                {over ? s.over : fill(s.turn, { name: seat.name })}
               </span>
               <span className={`block text-sm font-bold ${tooBig ? 'text-warn' : 'text-accent'}`}>{message}</span>
             </p>
@@ -93,7 +95,7 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
               value={game.card}
               canFlip={drawing && human}
               onFlip={onCard}
-              label={game.card === null ? 'Flip a card' : `Card ${game.card}`}
+              label={game.card === null ? s.flip : fill(s.card, { n: game.card })}
               stack
               className={`w-(--card) ${drawing && human ? 'card-ready' : ''} ${tooBig ? 'card-refused' : ''}`}
             />

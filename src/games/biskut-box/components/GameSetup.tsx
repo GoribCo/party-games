@@ -4,7 +4,10 @@ import { SectionTitle, Stepper } from '../../shared/SetupControls';
 import type { BoardSizeName, GameConfig, Seat, SeatKind } from '../logic/types';
 import { BOARD_SIZES, MAX_PLAYERS, MIN_PLAYERS } from '../logic/constants';
 import { boxCount } from '../logic/board';
-import { clamp, defaultName } from '../logic/engine';
+import { useText } from '@/i18n/settings';
+import { useGameTexts } from '../../shared/texts';
+import { TEXTS } from '../texts';
+import { clamp } from '../logic/engine';
 import { MarkBadge } from './Mark';
 
 interface GameSetupProps {
@@ -16,18 +19,16 @@ interface GameSetupProps {
 const SIZE_NAMES: BoardSizeName[] = ['small', 'medium', 'large'];
 
 export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
+  const { t } = useText();
+  const { s, fill, count, playerName } = useGameTexts(TEXTS);
   const [playerCount, setPlayerCount] = useState(initial.seats.length);
   const [size, setSize] = useState(initial.size);
-  // a name left at its default is kept empty, so it follows the seat when that becomes a computer
   const [seats, setSeats] = useState<Seat[]>(() =>
-    Array.from({ length: MAX_PLAYERS }, (_, i) => {
-      const seat = initial.seats[i] ?? { name: '', kind: 'human' };
-      return seat.name === defaultName(i, seat.kind) ? { ...seat, name: '' } : seat;
-    })
+    Array.from({ length: MAX_PLAYERS }, (_, i): Seat => initial.seats[i] ?? { name: '', kind: 'human' })
   );
 
   const updateSeat = (i: number, change: Partial<Seat>) => {
-    setSeats((prev) => prev.map((s, j) => (j === i ? { ...s, ...change } : s)));
+    setSeats((prev) => prev.map((seat, j) => (j === i ? { ...seat, ...change } : seat)));
   };
   const adjustPlayers = (delta: number) => {
     setPlayerCount((prev) => clamp(prev + delta, MIN_PLAYERS, MAX_PLAYERS));
@@ -35,7 +36,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
   const start = () => {
     onStart({
-      seats: seats.slice(0, playerCount).map((s, i) => ({ ...s, name: s.name.trim() || defaultName(i, s.kind) })),
+      seats: seats.slice(0, playerCount).map((seat) => ({ ...seat, name: seat.name.trim() })),
       size,
     });
   };
@@ -48,15 +49,15 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
             onClick={onCancel}
             className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
           >
-            <ArrowLeft className="h-4 w-4" /> Back
+            <ArrowLeft className="h-4 w-4" /> {s.back}
           </button>
-          <h1 className="font-display text-2xl font-bold text-ink">Game Setup</h1>
+          <h1 className="font-display text-2xl font-bold text-ink">{s.setup}</h1>
           <span className="w-16" />
         </header>
 
         {/* Players */}
         <section className="rounded-2xl border border-line bg-tint p-4">
-          <SectionTitle icon={<Users className="h-4 w-4" />} title="Players">
+          <SectionTitle icon={<Users className="h-4 w-4" />} title={t('people')}>
             <Stepper value={playerCount} min={MIN_PLAYERS} max={MAX_PLAYERS} onDec={() => adjustPlayers(-1)} onInc={() => adjustPlayers(1)} />
           </SectionTitle>
 
@@ -69,20 +70,20 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
                   value={seat.name}
                   onChange={(e) => updateSeat(i, { name: e.target.value })}
                   maxLength={14}
-                  aria-label={`Name of player ${i + 1}`}
-                  placeholder={defaultName(i, seat.kind)}
+                  aria-label={fill(s.nameOf, { n: i + 1 })}
+                  placeholder={seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })}
                   className="w-full min-w-0 rounded-xl border border-ink/25 bg-paper px-3 py-2 text-base font-semibold text-ink placeholder:text-ink/70 outline-none transition focus:border-accent"
                 />
                 {i > 0 && (
                   <select
                     value={seat.kind}
                     onChange={(e) => updateSeat(i, { kind: e.target.value as SeatKind })}
-                    aria-label={`Who plays seat ${i + 1}`}
+                    aria-label={fill(s.whoPlays, { n: i + 1 })}
                     className="w-[7.75rem] shrink-0 rounded-xl border border-ink/15 bg-paper px-2 py-2 text-base font-semibold text-ink outline-none focus:border-accent"
                   >
-                    <option value="human">Person</option>
-                    <option value="easy">Easy bot</option>
-                    <option value="normal">Normal bot</option>
+                    <option value="human">{s.kinds.human}</option>
+                    <option value="easy">{s.kinds.easy}</option>
+                    <option value="normal">{s.kinds.normal}</option>
                   </select>
                 )}
               </div>
@@ -92,8 +93,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
         {/* Board size */}
         <section className="rounded-2xl border border-line bg-tint p-4">
-          <SectionTitle icon={<LayoutGrid className="h-4 w-4" />} title="Board" />
-          <div role="radiogroup" aria-label="Board" className="mt-3 grid grid-cols-3 gap-2">
+          <SectionTitle icon={<LayoutGrid className="h-4 w-4" />} title={s.board} />
+          <div role="radiogroup" aria-label={s.board} className="mt-3 grid grid-cols-3 gap-2">
             {SIZE_NAMES.map((name) => (
               <label
                 key={name}
@@ -101,14 +102,14 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
               >
                 <input type="radio" name="size" value={name} checked={size === name} onChange={() => setSize(name)} className="sr-only" />
                 <SizePicture name={name} />
-                <span className="text-sm font-extrabold capitalize">{name}</span>
-                <span className="text-xs font-semibold text-ink/70">{boxCount(BOARD_SIZES[name])} cookies</span>
+                <span className="text-sm font-extrabold">{s.sizes[name]}</span>
+                <span className="text-xs font-semibold text-ink/70">{count(s.cookies, boxCount(BOARD_SIZES[name]))}</span>
               </label>
             ))}
           </div>
           {playerCount > 2 && size !== 'large' && (
             <p className="mt-3 text-xs font-semibold text-accent">
-              With {playerCount} players, Large gives everyone more turns.
+              {fill(s.largeTip, { n: playerCount })}
             </p>
           )}
         </section>
@@ -120,7 +121,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
             className="w-full flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
           >
             <Play className="h-5 w-5" />
-            Start Game
+            {s.start}
           </button>
         </div>
       </div>
