@@ -33,57 +33,38 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
   }, [onRoll]);
 
   return (
-    <div className="flex min-h-(--screen) flex-col bg-paper">
+    // one screen without scrolling; a phone held sideways has the board on the left
+    <div className="mx-auto grid h-(--screen) max-w-3xl grid-rows-[auto_minmax(0,1fr)_auto] gap-2.5 bg-paper p-3 sm:gap-4 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_1fr] sideways:gap-2 sideways:p-2">
       <GameActions unsaved>
         <QuitButton onClick={onQuit} />
       </GameActions>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-3 py-4 sm:px-4">
-        <TurnIndicator
-          player={active}
-          stackSize={state.stackSize}
-          turnNumber={state.turnNumber}
-          rolling={state.rolling}
-        />
+      <TurnIndicator player={active} stackSize={state.stackSize} turnNumber={state.turnNumber} rolling={state.rolling} />
 
-        <div className="mt-4">
-          <PaperBoard
-            players={state.players}
-            stackSize={state.stackSize}
-            activeId={active.id}
-            freshId={freshId}
-          />
-        </div>
+      <div className="min-h-0 min-w-0 sideways:col-start-1 sideways:row-span-2 sideways:row-start-1">
+        <PaperBoard fit players={state.players} stackSize={state.stackSize} activeId={active.id} freshId={freshId} />
+      </div>
 
-        <p className="mt-3 text-center text-[11px] font-semibold text-ink/70">
-          Roll, add it to your last scoop, write the new total. Full cones? Biggest total wins!
-        </p>
-      </main>
-
-      {/* Dice + roll button stay in thumb reach */}
-      <div className="sticky bottom-0 z-20 border-t border-ink/15 bg-paper/90 px-3 py-3 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 sm:gap-5">
+      <div className="sideways:col-start-2 sideways:self-end">
+        <div className="flex items-center gap-3 sm:gap-5">
           <div className="shrink-0">
             <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 6} size={64} showLabel={false} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <div
-              key={state.message}
-              className="min-h-[1.5rem] text-center font-hand text-lg leading-tight text-ink animate-floatUp"
-            >
+            <div key={state.message} className="flex min-h-10 items-center justify-center text-center font-hand text-lg leading-tight text-ink animate-floatUp">
               {state.message}
             </div>
             <button
               onClick={onRoll}
               disabled={!canRoll}
-              className={`flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-xl font-extrabold shadow-pop transition-all ${
+              className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xl font-extrabold transition-all ${
                 canRoll
                   ? `text-white bg-linear-to-r ${color.gradient} hover:scale-[1.02] active:scale-95 animate-glow`
                   : 'cursor-not-allowed bg-ink/10 opacity-60'
               }`}
             >
-              <Dices className="h-6 w-6" />
-              {state.rolling ? 'Rolling…' : `Roll, ${active.name}`}
+              <Dices className="h-6 w-6 shrink-0" />
+              <span className="truncate">{state.rolling ? 'Rolling…' : `Roll, ${active.name}`}</span>
             </button>
           </div>
         </div>

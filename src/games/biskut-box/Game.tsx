@@ -35,29 +35,18 @@ export default function BiskutBox() {
     if (muted) playSound('card');
   };
 
-  const enterFullscreen = () => {
-    // must run inside the click; iPhone Safari has no element fullscreen, so it just stays windowed
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-  };
-  const leaveFullscreen = () => {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  };
-
   const startSetup = (cfg: GameConfig) => {
-    enterFullscreen();
     setConfig(cfg);
     saveConfig(cfg);
     setHighCard(drawHighCard(cfg.seats.length));
     setStatus('highcard');
   };
   const startGame = (starter: Player) => {
-    enterFullscreen();
     setGame(newGame(config.seats.length, BOARD_SIZES[config.size], starter));
     setStatus('playing');
   };
   const continueGame = () => {
     if (!saved) return;
-    enterFullscreen();
     setConfig(saved.config);
     setGame(saved.game);
     setStatus('playing');
@@ -123,12 +112,10 @@ export default function BiskutBox() {
   }, [over, sound]);
 
   const goHome = () => {
-    leaveFullscreen();
     setSaved(loadGame());
     setStatus('home');
   };
   const toSetup = () => {
-    leaveFullscreen();
     setStatus('setup');
   };
   const quit = () => {

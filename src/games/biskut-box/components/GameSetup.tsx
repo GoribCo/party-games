@@ -41,8 +41,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   };
 
   return (
-    <div className="min-h-(--screen) bg-paper px-4 py-6">
-      <div className="mx-auto flex max-w-lg flex-col gap-5">
+    <div className="min-h-(--screen) bg-paper px-4 pt-4 sm:pt-6">
+      <div className="mx-auto flex max-w-lg flex-col gap-3 sm:gap-5">
         <header className="flex items-center justify-between">
           <button
             onClick={onCancel}
@@ -113,13 +113,16 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
           )}
         </section>
 
-        <button
-          onClick={start}
-          className="mt-2 flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
-        >
-          <Play className="h-5 w-5" />
-          Start Game
-        </button>
+        {/* stays in reach however long the list of players is */}
+        <div className="sticky bottom-0 bg-paper py-3 sm:pb-6">
+          <button
+            onClick={start}
+            className="w-full flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
+          >
+            <Play className="h-5 w-5" />
+            Start Game
+          </button>
+        </div>
       </div>
     </div>
   );

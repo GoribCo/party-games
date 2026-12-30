@@ -32,12 +32,12 @@ export function HomeScreen({ muted, onToggleMute, onNewGame, onContinue }: HomeS
           )
         }
       >
-        <ol className="mt-4 flex list-decimal flex-col gap-1 pl-6 text-lg font-semibold text-ink/80 marker:font-bold marker:text-accent">
+        <ol className="mt-2 flex list-decimal flex-col pl-6 sm:text-lg sm:gap-1 font-semibold text-ink/80 marker:font-bold marker:text-accent">
           {STEPS.map((step) => (
             <li key={step}>{step}</li>
           ))}
         </ol>
-        <p className="mt-2 text-lg font-semibold text-ink/80">Most cookies wins!</p>
+        <p className="font-semibold sm:mt-2 sm:text-lg sideways:hidden text-ink/80">Most cookies wins!</p>
       </GameHome>
     </div>
   );

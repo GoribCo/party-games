@@ -15,30 +15,21 @@ interface FoldProps {
 function FoldBase({ fold, colorIndex, freshSlot, foldIndex, label }: FoldProps) {
   const color = playerColor(colorIndex);
   return (
-    <div className="flex flex-col gap-1.5">
-      {label && (
-        <span className="text-[11px] font-bold text-ink/70">
-          {label}
-        </span>
-      )}
-      <div className="flex gap-1.5 sm:gap-2">
-        {fold.slots.map((slot, s) => {
-          const isFresh = freshSlot?.[0] === foldIndex && freshSlot?.[1] === s;
-          return (
-            <div
-              key={s}
-              className={`relative flex h-9 w-9 items-center justify-center rounded-lg border-2 text-sm font-extrabold sm:h-11 sm:w-11 ${
-                slot.filled
-                  ? `${color.border} bg-ink/10 text-transparent`
-                  : 'border-ink/20 bg-ink/6 text-ink/70'
-              }`}
-            >
-              {!slot.filled && <span>{slot.value}</span>}
-              {slot.filled && <Coin size={30} fresh={isFresh} color={color.solid} />}
-            </div>
-          );
-        })}
-      </div>
+    <div role="group" aria-label={label} className="contents">
+      {fold.slots.map((slot, s) => {
+        const isFresh = freshSlot?.[0] === foldIndex && freshSlot?.[1] === s;
+        return (
+          <div
+            key={s}
+            className={`relative flex aspect-square items-center justify-center rounded-[22%] border-2 text-[length:calc(var(--slot)*0.42)] font-extrabold ${
+              slot.filled ? `${color.border} bg-ink/10 text-transparent` : 'border-ink/20 bg-ink/6 text-ink/70'
+            }`}
+          >
+            {!slot.filled && <span>{slot.value}</span>}
+            {slot.filled && <Coin fresh={isFresh} color={color.solid} />}
+          </div>
+        );
+      })}
     </div>
   );
 }

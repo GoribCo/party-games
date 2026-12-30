@@ -11,6 +11,7 @@
 @media (orientation: landscape) and (max-height: 600px) {
   .play-area {
     --side: 11rem;
+    --card: 4.5rem;
     --room: calc(var(--screen) - 6.5rem);
     flex-direction: row;
     align-items: center;

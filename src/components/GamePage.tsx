@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, CircleHelp, X } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { ArrowLeft, CircleHelp, Maximize, Minimize, X } from 'lucide-react';
 import { findGame, type GameSlug } from '@/games/catalogue';
 import { GAME_COMPONENTS } from '@/games/components';
 import { GameBarContext } from '@/games/shared/GameActions';
+import { useFullScreen } from '@/games/shared/fullScreen';
 import { useText } from '@/i18n/settings';
 import { SettingsMenu } from './SettingsMenu';
 
@@ -21,13 +22,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
   const [unsaved, setUnsaved] = useState(false);
   const barContext = useMemo(() => ({ bar, setUnsaved }), [bar]);
 
-  // some games go full screen; the list of games should not
-  useEffect(
-    () => () => {
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    },
-    []
-  );
+  const fullScreen = useFullScreen();
 
   const leave = (e: React.MouseEvent) => {
     if (unsaved && !window.confirm(t('leave'))) e.preventDefault();
@@ -47,6 +42,11 @@ export function GamePage({ slug }: { slug: GameSlug }) {
           <span className="max-sm:sr-only">{t('howToPlay')}</span>
         </button>
 
+        {fullScreen.possible && (
+          <button type="button" onClick={fullScreen.toggle} aria-label={t('fullScreen')} aria-pressed={fullScreen.on} title={t('fullScreen')} className={barButton}>
+            {fullScreen.on ? <Minimize className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize className="h-4.5 w-4.5" aria-hidden="true" />}
+          </button>
+        )}
         <SettingsMenu inGame />
 
         <dialog

@@ -34,8 +34,6 @@ export default function CapFlick() {
   const [config, setConfig] = useState<GameConfig>(defaultConfig);
 
   const startGame = (cfg: GameConfig) => {
-    // must run inside the click; iPhone Safari has no element fullscreen, so it just stays windowed
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     setConfig(cfg);
     setState(newGame(cfg));
   };
@@ -75,15 +73,10 @@ export default function CapFlick() {
     return () => window.clearTimeout(t);
   }, [lastResult]);
 
-  const leaveFullscreen = () => {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  };
   const goHome = () => {
-    leaveFullscreen();
     setState(homeState());
   };
   const toSetup = () => {
-    leaveFullscreen();
     setState((s) => ({ ...s, status: 'setup', cap: restingCap(0), lastResult: null }));
   };
 

@@ -2,6 +2,8 @@
 
 /* languages whose words are longer than in English */
 @custom-variant in-lang-longer (&:is(:lang(es), :lang(pt)));
+/* a phone held sideways */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 500px));
 @custom-variant in-lang-indic (&:is(:lang(bn), :lang(hi)));
 
 /* ---------- Site colours. The theme setting only switches color-scheme. ---------- */
@@ -128,10 +130,25 @@
     font-family: var(--font-hind), var(--font-hindi), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
+  a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  @media (pointer: coarse) { a, button, label { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 
+/* a panel that comes up from the bottom of the phone */
+@utility sheet {
+  position: fixed;
+  inset: auto 0 0;
+  max-height: 85dvh;
+  overflow-y: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+}
 @utility site-wrap {
   width: min(82.5rem, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
   margin-inline: auto;
@@ -196,6 +213,22 @@
 @keyframes name-glow {
   0%, 100% { filter: drop-shadow(0 0 0.5px currentColor); }
   50% { filter: drop-shadow(0 0 2.5px currentColor); }
+}
+
+/* Lucky Ludu: rows of six slots, as large as both the width and the number of folds allow */
+.fold-area {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+.folds {
+  --gap: clamp(3px, 1.6cqmin, 10px);
+  --slot: min((100cqw - 5 * var(--gap)) / 6, (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds), 4.5rem);
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, var(--slot));
+  gap: var(--gap);
+  place-content: center;
 }
 
 .scroll-area {

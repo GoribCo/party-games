@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { ChevronRight } from 'lucide-react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
 import { countFilled, totalSlots } from '../logic/engine';
@@ -18,9 +17,9 @@ function TurnIndicatorBase({ player, turnNumber, rolling }: TurnIndicatorProps) 
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl bg-linear-to-r ${color.gradient} px-4 py-3 text-white shadow-pop animate-bannerIn`}
+      className={`flex items-center gap-3 rounded-2xl bg-linear-to-r ${color.gradient} px-3 py-2 text-white sideways:col-start-2 sideways:py-1 animate-bannerIn`}
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/25 text-lg font-extrabold no-select">
+      <div className="flex h-9 w-9 sideways:h-7 sideways:w-7 shrink-0 items-center justify-center rounded-full bg-white/25 text-lg font-extrabold no-select">
         {player.name.charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1">
@@ -48,7 +47,6 @@ function TurnIndicatorBase({ player, turnNumber, rolling }: TurnIndicatorProps) 
         <span className="text-[10px] font-bold text-white">Turn</span>
         <span className="text-lg font-extrabold leading-none tabular-nums">{turnNumber}</span>
       </div>
-      <ChevronRight className="h-5 w-5 shrink-0 text-white" />
     </div>
   );
 }

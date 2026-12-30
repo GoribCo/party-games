@@ -17,9 +17,9 @@ function TurnIndicatorBase({ player, stackSize, turnNumber, rolling }: TurnIndic
   return (
     <div
       key={player.id}
-      className={`flex items-center gap-3 rounded-2xl bg-linear-to-r ${color.gradient} px-4 py-3 text-white shadow-pop animate-bannerIn`}
+      className={`flex items-center gap-3 rounded-2xl bg-linear-to-r ${color.gradient} px-3 py-2 text-white sideways:col-start-2 sideways:py-1.5 animate-bannerIn`}
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/25 text-lg font-extrabold no-select">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/25 text-lg font-extrabold no-select">
         {player.name.charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0 flex-1">

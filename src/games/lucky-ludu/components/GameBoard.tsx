@@ -4,8 +4,7 @@ import type { GameState } from '../logic/types';
 import { playerColor } from '../logic/constants';
 import { GameActions, QuitButton } from '../../shared/GameActions';
 import { TurnIndicator } from './TurnIndicator';
-import { PlayerBoard } from './PlayerBoard';
-import { PlayerSummary } from './PlayerBoard';
+import { PlayerBoard, PlayerSummary } from './PlayerBoard';
 import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
 
 interface GameBoardProps {
@@ -27,100 +26,71 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
   const canPass = !state.rolling && !state.lastRoll && !active.finished;
 
   return (
-    <div className="min-h-(--screen) bg-paper">
-      {/* Top bar */}
+    <div className="bg-paper">
       <GameActions unsaved>
         <QuitButton onClick={onQuit} />
       </GameActions>
 
-      <div className="mx-auto max-w-3xl px-3 py-4 sm:px-4">
-        {/* Turn indicator */}
+      {/* one screen without scrolling; a phone held sideways has the board on the left */}
+      <div className="mx-auto grid h-(--screen) max-w-3xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-2.5 p-3 sm:gap-3 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_auto_minmax(0,1fr)] sideways:gap-2 sideways:p-2">
         <TurnIndicator player={active} turnNumber={state.turnNumber} rolling={state.rolling} />
 
-        {/* Overview rail */}
-        <div className="mt-3 flex flex-col gap-1.5">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-[10px] font-extrabold text-ink/70">
-              All players
-            </span>
-            <span className="text-[10px] font-bold text-ink/70">
-              {finishedCount}/{state.players.length} finished
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
-            {state.players.map((p, i) => (
-              <PlayerSummary key={p.id} player={p} active={i === state.activePlayerIndex} />
-            ))}
-          </div>
+        <div
+          className="grid gap-1.5 sideways:col-start-2"
+          style={{ gridTemplateColumns: `repeat(${state.players.length}, minmax(0, 1fr))` }}
+          aria-label={`All players, ${finishedCount} of ${state.players.length} finished`}
+        >
+          {state.players.map((p, i) => (
+            <PlayerSummary key={p.id} player={p} active={i === state.activePlayerIndex} narrow={state.players.length > 2} />
+          ))}
         </div>
 
-        {/* Active player's board */}
-        <div className="mt-4">
-          <PlayerBoard player={active} active freshSlot={freshSlot} />
-        </div>
+        <PlayerBoard player={active} active freshSlot={freshSlot} className="sideways:col-start-1 sideways:row-span-3 sideways:row-start-1" />
 
-        {/* Dice + controls */}
-        <div className="mt-5 rounded-3xl border border-line bg-tint p-4 sm:p-5">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-1 flex-col items-center sm:items-start">
-              <DiceRollAnimation
-                rolling={state.rolling}
-                value={state.lastRoll ?? 1}
-                size={120}
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col items-center gap-3 sm:items-end">
-              {/* Message */}
+        <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-tint p-3 sm:p-4 sideways:col-start-2 sideways:justify-between sideways:gap-1.5 sideways:p-2">
+          <div className="flex items-center gap-4 sideways:gap-3">
+            <DiceRollAnimation rolling={state.rolling} value={state.lastRoll ?? 1} size={64} showLabel={false} />
+            <div aria-live="polite" className="min-w-0 flex-1">
               <MessageBanner kind={messageKind} text={state.message} />
-
-              <div className="flex w-full max-w-xs flex-col gap-2.5 sm:w-auto">
-                <button
-                  onClick={onRoll}
-                  disabled={!canRoll}
-                  className={`flex items-center justify-center gap-2 rounded-2xl px-8 py-5 text-xl font-extrabold shadow-pop transition-all ${
-                    canRoll
-                      ? `text-white bg-linear-to-r ${color.gradient} hover:scale-[1.03] active:scale-95 animate-glow`
-                      : 'cursor-not-allowed bg-ink/10 opacity-50'
-                  }`}
-                >
-                  <Dices className="h-6 w-6" />
-                  {state.rolling ? 'Rolling…' : 'Roll the dice'}
-                </button>
-
-                <button
-                  onClick={onPass}
-                  disabled={!canPass}
-                  className="flex items-center justify-center gap-1.5 rounded-xl border border-ink/15 px-4 py-2.5 text-sm font-bold text-ink/80 transition hover:bg-ink/10 active:scale-95 disabled:opacity-30"
-                >
-                  Pass turn
-                </button>
-              </div>
             </div>
           </div>
-
-          {/* Tiny rule reminder */}
-          <p className="mt-3 text-center text-[11px] font-semibold text-ink/70">
-            Fill the first open matching slot, left to right. Match = roll again. No match = turn ends.
-          </p>
+          <div className="flex gap-2.5">
+            <button
+              onClick={onPass}
+              disabled={!canPass}
+              className="rounded-2xl border border-ink/20 px-4 text-sm font-bold text-ink/80 transition active:scale-95 disabled:opacity-30"
+            >
+              Pass
+            </button>
+            <button
+              onClick={onRoll}
+              disabled={!canRoll}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xl font-extrabold whitespace-nowrap transition-all sideways:py-2 sideways:text-lg ${
+                canRoll
+                  ? `text-white bg-linear-to-r ${color.gradient} active:scale-95 animate-glow`
+                  : 'cursor-not-allowed bg-ink/10 opacity-50'
+              }`}
+            >
+              <Dices className="h-6 w-6" />
+              {state.rolling ? 'Rolling…' : 'Roll the dice'}
+            </button>
+          </div>
         </div>
-
-        {/* Finished players (others) */}
-        {stillPlaying.length < state.players.length && (
-          <div className="mt-5">
-            <h3 className="mb-2 px-1 text-[10px] font-extrabold text-ink/70">
-              Other boards
-            </h3>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {state.players
-                .filter((p) => p.id !== active.id)
-                .map((p) => (
-                  <PlayerBoard key={p.id} player={p} active={false} compact />
-                ))}
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* on wide screens, the finished game's other boards are under it */}
+      {stillPlaying.length < state.players.length && (
+        <div className="mx-auto max-w-3xl px-4 pb-6 max-md:hidden sideways:hidden">
+          <h3 className="mb-2 px-1 text-xs font-extrabold text-ink/70">Other boards</h3>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {state.players
+              .filter((p) => p.id !== active.id)
+              .map((p) => (
+                <PlayerBoard key={p.id} player={p} active={false} className="h-72" />
+              ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -146,7 +116,7 @@ function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
   return (
     <div
       key={text}
-      className={`animate-floatUp rounded-xl border px-4 py-2.5 text-center text-sm font-extrabold ${styles[kind]}`}
+      className={`animate-floatUp rounded-xl border px-3 py-2 text-center text-sm leading-snug font-extrabold sideways:text-xs ${styles[kind]}`}
     >
       {text}
     </div>

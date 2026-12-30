@@ -46,7 +46,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
       : `${seats[next!].name}, flip a card`;
 
   return (
-    <div className="flex min-h-(--screen) flex-col items-center gap-6 bg-paper px-4 py-6 text-ink">
+    <div className="flex min-h-(--screen) flex-col items-center gap-3 bg-paper px-4 py-4 sideways:gap-1 sideways:py-2 text-ink">
       <header className="flex w-full max-w-lg items-center justify-between">
         <button
           onClick={onCancel}
@@ -58,7 +58,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
         <span className="w-4 min-[360px]:w-16" />
       </header>
 
-      <div className="flex flex-1 flex-col items-center justify-center gap-5">
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 sideways:gap-1.5">
         <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-4">
           {round.map(({ player, card }, i) => {
             const isNext = i === shown;
@@ -70,7 +70,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   canFlip={isNext && !computerNext}
                   onFlip={flip}
                   label={i < shown ? `${seats[player].name} drew ${card}` : `Flip a card for ${seats[player].name}`}
-                  className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.5rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
+                  className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.5rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28 sideways:w-20'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
                     won ? 'ring-4 ring-accent' : ''
                   } ${allShown && !won ? 'opacity-50' : ''}`}
                 />
@@ -100,7 +100,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   setShown(0);
                 }
           }
-          className={`flex items-center gap-2 rounded-full bg-ink px-8 py-4 text-lg font-extrabold text-paper transition active:scale-95 ${
+          className={`flex items-center gap-2 rounded-full bg-ink px-8 py-3.5 text-lg sideways:py-1.5 font-extrabold text-paper transition active:scale-95 ${
             allShown ? '' : 'invisible'
           }`}
         >

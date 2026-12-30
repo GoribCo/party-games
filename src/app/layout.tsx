@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   manifest: `${BASE_PATH}/manifest.json`,
-  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'default' },
   icons: { apple: `${BASE_PATH}/apple-touch-icon.png` },
   alternates: { canonical: `${BASE_PATH}/` },
   openGraph: {
@@ -34,7 +34,14 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#17203a' };
+// the colour of the browser's own bars, the same as the page
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1626' },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

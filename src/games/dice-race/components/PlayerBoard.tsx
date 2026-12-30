@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
@@ -39,22 +39,13 @@ interface ScoopStackProps {
   size: number;
 }
 
-/** Scoop height that keeps every cone on screen: tall stacks and many players get smaller scoops. */
-function scoopSize(stackSize: number, playerCount: number, viewportWidth: number) {
-  const byHeight = stackSize <= 8 ? 46 : stackSize <= 11 ? 38 : 32;
-  // each column needs about 1.35 * h plus ~14px of padding; leave ~70px for page and paper margins
-  const byWidth = Math.floor((Math.min(viewportWidth, 768) - 70) / playerCount / 1.35 - 11);
-  return Math.max(24, Math.min(byHeight, byWidth));
-}
-
-function useViewportWidth() {
-  const [w, setW] = useState(() => window.innerWidth);
-  useEffect(() => {
-    const onResize = () => setW(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-  return w;
+/** Scoop height at which every cone fits the paper: tall stacks and many players get smaller scoops. */
+function scoopSize(stackSize: number, playerCount: number, paper: { width: number; height: number }) {
+  // a column is 1.35 scoops wide (the cone 1.49) plus padding and gaps
+  const byWidth = ((paper.width - 18) / playerCount - 11) / 1.49;
+  // under a name (30px) come the overlapping scoops, a cone of 1.56 scoops and the total (28px); the rest is padding
+  const byHeight = (paper.height - 96) / (stackSize * 0.82 + 1.56);
+  return Math.floor(Math.max(12, Math.min(46, byWidth, byHeight)));
 }
 
 function ScoopStackBase({ player, stackSize, active = false, fresh = false, winner = false, size }: ScoopStackProps) {
@@ -66,14 +57,15 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
 
   return (
     <div
-      className={`relative flex flex-col items-center rounded-2xl px-1 pb-1 pt-2 sm:px-2 transition-colors ${
-        active ? 'bg-black/[0.04]' : ''
-      }`}
+      className={`relative flex flex-col items-center rounded-2xl px-1 pt-2 pb-1 transition-colors ${active ? 'bg-black/[0.04]' : ''}`}
       aria-label={`${player.name}: ${filled} of ${stackSize} scoops, total ${currentTotal(player)}`}
     >
       <span
-        className="mb-2 max-w-[6.5rem] truncate font-hand text-lg sm:text-xl leading-none"
+        className="mb-1.5 truncate font-hand leading-none"
         style={{
+          maxWidth: Math.max(w * 1.15, 40),
+          // smaller letters rather than a name cut short
+          fontSize: Math.max(11, Math.min(18, (w * 1.15) / (player.name.length * 0.46))),
           color: color.solid,
           // highlighter stroke under the active player's name
           backgroundImage: active ? `linear-gradient(transparent 55%, ${color.solid}33 55%)` : undefined,
@@ -106,7 +98,7 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
                 opacity: isFilled || isNext ? 1 : 0.4,
                 borderStyle: isNext ? 'dashed' : 'solid',
                 color: color.solid,
-                fontSize: h * 0.55,
+                fontSize: h * (h < 24 ? 0.75 : 0.55),
                 boxShadow: isWin ? '0 0 0 4px #ef4444' : undefined,
               }}
             >
@@ -117,12 +109,7 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
       </div>
       <div className="relative" style={{ zIndex: 0 }}>
         <Cone width={Math.round(w * 1.1)} />
-        {winner && (
-          <Star
-            className="absolute -right-5 -top-3 h-8 w-8 animate-popIn fill-orange-400 text-orange-500"
-            strokeWidth={1.5}
-          />
-        )}
+        {winner && <Star className="absolute -right-5 -top-3 h-8 w-8 animate-popIn fill-orange-400 text-orange-500" strokeWidth={1.5} />}
       </div>
       <span className="mt-1 font-hand text-lg leading-none text-slate-500">
         = <span className="text-2xl text-slate-800">{currentTotal(player)}</span>
@@ -139,25 +126,41 @@ interface PaperBoardProps {
   activeId?: string;
   freshId?: string | null;
   winnerIds?: string[];
+  /** Fill the space around it and fit in it; otherwise it is as tall as it needs to be. */
+  fit?: boolean;
 }
 
 /** The sheet of paper on the table, one cone per player, like the video. */
-export function PaperBoard({ players, stackSize, activeId, freshId, winnerIds = [] }: PaperBoardProps) {
-  const size = scoopSize(stackSize, players.length, useViewportWidth());
+export function PaperBoard({ players, stackSize, activeId, freshId, winnerIds = [], fit = false }: PaperBoardProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const [paper, setPaper] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setPaper({ width, height: fit ? height : Infinity });
+    });
+    observer.observe(box.current!);
+    return () => observer.disconnect();
+  }, [fit]);
+
   return (
-    <div className="scroll-area overflow-x-auto rounded-3xl bg-[#fdfcf8] shadow-[0_8px_24px_rgb(23_32_58/0.14)] ring-1 ring-black/5">
-      <div className="mx-auto flex w-max items-end gap-0.5 px-2 py-4 sm:gap-4 sm:px-6">
-        {players.map((p) => (
-          <ScoopStack
-            key={p.id}
-            player={p}
-            stackSize={stackSize}
-            active={p.id === activeId}
-            fresh={p.id === freshId}
-            winner={winnerIds.includes(p.id)}
-            size={size}
-          />
-        ))}
+    <div
+      ref={box}
+      className={`scroll-area flex overflow-auto rounded-3xl bg-[#fdfcf8] shadow-[0_8px_24px_rgb(23_32_58/0.14)] ring-1 ring-black/5 ${fit ? 'h-full' : ''}`}
+    >
+      <div className="m-auto flex w-max items-end gap-0.5 px-2 py-2 sm:gap-1">
+        {paper &&
+          players.map((p) => (
+            <ScoopStack
+              key={p.id}
+              player={p}
+              stackSize={stackSize}
+              active={p.id === activeId}
+              fresh={p.id === freshId}
+              winner={winnerIds.includes(p.id)}
+              size={scoopSize(stackSize, players.length, paper)}
+            />
+          ))}
       </div>
     </div>
   );

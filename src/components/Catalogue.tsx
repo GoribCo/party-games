@@ -23,16 +23,16 @@ export function Catalogue() {
   return (
     <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(47%,38.75rem))] lg:gap-14 xl:gap-20">
       <div className="flex flex-col">
-        <h1 className="max-w-[21em] text-2xl leading-[1.3] tracking-[-0.01em] text-balance lg:mt-4 lg:text-[1.65rem] in-lang-indic:leading-normal in-lang-indic:tracking-normal">
+        <h1 className="max-w-[21em] text-xl leading-[1.3] tracking-[-0.01em] text-balance lg:mt-4 lg:text-[1.65rem] in-lang-indic:leading-normal in-lang-indic:tracking-normal">
           {t('headline')}
         </h1>
         <fieldset className="mt-4 mb-3">
           <legend className="text-dim sm:float-left sm:mr-3 sm:flex sm:h-11 sm:items-center">{t('people')}</legend>
-          <div className="-mx-2 flex max-sm:justify-between sm:mx-0">
+          <div className="flex max-sm:justify-between">
             {[null, ...Array.from({ length: MOST_PLAYERS }, (_, i) => i + 1)].map((n) => (
               <label
                 key={n ?? 'any'}
-                className="relative grid h-11 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 text-lg text-dim tabular-nums after:absolute after:bottom-0.5 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2"
+                className="relative grid h-11 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 text-lg text-dim tabular-nums after:absolute after:bottom-0.5 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2 max-lg:rounded-full max-lg:after:hidden max-lg:has-checked:bg-ink max-lg:has-checked:text-paper"
               >
                 <input type="radio" name="people" className="sr-only" checked={people === n} onChange={() => setPeople(n)} />
                 {n ? num(n) : t('any')}
@@ -44,36 +44,38 @@ export function Catalogue() {
           {t('shown', { n: shown.length })}
         </p>
 
-        <ul className="lg:mt-auto">
-          {shown.map((game) => {
+        <ul className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-3 lg:mt-auto">
+          {shown.map((game, i) => {
             const { name, about } = texts(game);
             const { max } = game.players;
+            // two tiles in a row; with an odd number the first one is wide
+            const wide = i === 0 && shown.length % 2 === 1;
             return (
-              <li key={game.slug} className="border-t border-line">
+              <li key={game.slug} className={`lg:border-t lg:border-line ${wide ? 'max-lg:col-span-2' : ''}`}>
                 <Link
                   href={`/${game.slug}/`}
                   onPointerEnter={() => setPointed(game.slug)}
                   onFocus={() => setPointed(game.slug)}
-                  className={`grid grid-cols-[5.75rem_minmax(0,1fr)] items-center gap-x-4 py-3.5 transition-colors lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-6 lg:pt-2 lg:pb-1.5 ${
+                  className={`max-lg:block max-lg:h-full max-lg:overflow-hidden max-lg:rounded-2xl max-lg:bg-tint max-lg:transition-transform max-lg:active:scale-[0.97] lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-6 lg:pt-2 lg:pb-1.5 lg:transition-colors ${
                     game === active ? '' : 'lg:text-dim'
                   }`}
                 >
-                  <span className="picture isolate row-span-2 aspect-square overflow-hidden rounded-md lg:hidden">
-                    <img src={`${BASE_PATH}/games/${game.slug}.webp`} alt="" className="h-full w-full object-cover" />
+                  <span className={`block lg:hidden ${wide ? 'aspect-[5/2]' : 'aspect-[4/3]'}`}>
+                    <img src={`${BASE_PATH}/games/${game.slug}.webp`} alt="" className="h-full w-full object-cover object-[50%_38%]" />
                   </span>
                   <span
-                    className={`self-end text-[2rem] leading-[1.1] tracking-[-0.03em] lg:self-auto lg:text-[clamp(3rem,5vw,4.5rem)] lg:leading-[1.12] lg:tracking-[-0.045em] in-lang-indic:leading-[1.35] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(2.5rem,4.2vw,3.75rem)] ${
+                    className={`text-xl leading-tight font-semibold tracking-[-0.02em] max-lg:block max-lg:px-3.5 max-lg:pt-2.5 lg:text-[clamp(3rem,5vw,4.5rem)] lg:leading-[1.12] lg:font-normal lg:tracking-[-0.045em] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(2.5rem,4.2vw,3.75rem)] lg:in-lang-indic:leading-[1.35] ${
                       game === active ? '' : 'lg:opacity-75'
                     }`}
                   >
                     {name}
                     {lang !== 'bn' && (
-                      <span lang="bn" className="ml-[0.35em] inline-block text-[0.6em] tracking-normal text-dim lg:hidden lg:text-[0.42em] lg:text-inherit xl:inline-block">
+                      <span lang="bn" className={`ml-[0.35em] text-[0.8em] font-normal tracking-normal max-lg:text-dim lg:text-[0.42em] ${wide ? 'inline-block' : 'hidden'} lg:hidden xl:inline-block`}>
                         {game.bangla}
                       </span>
                     )}
                   </span>
-                  <span className="mt-0.5 self-start lg:mt-0 lg:self-auto lg:text-right max-lg:text-dim">
+                  <span className="max-lg:block max-lg:px-3.5 max-lg:pb-3 max-lg:text-[0.9375rem] max-lg:text-dim lg:text-right">
                     {max === 1 ? t('onePlayer') : t('players', { min: fewest(game), max })}
                   </span>
                   <span className="sr-only">{about}</span>
