@@ -1,5 +1,6 @@
 import { Home, RotateCcw, Trophy } from 'lucide-react';
 import { ranking, type Game, type Seat } from '../logic/engine';
+import { nameWidth } from '../../shared/texts';
 import { useTexts } from '../texts';
 import { PlayerBadge } from './Chit';
 
@@ -38,7 +39,12 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
               {seats.map((seat, p) => (
                 <th key={p} scope="col" className="px-1 py-2 text-xs font-bold">
                   <PlayerBadge player={p} name={seat.name} className="mx-auto mb-1 h-7 w-7 text-sm" />
-                  <span className="block truncate">{seat.name}</span>
+                  <span className="@container block">
+                    {/* smaller letters rather than a name cut short */}
+                    <span className="block truncate" style={{ fontSize: `clamp(8px, calc(100cqw / ${nameWidth(seat.name, 0.6)}), 12px)` }}>
+                      {seat.name}
+                    </span>
+                  </span>
                 </th>
               ))}
             </tr>

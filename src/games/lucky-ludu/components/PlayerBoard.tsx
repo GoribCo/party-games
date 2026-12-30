@@ -23,8 +23,8 @@ function PlayerBoardBase({ player, active, freshSlot, className = '' }: PlayerBo
 
   return (
     <div
-      className={`flex min-h-0 flex-col rounded-2xl border-2 bg-ink/6 p-3 sm:p-4 sideways:p-2 ${className} ${
-        active ? `${color.border} ring-2 ${color.ring} shadow-pop` : 'border-ink/15'
+      className={`flex min-h-0 flex-col rounded-2xl bg-table p-3 sm:p-4 sideways:p-2 ${className} ${
+        active ? `ring-3 ${color.ring}` : ''
       } ${done ? 'opacity-90' : ''}`}
     >
       {!active && (

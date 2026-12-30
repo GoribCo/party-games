@@ -3,8 +3,7 @@ import type { Game, GameConfig, GameStatus, HighCard, Player } from './logic/typ
 import { BOARD_SIZES, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
 import { defaultConfig, drawCard, drawHighCard, drawLine, newGame, passTurn, rematchStarter } from './logic/engine';
 import { chooseLine } from './logic/ai';
-import { playSound, vibrate } from './logic/sound';
-import { loadConfig, loadGame, loadMuted, saveConfig, saveGame, saveMuted } from './logic/storage';
+import { loadConfig, loadGame, saveConfig, saveGame } from './logic/storage';
 import { HomeScreen } from './components/HomeScreen';
 import { GameSetup } from './components/GameSetup';
 import { HighCardScreen } from './components/HighCardScreen';
@@ -12,8 +11,11 @@ import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './biskut-box.css';
 import { Confetti } from '../shared/Confetti';
+import { playSound, vibrate } from '../shared/sound';
 import { useGameTexts } from '../shared/texts';
 import { TEXTS } from './texts';
+
+const flipSound = () => playSound('card');
 
 export default function BiskutBox() {
   const [status, setStatus] = useState<GameStatus>('home');
@@ -21,21 +23,6 @@ export default function BiskutBox() {
   const [highCard, setHighCard] = useState<HighCard | null>(null);
   const [game, setGame] = useState<Game | null>(null);
   const [saved, setSaved] = useState(loadGame);
-  const [muted, setMuted] = useState(loadMuted);
-
-  const sound = useCallback(
-    (...args: Parameters<typeof playSound>) => {
-      if (!muted) playSound(...args);
-    },
-    [muted]
-  );
-  const flipSound = useCallback(() => sound('card'), [sound]);
-
-  const toggleMute = () => {
-    setMuted(!muted);
-    saveMuted(!muted);
-    if (muted) playSound('card');
-  };
 
   const startSetup = (cfg: GameConfig) => {
     setConfig(cfg);
@@ -63,23 +50,23 @@ export default function BiskutBox() {
     (g: Game) => {
       const next = drawCard(g);
       if (next === g) return;
-      sound('card');
+      playSound('card');
       vibrate(15);
       setGame(next);
     },
-    [sound]
+    []
   );
   const putLine = useCallback(
     (g: Game, line: number) => {
       const next = drawLine(g, line);
       if (next === g) return;
       const won = next.turnWon > g.turnWon;
-      sound('line', next.turnLines.length);
-      if (won) sound('cookie');
+      playSound('line', next.turnLines.length);
+      if (won) playSound('cookie');
       vibrate(won ? 40 : 10);
       setGame(next);
     },
-    [sound]
+    []
   );
 
   // Computer players take their turn one step at a time, slowly enough to follow.
@@ -107,11 +94,11 @@ export default function BiskutBox() {
   useEffect(() => {
     if (!over) return;
     const t = window.setTimeout(() => {
-      sound('win');
+      playSound('win');
       setStatus('results');
     }, GAME_OVER_MS);
     return () => window.clearTimeout(t);
-  }, [over, sound]);
+  }, [over]);
 
   const goHome = () => {
     setSaved(loadGame());
@@ -135,7 +122,7 @@ export default function BiskutBox() {
   return (
     <>
       {status === 'home' && (
-        <HomeScreen muted={muted} onToggleMute={toggleMute} onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />
+        <HomeScreen onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />
       )}
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={startSetup} />}
       {status === 'highcard' && highCard && (
@@ -151,8 +138,6 @@ export default function BiskutBox() {
         <GameBoard
           game={game}
           seats={seats}
-          muted={muted}
-          onToggleMute={toggleMute}
           onCard={() => takeCard(game)}
           onLine={(line) => putLine(game, line)}
           onQuit={quit}

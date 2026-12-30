@@ -12,6 +12,7 @@ export const luckyLudu = {
         'Roll the dice and cover that number on your board.',
         'If you covered one, roll again. If it was already covered, your turn ends.',
         'The first player to cover the whole board wins. Choose 1 to 6 sets of numbers.',
+        'Two more ways to play: Lucky six, where a 6 always rolls again, and Knock out, where you can take a pawn off the leader.',
       ],
     },
     bn: {
@@ -20,6 +21,7 @@ export const luckyLudu = {
         'ছক্কা মারুন আর বোর্ডে সেই সংখ্যাটা ঢেকে দিন।',
         'একটা ঢাকতে পারলে আবার মারুন। আগেই ঢাকা থাকলে আপনার পালা শেষ।',
         'যে আগে পুরো বোর্ড ঢাকবে, সে জিতবে। ১ থেকে ৬ সেট সংখ্যা বেছে নিন।',
+        'আরও দুই নিয়মে খেলা যায়: ছক্কা মানেই আবার, যেখানে ৬ উঠলে আবার মারবেন, আর গুটি খাওয়া, যেখানে এগিয়ে থাকা জনের গুটি সরাতে পারবেন।',
       ],
     },
     es: {
@@ -28,6 +30,7 @@ export const luckyLudu = {
         'Tira el dado y cubre ese número en tu tablero.',
         'Si cubres uno, tira otra vez. Si ya estaba cubierto, termina tu turno.',
         'Gana quien cubre primero todo el tablero. Elige de 1 a 6 series de números.',
+        'Hay dos formas más de jugar: Seis de la suerte, donde un 6 siempre repite, y Fuera ficha, donde le quitas una ficha a quien va ganando.',
       ],
     },
     pt: {
@@ -36,6 +39,7 @@ export const luckyLudu = {
         'Jogue o dado e cubra esse número no seu tabuleiro.',
         'Se você cobriu um, jogue de novo. Se ele já estava coberto, sua vez termina.',
         'Vence quem cobrir primeiro o tabuleiro inteiro. Escolha de 1 a 6 séries de números.',
+        'Há mais dois modos: Seis da sorte, em que um 6 sempre joga de novo, e Fora, peão, em que você tira um peão de quem está na frente.',
       ],
     },
     hi: {
@@ -44,6 +48,7 @@ export const luckyLudu = {
         'पासा फेंकें और अपने बोर्ड पर वह अंक ढक दें।',
         'अंक ढक गया, तो फिर फेंकें। पहले से ढका था, तो आपकी बारी ख़त्म।',
         'जो पहले पूरा बोर्ड ढक दे, वह जीतता है। अंकों के 1 से 6 सेट चुनें।',
+        'खेलने के दो और तरीके: लकी छक्का, जिसमें 6 पर हमेशा फिर फेंकते हैं, और गोटी काटना, जिसमें आगे वाले की गोटी हटा सकते हैं।',
       ],
     },
   },

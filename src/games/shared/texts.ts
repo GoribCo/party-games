@@ -20,9 +20,11 @@ const en = {
   ranking: 'Final ranking',
   total: 'Total',
   quitAsk: 'Quit this game?',
-  sound: 'Sound',
   more: 'Increase',
   less: 'Decrease',
+  rules: 'Way to play',
+  pass: 'Give the phone to {name}',
+  iAm: 'I am {name}',
 };
 
 /** Words that several games use. */
@@ -46,9 +48,11 @@ export const COMMON: Record<Lang, typeof en> = {
     ranking: 'কে কোথায়',
     total: 'মোট',
     quitAsk: 'এই খেলা ছেড়ে দেবেন?',
-    sound: 'শব্দ',
     more: 'বাড়ান',
     less: 'কমান',
+    rules: 'কোন নিয়মে খেলবেন',
+    pass: 'ফোনটা {name}-কে দিন',
+    iAm: 'আমিই {name}',
   },
   es: {
     back: 'Atrás',
@@ -68,9 +72,11 @@ export const COMMON: Record<Lang, typeof en> = {
     ranking: 'Clasificación final',
     total: 'Total',
     quitAsk: '¿Dejar esta partida?',
-    sound: 'Sonido',
     more: 'Aumentar',
     less: 'Reducir',
+    rules: 'Forma de jugar',
+    pass: 'Pasa el teléfono a {name}',
+    iAm: 'Soy {name}',
   },
   pt: {
     back: 'Voltar',
@@ -90,9 +96,11 @@ export const COMMON: Record<Lang, typeof en> = {
     ranking: 'Classificação final',
     total: 'Total',
     quitAsk: 'Sair deste jogo?',
-    sound: 'Som',
     more: 'Aumentar',
     less: 'Diminuir',
+    rules: 'Modo de jogar',
+    pass: 'Passe o telefone para {name}',
+    iAm: 'Sou {name}',
   },
   hi: {
     back: 'वापस',
@@ -112,9 +120,11 @@ export const COMMON: Record<Lang, typeof en> = {
     ranking: 'अंतिम स्थान',
     total: 'कुल',
     quitAsk: 'यह खेल छोड़ें?',
-    sound: 'आवाज़',
     more: 'बढ़ाएँ',
     less: 'घटाएँ',
+    rules: 'खेलने का तरीका',
+    pass: 'फ़ोन {name} को दें',
+    iAm: 'मैं {name} हूँ',
   },
 };
 

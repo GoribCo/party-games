@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Share2 } from 'lucide-react';
 import { useText } from '@/i18n/settings';
 import { useGameTexts } from '../../shared/texts';
 import { TEXTS } from '../texts';
@@ -6,6 +7,7 @@ import { jutai } from '../info';
 import { accuracy, verdict, type Stats } from '../logic/engine';
 import { shareResult } from '../logic/shareCard';
 import { Confetti } from '../../shared/Confetti';
+import { ResultButtons } from './Ranking';
 
 interface ResultScreenProps {
   stats: Stats;
@@ -41,40 +43,30 @@ export function ResultScreen({ stats, best, isNew, onAgain, onHome }: ResultScre
   };
 
   return (
-    <div className="flex h-full flex-col items-center justify-between bg-linear-to-b from-amber-400 to-amber-100 px-6 py-8 text-center text-amber-950">
+    <div className="mx-auto flex min-h-(--screen) max-w-md flex-col justify-center gap-5 px-5 py-6 text-center sideways:grid sideways:max-w-3xl sideways:grid-cols-2 sideways:place-content-center sideways:items-center sideways:py-3">
       {(isNew || accuracy(stats) >= 70) && <Confetti />}
-      <div className="mt-4">
-        <p className="font-display text-xl font-semibold opacity-70">{s.roundOver}</p>
-        <h2 className="font-display text-5xl font-bold text-red-700">{v.title}</h2>
-        <p className="mt-2 text-lg font-semibold">{v.message}</p>
+      <div className="sideways:col-start-1">
+        <h1 className="font-display text-4xl leading-tight font-bold sm:text-5xl">{v.title}</h1>
+        <p className="mt-1 text-lg font-semibold text-dim">{v.message}</p>
       </div>
 
-      <div className="w-full max-w-xs rounded-3xl bg-white/70 p-5 shadow-pop">
-        <div className="font-display text-7xl font-bold">{num(stats.score)}</div>
-        <div className="text-sm font-bold opacity-70">
-          {isNew ? `🏆 ${s.newBest}` : fill(s.bestIs, { n: best })}
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-sm font-semibold">
+      <div className="rounded-3xl bg-tint p-5 sideways:col-start-2 sideways:row-span-2 sideways:row-start-1 sideways:py-3">
+        <div className="font-display text-7xl leading-none font-bold tabular-nums">{num(stats.score)}</div>
+        <div className="mt-1 font-bold text-accent">{isNew ? s.newBest : fill(s.bestIs, { n: best })}</div>
+        <div className="mt-4 grid grid-cols-3 gap-2">
           <Cell label={s.hits} value={num(stats.hits)} />
           <Cell label={s.spits} value={num(stats.spits)} />
           <Cell label={s.accuracy} value={`${num(accuracy(stats))}%`} />
         </div>
-        {stats.bestReaction !== null && (
-          <div className="mt-3 text-sm font-semibold opacity-70">{fill(s.fastest, { n: Math.round(stats.bestReaction) })}</div>
-        )}
+        {stats.bestReaction !== null && <p className="mt-3 text-sm font-semibold text-dim">{fill(s.fastest, { n: Math.round(stats.bestReaction) })}</p>}
       </div>
 
-      <div className="w-full max-w-xs space-y-3">
-        <button onClick={share} className="w-full rounded-2xl bg-amber-950 py-4 font-display text-2xl font-bold text-amber-50 active:scale-95">
-          {s.share}
+      <div className="space-y-3 sideways:col-start-1">
+        <ResultButtons onAgain={onAgain} onHome={onHome} />
+        <button onClick={share} className="flex w-full items-center justify-center gap-2 py-2 font-bold text-accent underline underline-offset-4">
+          <Share2 className="h-4 w-4" aria-hidden="true" /> {s.share}
         </button>
-        <button onClick={onAgain} className="w-full rounded-2xl bg-red-600 py-4 font-display text-2xl font-bold text-white shadow-pop active:scale-95">
-          {s.playAgain}
-        </button>
-        <button onClick={onHome} className="w-full py-2 font-semibold underline">
-          {s.home}
-        </button>
-        <p className="h-5 text-sm font-semibold" aria-live="polite">{note && s[note]}</p>
+        <p className="min-h-5 text-sm font-semibold sideways:min-h-0" aria-live="polite">{note && s[note]}</p>
       </div>
     </div>
   );
@@ -83,8 +75,8 @@ export function ResultScreen({ stats, best, isNew, onAgain, onHome }: ResultScre
 function Cell({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="font-display text-2xl font-bold">{value}</div>
-      <div className="text-xs opacity-70">{label}</div>
+      <div className="font-display text-2xl font-bold tabular-nums">{value}</div>
+      <div className="text-sm font-semibold text-dim">{label}</div>
     </div>
   );
 }

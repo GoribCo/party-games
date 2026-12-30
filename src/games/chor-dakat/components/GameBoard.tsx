@@ -1,5 +1,7 @@
-import { ArrowRight, EyeOff, Volume2, VolumeX } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, EyeOff } from 'lucide-react';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import { PassPhone } from '../../shared/PassPhone';
 import {
   everyoneHasChit,
   isCorrect,
@@ -15,15 +17,13 @@ import {
   type Player,
 } from '../logic/engine';
 import { useTexts } from '../texts';
-import { Chit, PlayerBadge } from './Chit';
+import { Chit, PLAYER_COLORS, PlayerBadge } from './Chit';
 
 interface GameBoardProps {
   game: Game;
   config: GameConfig;
   /** The person looking at their own chit now. */
   viewing: Player | null;
-  muted: boolean;
-  onToggleMute: () => void;
   onTake: (chit: number) => void;
   onHide: () => void;
   onAccuse: (suspect: Player) => void;
@@ -34,10 +34,15 @@ interface GameBoardProps {
 const mainButton =
   'flex w-full max-w-md items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-lg font-extrabold text-paper transition active:scale-95 sideways:py-2';
 
-export function GameBoard({ game, config, viewing, muted, onToggleMute, onTake, onHide, onAccuse, onNext, onQuit }: GameBoardProps) {
-  const { s } = useTexts();
+export function GameBoard({ game, config, viewing, onTake, onHide, onAccuse, onNext, onQuit }: GameBoardProps) {
+  const { s, fill } = useTexts();
   const { seats } = config;
   const picker = nextPicker(game, seats);
+  // between two people the phone changes hands, and nobody sees or takes a paper until it has arrived
+  const [arrived, setArrived] = useState('');
+  const handover = `${game.round}-${picker}`;
+  const several = seats.filter((seat) => seat.kind === 'human').length > 1;
+  const passing = several && picker !== null && seats[picker].kind === 'human' && arrived !== handover;
   const quit = () => {
     if (window.confirm(s.quit)) onQuit();
   };
@@ -45,9 +50,6 @@ export function GameBoard({ game, config, viewing, muted, onToggleMute, onTake, 
   return (
     <div className="bg-paper text-ink">
       <GameActions>
-        <button onClick={onToggleMute} aria-label={s.sound} aria-pressed={!muted} className="grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10">
-          {muted ? <VolumeX className="h-4.5 w-4.5" /> : <Volume2 className="h-4.5 w-4.5" />}
-        </button>
         <QuitButton onClick={quit} />
       </GameActions>
 
@@ -56,6 +58,12 @@ export function GameBoard({ game, config, viewing, muted, onToggleMute, onTake, 
         <ScoreBar game={game} seats={seats} active={viewing ?? picker ?? playerWith(game, 'police')} />
         {viewing !== null ? (
           <Peek game={game} name={seats[viewing].name} player={viewing} onHide={onHide} />
+        ) : picker !== null && passing ? (
+          <div className="row-span-3 min-h-0">
+            <PassPhone key={handover} name={seats[picker].name} color={PLAYER_COLORS[picker]} onReady={() => setArrived(handover)}>
+              {fill(s.takeSecret, { name: seats[picker].name })}
+            </PassPhone>
+          </div>
         ) : picker !== null ? (
           <Table game={game} config={config} picker={picker} onTake={onTake} />
         ) : (
@@ -84,6 +92,7 @@ function Table({ game, config, picker, onTake }: { game: Game; config: GameConfi
   return (
     <>
       <Message title={fill(human ? s.take : s.takes, { name })}>{!human ? s.computerFair : alone ? s.takeAlone : fill(s.takeSecret, { name })}</Message>
+      <div className="chit-table">
       <div className="chits">
         {game.chits.map((_, chit) => {
           const owner = game.picks.indexOf(chit);
@@ -107,6 +116,7 @@ function Table({ game, config, picker, onTake }: { game: Game; config: GameConfi
           );
         })}
       </div>
+      </div>
       <p className="text-center text-sm font-semibold text-dim">{fill(s.round[target(game)], { n: game.round, total: config.rounds })}</p>
     </>
   );
@@ -121,7 +131,7 @@ function Peek({ game, name, player, onHide }: { game: Game; name: string; player
   return (
     <>
       <Message title={fill(s.youAre[role], { name })}>{advice}</Message>
-      <div className="grid">
+      <div className="chit-table">
         <div className="chit-big">
           <Chit role={role} tilt={player} />
         </div>
@@ -154,6 +164,7 @@ function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: Game
       ) : (
         <Message title={fill(s.find[wanted], { name: seats[police].name })}>{human ? s.showAll : fill(s.thinking, { name: seats[police].name })}</Message>
       )}
+      <div className="chit-table">
       <div className="chits">
         {seats.map((seat, p) => {
           const role = roleOf(game, p)!;
@@ -183,6 +194,7 @@ function Showdown({ game, config, onAccuse, onNext }: { game: Game; config: Game
             </div>
           );
         })}
+      </div>
       </div>
       {done ? (
         <button onClick={onNext} className={`${mainButton} justify-self-center`}>

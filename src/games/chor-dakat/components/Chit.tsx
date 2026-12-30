@@ -10,7 +10,7 @@ export const ROLE_LOOK: Record<Role, { ink: string; icon: LucideIcon }> = {
   chor: { ink: '#24324f', icon: Footprints },
 };
 
-const PLAYER_COLORS = ['#7a4fd0', '#c2541b', '#157d54', '#b8336a'];
+export const PLAYER_COLORS = ['#7a4fd0', '#c2541b', '#157d54', '#b8336a'];
 const TILT = ['-1.6deg', '1.2deg', '1.5deg', '-1.1deg'];
 
 export function PlayerBadge({ player, name, className = 'h-7 w-7 text-sm' }: { player: Player; name: string; className?: string }) {

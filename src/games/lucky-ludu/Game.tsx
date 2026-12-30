@@ -5,6 +5,8 @@ import {
   computeRankings,
   createPlayers,
   defaultConfig,
+  knockOff,
+  knockTarget,
   rollDice,
 } from './logic/engine';
 import { HomeScreen } from './components/HomeScreen';
@@ -12,6 +14,7 @@ import { GameSetup } from './components/GameSetup';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { Confetti } from '../shared/Confetti';
+import { playSound, vibrate } from '../shared/sound';
 import { useGameTexts } from '../shared/texts';
 import { useDelay } from '../shared/useDelay';
 import { TEXTS } from './texts';
@@ -29,6 +32,7 @@ function freshInitialState(): GameState {
     message: null,
     rolling: false,
     foldCount: 3,
+    rule: 'classic',
   };
 }
 
@@ -65,6 +69,7 @@ export default function LuckyLudu() {
       message: { kind: 'turn', player: 0 },
       rolling: false,
       foldCount: cfg.foldCount,
+      rule: cfg.rule,
     });
     setFreshSlot(null);
   };
@@ -74,30 +79,38 @@ export default function LuckyLudu() {
     if (state.rolling || !active || active.finished) return;
 
     const roll = rollDice();
+    playSound('roll');
     setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: null }));
 
     // nothing else can change the game while the dice rolls, so the result is worked out from this state
     rollEnd.run(() => {
       const target = clonePlayer(active);
-      const outcome = applyRoll(target, roll);
+      const outcome = applyRoll(target, roll, state.rule);
       if (outcome.finished) {
         target.finished = true;
         target.finishedAtTurn = state.turnNumber;
       }
       const players = state.players.map((p) => (p.id === target.id ? target : p));
+      const from = state.activePlayerIndex;
+      const victim = state.rule === 'knock' && !outcome.placed ? knockTarget(players, from, roll) : null;
+      if (victim !== null) {
+        players[victim] = clonePlayer(players[victim]);
+        knockOff(players[victim], roll);
+      }
+      playSound(outcome.finished ? 'win' : outcome.placed ? 'good' : victim !== null ? 'bump' : 'bad');
+      vibrate(outcome.placed ? 25 : [30, 60, 30]);
       const rolled = { ...state, players, rolling: false, lastRoll: roll, message: null };
       setFreshSlot(outcome.slot);
 
-      if (players.every((p) => p.finished)) {
+      if (players.every((p) => p.finished) || (state.rule === 'knock' && outcome.finished)) {
         setState({ ...rolled, rankings: computeRankings(players), status: 'results' });
       } else if (outcome.rollAgain) {
-        setState({ ...rolled, message: { kind: 'filled', roll } });
+        setState({ ...rolled, message: outcome.placed ? { kind: 'filled', roll } : { kind: 'again' } });
       } else {
-        const from = state.activePlayerIndex;
         const next = nextActiveIndex(players, from);
         setState({
           ...rolled,
-          message: outcome.finished ? { kind: 'complete', player: from, next } : { kind: 'taken', roll, next },
+          message: outcome.finished ? { kind: 'complete', player: from, next } : victim !== null ? { kind: 'knocked', roll, victim, next } : { kind: 'taken', roll, next },
           activePlayerIndex: next,
           turnNumber: next <= from ? state.turnNumber + 1 : state.turnNumber,
         });

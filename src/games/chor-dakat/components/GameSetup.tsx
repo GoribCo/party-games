@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeft, Bot, Play, Repeat, Users } from 'lucide-react';
+import { ArrowLeft, Bot, Play, Repeat, Search, Users } from 'lucide-react';
 import { SectionTitle, Stepper } from '../../shared/SetupControls';
+import { NAME_LENGTH, useNames } from '../../shared/names';
+import { RulePicker } from '../../shared/SetupScreen';
 import { PLAYERS, POINTS, ROLES, ROUND_CHOICES, type GameConfig } from '../logic/engine';
 import { useText } from '@/i18n/settings';
 import { useTexts } from '../texts';
@@ -17,12 +19,14 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   const { s, fill, num, defaultName } = useTexts();
   const [people, setPeople] = useState(() => initial.seats.filter((seat) => seat.kind === 'human').length);
   const [rounds, setRounds] = useState(initial.rounds);
-  const [names, setNames] = useState(() => initial.seats.map((seat) => seat.name));
+  const [who, setWho] = useState<'turns' | 'chor'>(initial.alwaysChor ? 'chor' : 'turns');
+  const [names, setNames] = useNames(initial.seats.map((seat) => (seat.kind === 'human' ? seat.name : '')));
 
   const start = () => {
     onStart({
-      seats: names.map((name, i) => (i < people ? { kind: 'human', name: name.trim() } : { kind: 'computer', name: '' })),
+      seats: names.slice(0, PLAYERS).map((name, i) => (i < people ? { kind: 'human', name: name.trim() } : { kind: 'computer', name: '' })),
       rounds,
+      alwaysChor: who === 'chor',
     });
   };
 
@@ -45,15 +49,15 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
             <Stepper value={people} min={1} max={PLAYERS} onDec={() => setPeople((n) => n - 1)} onInc={() => setPeople((n) => n + 1)} />
           </SectionTitle>
           <div className="mt-3 flex flex-col gap-2">
-            {names.map((name, i) => (
+            {names.slice(0, PLAYERS).map((name, i) => (
               <div key={i} className="flex h-11 items-center gap-2">
                 <PlayerBadge player={i} name={(i < people && name.trim()) || defaultName(i, i < people ? 'human' : 'computer')} className="h-9 w-9" />
                 {i < people ? (
                   <input
                     type="text"
                     value={name}
-                    onChange={(e) => setNames((all) => all.map((n, j) => (j === i ? e.target.value : n)))}
-                    maxLength={14}
+                    onChange={(e) => setNames(names.map((n, j) => (j === i ? e.target.value : n)))}
+                    maxLength={NAME_LENGTH}
                     aria-label={fill(s.nameOf, { n: i + 1 })}
                     placeholder={defaultName(i, 'human')}
                     className="w-full min-w-0 rounded-xl border border-ink/25 bg-paper px-3 py-2 text-base font-semibold text-ink outline-none transition placeholder:text-ink/70 focus:border-accent"
@@ -88,6 +92,11 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="rounded-2xl border border-line bg-tint p-4">
+          <SectionTitle icon={<Search className="h-4 w-4" />} title={s.lookFor} />
+          <RulePicker label={s.lookFor} value={who} options={s.lookForOptions} onChange={setWho} />
         </section>
 
         {/* stays in reach on small screens */}

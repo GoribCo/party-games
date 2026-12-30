@@ -17,6 +17,7 @@ export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean
   const button = useRef<HTMLButtonElement>(null);
   const [theme, setTheme] = useSetting('theme');
   const [fontSize, setFontSize] = useSetting('fontSize');
+  const [sound, setSound] = useSetting('gameSound');
   const [, setLang] = useSetting('uiLang');
   const lang = useLang();
   const { t } = useText();
@@ -61,6 +62,9 @@ export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean
           aria-label={t('settings')}
           className="z-50 space-y-5 border-line bg-paper p-5 font-site text-base text-ink shadow-2xl max-lg:sheet lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:w-80 lg:rounded-lg lg:border"
         >
+          {inGame && (
+            <Choice label={t('sound')} value={sound ?? 'on'} options={{ on: t('on'), off: t('off') }} onChange={(v) => setSound(v === 'on' ? null : v)} />
+          )}
           <Choice
             label={t('theme')}
             value={theme ?? 'system'}

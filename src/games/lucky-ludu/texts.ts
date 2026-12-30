@@ -1,10 +1,13 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
+  rulesOf: { classic: { title: 'Classic', text: 'Cover a number and roll again. If it is already covered, your turn ends.' }, six: { title: 'Lucky six', text: 'A 6 always lets you roll again.' }, knock: { title: 'Knock out', text: 'Roll a number you have already covered, and somebody ahead of you loses that pawn. The first full board ends the game.' } },
+  again: 'A 6 again! Roll once more',
+  knocked: '{victim} loses a {n}! {name}, your turn!',
   intro: 'Roll the dice, fill your rows, and race to be the first to cover every number. Pure luck, pure fun.',
   facts: ['2–6 players', '1–6 rows'],
   rows: 'Rows per player',
-  rowsText: 'Each row has the numbers 1 to 6. You need {n} coins to finish.',
+  rowsText: 'Each row has the numbers 1 to 6. You need {n} pawns to finish.',
   startTurn: "{name}'s turn: roll the dice!",
   filled: '{n} is covered! Roll again',
   taken: 'Your {n}s are all covered. {name}, your turn!',
@@ -21,12 +24,15 @@ const en = {
   over: 'Game Over!',
   places: ['1st place', '2nd place', '3rd place'],
   rolls: 'Total rolls',
-  coins: 'Coins placed',
+  coins: 'Pawns placed',
 };
 
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
+    rulesOf: { classic: { title: 'সাধারণ', text: 'একটা সংখ্যা ঢাকলে আবার মারুন। আগেই ঢাকা থাকলে পালা শেষ।' }, six: { title: 'ছক্কা মানেই আবার', text: '৬ উঠলেই আরেকবার মারতে পারবেন।' }, knock: { title: 'গুটি খাওয়া', text: 'আপনার ঢাকা সংখ্যা আবার উঠলে, আপনার চেয়ে এগিয়ে থাকা একজনের সেই গুটি চলে যাবে। প্রথম বোর্ড ভরলেই খেলা শেষ।' } },
+    again: 'আবার ৬! আরেকবার মারুন',
+    knocked: '{victim} একটা {n} হারাল! {name}, এবার আপনার পালা!',
     intro: 'ছক্কা মারুন, সারি ভরুন, আর সবার আগে সব সংখ্যা ঢেকে ফেলুন। পুরোটাই ভাগ্য, পুরোটাই মজা।',
     facts: ['২–৬ জন', '১–৬ সারি'],
     rows: 'প্রত্যেকের সারি',
@@ -50,6 +56,9 @@ export const TEXTS: Record<Lang, typeof en> = {
     coins: 'মোট গুটি',
   },
   es: {
+    rulesOf: { classic: { title: 'Clásico', text: 'Cubre un número y tira otra vez. Si ya estaba cubierto, termina tu turno.' }, six: { title: 'Seis de la suerte', text: 'Con un 6 siempre tiras otra vez.' }, knock: { title: 'Fuera ficha', text: 'Si sacas un número que ya cubriste, alguien que va por delante pierde esa ficha. El primer tablero lleno termina la partida.' } },
+    again: '¡Otro 6! Tira otra vez',
+    knocked: '¡{victim} pierde un {n}! {name}, ¡te toca!',
     intro: 'Tira el dado, llena tus filas y cubre todos los números antes que nadie. Pura suerte, pura diversión.',
     facts: ['2–6 jugadores', '1–6 filas'],
     rows: 'Filas por jugador',
@@ -73,10 +82,13 @@ export const TEXTS: Record<Lang, typeof en> = {
     coins: 'Fichas puestas',
   },
   pt: {
+    rulesOf: { classic: { title: 'Clássico', text: 'Cubra um número e jogue de novo. Se já estava coberto, sua vez termina.' }, six: { title: 'Seis da sorte', text: 'Com um 6 você sempre joga de novo.' }, knock: { title: 'Fora, peão', text: 'Se tirar um número que já cobriu, alguém que está à sua frente perde esse peão. O primeiro tabuleiro cheio encerra o jogo.' } },
+    again: 'Outro 6! Jogue mais uma vez',
+    knocked: '{victim} perde um {n}! {name}, é a sua vez!',
     intro: 'Jogue o dado, preencha suas fileiras e cubra todos os números antes dos outros. Pura sorte, pura diversão.',
     facts: ['2–6 jogadores', '1–6 fileiras'],
     rows: 'Fileiras por jogador',
-    rowsText: 'Cada fileira tem os números de 1 a 6. Você precisa de {n} fichas para terminar.',
+    rowsText: 'Cada fileira tem os números de 1 a 6. Você precisa de {n} peões para terminar.',
     startTurn: 'Vez de {name}: jogue o dado!',
     filled: '{n} coberto! Jogue de novo',
     taken: 'Seus {n} já estão cobertos. {name}, é a sua vez!',
@@ -93,9 +105,12 @@ export const TEXTS: Record<Lang, typeof en> = {
     over: 'Fim de jogo!',
     places: ['1º lugar', '2º lugar', '3º lugar'],
     rolls: 'Total de jogadas',
-    coins: 'Fichas colocadas',
+    coins: 'Peões colocados',
   },
   hi: {
+    rulesOf: { classic: { title: 'साधारण', text: 'अंक ढकें और फिर फेंकें। पहले से ढका था, तो बारी ख़त्म।' }, six: { title: 'लकी छक्का', text: '6 आने पर हमेशा एक बार और फेंकें।' }, knock: { title: 'गोटी काटना', text: 'पहले से ढका अंक फिर आए, तो आपसे आगे चल रहे किसी खिलाड़ी की वह गोटी हट जाती है। पहला पूरा बोर्ड खेल ख़त्म करता है।' } },
+    again: 'फिर से 6! एक बार और फेंकें',
+    knocked: '{victim} का एक {n} गया! {name}, अब आपकी बारी!',
     intro: 'पासा फेंकें, अपनी कतारें भरें और सबसे पहले सारे अंक ढकें। बस क़िस्मत और मज़ा।',
     facts: ['2–6 खिलाड़ी', '1–6 कतारें'],
     rows: 'हर खिलाड़ी की कतारें',

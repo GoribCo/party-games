@@ -29,7 +29,7 @@ export function GameResults({ state, onPlayAgain, onNewGame }: GameResultsProps)
 
         <div
           aria-live="polite"
-          className={`w-full rounded-3xl bg-linear-to-br ${wColor.gradient} p-5 text-center text-white shadow-pop ring-4 ring-accent animate-bannerIn`}
+          className={`w-full rounded-3xl ${wColor.fill} p-5 text-center text-white shadow-pop ring-4 ring-accent animate-bannerIn`}
         >
           <div className="text-xs font-bold text-white/80">{s.winner}</div>
           <div className="font-display text-3xl font-bold">{winner.name}</div>

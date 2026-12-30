@@ -22,7 +22,7 @@ export function GameBoard({ state, onFlick, onQuit }: GameBoardProps) {
         <QuitButton onClick={quit} />
       </GameActions>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-3 py-3">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-3 py-3 sideways:py-2">
         <p className="sr-only" aria-live="polite">
           {fill(s.turn, { name: state.players[state.active].name })}
         </p>

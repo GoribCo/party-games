@@ -59,3 +59,13 @@ test('a saved game survives storage, and a damaged one is refused', () => {
   expect(validSave({ config, game: { ...saved.game, history: [] } })).toBeNull();
   expect(validSave({ config: { ...config, rounds: 7 }, game: saved.game })).toBeNull();
 });
+
+test('the Police look for the Chor and the Dakat in turn, or always for the Chor', () => {
+  const targets = (alwaysChor: boolean) => {
+    const first = { ...dealt(), alwaysChor };
+    const second = e.nextRound(e.accuse(first, 3));
+    return [e.target(first), e.target(second)];
+  };
+  expect(targets(false)).toEqual(['chor', 'dakat']);
+  expect(targets(true)).toEqual(['chor', 'chor']);
+});

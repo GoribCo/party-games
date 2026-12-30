@@ -73,7 +73,7 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
                   canFlip={isNext && !computerNext}
                   onFlip={flip}
                   label={i < shown ? fill(s.drew, { name: seats[player].name, card }) : fill(s.flipFor, { name: seats[player].name })}
-                  className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.5rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28 sideways:w-20'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
+                  className={`rounded-lg ${round.length > 2 ? 'w-[clamp(4.25rem,calc((var(--screen)-23.5rem)/2.8),7rem)]' : 'w-28 sideways:w-20'} transition ${isNext && !computerNext ? 'card-ready' : ''} ${
                     won ? 'ring-4 ring-accent' : ''
                   } ${allShown && !won ? 'opacity-50' : ''}`}
                 />

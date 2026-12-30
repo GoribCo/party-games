@@ -1,24 +1,20 @@
-import { RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useText } from '@/i18n/settings';
 import { GameHome } from '../../shared/GameHome';
-import { COMMON, useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '../../shared/texts';
 import { biskutBox } from '../info';
 import { TEXTS } from '../texts';
 
 interface HomeScreenProps {
-  muted: boolean;
-  onToggleMute: () => void;
   onNewGame: () => void;
   /** Set when an unfinished game can be picked up again. */
   onContinue?: () => void;
 }
 
-export function HomeScreen({ muted, onToggleMute, onNewGame, onContinue }: HomeScreenProps) {
+export function HomeScreen({ onNewGame, onContinue }: HomeScreenProps) {
   const { game } = useText();
   const { s } = useGameTexts(TEXTS);
   return (
-    <div className="relative">
-      <MuteButton muted={muted} onToggle={onToggleMute} className="absolute right-4 top-4 z-20 bg-paper!" />
       <GameHome
         slug="biskut-box"
         title={game(biskutBox).name}
@@ -43,28 +39,5 @@ export function HomeScreen({ muted, onToggleMute, onNewGame, onContinue }: HomeS
         </ol>
         <p className="font-semibold sm:mt-2 sm:text-lg sideways:hidden text-ink/80">{s.most}</p>
       </GameHome>
-    </div>
-  );
-}
-
-export function MuteButton({
-  muted,
-  onToggle,
-  className = '',
-}: {
-  muted: boolean;
-  onToggle: () => void;
-  className?: string;
-}) {
-  const { lang } = useText();
-  return (
-    <button
-      onClick={onToggle}
-      aria-label={COMMON[lang].sound}
-      aria-pressed={!muted}
-      className={`flex h-10 w-10 items-center justify-center rounded-xl bg-ink/10 text-ink transition hover:bg-ink/20 active:scale-95 ${className}`}
-    >
-      {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-    </button>
   );
 }

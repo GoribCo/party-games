@@ -35,7 +35,7 @@ export function GameResults({ rankings, players, stackSize, onPlayAgain, onNewGa
         </div>
 
         <div
-          className={`w-full rounded-3xl bg-linear-to-br ${wColor.gradient} p-5 text-center text-white shadow-pop ring-4 ring-accent animate-bannerIn`}
+          className={`w-full rounded-3xl ${wColor.fill} p-5 text-center text-white shadow-pop ring-4 ring-accent animate-bannerIn`}
         >
           <div className="text-xs font-bold text-white/80">{tie ? s.winners : s.winner}</div>
           <div className="font-display text-3xl font-bold">{winners.map((w) => w.player.name).join(' & ')}</div>

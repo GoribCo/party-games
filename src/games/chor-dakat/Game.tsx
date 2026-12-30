@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Confetti } from '../shared/Confetti';
+import { playSound, vibrate } from '../shared/sound';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { GameSetup } from './components/GameSetup';
@@ -20,8 +21,7 @@ import {
   type GameConfig,
   type Player,
 } from './logic/engine';
-import { playSound } from './logic/sound';
-import { loadConfig, loadGame, loadMuted, saveConfig, saveGame, saveMuted } from './logic/storage';
+import { loadConfig, loadGame, saveConfig, saveGame } from './logic/storage';
 import { useTexts } from './texts';
 import './chor-dakat.css';
 
@@ -36,25 +36,12 @@ export default function ChorDakat() {
   // not saved: after closing the browser nobody else should open it on somebody's secret chit
   const [viewing, setViewing] = useState<Player | null>(null);
   const [saved, setSaved] = useState(loadGame);
-  const [muted, setMuted] = useState(loadMuted);
-
-  const sound = useCallback(
-    (name: Parameters<typeof playSound>[0]) => {
-      if (!muted) playSound(name);
-    },
-    [muted]
-  );
-  const toggleMute = () => {
-    setMuted(!muted);
-    saveMuted(!muted);
-    if (muted) playSound('paper');
-  };
 
   const start = (cfg: GameConfig) => {
     setConfig(cfg);
     saveConfig(cfg);
     setViewing(null);
-    setGame(newGame());
+    setGame(newGame(cfg.alwaysChor));
     setStatus('playing');
   };
   const continueGame = () => {
@@ -72,19 +59,19 @@ export default function ChorDakat() {
 
   const take = useCallback(
     (g: Game, player: Player, chit: number) => {
-      sound('paper');
+      playSound('paper');
       setGame(takeChit(g, player, chit));
     },
-    [sound]
+    []
   );
   const point = useCallback(
     (g: Game, suspect: Player) => {
       const next = accuse(g, suspect);
-      sound(isCorrect(next) ? 'right' : 'wrong');
-      navigator.vibrate?.(isCorrect(next) ? 40 : [30, 60, 30]);
+      playSound(isCorrect(next) ? 'good' : 'bad');
+      vibrate(isCorrect(next) ? 40 : [30, 60, 30]);
       setGame(next);
     },
-    [sound]
+    []
   );
 
   // Computers take what is left once every person has a chit, and point at someone when they are the Police.
@@ -111,7 +98,7 @@ export default function ChorDakat() {
     if (!game) return;
     if (isLastRound(game, config)) {
       saveGame(null);
-      sound('win');
+      playSound('win');
       setStatus('results');
     } else setGame(nextRound(game));
   };
@@ -128,8 +115,6 @@ export default function ChorDakat() {
           game={game}
           config={named}
           viewing={viewing}
-          muted={muted}
-          onToggleMute={toggleMute}
           onTake={(chit) => {
             const picker = nextPicker(game, config.seats);
             if (picker === null) return;

@@ -29,6 +29,10 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
       ? fill(s.startTurn, { name: players[message.player].name })
       : message.kind === 'filled'
         ? fill(s.filled, { n: message.roll })
+        : message.kind === 'again'
+          ? s.again
+        : message.kind === 'knocked'
+          ? fill(s.knocked, { n: message.roll, victim: players[message.victim].name, name: players[message.next].name })
         : message.kind === 'taken'
           ? fill(s.taken, { n: message.roll, name: players[message.next].name })
           : `${fill(s.complete, { name: players[message.player].name })} ${fill(s.startTurn, { name: players[message.next].name })}`;
@@ -43,7 +47,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
       </GameActions>
 
       {/* one screen without scrolling; a phone held sideways has the board on the left */}
-      <div className="mx-auto grid h-(--screen) max-w-3xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-2.5 p-3 sm:gap-3 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_auto_minmax(0,1fr)] sideways:gap-2 sideways:p-2">
+      <div className="mx-auto grid h-(--screen) max-w-4xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-2.5 p-3 sm:gap-3 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_auto_minmax(0,1fr)] sideways:gap-2 sideways:p-2">
         <TurnIndicator player={active} turnNumber={state.turnNumber} rolling={state.rolling} />
 
         <div
@@ -78,7 +82,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
               disabled={!canRoll}
               className={`flex flex-1 items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-xl font-extrabold whitespace-nowrap transition-all sideways:py-2 sideways:text-lg ${
                 canRoll
-                  ? `text-white bg-linear-to-r ${color.gradient} active:scale-95 animate-glow`
+                  ? `text-white ${color.fill} active:scale-95 animate-glow`
                   : 'cursor-not-allowed bg-ink/10 opacity-50'
               }`}
             >
@@ -108,7 +112,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
 type MessageKind = 'idle' | 'good' | 'bad' | 'win';
 
-const KIND: Record<Message['kind'], MessageKind> = { turn: 'idle', filled: 'good', taken: 'bad', complete: 'win' };
+const KIND: Record<Message['kind'], MessageKind> = { turn: 'idle', filled: 'good', again: 'good', knocked: 'bad', taken: 'bad', complete: 'win' };
 
 function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
   if (!text) return <div className="min-h-[2.5rem]" />;

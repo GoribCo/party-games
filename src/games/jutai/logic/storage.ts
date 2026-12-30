@@ -1,26 +1,30 @@
+import type { GameConfig } from './engine';
+
 const KEY = 'jutai:v1';
 
-export interface Saved {
-  bestScore: number;
-}
+/** Every way to play has its own best score; the classic minute keeps the name it always had. */
+const slot = ({ rule, seconds }: GameConfig) => (rule === 'classic' && seconds === 60 ? 'bestScore' : `best-${rule}-${seconds}`);
 
-export function loadSaved(): Saved {
+function load(): Record<string, unknown> {
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-    return { bestScore: Number.isFinite(v.bestScore) ? v.bestScore : 0 };
+    return (JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, unknown> | null) ?? {};
   } catch {
-    return { bestScore: 0 };
+    return {};
   }
 }
 
-/** Saves the score if it beats the best. Returns the best score and whether it is a new record. */
-export function saveScore(score: number): { best: number; isNew: boolean } {
-  const { bestScore } = loadSaved();
-  if (score <= bestScore) return { best: bestScore, isNew: false };
+export function loadBest(config: GameConfig): number {
+  const best = load()[slot(config)];
+  return typeof best === 'number' && Number.isFinite(best) ? best : 0;
+}
+
+/** Saves the score if it beats the best, and says whether it did. */
+export function saveScore(config: GameConfig, score: number): boolean {
+  if (score <= loadBest(config)) return false;
   try {
-    localStorage.setItem(KEY, JSON.stringify({ bestScore: score }));
+    localStorage.setItem(KEY, JSON.stringify({ ...load(), [slot(config)]: score }));
   } catch {
     // storage unavailable (private mode etc.): the score just won't persist
   }
-  return { best: score, isNew: true };
+  return true;
 }

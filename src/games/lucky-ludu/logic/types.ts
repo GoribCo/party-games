@@ -45,6 +45,8 @@ export type Message =
   | { kind: 'turn'; player: number }
   | { kind: 'filled'; roll: DiceResult }
   | { kind: 'taken'; roll: DiceResult; next: number }
+  | { kind: 'again' }
+  | { kind: 'knocked'; roll: DiceResult; victim: number; next: number }
   | { kind: 'complete'; player: number; next: number };
 
 export interface GameState {
@@ -61,9 +63,14 @@ export interface GameState {
   rolling: boolean;
   /** The number of folds configured for this game. */
   foldCount: number;
+  rule: Rule;
 }
 
+/** `six`: a six always rolls again. `knock`: a number you have already covered knocks a pawn off the board of somebody ahead, and the first full board ends the game. */
+export type Rule = 'classic' | 'six' | 'knock';
+
 export interface GameConfig {
+  rule: Rule;
   playerCount: number;
   foldCount: number;
   playerNames: string[];

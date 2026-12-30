@@ -20,19 +20,32 @@ export interface Cap {
   moving: boolean;
 }
 
+/** `moving`: the circle slides from side to side. `bump`: caps stay where they stop, and score if they are still in the circle a turn later. */
+export type Rule = 'classic' | 'moving' | 'bump';
+
 export interface GameState {
   status: GameStatus;
   players: Player[];
   /** Index of the player whose turn it is. */
   active: number;
-  /** The active player's cap. Other caps rest at their start circles. */
-  cap: Cap;
+  /** One per player. */
+  caps: Cap[];
   /** Set while the result of the last flick is shown, null otherwise. */
-  lastResult: 'hit' | 'miss' | null;
+  lastResult: 'hit' | 'miss' | 'stays' | null;
+  rule: Rule;
+  /** Whose caps lie on the table after a flick, in the bump game. */
+  onTable: boolean[];
+  /** The cap of the player whose turn begins was still in the circle. */
+  stillIn: boolean;
+  /** Seconds the circle has been moving. */
+  clock: number;
+  /** Counts caps knocking into each other, for the sound. */
+  bumps: number;
   targetScore: number;
 }
 
 export interface GameConfig {
+  rule: Rule;
   /** One name per player; its length is the player count. */
   playerNames: string[];
   targetScore: number;

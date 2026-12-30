@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { GameConfig, GameState, Vec } from './logic/types';
-import { applyResult, defaultConfig, isHit, launchVelocity, newGame, restingCap } from './logic/engine';
-import { step } from './logic/physics';
+import { advance, applyResult, defaultConfig, launchVelocity, newGame } from './logic/engine';
 import { DT, RESULT_MS } from './logic/constants';
 import { HomeScreen } from './components/HomeScreen';
 import { GameSetup } from './components/GameSetup';
@@ -9,27 +8,11 @@ import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './cap-flick.css';
 import { Confetti } from '../shared/Confetti';
+import { playSound, vibrate } from '../shared/sound';
 import { useGameTexts } from '../shared/texts';
 import { TEXTS } from './texts';
 
-function homeState(): GameState {
-  return {
-    status: 'home',
-    players: [],
-    active: 0,
-    cap: restingCap(0),
-    lastResult: null,
-    targetScore: defaultConfig().targetScore,
-  };
-}
-
-/** Moves the cap a number of physics steps, and judges the flick once it stops. */
-function advance(s: GameState, steps: number): GameState {
-  if (!s.cap.moving) return s;
-  let cap = s.cap;
-  for (let i = 0; i < steps && cap.moving; i++) cap = step(cap, DT);
-  return cap.moving ? { ...s, cap } : { ...s, cap, lastResult: isHit(cap.pos) ? 'hit' : 'miss' };
-}
+const homeState = (): GameState => ({ ...newGame(defaultConfig()), status: 'home' });
 
 export default function CapFlick() {
   const [state, setState] = useState<GameState>(homeState);
@@ -43,13 +26,13 @@ export default function CapFlick() {
   const handleFlick = (drag: Vec) => {
     const vel = launchVelocity(drag);
     if (!vel) return;
-    setState((s) =>
-      s.cap.moving || s.lastResult ? s : { ...s, cap: { ...s.cap, vel, moving: true } }
-    );
+    if (state.lastResult || state.caps.some((c) => c.moving)) return;
+    playSound('flick');
+    setState((s) => ({ ...s, stillIn: false, caps: s.caps.map((c, i) => (i === s.active ? { ...c, vel, moving: true } : c)) }));
   };
 
   // Physics loop: fixed DT steps, independent of frame rate (FR-14).
-  const moving = state.cap.moving;
+  const moving = state.status === 'playing' && !state.lastResult && (state.rule === 'moving' || state.caps.some((c) => c.moving));
   useEffect(() => {
     if (!moving) return;
     let raf = 0;
@@ -71,16 +54,30 @@ export default function CapFlick() {
   const lastResult = state.lastResult;
   useEffect(() => {
     if (!lastResult) return;
+    playSound(lastResult === 'miss' ? 'tap' : 'good');
+    if (lastResult !== 'miss') vibrate(40);
     const t = window.setTimeout(() => setState((s) => applyResult(s, lastResult === 'hit')), RESULT_MS);
     return () => window.clearTimeout(t);
   }, [lastResult]);
 
+  const { bumps, status, stillIn } = state;
+  useEffect(() => {
+    if (bumps) {
+      playSound('bump');
+      vibrate(15);
+    }
+  }, [bumps]);
+  useEffect(() => {
+    if (stillIn) playSound('good');
+  }, [stillIn]);
+  useEffect(() => {
+    if (status === 'results') playSound('win');
+  }, [status]);
+
   const goHome = () => {
     setState(homeState());
   };
-  const toSetup = () => {
-    setState((s) => ({ ...s, status: 'setup', cap: restingCap(0), lastResult: null }));
-  };
+  const toSetup = () => setState({ ...homeState(), status: 'setup' });
 
   const { s: texts } = useGameTexts(TEXTS);
   // what the screens show: players without a name of their own are called by the colour of their cap

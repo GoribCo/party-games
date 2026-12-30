@@ -1,4 +1,4 @@
-import type { DiceResult, GameConfig, Player, PlayerRanking } from './types';
+import type { DiceResult, GameConfig, Player, PlayerRanking, Rule } from './types';
 import { DEFAULT_STACK, MAX_PLAYERS, MAX_STACK, MIN_PLAYERS, MIN_STACK } from './constants';
 
 let idCounter = 0;
@@ -29,11 +29,18 @@ export function currentTotal(player: Player): number {
   return player.scoops[player.scoops.length - 1] ?? 0;
 }
 
-/** Add the roll to the running total and fill the next scoop. Returns a new player. */
-export function applyRoll(player: Player, roll: DiceResult, stackSize: number): Player {
-  const before = currentTotal(player);
-  const scoops = [...player.scoops, before + roll];
-  return { ...player, scoops, rollsTaken: player.rollsTaken + 1, finished: scoops.length >= stackSize };
+/** In the melting game a 1 is not added. */
+export const melts = (rule: Rule, dice: DiceResult[]) => rule === 'melt' && dice[0] === 1;
+
+/**
+ * Adds the dice to the running total and fills the next scoop, or takes the top scoop away if it melts.
+ * Everyone rolls once per scoop. Returns a new player.
+ */
+export function applyRoll(player: Player, dice: DiceResult[], stackSize: number, rule: Rule): Player {
+  const sum = dice.reduce((a: number, b) => a + b, 0);
+  const scoops = melts(rule, dice) ? player.scoops.slice(0, -1) : [...player.scoops, currentTotal(player) + sum];
+  const rollsTaken = player.rollsTaken + 1;
+  return { ...player, scoops, rollsTaken, finished: rollsTaken >= stackSize };
 }
 
 /** Highest final total wins. Equal totals share a rank. */
@@ -48,6 +55,7 @@ export function computeRankings(players: Player[]): PlayerRanking[] {
 
 export function defaultConfig(): GameConfig {
   return {
+    rule: 'classic',
     playerCount: MIN_PLAYERS,
     stackSize: clamp(DEFAULT_STACK, MIN_STACK, MAX_STACK),
     playerNames: ['', ''],

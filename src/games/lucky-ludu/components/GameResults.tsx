@@ -44,7 +44,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
 
         {/* Winner card */}
         <div
-          className={`w-full rounded-3xl bg-linear-to-br ${wColor.gradient} p-5 text-center text-white shadow-pop ring-4 ${MEDAL[1].ring} animate-bannerIn`}
+          className={`w-full rounded-3xl ${wColor.fill} p-5 text-center text-white shadow-pop ring-4 ${MEDAL[1].ring} animate-bannerIn`}
         >
           <div className="mx-auto mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-white/25 text-3xl font-extrabold no-select">
             {winner.player.name.charAt(0).toUpperCase()}
@@ -82,7 +82,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
                   <div className="mt-1 flex items-center gap-2">
                     <div className="h-1.5 w-full max-w-[140px] overflow-hidden rounded-full bg-ink/10">
                       <div
-                        className={`h-full rounded-full bg-linear-to-r ${color.gradient}`}
+                        className={`h-full rounded-full ${color.fill}`}
                         style={{
                           width: `${r.totalSlots ? Math.round((r.filledSlots / r.totalSlots) * 100) : 0}%`,
                         }}

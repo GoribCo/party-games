@@ -34,8 +34,13 @@ The list, the page at `/<slug>/`, the sitemap and offline play follow from that.
 Useful parts for a game:
 
 - `min-h-(--screen)`: the height under the top bar.
-- `shared/GameActions`: puts the game's buttons (Quit, Sound) in the top bar.
-- `shared/`: dice, confetti and setup controls.
+- `shared/GameActions`: puts the game's own buttons, such as Quit, in the top bar.
+- `shared/SetupScreen`: the setup screen with players and names, and `RulePicker` for the ways to play. One game with several
+  variations is one card on the homepage; the variation is chosen here and kept as `rule` in the game's config.
+- `shared/names`: `useNames`, the players' names. They are saved in the browser and shared by all games.
+- `shared/PassPhone`: "Give the phone to …", for games where people play one after the other or in secret on one phone.
+- `shared/sound`: `playSound` and `vibrate`. Sound is switched off in the settings, for all games at once.
+- `shared/`: dice and confetti. The table colour `bg-table` is the blue of the pictures.
 - Keep rules in `logic/`, free of React, with tests next to them.
 - Give localStorage keys the game's name as a prefix, because all games share one origin.
 

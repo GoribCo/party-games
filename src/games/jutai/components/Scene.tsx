@@ -29,23 +29,25 @@ const SLAPPER: Record<Spitter, { rear: 'L' | 'R'; side: 1 | -1 }> = {
 const SANDAL_IN_HAND = 0.3; // kept small on purpose
 
 const PAVE = [
-  { x: -60, y: 10, w: 44, h: 80, c: '#b45309' },
-  { x: -150, y: 120, w: 70, h: 90, c: '#be123c' },
-  { x: 356, y: 40, w: 60, h: 70, c: '#0f766e' },
-  { x: 440, y: 150, w: 70, h: 60, c: '#a16207' },
+  { x: -60, y: 10, w: 44, h: 80, c: '#ec9272' },
+  { x: -150, y: 120, w: 70, h: 90, c: '#f3f7fa' },
+  { x: 356, y: 40, w: 60, h: 70, c: '#8fd0bd' },
+  { x: 440, y: 150, w: 70, h: 60, c: '#8fb0dc' },
 ];
 
 interface SceneProps {
   spitter: Spitter | null;
+  /** The one leaning out is only talking. */
+  innocent: boolean;
   event: GameEvent | null;
   onSpitterTap: () => void;
 }
 
-export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
+export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
   const { s } = useGameTexts(TEXTS);
   // On a hit the arm swings at once; the face reacts when the sandal lands. Both end with the swing.
   const [phase, setPhase] = useState({ id: 0, landed: false, done: false });
-  const hitId = event?.type === 'hit' ? event.id : null;
+  const hitId = event?.type === 'hit' || event?.type === 'oops' ? event.id : null;
   useEffect(() => {
     if (hitId === null) return;
     const t1 = setTimeout(() => setPhase({ id: hitId, landed: true, done: false }), 150);
@@ -56,12 +58,12 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
     };
   }, [hitId]);
   const current = phase.id === hitId ? phase : null;
-  const slap = event?.type === 'hit' && !current?.done ? event : null;
+  const slap = hitId !== null && !current?.done ? event : null;
   const face = slap && current?.landed ? slap.spitter : null;
 
   const front = (Object.keys(FRONT) as Spitter[]).map((k) => {
     const p = FRONT[k];
-    const state: CharState = face === k ? 'slapped' : spitter === k ? 'spit' : 'idle';
+    const state: CharState = face === k ? 'slapped' : spitter === k ? (innocent ? 'talk' : 'spit') : 'idle';
     return (
       <g key={k} transform={`translate(${p.x} ${p.y})`}>
         <ellipse cy="14" rx="28" ry="13" fill={p.shirt} />
@@ -145,7 +147,7 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
     Array.from({ length: 8 }, (_, i) => <rect key={i} x={-w / 2} y={y0 + 12 * i} width={w} height="5" fill="#52525b" />);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-stone-400">
+    <div className="relative h-full w-full overflow-hidden bg-[#c3dbe9]">
       <svg
         viewBox={`0 0 ${W} ${VH}`}
         preserveAspectRatio="xMidYMid meet"
@@ -163,20 +165,23 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
         </defs>
 
         {/* pavements, roofs and road, all scrolling down (the auto drives up) */}
-        <rect x={-EX} y={-EX} width={W + 2 * EX} height={VH + 2 * EX} fill="#a8a29e" />
+        <rect x={-EX} y={-EX} width={W + 2 * EX} height={VH + 2 * EX} fill="#c3dbe9" />
         <g className="scroll-side">
           {Array.from({ length: 10 }, (_, i) => (
             <g key={i} transform={`translate(0 ${-480 + i * 240})`}>
               {PAVE.map((b, j) => (
-                <rect key={j} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={b.c} opacity=".85" />
+                <rect key={`s${j}`} x={b.x + 7} y={b.y + 9} width={b.w} height={b.h} rx="4" fill="#17203a" opacity=".12" />
+              ))}
+              {PAVE.map((b, j) => (
+                <rect key={j} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={b.c} />
               ))}
             </g>
           ))}
         </g>
-        <rect x="14" y={-EX} width="332" height={VH + 2 * EX} fill="#3f3f46" />
+        <rect x="14" y={-EX} width="332" height={VH + 2 * EX} fill="#5b6d89" />
         <rect x="14" y={-EX} width="4" height={VH + 2 * EX} fill="#f4f4f5" />
         <rect x="342" y={-EX} width="4" height={VH + 2 * EX} fill="#f4f4f5" />
-        <g className="scroll-road" fill="#fde68a">
+        <g className="scroll-road" fill="#f4f7fa">
           {Array.from({ length: 22 }, (_, i) => (
             <rect key={i} x="177" y={-400 + i * 80} width="6" height="40" />
           ))}
@@ -193,18 +198,21 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
             </g>
           ))}
 
+          {/* its shadow on the road */}
+          <path d="M84 176 Q84 140 122 124 L150 96 Q194 66 238 96 L266 124 Q304 140 304 176 L304 440 Q304 462 282 462 L106 462 Q84 462 84 440Z" fill="#17203a" opacity=".22" />
+
           {/* body: nose, green shell, interior floor, seats */}
           <path
             d="M70 160 Q70 124 108 108 L136 80 Q180 50 224 80 L252 108 Q290 124 290 160 L290 424 Q290 446 268 446 L92 446 Q70 446 70 424Z"
-            fill="#15803d"
-            stroke="#14532d"
+            fill="#2fa37f"
+            stroke="#1c7659"
             strokeWidth="4"
           />
-          <rect x="70" y="140" width="220" height="6" fill="#fde047" opacity=".8" />
-          <rect x="84" y="166" width="192" height="266" rx="16" fill="#e7d5a8" />
-          <rect x="96" y="200" width="168" height="66" rx="12" fill="#7f1d1d" />
-          <rect x="90" y="312" width="180" height="82" rx="12" fill="#7f1d1d" />
-          <rect x="90" y="394" width="180" height="22" rx="8" fill="#5f1414" />
+          <rect x="70" y="140" width="220" height="6" fill="#f4f7fa" opacity=".9" />
+          <rect x="84" y="166" width="192" height="266" rx="16" fill="#dfe8f1" />
+          <rect x="96" y="200" width="168" height="66" rx="12" fill="#2b4a80" />
+          <rect x="90" y="312" width="180" height="82" rx="12" fill="#2b4a80" />
+          <rect x="90" y="394" width="180" height="22" rx="8" fill="#203963" />
 
           {/* front wheel pokes out ahead of the nose, with a mudguard over its rear half */}
           <g transform="translate(180 56)">
@@ -213,8 +221,8 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
               <g className="tread">{treads(18, -34)}</g>
             </g>
           </g>
-          <path d="M163 62 Q180 40 197 62 L197 70 L163 70Z" fill="#166534" stroke="#14532d" strokeWidth="2" />
-          <circle cx="180" cy="94" r="6" fill="#fef9c3" stroke="#a16207" strokeWidth="2" />
+          <path d="M163 62 Q180 40 197 62 L197 70 L163 70Z" fill="#26896a" stroke="#1c7659" strokeWidth="2" />
+          <circle cx="180" cy="94" r="6" fill="#fef9c3" stroke="#8aa0b8" strokeWidth="2" />
           {/* handlebar */}
           <path d="M180 100 V170" stroke="#52525b" strokeWidth="5" />
           <path d="M150 176 Q180 166 250 176" stroke="#27272a" strokeWidth="6" strokeLinecap="round" fill="none" />
@@ -224,9 +232,9 @@ export function Scene({ spitter, event, onSpitterTap }: SceneProps) {
           {swing}
 
           {/* translucent roof so the passengers stay visible from above */}
-          <path d="M76 150 Q76 130 110 116 L250 116 Q284 130 284 150 L284 430 Q284 440 270 440 L90 440 Q76 440 76 430Z" fill="#14532d" opacity=".16" stroke="#14532d" strokeOpacity=".5" strokeWidth="3" pointerEvents="none" />
+          <path d="M76 150 Q76 130 110 116 L250 116 Q284 130 284 150 L284 430 Q284 440 270 440 L90 440 Q76 440 76 430Z" fill="#1c7659" opacity=".12" stroke="#1c7659" strokeOpacity=".5" strokeWidth="3" pointerEvents="none" />
           {[[86, 126], [274, 126], [86, 432], [274, 432]].map(([x, y]) => (
-            <circle key={x + '-' + y} cx={x} cy={y} r="5" fill="#365314" pointerEvents="none" />
+            <circle key={x + '-' + y} cx={x} cy={y} r="5" fill="#1c7659" pointerEvents="none" />
           ))}
 
           {/* tap the spitting head (drawn last so nothing sits on top of it) */}

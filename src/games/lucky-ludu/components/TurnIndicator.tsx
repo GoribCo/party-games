@@ -20,7 +20,7 @@ function TurnIndicatorBase({ player, turnNumber, rolling }: TurnIndicatorProps) 
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl bg-linear-to-r ${color.gradient} px-3 py-2 text-white sideways:col-start-2 sideways:py-1 animate-bannerIn`}
+      className={`flex items-center gap-3 rounded-2xl ${color.fill} px-3 py-2 text-white sideways:col-start-2 sideways:py-1 animate-bannerIn`}
     >
       <div className="flex h-9 w-9 sideways:h-7 sideways:w-7 shrink-0 items-center justify-center rounded-full bg-white/25 text-lg font-extrabold no-select">
         {player.name.charAt(0).toUpperCase()}

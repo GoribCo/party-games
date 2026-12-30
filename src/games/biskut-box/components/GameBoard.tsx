@@ -8,20 +8,17 @@ import { TEXTS } from '../texts';
 import { Board } from './Board';
 import { FlipCard } from './Card';
 import { FlyingCookie, type Flight } from './FlyingCookie';
-import { MuteButton } from './HomeScreen';
 import { ScoreBar } from './ScoreBar';
 
 interface GameBoardProps {
   game: Game;
   seats: Seat[];
-  muted: boolean;
-  onToggleMute: () => void;
   onCard: () => void;
   onLine: (line: number) => void;
   onQuit: () => void;
 }
 
-export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, onQuit }: GameBoardProps) {
+export function GameBoard({ game, seats, onCard, onLine, onQuit }: GameBoardProps) {
   const { s, fill, count } = useGameTexts(TEXTS);
   const rootRef = useRef<HTMLDivElement>(null);
   const boxesRef = useRef(game.boxes);
@@ -67,7 +64,6 @@ export function GameBoard({ game, seats, muted, onToggleMute, onCard, onLine, on
   return (
     <div ref={rootRef} className="flex min-h-(--screen) flex-col bg-paper">
       <GameActions>
-        <MuteButton muted={muted} onToggle={onToggleMute} />
         <QuitButton onClick={quit} />
       </GameActions>
 

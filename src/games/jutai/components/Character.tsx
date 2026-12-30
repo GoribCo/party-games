@@ -1,4 +1,4 @@
-export type CharState = 'idle' | 'spit' | 'slapped';
+export type CharState = 'idle' | 'spit' | 'talk' | 'slapped';
 
 const SKIN = '#e0a878';
 const SKIN_DARK = '#c98d5c';
@@ -18,8 +18,9 @@ interface HeadProps {
  */
 export function Head({ dir, state, hair = '#1c1917', cap, tuft }: HeadProps) {
   const r = 16;
-  const turn = state === 'spit' ? dir * 80 : state === 'slapped' ? dir * 25 : 0;
+  const turn = state === 'spit' ? dir * 80 : state === 'talk' ? dir * 62 : state === 'slapped' ? dir * 25 : 0;
   return (
+    <>
     <g className="char" style={{ transform: `rotate(${turn}deg)` }}>
       <circle cx={-r - 1} cy="2" r="6.5" fill={SKIN_DARK} />
       <circle cx={r + 1} cy="2" r="6.5" fill={SKIN_DARK} />
@@ -43,8 +44,9 @@ export function Head({ dir, state, hair = '#1c1917', cap, tuft }: HeadProps) {
           <ellipse cy={-r + 1} rx="4" ry="3" fill="#b91c1c" />
           <rect x="-1.6" y={-r - 1} width="3.4" height="4.5" rx="1" fill="#fff" stroke="#9ca3af" strokeWidth=".5" />
           <g className="spit-drop">
-            <circle cy={-r - 9} r="3" fill="#dbeafe" stroke="#93c5fd" />
-            <circle cx="-3" cy={-r - 15} r="1.8" fill="#dbeafe" />
+            <path d={`M0 ${-r - 26} C7 ${-r - 14} 6 ${-r - 6} 0 ${-r - 6} C-6 ${-r - 6} -7 ${-r - 14} 0 ${-r - 26}Z`} fill="#e8f3ff" stroke="#5a93c9" strokeWidth="1.5" />
+            <circle cx="-10" cy={-r - 20} r="3.5" fill="#e8f3ff" stroke="#5a93c9" />
+            <circle cx="9" cy={-r - 28} r="2.8" fill="#e8f3ff" stroke="#5a93c9" />
           </g>
         </g>
       )}
@@ -58,6 +60,15 @@ export function Head({ dir, state, hair = '#1c1917', cap, tuft }: HeadProps) {
         </g>
       )}
     </g>
+    {state === 'talk' && (
+      <g className="talk" transform={`translate(${dir * 44} -34)`}>
+        <path d={`M-20 -14 H20 a6 6 0 0 1 6 6 V8 a6 6 0 0 1 -6 6 H${-dir * 4} L${-dir * 20} 26 L${-dir * 16} 14 H-20 a6 6 0 0 1 -6 -6 V-8 a6 6 0 0 1 6 -6Z`} fill="#fff" stroke="#24324f" strokeWidth="1.5" strokeLinejoin="round" />
+        {[-10, 0, 10].map((x) => (
+          <circle key={x} cx={x} r="3" fill="#24324f" />
+        ))}
+      </g>
+    )}
+    </>
   );
 }
 
@@ -69,11 +80,11 @@ export function Sandal({ foot = false, sole = true }: { foot?: boolean; sole?: b
         <g>
           <path
             d="M0 -50 C17 -50 21 -32 19 -14 C17 2 14 12 15 28 C16 44 10 50 0 50 C-10 50 -16 44 -15 28 C-14 12 -17 2 -19 -14 C-21 -32 -17 -50 0 -50Z"
-            fill="#38bdf8"
-            stroke="#0c4a6e"
+            fill="#f4f7fa"
+            stroke="#1f5fd0"
             strokeWidth="3"
           />
-          <path d="M0 -42 C11 -42 13 -30 12 -16 C11 0 9 14 10 28 C10 38 6 42 0 42" fill="none" stroke="#7dd3fc" strokeWidth="3" />
+          <path d="M0 -42 C11 -42 13 -30 12 -16 C11 0 9 14 10 28 C10 38 6 42 0 42" fill="none" stroke="#dbe5ef" strokeWidth="3" />
         </g>
       )}
       {foot && (
@@ -86,9 +97,9 @@ export function Sandal({ foot = false, sole = true }: { foot?: boolean; sole?: b
       )}
       {sole && (
         <g>
-          <path d="M-17 -6 L0 -26 L17 -6" fill="none" stroke="#b91c1c" strokeWidth="7" />
-          <path d="M-17 -6 L0 -26 L17 -6" fill="none" stroke="#ef4444" strokeWidth="3.5" />
-          <circle cy="-26" r="4" fill="#450a0a" />
+          <path d="M-17 -6 L0 -26 L17 -6" fill="none" stroke="#174aa8" strokeWidth="7" />
+          <path d="M-17 -6 L0 -26 L17 -6" fill="none" stroke="#2f6fe0" strokeWidth="3.5" />
+          <circle cy="-26" r="4" fill="#123a86" />
         </g>
       )}
     </g>

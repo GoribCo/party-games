@@ -5,6 +5,7 @@ import type {
   GameConfig,
   Player,
   PlayerRanking,
+  Rule,
   Slot,
 } from './types';
 import { FOLD_VALUES, MAX_FOLDS, MAX_PLAYERS, MIN_FOLDS, MIN_PLAYERS } from './constants';
@@ -94,7 +95,7 @@ export interface RollOutcome {
   slot: [number, number] | null;
 }
 
-export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
+export function applyRoll(player: Player, roll: DiceResult, rule: Rule = 'classic'): RollOutcome {
   player.rollsTaken += 1;
   const target = findFirstOpenSlot(player, roll);
 
@@ -102,7 +103,7 @@ export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
     return {
       roll,
       placed: false,
-      rollAgain: false,
+      rollAgain: rule === 'six' && roll === 6,
       finished: false,
       slot: null,
     };
@@ -131,6 +132,28 @@ export function applyRoll(player: Player, roll: DiceResult): RollOutcome {
     finished: false,
     slot: placedSlot,
   };
+}
+
+/**
+ * Whose pawn is knocked off when `from` rolls a number that is already covered: of the players ahead of them who have it,
+ * the one with the most pawns. Null when there is none. (Without "ahead of them" a game would last thousands of rolls.)
+ */
+export function knockTarget(players: Player[], from: number, roll: DiceResult): number | null {
+  let best: number | null = null;
+  let most = countFilled(players[from]);
+  players.forEach((p, i) => {
+    const has = p.folds.some((f) => f.slots.some((s) => s.value === roll && s.filled));
+    if (i === from || p.finished || !has || countFilled(p) <= most) return;
+    best = i;
+    most = countFilled(p);
+  });
+  return best;
+}
+
+/** Takes the last pawn off that number. */
+export function knockOff(player: Player, roll: DiceResult) {
+  const slot = player.folds.flatMap((f) => f.slots).findLast((s) => s.value === roll && s.filled);
+  if (slot) slot.filled = false;
 }
 
 /**
@@ -163,6 +186,7 @@ export function computeRankings(players: Player[]): PlayerRanking[] {
 
 export function defaultConfig(): GameConfig {
   return {
+    rule: 'classic',
     playerCount: 2,
     foldCount: 3,
     playerNames: ['', ''],

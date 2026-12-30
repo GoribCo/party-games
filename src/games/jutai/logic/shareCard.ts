@@ -24,14 +24,14 @@ export function renderCard(s: CardTexts): Promise<Blob> {
   const g = c.getContext('2d')!;
 
   const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, '#fbbf24');
-  bg.addColorStop(1, '#fef3c7');
+  bg.addColorStop(0, '#a9cbe0');
+  bg.addColorStop(1, '#eef4fa');
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
 
   g.textAlign = 'center';
   /** One centred line, in smaller letters where it would not fit the card. */
-  const write = (text: string, y: number, weight: number, size: number, color = '#451a03') => {
+  const write = (text: string, y: number, weight: number, size: number, color = '#17203a') => {
     const font = (px: number) => `${weight} ${px}px system-ui, sans-serif`;
     g.fillStyle = color;
     g.font = font(size);
@@ -40,13 +40,13 @@ export function renderCard(s: CardTexts): Promise<Blob> {
   };
 
   write(s.name, 230, 700, 140);
-  if (s.bangla) write(s.bangla, 330, 700, 80, '#b91c1c');
+  if (s.bangla) write(s.bangla, 330, 700, 80, '#1f55b5');
   write(`🛺 ${s.edition}`, 410, 600, 44);
   write('🩴', 620, 400, 200);
   write(s.score, 860, 700, 260);
   write(s.scoreLabel, 920, 600, 48);
   write(s.line, 1020, 700, 56);
-  write(s.title, 1160, 800, 96, '#b91c1c');
+  write(s.title, 1160, 800, 96, '#1f55b5');
   write(s.message, 1230, 600, 46);
 
   return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));

@@ -5,7 +5,7 @@ import type { GameInfo } from '@/games/types';
 import { STRINGS, isLang, type Lang, type StringKey } from './strings';
 
 // The names gorib.tech uses too. Both sites share an origin, so a choice made on one holds on the other.
-type Setting = 'theme' | 'fontSize' | 'uiLang';
+type Setting = 'theme' | 'fontSize' | 'uiLang' | 'gameSound';
 const CHANGED = 'settings-changed';
 
 const read = (key: Setting) => {
@@ -40,6 +40,9 @@ export function useSetting(key: Setting) {
   );
   return [value, save] as const;
 }
+
+/** Sound is on until somebody turns it off, for all games at once. */
+export const soundIsOn = () => read('gameSound') !== 'off';
 
 const readLang = (): Lang => {
   const saved = read('uiLang');

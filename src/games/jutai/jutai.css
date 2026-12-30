@@ -1,11 +1,4 @@
-/* Centered phone-like column on desktop */
 .jutai {
-  position: relative;
-  max-width: 480px;
-  height: var(--screen);
-  margin: 0 auto;
-  overflow: hidden;
-  color-scheme: light;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -133,6 +126,14 @@
 }
 .jutai .float-text {
   animation: float-text 0.9s ease-out both;
+}
+.jutai .swing-back {
+  animation: swing-back 0.4s ease-out;
+}
+@keyframes swing-back {
+  from {
+    opacity: 0.4;
+  }
 }
 .jutai .hit-shake {
   animation: hit-shake 0.25s ease-in-out;

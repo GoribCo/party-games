@@ -48,7 +48,8 @@ interface Texts {
   points: string;
   playAgain: string;
   quit: string;
-  sound: string;
+  lookFor: string;
+  lookForOptions: Record<'turns' | 'chor', { title: string; text: string }>;
   takeChit: string;
   takenBy: string;
   accuse: string;
@@ -98,7 +99,8 @@ export const TEXTS: Record<Lang, Texts> = {
     points: '{n} points',
     playAgain: 'Play Again',
     quit: 'Quit this game?',
-    sound: 'Sound',
+    lookFor: 'Whom the Police look for',
+    lookForOptions: { turns: { title: 'Taking turns', text: 'The Thief in one round, the Robber in the next.' }, chor: { title: 'Always the Thief', text: 'The Robber is never hunted, but can be blamed by mistake.' } },
     takeChit: 'Take paper {n}',
     takenBy: 'Paper {n}, taken by {name}',
     accuse: 'Accuse {name}',
@@ -146,7 +148,8 @@ export const TEXTS: Record<Lang, Texts> = {
     points: '{n} পয়েন্ট',
     playAgain: 'আবার খেলুন',
     quit: 'এই খেলা ছেড়ে দেবেন?',
-    sound: 'শব্দ',
+    lookFor: 'পুলিশ কাকে খুঁজবে',
+    lookForOptions: { turns: { title: 'পালা করে', text: 'এক রাউন্ডে চোর, পরের রাউন্ডে ডাকাত।' }, chor: { title: 'সব সময় চোর', text: 'ডাকাতকে কেউ খোঁজে না, তবে ভুল করে তাকেও ধরা হতে পারে।' } },
     takeChit: '{n} নম্বর চিরকুট তুলুন',
     takenBy: '{n} নম্বর চিরকুট {name} নিয়েছে',
     accuse: '{name}-কে ধরুন',
@@ -194,7 +197,8 @@ export const TEXTS: Record<Lang, Texts> = {
     points: '{n} puntos',
     playAgain: 'Jugar otra vez',
     quit: '¿Dejar esta partida?',
-    sound: 'Sonido',
+    lookFor: 'A quién busca la Policía',
+    lookForOptions: { turns: { title: 'Por turnos', text: 'En una ronda al Ladrón, en la siguiente al Bandido.' }, chor: { title: 'Siempre al Ladrón', text: 'Al Bandido nadie lo busca, pero pueden culparlo por error.' } },
     takeChit: 'Tomar el papelito {n}',
     takenBy: 'Papelito {n}, de {name}',
     accuse: 'Acusar a {name}',
@@ -242,7 +246,8 @@ export const TEXTS: Record<Lang, Texts> = {
     points: '{n} pontos',
     playAgain: 'Jogar de novo',
     quit: 'Sair deste jogo?',
-    sound: 'Som',
+    lookFor: 'Quem a Polícia procura',
+    lookForOptions: { turns: { title: 'Um de cada vez', text: 'Em uma rodada o Ladrão, na seguinte o Bandido.' }, chor: { title: 'Sempre o Ladrão', text: 'Ninguém procura o Bandido, mas ele pode ser acusado por engano.' } },
     takeChit: 'Pegar o papel {n}',
     takenBy: 'Papel {n}, de {name}',
     accuse: 'Acusar {name}',
@@ -290,7 +295,8 @@ export const TEXTS: Record<Lang, Texts> = {
     points: '{n} अंक',
     playAgain: 'फिर से खेलें',
     quit: 'यह खेल छोड़ें?',
-    sound: 'आवाज़',
+    lookFor: 'पुलिस किसे ढूँढे',
+    lookForOptions: { turns: { title: 'बारी-बारी से', text: 'एक राउंड में चोर, अगले में डाकू।' }, chor: { title: 'हमेशा चोर को', text: 'डाकू को कोई नहीं ढूँढता, पर ग़लती से वह भी पकड़ा जा सकता है।' } },
     takeChit: 'पर्ची {n} उठाएँ',
     takenBy: 'पर्ची {n}, {name} के पास',
     accuse: '{name} को पकड़ें',

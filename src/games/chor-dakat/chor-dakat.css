@@ -33,12 +33,46 @@
     repeating-linear-gradient(transparent 0 calc(14% - 1px), rgb(70 120 200 / 0.2) calc(14% - 1px) 14%);
   animation: chit-unfold 0.35s ease-out;
 }
+/* folded over: a smaller packet of lined paper, with the lower layer showing and the upper half turned down */
 .chit-folded {
+  width: 84%;
+  height: 72%;
+  margin: auto;
+  overflow: visible;
   color: #53627c;
-  background-image:
-    linear-gradient(200deg, rgb(23 32 58 / 0.13), transparent 46%),
-    linear-gradient(20deg, transparent 49.6%, rgb(23 32 58 / 0.16) 50%, transparent 50.6%),
-    linear-gradient(-24deg, rgb(23 32 58 / 0.07) 38%, transparent 38.4%);
+  background-color: #f1f3f2;
+  background-image: repeating-linear-gradient(transparent 0 calc(16% - 1px), rgb(70 120 200 / 0.16) calc(16% - 1px) 16%);
+}
+.chit-folded::before {
+  content: '';
+  position: absolute;
+  inset: 5% -3.5% -7% 4%;
+  z-index: -1;
+  border-radius: 3px;
+  background: #dfe4e8;
+  box-shadow: 0 6px 14px rgb(23 32 58 / 0.2);
+  rotate: 1.5deg;
+}
+.chit-folded::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 38%;
+  border-radius: 3px 3px 1px 1px;
+  background:
+    linear-gradient(rgb(23 32 58 / 0.1), transparent 9%),
+    repeating-linear-gradient(transparent 0 calc(26% - 1px), rgb(70 120 200 / 0.12) calc(26% - 1px) 26%),
+    #fdfcf7;
+  box-shadow: 0 3px 5px rgb(23 32 58 / 0.22);
+  rotate: -0.8deg;
+}
+.chit-folded { isolation: isolate; }
+.chit-folded .chit-back { z-index: 1; }
+.chit-table {
+  display: grid;
+  min-height: 0;
+  border-radius: 1.5rem;
+  background: var(--table);
+  padding: 0.9rem;
 }
 .chit-word { font-size: min(33cqmin, 88cqw / (var(--letters) * 0.62)); line-height: 1.35; }
 .chit-name { font-size: max(0.75rem, 10cqmin); line-height: 1.1; opacity: 0.75; }

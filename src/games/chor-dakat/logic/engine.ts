@@ -13,11 +13,14 @@ export interface Seat {
 export interface GameConfig {
   seats: Seat[];
   rounds: number;
+  /** The Police look for the Chor in every round, not for the Dakat in every second one. */
+  alwaysChor?: boolean;
 }
 
 export interface Game {
   /** Counts from 1. */
   round: number;
+  alwaysChor?: boolean;
   /** The role written on each folded chit on the table. */
   chits: Role[];
   /** The chit each player took, null before that. */
@@ -50,18 +53,19 @@ export const defaultConfig = (): GameConfig => ({
   rounds: 10,
 });
 
-const deal = (round: number, history: number[][], random: Random): Game => ({
+const deal = (round: number, history: number[][], random: Random, alwaysChor = false): Game => ({
   round,
+  alwaysChor,
   chits: shuffled(ROLES, random),
   picks: Array(PLAYERS).fill(null),
   guess: null,
   history,
 });
 
-export const newGame = (random: Random = Math.random) => deal(1, [], random);
+export const newGame = (alwaysChor = false, random: Random = Math.random) => deal(1, [], random, alwaysChor);
 
-/** The Chor in the first round, the Dakat in the second, and so on in turn. */
-export const target = (game: Game): Target => (game.round % 2 === 1 ? 'chor' : 'dakat');
+/** Unless it is always the Chor: the Chor in the first round, the Dakat in the second, and so on in turn. */
+export const target = (game: Game): Target => (game.alwaysChor || game.round % 2 === 1 ? 'chor' : 'dakat');
 
 /** Who takes the next chit. A different person starts each round, and computers take what is left. */
 export function nextPicker(game: Game, seats: Seat[]): Player | null {
@@ -100,7 +104,7 @@ export function accuse(game: Game, suspect: Player): Game {
 }
 
 export const nextRound = (game: Game, random: Random = Math.random) =>
-  game.guess === null ? game : deal(game.round + 1, game.history, random);
+  game.guess === null ? game : deal(game.round + 1, game.history, random, game.alwaysChor);
 
 export const isLastRound = (game: Game, config: GameConfig) => game.round >= config.rounds;
 

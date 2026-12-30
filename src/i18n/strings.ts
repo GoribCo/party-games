@@ -38,6 +38,9 @@ const en = {
   medium: 'Medium',
   large: 'Large',
   language: 'Language',
+  sound: 'Sound',
+  on: 'On',
+  off: 'Off',
 };
 export type StringKey = keyof typeof en;
 
@@ -78,6 +81,9 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     medium: 'মাঝারি',
     large: 'বড়',
     language: 'ভাষা',
+    sound: 'শব্দ',
+    on: 'চালু',
+    off: 'বন্ধ',
   },
   es: {
     headline: 'Juegos pequeños para un solo teléfono: juega por tu cuenta o pásalo por la mesa.',
@@ -114,6 +120,9 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     medium: 'Mediano',
     large: 'Grande',
     language: 'Idioma',
+    sound: 'Sonido',
+    on: 'Sí',
+    off: 'No',
   },
   pt: {
     headline: 'Jogos pequenos para um só celular: jogue sozinho ou passe pela mesa.',
@@ -150,6 +159,9 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     medium: 'Médio',
     large: 'Grande',
     language: 'Idioma',
+    sound: 'Som',
+    on: 'Ligado',
+    off: 'Desligado',
   },
   hi: {
     headline: 'एक ही फ़ोन पर छोटे-छोटे खेल। अकेले खेलें, या बारी-बारी से सब मिलकर।',
@@ -186,5 +198,8 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     medium: 'मध्यम',
     large: 'बड़ा',
     language: 'भाषा',
+    sound: 'आवाज़',
+    on: 'चालू',
+    off: 'बंद',
   },
 };

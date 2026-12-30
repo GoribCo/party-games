@@ -17,7 +17,8 @@ export interface PlayerColor {
   bg: string;
   bgSoft: string;
   ring: string;
-  gradient: string;
+  /** Flat, and dark enough for white text. */
+  fill: string;
   solid: string;
   border: string;
 }
@@ -29,7 +30,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-lucky-500',
     bgSoft: 'bg-lucky-100',
     ring: 'ring-lucky-400',
-    gradient: 'from-lucky-400 to-lucky-600',
+    fill: 'bg-lucky-600',
     solid: '#f43f6a',
     border: 'border-lucky-300',
   },
@@ -39,7 +40,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-leaf-500',
     bgSoft: 'bg-leaf-100',
     ring: 'ring-leaf-400',
-    gradient: 'from-leaf-400 to-leaf-600',
+    fill: 'bg-leaf-600',
     solid: '#229c6a',
     border: 'border-leaf-300',
   },
@@ -49,7 +50,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-gold-500',
     bgSoft: 'bg-gold-100',
     ring: 'ring-gold-400',
-    gradient: 'from-gold-300 to-gold-600',
+    fill: 'bg-gold-700',
     solid: '#efad1f',
     border: 'border-gold-300',
   },
@@ -59,7 +60,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-sky-500',
     bgSoft: 'bg-sky-100',
     ring: 'ring-sky-400',
-    gradient: 'from-sky-400 to-sky-600',
+    fill: 'bg-sky-700',
     solid: '#0ea5e9',
     border: 'border-sky-300',
   },
@@ -69,7 +70,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-violet-500',
     bgSoft: 'bg-violet-100',
     ring: 'ring-violet-400',
-    gradient: 'from-violet-400 to-violet-600',
+    fill: 'bg-violet-600',
     solid: '#8b5cf6',
     border: 'border-violet-300',
   },
@@ -79,7 +80,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     bg: 'bg-amber-500',
     bgSoft: 'bg-amber-100',
     ring: 'ring-amber-400',
-    gradient: 'from-amber-400 to-amber-600',
+    fill: 'bg-amber-700',
     solid: '#f59e0b',
     border: 'border-amber-300',
   },

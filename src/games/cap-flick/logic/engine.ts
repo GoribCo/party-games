@@ -1,6 +1,8 @@
 import type { Cap, GameConfig, GameState, Player, Vec } from './types';
+import { stepAll } from './physics';
 import {
   CAP_R,
+  DT,
   DEFAULT_TARGET,
   MAX_DRAG,
   MAX_PLAYERS,
@@ -11,6 +13,8 @@ import {
   POWER,
   START_X,
   START_Y,
+  SWING_PERIOD,
+  SWING_X,
   TARGET,
   TARGET_R,
 } from './constants';
@@ -26,7 +30,7 @@ export function clamp(n: number, min: number, max: number): number {
 }
 
 export function defaultConfig(): GameConfig {
-  return { playerNames: ['', ''], targetScore: DEFAULT_TARGET };
+  return { rule: 'classic', playerNames: ['', ''], targetScore: DEFAULT_TARGET };
 }
 
 export function createPlayers(cfg: GameConfig): Player[] {
@@ -54,12 +58,18 @@ export function restingCap(playerIndex: number): Cap {
 }
 
 export function newGame(cfg: GameConfig): GameState {
+  const players = createPlayers(cfg);
   return {
     status: 'playing',
-    players: createPlayers(cfg),
+    players,
     active: 0,
-    cap: restingCap(0),
+    caps: players.map((_, i) => restingCap(i)),
     lastResult: null,
+    rule: cfg.rule,
+    onTable: players.map(() => false),
+    stillIn: false,
+    clock: 0,
+    bumps: 0,
     targetScore: clamp(cfg.targetScore, MIN_TARGET, MAX_TARGET),
   };
 }
@@ -73,18 +83,53 @@ export function launchVelocity(drag: Vec): Vec | null {
 }
 
 /** Hit only when the whole cap is inside the target, not touching its line. */
-export function isHit(pos: Vec): boolean {
-  return Math.hypot(pos.x - TARGET.x, pos.y - TARGET.y) + CAP_R < TARGET_R;
+export function isHit(pos: Vec, targetX: number = TARGET.x): boolean {
+  return Math.hypot(pos.x - targetX, pos.y - TARGET.y) + CAP_R < TARGET_R;
+}
+
+/** Where the middle of the circle is now. */
+export const targetX = ({ rule, clock }: Pick<GameState, 'rule' | 'clock'>) =>
+  rule === 'moving' ? TARGET.x + SWING_X * Math.sin((2 * Math.PI * clock) / SWING_PERIOD) : TARGET.x;
+
+/** Moves everything a number of physics steps, and judges the flick once all caps lie still. */
+export function advance(state: GameState, steps: number): GameState {
+  if (state.status !== 'playing' || state.lastResult) return state;
+  const { active, onTable } = state;
+  const inPlay = state.caps.map((_, i) => i === active || onTable[i]);
+  const flicked = state.caps.some((c) => c.moving);
+  let { caps, clock, bumps } = state;
+  for (let i = 0; i < steps && (!flicked || caps.some((c) => c.moving)); i++) {
+    const next = stepAll(caps, inPlay, DT);
+    caps = next.caps;
+    bumps += next.bumps;
+    clock += DT;
+  }
+  const moved = { ...state, caps, clock, bumps };
+  if (!flicked || caps.some((c) => c.moving)) return moved;
+  const inside = isHit(caps[active].pos, targetX(moved));
+  return { ...moved, lastResult: !inside ? 'miss' : state.rule === 'bump' ? 'stays' : 'hit' };
 }
 
 /** Score the active player's flick, then end the game or pass the turn with a fresh cap. */
 export function applyResult(state: GameState, hit: boolean): GameState {
-  const players = state.players.map((p, i) =>
-    i === state.active ? { ...p, hits: p.hits + (hit ? 1 : 0), flicks: p.flicks + 1 } : p
-  );
-  if (players[state.active].hits >= state.targetScore) {
+  const { rule, active, targetScore } = state;
+  const bump = rule === 'bump';
+  let players = state.players.map((p, i) => (i === active ? { ...p, hits: p.hits + (hit && !bump ? 1 : 0), flicks: p.flicks + 1 } : p));
+  if (players[active].hits >= targetScore) {
     return { ...state, players, lastResult: null, status: 'results' };
   }
-  const active = (state.active + 1) % players.length;
-  return { ...state, players, active, cap: restingCap(active), lastResult: null };
+  const next = (active + 1) % players.length;
+  // in the bump game a cap scores only now, if nobody has knocked it out of the circle since
+  const stillIn = bump && state.onTable[next] && isHit(state.caps[next].pos);
+  if (stillIn) players = players.map((p, i) => (i === next ? { ...p, hits: p.hits + 1 } : p));
+  return {
+    ...state,
+    players,
+    active: next,
+    caps: state.caps.map((c, i) => (i === next || !bump ? restingCap(i) : c)),
+    onTable: state.onTable.map((on, i) => bump && (i === active || (on && i !== next))),
+    lastResult: null,
+    stillIn,
+    status: players[next].hits >= targetScore ? 'results' : 'playing',
+  };
 }

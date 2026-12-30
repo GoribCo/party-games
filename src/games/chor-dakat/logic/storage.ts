@@ -3,7 +3,6 @@ import { PLAYERS, ROLES, ROUND_CHOICES, type Game, type GameConfig } from './eng
 
 const CONFIG = 'chor-dakat:setup';
 const SAVED = 'chor-dakat:saved';
-const MUTED = 'chor-dakat:muted';
 
 export interface SavedGame {
   config: GameConfig;
@@ -64,5 +63,3 @@ export const loadConfig = () => validConfig(read(CONFIG));
 export const saveConfig = (config: GameConfig) => write(CONFIG, config);
 export const loadGame = () => validSave(read(SAVED));
 export const saveGame = (saved: SavedGame | null) => write(SAVED, saved);
-export const loadMuted = () => read(MUTED) === true;
-export const saveMuted = (muted: boolean) => write(MUTED, muted);

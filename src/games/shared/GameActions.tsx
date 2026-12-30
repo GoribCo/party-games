@@ -28,8 +28,8 @@ export function GameActions({ unsaved = false, children }: GameActionsProps) {
 export function QuitButton({ onClick }: { onClick: () => void }) {
   const { t } = useText();
   return (
-    <button onClick={onClick} className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-[0.9375rem] font-medium hover:bg-ink/10">
-      <LogOut className="h-4 w-4" aria-hidden="true" /> {t('quit')}
+    <button onClick={onClick} className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-[0.9375rem] max-[22rem]:px-1.5 max-[22rem]:text-sm font-medium hover:bg-ink/10">
+      <LogOut className="h-4 w-4 max-sm:hidden" aria-hidden="true" /> {t('quit')}
     </button>
   );
 }

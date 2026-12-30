@@ -21,6 +21,8 @@
   --line: light-dark(#dbe4ee, #28374f);
   --accent: light-dark(#1f55b5, #93bdf0);
   --warn: light-dark(#a83219, #ffc8bb);
+  /* the table in the games, as in the pictures: day in the light theme, dusk in the dark one */
+  --table: light-dark(#c3dbe9, #3b4d73);
 }
 /* the rules inside a game follow the setting, while the game stays dark */
 .site-theme { color-scheme: var(--scheme, light dark); }
@@ -38,6 +40,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-warn: var(--warn);
+  --color-table: var(--table);
   --font-site: var(--font-text);
   --font-display: var(--font-fredoka), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
   --font-sans: var(--font-nunito), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
@@ -223,7 +226,7 @@
 }
 .folds {
   --gap: clamp(3px, 1.6cqmin, 10px);
-  --slot: min((100cqw - 5 * var(--gap)) / 6, (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds), 4.5rem);
+  --slot: min((100cqw - 5 * var(--gap)) / 6, (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds), 6.5rem);
   height: 100%;
   display: grid;
   grid-template-columns: repeat(6, var(--slot));

@@ -1,11 +1,13 @@
-/* ---------- Glowing target ring ---------- */
-.target-glow {
-  animation: target-glow 1.8s ease-in-out infinite;
+/* a finger that pulls the cap back and lets go */
+.pull-hint {
+  animation: pull-hint 1.8s ease-in-out infinite;
 }
-@keyframes target-glow {
-  0%, 100% { filter: drop-shadow(0 0 1px #efad1f); }
-  50% { filter: drop-shadow(0 0 4px #efad1f) drop-shadow(0 0 8px #f59e0b); }
+@keyframes pull-hint {
+  0%, 15% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  75% { transform: translateY(17px); opacity: 1; }
+  90%, 100% { transform: translateY(17px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .target-glow { animation: none; filter: drop-shadow(0 0 3px #efad1f); }
+  .pull-hint { animation: none; transform: translateY(12px); }
 }

@@ -6,6 +6,7 @@ import {
   createPlayers,
   currentTotal,
   defaultConfig,
+  melts,
   rollDice,
 } from './logic/engine';
 import { HomeScreen } from './components/HomeScreen';
@@ -13,6 +14,7 @@ import { GameSetup } from './components/GameSetup';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { Confetti } from '../shared/Confetti';
+import { playSound, vibrate } from '../shared/sound';
 import { useGameTexts } from '../shared/texts';
 import { useDelay } from '../shared/useDelay';
 import { TEXTS } from './texts';
@@ -30,6 +32,7 @@ function freshInitialState(): GameState {
     message: null,
     rolling: false,
     stackSize: defaultConfig().stackSize,
+    rule: 'classic',
   };
 }
 
@@ -55,6 +58,7 @@ export default function DiceRace() {
       message: { kind: 'start', player: 0 },
       rolling: false,
       stackSize: cfg.stackSize,
+      rule: cfg.rule,
     });
     setFreshId(null);
   };
@@ -63,18 +67,24 @@ export default function DiceRace() {
     if (state.rolling || state.status !== 'playing') return;
     const idx = state.activePlayerIndex;
     const roller = state.players[idx];
-    const roll = rollDice();
+    const { rule } = state;
+    const dice = rule === 'two' ? [rollDice(), rollDice()] : [rollDice()];
+    playSound('roll');
 
-    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: null }));
+    setState((s) => ({ ...s, rolling: true, lastRoll: dice, message: null }));
     setFreshId(null);
 
     rollEnd.run(() => {
       setFreshId(roller.id);
+      const melted = melts(rule, dice);
+      playSound(melted ? 'bad' : 'good');
+      vibrate(melted ? [30, 60, 30] : 25);
       setState((s) => {
-        const players = s.players.map((p, i) => (i === idx ? applyRoll(p, roll, s.stackSize) : p));
+        const players = s.players.map((p, i) => (i === idx ? applyRoll(p, dice, s.stackSize, rule) : p));
         const before = currentTotal(s.players[idx]);
 
         if (players.every((p) => p.finished)) {
+          playSound('win');
           return { ...s, players, rolling: false, message: null, rankings: computeRankings(players), status: 'results' };
         }
 
@@ -83,7 +93,9 @@ export default function DiceRace() {
           ...s,
           players,
           rolling: false,
-          message: { kind: 'rolled', player: idx, roll, before, next: nextIdx },
+          message: melted
+            ? { kind: 'melted', player: idx, after: currentTotal(players[idx]), next: nextIdx }
+            : { kind: 'rolled', player: idx, roll: dice.reduce((a: number, b) => a + b, 0), before, next: nextIdx },
           activePlayerIndex: nextIdx,
           turnNumber: nextIdx === 0 ? s.turnNumber + 1 : s.turnNumber,
         };

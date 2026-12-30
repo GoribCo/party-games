@@ -5,7 +5,6 @@ import { boxCount, lineCount } from './board';
 
 const CONFIG = 'biskut-box:config';
 const SAVED = 'biskut-box:game';
-const MUTED = 'biskut-box:muted';
 
 export interface SavedGame {
   config: GameConfig;
@@ -67,5 +66,3 @@ export const loadConfig = () => validConfig(read(CONFIG));
 export const saveConfig = (config: GameConfig) => write(CONFIG, config);
 export const loadGame = () => validSave(read(SAVED));
 export const saveGame = (saved: SavedGame | null) => write(SAVED, saved);
-export const loadMuted = () => read(MUTED) === true;
-export const saveMuted = (muted: boolean) => write(MUTED, muted);

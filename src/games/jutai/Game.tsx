@@ -1,34 +1,78 @@
 import { useCallback, useState } from 'react';
-import type { Stats } from './logic/engine';
-import { loadSaved, saveScore } from './logic/storage';
-import './jutai.css';
-import { HomeScreen } from './components/HomeScreen';
+import { Confetti } from '../shared/Confetti';
+import { PassPhone } from '../shared/PassPhone';
+import { GameActions, QuitButton } from '../shared/GameActions';
+import { playSound } from '../shared/sound';
+import { useGameTexts } from '../shared/texts';
 import { GameScreen } from './components/GameScreen';
+import { GameSetup } from './components/GameSetup';
+import { HomeScreen } from './components/HomeScreen';
+import { Ranking } from './components/Ranking';
 import { ResultScreen } from './components/ResultScreen';
+import { PLAYER_COLORS } from './logic/colors';
+import { defaultConfig, ranking, type GameConfig, type Stats } from './logic/engine';
+import { loadBest, saveScore } from './logic/storage';
+import { TEXTS } from './texts';
+import './jutai.css';
 
-type View =
-  | { name: 'home' }
-  | { name: 'game'; run: number }
-  | { name: 'result'; stats: Stats; best: number; isNew: boolean };
+type View = 'home' | 'setup' | 'pass' | 'round' | 'results';
 
+/** Everyone plays the same round, one after the other, while the rest look on. */
 export default function Jutai() {
-  const [view, setView] = useState<View>({ name: 'home' });
-  const [best, setBest] = useState(() => loadSaved().bestScore);
+  const { s, fill, playerName } = useGameTexts(TEXTS);
+  const [view, setView] = useState<View>('home');
+  const [config, setConfig] = useState<GameConfig>(defaultConfig);
+  const [results, setResults] = useState<Stats[]>([]);
+  const [isNew, setIsNew] = useState(false);
 
-  const play = () => setView((v) => ({ name: 'game', run: v.name === 'game' ? v.run + 1 : 0 }));
-  const finish = useCallback((stats: Stats) => {
-    const r = saveScore(stats.score);
-    setBest(r.best);
-    setView({ name: 'result', stats, best: r.best, isNew: r.isNew });
-  }, []);
+  const names = config.playerNames.map(playerName);
+  const alone = names.length === 1;
+  const turn = results.length;
 
+  const start = (cfg: GameConfig) => {
+    setConfig(cfg);
+    setResults([]);
+    setIsNew(false);
+    setView(cfg.playerNames.length === 1 ? 'round' : 'pass');
+  };
+  const finish = useCallback(
+    (stats: Stats) => {
+      if (saveScore(config, stats.score)) setIsNew(true);
+      setResults([...results, stats]);
+      const over = results.length + 1 === config.playerNames.length;
+      if (over) playSound('win');
+      setView(over ? 'results' : 'pass');
+    },
+    [config, results]
+  );
+  const toSetup = () => setView('setup');
+
+  const leader = ranking(results)[0];
   return (
-    <div className="jutai">
-      {view.name === 'home' && <HomeScreen best={best} onPlay={play} />}
-      {view.name === 'game' && <GameScreen key={view.run} best={best} onFinish={finish} onQuit={() => setView({ name: 'home' })} />}
-      {view.name === 'result' && (
-        <ResultScreen stats={view.stats} best={view.best} isNew={view.isNew} onAgain={play} onHome={() => setView({ name: 'home' })} />
+    <div className="jutai bg-paper text-ink">
+      {view === 'home' && <HomeScreen onNewGame={toSetup} />}
+      {view === 'setup' && <GameSetup initial={config} onCancel={() => setView('home')} onStart={start} />}
+      {view === 'pass' && (
+        <div className="h-(--screen)">
+          <GameActions unsaved>
+            <QuitButton onClick={toSetup} />
+          </GameActions>
+          <PassPhone key={turn} name={names[turn]} color={PLAYER_COLORS[turn]} onReady={() => setView('round')}>
+            {leader && `${fill(s.leads, { name: names[leader.player], n: leader.stats.score })} `}
+            {fill(s.ready, { n: config.seconds })}
+          </PassPhone>
+        </div>
       )}
+      {view === 'round' && <GameScreen key={turn} name={alone ? undefined : names[turn]} config={config} best={loadBest(config)} onFinish={finish} onQuit={toSetup} />}
+      {view === 'results' &&
+        (alone ? (
+          <ResultScreen stats={results[0]} best={loadBest(config)} isNew={isNew} onAgain={() => start(config)} onHome={() => setView('home')} />
+        ) : (
+          <>
+            <Confetti />
+            <Ranking results={ranking(results)} names={names} trick={config.rule === 'trick'} onAgain={() => start(config)} onHome={() => setView('home')} />
+          </>
+        ))}
     </div>
   );
 }

@@ -1,8 +1,8 @@
 /* ---------- Game screen: board and card stacked, side by side on a phone held sideways ---------- */
 .play-area {
   --side: 100%;
-  --card: clamp(5rem, calc(var(--screen) * 0.155), 8.5rem);
-  --room: calc(var(--screen) - 13rem - var(--card) * 1.4);
+  --card: clamp(4.5rem, calc(var(--screen) * 0.155), 8.5rem);
+  --room: calc(var(--screen) - 13.75rem - var(--card) * 1.4);
 }
 .board-box {
   /* as wide as the screen allows, but never so tall that the card falls off it */
@@ -10,15 +10,15 @@
 }
 @media (orientation: landscape) and (max-height: 600px) {
   .play-area {
-    --side: 11rem;
-    --card: 4.5rem;
+    --side: 12rem;
+    --card: 3.5rem;
     --room: calc(var(--screen) - 6.5rem);
     flex-direction: row;
     align-items: center;
     justify-content: center;
   }
   .board-box {
-    width: min(100% - 12rem, var(--room) * var(--ratio));
+    width: min(100% - 13rem, var(--room) * var(--ratio));
   }
 }
 
