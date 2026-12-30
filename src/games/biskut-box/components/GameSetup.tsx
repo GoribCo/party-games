@@ -1,5 +1,6 @@
 import { ArrowLeft, LayoutGrid, Play, Users } from 'lucide-react';
 import { useState } from 'react';
+import { NAME_LENGTH, useNames } from '../../shared/names';
 import { SectionTitle, Stepper } from '../../shared/SetupControls';
 import type { BoardSizeName, GameConfig, Seat, SeatKind } from '../logic/types';
 import { BOARD_SIZES, MAX_PLAYERS, MIN_PLAYERS } from '../logic/constants';
@@ -23,12 +24,22 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   const { s, fill, count, playerName } = useGameTexts(TEXTS);
   const [playerCount, setPlayerCount] = useState(initial.seats.length);
   const [size, setSize] = useState(initial.size);
+  const [names, setNames] = useNames(initial.seats.map((seat) => (seat.kind === 'human' ? seat.name : '')));
+  // `name` counts for computers only: the names of people are shared with the other games
   const [seats, setSeats] = useState<Seat[]>(() =>
-    Array.from({ length: MAX_PLAYERS }, (_, i): Seat => initial.seats[i] ?? { name: '', kind: 'human' })
+    Array.from({ length: MAX_PLAYERS }, (_, i): Seat => {
+      const seat = initial.seats[i];
+      return seat && seat.kind !== 'human' ? seat : { name: '', kind: 'human' };
+    })
   );
 
   const updateSeat = (i: number, change: Partial<Seat>) => {
     setSeats((prev) => prev.map((seat, j) => (j === i ? { ...seat, ...change } : seat)));
+  };
+  const nameOf = (seat: Seat, i: number) => (seat.kind === 'human' ? names[i] : seat.name);
+  const rename = (i: number, name: string) => {
+    if (seats[i].kind === 'human') setNames(names.map((n, j) => (j === i ? name : n)));
+    else updateSeat(i, { name });
   };
   const adjustPlayers = (delta: number) => {
     setPlayerCount((prev) => clamp(prev + delta, MIN_PLAYERS, MAX_PLAYERS));
@@ -36,7 +47,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
   const start = () => {
     onStart({
-      seats: seats.slice(0, playerCount).map((seat) => ({ ...seat, name: seat.name.trim() })),
+      seats: seats.slice(0, playerCount).map((seat, i) => ({ ...seat, name: nameOf(seat, i).trim() })),
       size,
     });
   };
@@ -67,9 +78,9 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
                 <MarkBadge player={i} />
                 <input
                   type="text"
-                  value={seat.name}
-                  onChange={(e) => updateSeat(i, { name: e.target.value })}
-                  maxLength={14}
+                  value={nameOf(seat, i)}
+                  onChange={(e) => rename(i, e.target.value)}
+                  maxLength={NAME_LENGTH}
                   aria-label={fill(s.nameOf, { n: i + 1 })}
                   placeholder={seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })}
                   className="w-full min-w-0 rounded-xl border border-ink/25 bg-paper px-3 py-2 text-base font-semibold text-ink placeholder:text-ink/70 outline-none transition focus:border-accent"
