@@ -7,7 +7,7 @@ import { jutai } from '../info';
 import { accuracy, verdict, type Stats } from '../logic/engine';
 import { shareResult } from '../logic/shareCard';
 import { Confetti } from '../../shared/Confetti';
-import { ResultButtons } from './Ranking';
+import { ResultButtons } from '../../shared/ResultButtons';
 
 interface ResultScreenProps {
   stats: Stats;

@@ -1,8 +1,8 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import type { Game, Rng, SeatKind } from './types';
-import { BOARD_SIZES } from './constants';
-import { boxCount, boxesOfLine, horizontal, lineAt, lineCount, linesOfBox, vertical } from './board';
+import { BOARD_SIZES, SIZES_OF } from './constants';
+import { boxCentre, boxCount, boxesOfLine, horizontal, lineAt, lineCount, lineEnds, linesOfBox, vertical } from './board';
 import { shuffledDeck, takeCard } from './deck';
 import {
   defaultConfig, drawCard, drawHighCard, drawLine, newGame, openLines, passTurn, rematchStarter, scores, winners,
@@ -203,4 +203,70 @@ test('rules', () => {
   assert.equal(validConfig({ seats: [{ name: 'A', kind: 'human' }], size: 'medium' }), null);
   assert.equal(validConfig({ ...config, size: 'huge' }), null);
   assert.equal(validConfig({ seats: [null, null], size: 'small' }), null);
+});
+
+test('triangles: lines and boxes agree, and every line is one long', () => {
+  assert.deepEqual(Object.values(SIZES_OF.triangles).map((s) => [boxCount(s), lineCount(s)]), [[12, 23], [18, 33], [30, 53]]);
+  for (const s of Object.values(SIZES_OF.triangles)) {
+    const touching = Array.from({ length: lineCount(s) }, (): number[] => []);
+    for (let b = 0; b < boxCount(s); b++) {
+      const lines = linesOfBox(s, b);
+      for (const l of lines) touching[l].push(b);
+      // three lines that share three corners, with the middle of the box between them
+      const corners = new Set(lines.flatMap((l) => lineEnds(s, l).map(([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`)));
+      assert.equal(corners.size, 3);
+      const [cx, cy] = boxCentre(s, b);
+      for (const l of lines) {
+        const [[ax, ay], [bx, by]] = lineEnds(s, l);
+        assert.ok(Math.abs(Math.hypot(bx - ax, by - ay) - 1) < 1e-9);
+        assert.ok(Math.abs(Math.hypot((ax + bx) / 2 - cx, (ay + by) / 2 - cy) - Math.sqrt(3) / 6) < 1e-9);
+      }
+    }
+    touching.forEach((boxes, line) => assert.deepEqual(boxesOfLine(s, line), boxes));
+    // a tap on the middle of a line means that line
+    const empty: null[] = Array(lineCount(s)).fill(null);
+    empty.forEach((_, line) => {
+      const [[ax, ay], [bx, by]] = lineEnds(s, line);
+      assert.equal(lineAt(s, empty, (ax + bx) / 2, (ay + by) / 2), line);
+    });
+  }
+});
+
+test('without cards: one line in a turn, and another one after closing a box', () => {
+  const small = SIZES_OF.triangles.small;
+  let g = newGame(2, small, 0, Math.random, false);
+  assert.equal(drawCard(g), g);
+  const [a, b, c] = linesOfBox(small, 0);
+  g = drawLine(g, a);
+  assert.deepEqual([g.turn, g.phase, g.linesLeft], [1, 'lines', 1]);
+  g = drawLine(g, b);
+  assert.deepEqual([g.turn, g.turnLines], [0, [b]]);
+  g = drawLine(g, c);
+  assert.deepEqual([g.turn, g.boxes[0], g.turnWon, g.linesLeft], [0, 0, 1, 1]);
+  const next = openLines(g).find((l) => !boxesOfLine(small, l).includes(1))!;
+  g = drawLine(g, next);
+  assert.deepEqual([g.turn, g.turnLines, g.bestTurn], [1, [c, next], [1, 0]]);
+});
+
+test('every board ends, with and without cards', () => {
+  for (const sizes of Object.values(SIZES_OF))
+    for (const board of Object.values(sizes))
+      for (const cards of [true, false])
+        for (let round = 0; round < 20; round++) {
+          let g = newGame(2 + (round % 3), board, 0, Math.random, cards);
+          let steps = 0;
+          while (g.phase !== 'over') {
+            g = g.phase === 'draw' ? drawCard(g) : g.phase === 'toobig' ? passTurn(g) : drawLine(g, chooseLine(g, round % 2 ? 'normal' : 'easy'));
+            assert.ok(++steps < 10 * lineCount(board), 'game does not end');
+          }
+          assert.equal(scores(g).reduce((x, y) => x + y), boxCount(board));
+        }
+});
+
+test('a game saved before the new boards still loads', () => {
+  const without = <T extends object>(value: T, ...keys: string[]) => Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
+  const config = without(defaultConfig(), 'shape', 'cards');
+  const game = without(newGame(), 'cards');
+  assert.deepEqual(validSave({ config, game }), { config: defaultConfig(), game: { ...game, cards: true } });
+  assert.equal(validSave({ config: { ...config, shape: 'triangles' }, game }), null);
 });

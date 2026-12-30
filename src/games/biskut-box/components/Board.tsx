@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { Game } from '../logic/types';
 import { playerStyle } from '../logic/constants';
-import { lineAt, linePlace } from '../logic/board';
+import { boxCentre, dots, extent, lineAt, lineEnds, linePlace } from '../logic/board';
 import { useGameTexts } from '../../shared/texts';
 import { TEXTS } from '../texts';
 import { CookieShape } from './Cookie';
@@ -19,22 +19,21 @@ const PAD = 7;
 
 /** Slightly bent like a marker line. The bend depends only on the line, so it never moves. */
 function linePath(game: Game, line: number) {
-  const { row, col, across } = linePlace(game, line);
-  const x = col * CELL;
-  const y = row * CELL;
-  const bend = (((line * 37) % 11) / 10 - 0.5) * 1.8;
-  return across
-    ? `M ${x} ${y} Q ${x + CELL / 2} ${y + bend} ${x + CELL} ${y}`
-    : `M ${x} ${y} Q ${x + bend} ${y + CELL / 2} ${x} ${y + CELL}`;
+  const [[ax, ay], [bx, by]] = lineEnds(game, line);
+  const bend = (((line * 37) % 11) / 10 - 0.5) * 0.09;
+  const at = (x: number, y: number) => `${+(x * CELL).toFixed(2)} ${+(y * CELL).toFixed(2)}`;
+  return `M ${at(ax, ay)} Q ${at((ax + bx) / 2 + (by - ay) * bend, (ay + by) / 2 + (bx - ax) * bend)} ${at(bx, by)}`;
 }
 
 export function Board({ game, canPlay, onLine }: BoardProps) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const svgRef = useRef<SVGSVGElement>(null);
   const [aim, setAim] = useState<number | null>(null);
-  const { rows, cols, lines, boxes, turnLines } = game;
-  const width = cols * CELL + PAD * 2;
-  const height = rows * CELL + PAD * 2;
+  const { lines, boxes, turnLines } = game;
+  const triangles = game.shape === 'triangles';
+  const [width, height] = extent(game).map((n) => n * CELL + PAD * 2);
+  // a triangle has less room than a square
+  const room = triangles ? 0.66 : 1;
   const colour = playerStyle(game.turn).solid;
   const lastLine = turnLines.length ? turnLines[turnLines.length - 1] : null;
 
@@ -52,7 +51,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
 
   const describe = (line: number) => {
     const { row, col, across } = linePlace(game, line);
-    return fill(across ? s.across : s.down, { col: col + 1, row: row + 1 });
+    return fill(across ? s.across : triangles ? s.slant : s.down, { col: col + 1, row: row + 1 });
   };
 
   return (
@@ -72,10 +71,9 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
       <rect x={-PAD} y={-PAD} width={width} height={height} fill="#fdfcf8" />
 
       {boxes.map((owner, box) => {
-        const x = (box % cols) * CELL + CELL / 2;
-        const y = Math.floor(box / cols) * CELL + CELL / 2;
+        const [x, y] = boxCentre(game, box);
         return (
-          <g key={box} transform={`translate(${x} ${y})`} data-box={box}>
+          <g key={box} transform={`translate(${x * CELL} ${y * CELL}) scale(${room})`} data-box={box}>
             {/* keeps the measured size the same with or without the cookie */}
             <rect x={-8} y={-8} width={16} height={16} fill="transparent" />
             {owner === null ? (
@@ -133,19 +131,19 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
         );
       })}
 
-      {Array.from({ length: (rows + 1) * (cols + 1) }, (_, i) => (
-        <circle key={i} cx={(i % (cols + 1)) * CELL} cy={Math.floor(i / (cols + 1)) * CELL} r={1.3} fill="#1f2937" />
+      {dots(game).map(([x, y], i) => (
+        <circle key={i} cx={x * CELL} cy={y * CELL} r={1.3} fill="#1f2937" />
       ))}
 
       {/* counting aloud: 1, 2, 3… */}
-      {lastLine !== null &&
+      {game.cards && lastLine !== null &&
         (() => {
-          const { row, col, across } = linePlace(game, lastLine);
+          const [[ax, ay], [bx, by]] = lineEnds(game, lastLine);
           return (
             <text
               key={`${lastLine}`}
-              x={(col + (across ? 0.5 : 0)) * CELL}
-              y={(row + (across ? 0 : 0.5)) * CELL + 3}
+              x={((ax + bx) / 2) * CELL}
+              y={((ay + by) / 2) * CELL + 3}
               textAnchor="middle"
               fontSize={11}
               fill={playerStyle(lines[lastLine] ?? 0).solid}

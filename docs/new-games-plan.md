@@ -39,14 +39,14 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 |---|---|---|---|---|---|
 | 1 | Poison Candy | 31, 33 | Bluff | Secret poison; Nobody knows | Hand-over, choosing in secret |
 | 2 | Swap Sides | 5, 42, 43, 44 | Strategy | Line; V; Three rows; Star | Boards as points and links; no player may get stuck |
-| 3 | Lucky Ludu: number cards | 2, 4, 7, 8, 10–13, 15, 17, 22, 23, 25, 34, 35, 39 | Luck | Number cards; Face-down cards; Secret number | New ways to play in the existing game |
+| 3 | Lucky Ludu: number cards | 2, 4, 7, 8, 10–13, 15, 17, 22, 23, 25, 34, 35, 39 | Luck | Number cards; Face-down cards; Own secret number | New ways to play in the existing game |
 | 4 | Push | 6, 20, 27, 38 | Dice luck | Dice (1–6); Cards (1–10) | Sliding animation |
-| 5 | Find in Order | 26, 37 | Memory | Together; Against each other | Face-down cards, start again after a mistake |
+| 5 | Find in Order | 26, 37 | Memory | Start again; Keep what you found; All together | Face-down cards, start again after a mistake |
 | 6 | Guess My Number | 21 | Logic | 3 digits; 4 digits | Hand-over, number pad, notes of earlier guesses |
-| 7 | Number Tic-Tac-Toe | 36, 40 | Luck | 3×3 numbers; Colours and numbers | Draws, full boards |
+| 7 | Number Tic-Tac-Toe | 36, 40 | Luck | Numbers; Colours and numbers; each with one card or a choice of two | Draws, full boards |
 | 8 | Empty Your Hand | 16, 29, 32 | Luck | Draw on a miss; No drawing | Limit on hand size, so the game ends |
 | 9 | Biskut Box: new boards | 19, 45 | Strategy | Triangles; Lines without cards | New ways to play in the existing game |
-| 10 | Remember the Pictures | 14 | Memory | 6 or 9 pictures | Choosing the pictures instead of drawing them |
+| 10 | Remember the Pictures | 14 | Memory | 6 or 9 pictures; 5, 10 or 15 seconds | Choosing the pictures instead of drawing them |
 | 11 | Number Hunt | 28 | Speed | Fill the grid; Against the clock | Turns on one phone |
 | 12 | Ink Fold | 41 | Aim | 3 or 5 men | Touch drawing, mirrored hit |
 | 13 | Empty Your Side | 3 | Luck | Dice; Choose one of two dice | The second way adds a choice |
@@ -56,5 +56,18 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 17 | Guess the Word | 1, 18 | Words | One chooses, others guess | Letters and word length differ by language |
 
 The last three are the hardest to make good on one phone. Each starts with a small trial before the full game.
+
+Swap Sides differs from the videos on purpose. There, pieces can also move back, and two careful players then block
+each other for ever. Here a piece goes to the next empty place, over any pieces in between, and never back.
+
+These also differ from the videos, for the same reason or to suit one phone:
+
+- **Push**: a player pushes twice in a turn (once in the very first turn), and a pair pushed two steps is off the board. With
+  one push the pairs go back and forth, and hardly any game ends.
+- **Find in Order**: "Keep what you found" is new, for children and larger groups.
+- **Number Tic-Tac-Toe**: a player can also choose one of two cards, so that there is something to decide. Whoever starts has
+  the better chance, so the start changes with every new game.
+- **Empty Your Hand**: nobody holds more than 12 cards.
+- **Remember the Pictures**: the players choose from 12 pictures instead of drawing them, so the phone can count the points.
 
 Videos 46–64 are not downloaded yet. They are sorted into this table once they are.

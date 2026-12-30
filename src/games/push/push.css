@@ -1,0 +1,55 @@
+/* One row is --h high; a pair of blocks slides along it, and at the end it is off the table. */
+.push-table {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(3px, 0.8vh, 10px);
+  border-radius: 1.5rem;
+  background: var(--table);
+  padding: 0.75rem;
+}
+.push-row {
+  position: relative;
+  container-type: size;
+  min-height: 0;
+  border-radius: 0.75rem;
+  /* the middle, and the edges of the table */
+  background:
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat,
+    rgb(255 255 255 / 0.4);
+  color: color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: background-color 0.3s;
+}
+.push-last { box-shadow: 0 0 0 2px var(--ink); }
+.push-pair {
+  --h: min(86cqh, 4.6rem);
+  --w: min(var(--h) * 1.25, 17cqw);
+  /* from the middle to where a pair is off the table */
+  --way: calc(50cqw - var(--w) - 0.25rem);
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gap) * min(22cqw, 7rem));
+  transform: translateX(calc(-50% + var(--way) * var(--at) / 2));
+  transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.6, 1), gap 0.3s;
+}
+.push-block {
+  display: grid;
+  place-items: center;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 0.6rem;
+  background: var(--piece);
+  color: #fff;
+  font: 700 min(calc(var(--h) * 0.6), calc(var(--w) * 0.6)) / 1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+  box-shadow: 0 2px 5px rgb(23 32 58 / 0.3), inset 0 0 0 2px rgb(255 255 255 / 0.25);
+}
+.push-block:first-child { border-start-end-radius: 0.25rem; border-end-end-radius: 0.25rem; }
+.push-block:last-child { border-start-start-radius: 0.25rem; border-end-start-radius: 0.25rem; }
+.push-off { background-color: transparent; background-image: none; }
+.push-off .push-pair { opacity: 0.55; }
+@media (orientation: landscape) and (max-height: 500px) { .push-table { grid-area: 1 / 2 / -1 / 3; padding: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .push-pair { transition: none; } }

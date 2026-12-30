@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Game, GameConfig, GameStatus, HighCard, Player } from './logic/types';
-import { BOARD_SIZES, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
+import { boardOf, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
 import { defaultConfig, drawCard, drawHighCard, drawLine, newGame, passTurn, rematchStarter } from './logic/engine';
 import { chooseLine } from './logic/ai';
 import { loadConfig, loadGame, saveConfig, saveGame } from './logic/storage';
@@ -24,15 +24,16 @@ export default function BiskutBox() {
   const [game, setGame] = useState<Game | null>(null);
   const [saved, setSaved] = useState(loadGame);
 
+  const startGame = (cfg: GameConfig, starter: Player) => {
+    setGame(newGame(cfg.seats.length, boardOf(cfg), starter, Math.random, cfg.cards));
+    setStatus('playing');
+  };
   const startSetup = (cfg: GameConfig) => {
     setConfig(cfg);
     saveConfig(cfg);
+    if (!cfg.cards) return startGame(cfg, 0);
     setHighCard(drawHighCard(cfg.seats.length));
     setStatus('highcard');
-  };
-  const startGame = (starter: Player) => {
-    setGame(newGame(config.seats.length, BOARD_SIZES[config.size], starter));
-    setStatus('playing');
   };
   const continueGame = () => {
     if (!saved) return;
@@ -60,7 +61,7 @@ export default function BiskutBox() {
     (g: Game, line: number) => {
       const next = drawLine(g, line);
       if (next === g) return;
-      const won = next.turnWon > g.turnWon;
+      const won = next.boxes.some((owner, box) => owner !== g.boxes[box]);
       playSound('line', next.turnLines.length);
       if (won) playSound('cookie');
       vibrate(won ? 40 : 10);
@@ -131,7 +132,7 @@ export default function BiskutBox() {
           highCard={highCard}
           onFlip={flipSound}
           onCancel={toSetup}
-          onStart={() => startGame(highCard.starter)}
+          onStart={() => startGame(config, highCard.starter)}
         />
       )}
       {status === 'playing' && game && (
@@ -146,7 +147,7 @@ export default function BiskutBox() {
       {status === 'results' && game && (
         <>
           <Confetti />
-          <GameResults game={game} seats={seats} onPlayAgain={() => startGame(rematchStarter(game))} onNewGame={goHome} />
+          <GameResults game={game} seats={seats} onPlayAgain={() => startGame(config, rematchStarter(game))} onNewGame={goHome} />
         </>
       )}
     </>

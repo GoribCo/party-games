@@ -24,7 +24,7 @@ function FoldBase({ fold, colorIndex, freshSlot, foldIndex, label }: FoldProps) 
         return (
           <div
             key={i}
-            className={`relative flex aspect-square items-center justify-center rounded-[22%] font-display text-[length:calc(var(--slot)*0.42)] font-bold ${
+            className={`relative fold-slot flex items-center justify-center rounded-[22%] font-display text-[length:calc(var(--slot)*0.42)] font-bold ${
               slot.filled ? 'bg-white/35' : 'bg-white/80 text-navy'
             }`}
             style={{ boxShadow: `inset 0 0 0 max(1.5px, calc(var(--slot) * 0.04)) ${color.solid}${slot.filled ? '' : '80'}` }}

@@ -62,11 +62,15 @@ interface PlayerNamesProps {
   onNames: (names: string[]) => void;
   /** The name a player gets who types none. */
   unnamed: (player: number) => string;
-  colorClass: (player: number) => string;
+  /** The player's colour, as a class or as a CSS colour. */
+  colorClass?: (player: number) => string;
+  color?: (player: number) => string;
+  /** A line under the names. */
+  note?: string;
 }
 
 /** How many people play, and their names. */
-export function PlayerNames({ count, min, max, onCount, names, onNames, unnamed, colorClass }: PlayerNamesProps) {
+export function PlayerNames({ count, min, max, onCount, names, onNames, unnamed, colorClass, color, note }: PlayerNamesProps) {
   const { t, lang, num } = useText();
   return (
     <SetupSection
@@ -77,7 +81,7 @@ export function PlayerNames({ count, min, max, onCount, names, onNames, unnamed,
       <div className="mt-3 flex flex-col gap-2">
         {names.slice(0, count).map((name, i) => (
           <div key={i} className="flex items-center gap-2">
-            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white no-select ${colorClass(i)}`}>{num(i + 1)}</span>
+            <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white no-select ${colorClass?.(i) ?? ''}`} style={{ background: color?.(i) }}>{num(i + 1)}</span>
             <input
               type="text"
               value={name}
@@ -90,11 +94,13 @@ export function PlayerNames({ count, min, max, onCount, names, onNames, unnamed,
           </div>
         ))}
       </div>
+      {note && <p className="mt-2 text-sm font-semibold text-dim">{note}</p>}
     </SetupSection>
   );
 }
 
-const option =
+/** The look of one choice of several; put a radio button inside. */
+export const OPTION =
   'cursor-pointer rounded-xl border border-line bg-paper text-ink transition has-checked:border-accent has-checked:bg-accent/12 has-focus-visible:ring-2 has-focus-visible:ring-accent';
 
 interface PickProps<K extends string> {
@@ -109,7 +115,7 @@ export function RulePicker<K extends string>({ label, value, options, onChange }
   return (
     <div role="radiogroup" aria-label={label} className="mt-3 grid gap-2">
       {(Object.keys(options) as K[]).map((key) => (
-        <label key={key} className={`${option} px-3.5 py-2.5`}>
+        <label key={key} className={`${OPTION} px-3.5 py-2.5`}>
           <input type="radio" name={label} checked={value === key} onChange={() => onChange(key)} className="sr-only" />
           <span className="block font-extrabold">{options[key].title}</span>
           <span className="block text-sm leading-snug font-semibold text-dim">{options[key].text}</span>
@@ -124,7 +130,7 @@ export function ValuePicker({ label, value, options, show, onChange }: { label: 
   return (
     <div role="radiogroup" aria-label={label} className="mt-3 grid auto-cols-fr grid-flow-col gap-2">
       {options.map((n) => (
-        <label key={n} className={`${option} grid h-11 place-items-center text-lg font-extrabold tabular-nums`}>
+        <label key={n} className={`${OPTION} grid h-11 place-items-center text-lg font-extrabold tabular-nums`}>
           <input type="radio" name={label} checked={value === n} onChange={() => onChange(n)} className="sr-only" />
           {show(n)}
         </label>

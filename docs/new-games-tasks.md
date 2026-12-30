@@ -2,20 +2,64 @@
 
 One game at a time, in this order. The rules and what "done" means are in [new-games-plan.md](new-games-plan.md).
 
-- [ ] **1. Poison Candy**
-  - [ ] Rules and tests
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
-- [ ] **2. Swap Sides**
-- [ ] **3. Lucky Ludu: number cards**
-- [ ] **4. Push**
-- [ ] **5. Find in Order**
-- [ ] **6. Guess My Number**
-- [ ] **7. Number Tic-Tac-Toe**
-- [ ] **8. Empty Your Hand**
-- [ ] **9. Biskut Box: new boards**
-- [ ] **10. Remember the Pictures**
+- [x] **1. Poison Candy**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **2. Swap Sides**
+  - [x] Rules and tests; boards chosen so that every game ends and either player can win
+  - [x] Screens and texts in five languages, and a computer player
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **3. Lucky Ludu: number cards**
+  - [x] Rules and tests: number cards, face-down cards, own secret number
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **4. Push**
+  - [x] Rules and tests, with dice and with cards; changed so that every game ends and either player can win
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **5. Find in Order**
+  - [x] Rules and tests: start again, keep what you found, all together
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **6. Guess My Number**
+  - [x] Rules and tests, for two and for one against the phone
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **7. Number Tic-Tac-Toe**
+  - [x] Rules and tests: two boards, one card or a choice of two
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **8. Empty Your Hand**
+  - [x] Rules and tests: with and without drawing
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **9. Biskut Box: new boards**
+  - [x] Rules and tests: triangles, lines without cards; older saved games still load
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **10. Remember the Pictures**
+  - [x] Rules and tests, for one to six
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [ ] **11. Number Hunt**
 - [ ] **12. Ink Fold**
 - [ ] **13. Empty Your Side**

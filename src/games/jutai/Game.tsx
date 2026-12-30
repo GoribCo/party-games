@@ -9,7 +9,7 @@ import { GameSetup } from './components/GameSetup';
 import { HomeScreen } from './components/HomeScreen';
 import { Ranking } from './components/Ranking';
 import { ResultScreen } from './components/ResultScreen';
-import { PLAYER_COLORS } from './logic/colors';
+import { PLAYER_COLORS } from '../shared/playerColors';
 import { defaultConfig, ranking, type GameConfig, type Stats } from './logic/engine';
 import { loadBest, saveScore } from './logic/storage';
 import { TEXTS } from './texts';

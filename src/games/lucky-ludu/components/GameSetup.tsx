@@ -5,6 +5,7 @@ import { PlayerNames, RulePicker, SetupScreen, SetupSection } from '../../shared
 import { useNames } from '../../shared/names';
 import { useGameTexts } from '../../shared/texts';
 import type { GameConfig } from '../logic/types';
+import { usesCards } from '../logic/engine';
 import { MAX_PLAYERS, MAX_FOLDS, MIN_PLAYERS, MIN_FOLDS, playerColor } from '../logic/constants';
 import { TEXTS } from '../texts';
 
@@ -36,13 +37,13 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
       <SetupSection icon={<Dices className="h-4 w-4" />} title={s.rules}>
         <RulePicker label={s.rules} value={rule} options={s.rulesOf} onChange={setRule} />
       </SetupSection>
-      <SetupSection
+      {!usesCards(rule) && <SetupSection
         icon={<Layers className="h-4 w-4" />}
         title={s.rows}
         side={<Stepper value={foldCount} min={MIN_FOLDS} max={MAX_FOLDS} onDec={() => setFoldCount((n) => n - 1)} onInc={() => setFoldCount((n) => n + 1)} />}
       >
         <p className="mt-2 text-sm font-semibold text-dim">{fill(s.rowsText, { n: foldCount * 6 })}</p>
-      </SetupSection>
+      </SetupSection>}
     </SetupScreen>
   );
 }

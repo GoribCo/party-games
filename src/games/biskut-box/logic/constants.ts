@@ -1,4 +1,4 @@
-import type { BoardSize, BoardSizeName } from './types';
+import type { BoardSize, BoardSizeName, GameConfig, Shape } from './types';
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;
@@ -8,6 +8,16 @@ export const BOARD_SIZES: Record<BoardSizeName, BoardSize> = {
   medium: { rows: 4, cols: 5 },
   large: { rows: 5, cols: 6 },
 };
+
+/** Rows of triangles, each with twice as many triangles as columns. */
+const TRIANGLE_SIZES: Record<BoardSizeName, BoardSize> = {
+  small: { rows: 3, cols: 2, shape: 'triangles' },
+  medium: { rows: 3, cols: 3, shape: 'triangles' },
+  large: { rows: 5, cols: 3, shape: 'triangles' },
+};
+
+export const SIZES_OF: Record<Shape, Record<BoardSizeName, BoardSize>> = { squares: BOARD_SIZES, triangles: TRIANGLE_SIZES };
+export const boardOf = ({ shape, size }: Pick<GameConfig, 'shape' | 'size'>) => SIZES_OF[shape][size];
 
 /** The deck holds COPIES of each card from 1 to MAX_CARD. */
 export const MAX_CARD = 6;

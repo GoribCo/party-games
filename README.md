@@ -38,6 +38,11 @@ Useful parts for a game:
 - `shared/SetupScreen`: the setup screen with players and names, and `RulePicker` for the ways to play. One game with several
   variations is one card on the homepage; the variation is chosen here and kept as `rule` in the game's config.
 - `shared/names`: `useNames`, the players' names. They are saved in the browser and shared by all games.
+- `shared/BoardParts`: the message above a board and the large button under it.
+- `shared/playerColors` and `shared/ResultButtons`: six player colours that suit white text, and "Play Again" with "New Game".
+- `shared/PlayerList` and `shared/ResultList`: everybody's points during a game, and the final order with the winners.
+- `shared/NumberCard`, `shared/suits` and `shared/shuffle`: number cards, their four colours with a sign each, and a fair shuffle.
+- `shared/testRandom`: `seeded`, repeatable random numbers for tests that play whole games.
 - `shared/PassPhone`: "Give the phone to …", for games where people play one after the other or in secret on one phone.
 - `shared/sound`: `playSound` and `vibrate`. Sound is switched off in the settings, for all games at once.
 - `shared/`: dice and confetti. The table colour `bg-table` is the blue of the pictures.

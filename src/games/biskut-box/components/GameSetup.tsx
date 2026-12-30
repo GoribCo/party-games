@@ -1,10 +1,11 @@
-import { ArrowLeft, LayoutGrid, Play, Users } from 'lucide-react';
+import { ArrowLeft, LayoutGrid, Play, Spade, Users } from 'lucide-react';
 import { useState } from 'react';
 import { NAME_LENGTH, useNames } from '../../shared/names';
 import { SectionTitle, Stepper } from '../../shared/SetupControls';
-import type { BoardSizeName, GameConfig, Seat, SeatKind } from '../logic/types';
-import { BOARD_SIZES, MAX_PLAYERS, MIN_PLAYERS } from '../logic/constants';
-import { boxCount } from '../logic/board';
+import { RulePicker, SetupSection } from '../../shared/SetupScreen';
+import type { BoardSize, BoardSizeName, GameConfig, Seat, SeatKind } from '../logic/types';
+import { MAX_PLAYERS, MIN_PLAYERS, SIZES_OF } from '../logic/constants';
+import { boxCentre, boxCount, extent } from '../logic/board';
 import { useText } from '@/i18n/settings';
 import { useGameTexts } from '../../shared/texts';
 import { TEXTS } from '../texts';
@@ -24,6 +25,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   const { s, fill, count, playerName } = useGameTexts(TEXTS);
   const [playerCount, setPlayerCount] = useState(initial.seats.length);
   const [size, setSize] = useState(initial.size);
+  const [shape, setShape] = useState(initial.shape);
+  const [cards, setCards] = useState(initial.cards);
   const [names, setNames] = useNames(initial.seats.map((seat) => (seat.kind === 'human' ? seat.name : '')));
   // `name` counts for computers only: the names of people are shared with the other games
   const [seats, setSeats] = useState<Seat[]>(() =>
@@ -49,6 +52,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
     onStart({
       seats: seats.slice(0, playerCount).map((seat, i) => ({ ...seat, name: nameOf(seat, i).trim() })),
       size,
+      shape,
+      cards,
     });
   };
 
@@ -102,19 +107,24 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
           </div>
         </section>
 
-        {/* Board size */}
+        <SetupSection icon={<Spade className="h-4 w-4" />} title={s.rules}>
+          <RulePicker label={s.rules} value={cards ? 'cards' : 'lines'} options={s.waysOf} onChange={(way) => setCards(way === 'cards')} />
+        </SetupSection>
+
+        {/* Board: its shape and size */}
         <section className="rounded-2xl border border-line bg-tint p-4">
           <SectionTitle icon={<LayoutGrid className="h-4 w-4" />} title={s.board} />
-          <div role="radiogroup" aria-label={s.board} className="mt-3 grid grid-cols-3 gap-2">
+          <RulePicker label={s.shape} value={shape} options={s.shapesOf} onChange={setShape} />
+          <div role="radiogroup" aria-label={s.size} className="mt-3 grid grid-cols-3 gap-2">
             {SIZE_NAMES.map((name) => (
               <label
                 key={name}
                 className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-line bg-tint p-3 text-ink transition has-[:checked]:border-accent has-[:checked]:bg-accent/15 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent"
               >
                 <input type="radio" name="size" value={name} checked={size === name} onChange={() => setSize(name)} className="sr-only" />
-                <SizePicture name={name} />
+                <SizePicture board={SIZES_OF[shape][name]} />
                 <span className="text-sm font-extrabold">{s.sizes[name]}</span>
-                <span className="text-xs font-semibold text-ink/70">{count(s.cookies, boxCount(BOARD_SIZES[name]))}</span>
+                <span className="text-xs font-semibold text-ink/70">{count(s.cookies, boxCount(SIZES_OF[shape][name]))}</span>
               </label>
             ))}
           </div>
@@ -140,19 +150,14 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   );
 }
 
-function SizePicture({ name }: { name: BoardSizeName }) {
-  const { rows, cols } = BOARD_SIZES[name];
+function SizePicture({ board }: { board: BoardSize }) {
+  const [width, height] = extent(board);
   return (
     <svg viewBox="0 0 60 50" className="h-10" aria-hidden="true">
-      {Array.from({ length: rows * cols }, (_, i) => (
-        <circle
-          key={i}
-          cx={30 + ((i % cols) - (cols - 1) / 2) * 10}
-          cy={25 + (Math.floor(i / cols) - (rows - 1) / 2) * 10}
-          r={3.8}
-          fill="#e0a458"
-        />
-      ))}
+      {Array.from({ length: boxCount(board) }, (_, box) => {
+        const [x, y] = boxCentre(board, box);
+        return <circle key={box} cx={30 + (x - width / 2) * 10} cy={25 + (y - height / 2) * 10} r={board.shape === 'triangles' ? 2.4 : 3.8} fill="#e0a458" />;
+      })}
     </svg>
   );
 }

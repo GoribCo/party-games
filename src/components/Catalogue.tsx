@@ -16,7 +16,7 @@ const fewest = ({ players, computer }: GameInfo) => (computer ? 1 : players.min)
 export function Catalogue() {
   const [people, setPeople] = useState<number | null>(null);
   const [pointed, setPointed] = useState<string>(GAMES[0].slug);
-  const { lang, t, num, game: texts } = useText();
+  const { lang, t, num, game: texts, players } = useText();
   const shown = GAMES.filter((g) => people === null || (fewest(g) <= people && people <= g.players.max));
   const active = shown.find((g) => g.slug === pointed) ?? shown[0];
 
@@ -47,7 +47,6 @@ export function Catalogue() {
         <ul className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-3 lg:mt-auto">
           {shown.map((game, i) => {
             const { name, about } = texts(game);
-            const { max } = game.players;
             // two tiles in a row; with an odd number the first one is wide
             const wide = i === 0 && shown.length % 2 === 1;
             return (
@@ -76,7 +75,7 @@ export function Catalogue() {
                     )}
                   </span>
                   <span className="max-lg:block max-lg:px-3.5 max-lg:pb-3 max-lg:text-[0.9375rem] max-lg:text-dim lg:text-right">
-                    {max === 1 ? t('onePlayer') : t('players', { min: fewest(game), max })}
+                    {players(fewest(game), game.players.max)}
                   </span>
                   <span className="sr-only">{about}</span>
                 </Link>

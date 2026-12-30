@@ -4,10 +4,11 @@ export type GameStatus = 'home' | 'setup' | 'playing' | 'results';
 
 export type { DiceFace };
 
-export type DiceResult = DiceFace;
+/** What the die or the card shows: 1 to 6, or 0 to 9. */
+export type Drawn = number;
 
 export interface Slot {
-  value: DiceFace;
+  value: Drawn;
   filled: boolean;
 }
 
@@ -43,10 +44,14 @@ export interface PlayerRanking {
 /** What to tell the players; the screen says it in their language. Players are given by their place in the list. */
 export type Message =
   | { kind: 'turn'; player: number }
-  | { kind: 'filled'; roll: DiceResult }
-  | { kind: 'taken'; roll: DiceResult; next: number }
+  | { kind: 'filled'; roll: Drawn }
+  | { kind: 'taken'; roll: Drawn; next: number }
   | { kind: 'again' }
-  | { kind: 'knocked'; roll: DiceResult; victim: number; next: number }
+  | { kind: 'draws'; n: number }
+  | { kind: 'under'; roll: Drawn }
+  | { kind: 'more'; roll: Drawn; placed: boolean; left: number }
+  | { kind: 'cardEnd'; roll: Drawn; placed: boolean; next: number }
+  | { kind: 'knocked'; roll: Drawn; victim: number; next: number }
   | { kind: 'complete'; player: number; next: number };
 
 export interface GameState {
@@ -56,7 +61,11 @@ export interface GameState {
   turnNumber: number;
   rankings: PlayerRanking[];
   /** Latest dice value rolled, null at the start of a turn. */
-  lastRoll: DiceResult | null;
+  lastRoll: Drawn | null;
+  /** True when `lastRoll` is a card and not a die. */
+  isCard: boolean;
+  /** Cards the player may still draw in this turn, after the die said how many. */
+  draws: number;
   /** Human-readable feedback for the most recent action. */
   message: Message | null;
   /** Whether the dice is currently animating. */
@@ -67,7 +76,13 @@ export interface GameState {
 }
 
 /** `six`: a six always rolls again. `knock`: a number you have already covered knocks a pawn off the board of somebody ahead, and the first full board ends the game. */
-export type Rule = 'classic' | 'six' | 'knock';
+export type DiceRule = 'classic' | 'six' | 'knock';
+/**
+ * With number cards, 0 to 9. The first full board ends the game.
+ * `draw`: a die says how many cards you draw. `chain`: under each number you cover is your next card. `own`: like `draw`, for a number of your own.
+ */
+export type CardRule = 'draw' | 'chain' | 'own';
+export type Rule = DiceRule | CardRule;
 
 export interface GameConfig {
   rule: Rule;

@@ -14,6 +14,7 @@ export const biskutBox = {
         'Close a box to win its cookie. One line can close two boxes.',
         'Your turn ends when the card is used up, even if you just closed a box.',
         'When every box is closed, the most cookies wins. Choose a small, medium or large board.',
+        'You can also play without cards: one line in a turn, and another one whenever you close a box. And there is a board of triangles, where three lines close a box.',
       ],
     },
     bn: {
@@ -23,6 +24,7 @@ export const biskutBox = {
         'বাক্স বন্ধ করলে তার বিস্কুট আপনার। এক দাগে দুইটা বাক্সও বন্ধ হতে পারে।',
         'কার্ডের দাগ শেষ হলে আপনার পালা শেষ, এইমাত্র বাক্স বন্ধ করলেও।',
         'সব বাক্স বন্ধ হলে যার বিস্কুট বেশি, সে জেতে। ছোট, মাঝারি বা বড় বোর্ড বেছে নিন।',
+        'কার্ড ছাড়াও খেলা যায়: এক পালায় এক দাগ, আর বাক্স বন্ধ করলে আরেকটা। ত্রিভুজের বোর্ডও আছে, সেখানে তিন দাগেই বাক্স বন্ধ।',
       ],
     },
     es: {
@@ -32,6 +34,7 @@ export const biskutBox = {
         'Cierra una caja para ganar su galleta. Una línea puede cerrar dos cajas.',
         'Tu turno termina cuando usas toda la carta, aunque acabes de cerrar una caja.',
         'Cuando todas las cajas están cerradas, gana quien tiene más galletas. Elige un tablero pequeño, mediano o grande.',
+        'También se puede jugar sin cartas: una línea por turno y otra más cada vez que cierras una caja. Y hay un tablero de triángulos, donde tres líneas cierran una caja.',
       ],
     },
     pt: {
@@ -41,6 +44,7 @@ export const biskutBox = {
         'Feche uma caixa para ganhar o biscoito dela. Uma linha pode fechar duas caixas.',
         'Sua vez termina quando a carta acaba, mesmo que você tenha acabado de fechar uma caixa.',
         'Quando todas as caixas estão fechadas, vence quem tem mais biscoitos. Escolha um tabuleiro pequeno, médio ou grande.',
+        'Também dá para jogar sem cartas: uma linha por vez e mais uma sempre que você fecha uma caixa. E há um tabuleiro de triângulos, em que três linhas fecham uma caixa.',
       ],
     },
     hi: {
@@ -50,6 +54,7 @@ export const biskutBox = {
         'डिब्बा बंद करने पर उसका बिस्कुट आपका। एक लकीर से दो डिब्बे भी बंद हो सकते हैं।',
         'कार्ड की लकीरें पूरी होते ही आपकी बारी ख़त्म, चाहे आपने अभी डिब्बा बंद किया हो।',
         'सारे डिब्बे बंद होने पर जिसके पास सबसे ज़्यादा बिस्कुट हों, वह जीतता है। छोटा, मध्यम या बड़ा बोर्ड चुनें।',
+        'बिना कार्ड भी खेल सकते हैं: एक बारी में एक लकीर, और डिब्बा बंद करने पर एक और। त्रिकोण वाला बोर्ड भी है, जहाँ तीन लकीरों से डिब्बा बंद होता है।',
       ],
     },
   },

@@ -1,0 +1,64 @@
+/* The candies fill the table: four in a row on a phone held upright, more where there is width. */
+.candy-table {
+  display: grid;
+  min-height: 0;
+  border-radius: 1.5rem;
+  background: var(--table);
+  padding: 0.75rem;
+}
+.candy-room { min-width: 0; min-height: 0; container-type: size; }
+.candies {
+  --cols: 4;
+  --rows: calc(var(--count) / var(--cols));
+  --cell: min(100cqw / var(--cols), 100cqh / var(--rows) / 0.75, 9rem);
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: min(var(--cell) * 1.15, 100cqh / var(--rows));
+  place-content: center;
+}
+.candy {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 5%;
+}
+.candy > svg, .candy-button > svg { filter: drop-shadow(0 3px 3px rgb(23 32 58 / 0.22)); }
+.candy-button { min-width: 0; min-height: 0; border-radius: 0.9rem; transition: transform 0.15s; }
+.candy-button:not(:disabled):active { transform: scale(0.92); }
+@media (hover: hover) { .candy-button:not(:disabled):hover { transform: translateY(-3px); } }
+.candy-marked { background: rgb(255 255 255 / 0.55); outline: 3px solid var(--accent); }
+.candy-taken > svg { opacity: 0.18; filter: grayscale(1); }
+.candy-poison > svg { opacity: 0.45; }
+.candy-skull {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background: #17203a;
+  color: #fff;
+  pointer-events: none;
+  animation: skull-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.candy-owner {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+@keyframes skull-in { from { opacity: 0; transform: scale(0.2); } }
+@media (min-width: 640px) { .candies { --cols: 6; --rows: round(up, var(--count) / 6, 1); } }
+@media (orientation: landscape) and (max-height: 500px) { .candies { --cols: 8; --rows: round(up, var(--count) / 8, 1); } }
+@media (prefers-reduced-motion: reduce) { .candy-skull { animation: none; } }

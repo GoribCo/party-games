@@ -10,11 +10,13 @@ import { countFilled, totalSlots } from '../logic/engine';
 interface PlayerBoardProps {
   player: Player;
   active: boolean;
+  /** Cards instead of squares. */
+  cards?: boolean;
   freshSlot?: [number, number] | null;
   className?: string;
 }
 
-function PlayerBoardBase({ player, active, freshSlot, className = '' }: PlayerBoardProps) {
+function PlayerBoardBase({ player, active, cards = false, freshSlot, className = '' }: PlayerBoardProps) {
   const { s, fill, num } = useGameTexts(TEXTS);
   const color = playerColor(player.colorIndex);
   const filled = countFilled(player);
@@ -48,7 +50,7 @@ function PlayerBoardBase({ player, active, freshSlot, className = '' }: PlayerBo
 
       {/* the slots are as large as the width and the number of folds allow */}
       <div className="fold-area">
-        <div role="group" className="folds" style={{ '--folds': player.folds.length } as React.CSSProperties} aria-label={fill(s.boardOf, { name: player.name })}>
+        <div role="group" className={`folds ${cards ? 'folds-cards' : ''}`} style={{ '--folds': player.folds.length, '--cols': player.folds[0].slots.length } as React.CSSProperties} aria-label={fill(s.boardOf, { name: player.name })}>
           {player.folds.map((fold, f) => (
             <Fold key={fold.id} fold={fold} colorIndex={player.colorIndex} freshSlot={freshSlot} foldIndex={f} label={fill(s.row, { n: f + 1 })} />
           ))}

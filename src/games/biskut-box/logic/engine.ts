@@ -13,28 +13,33 @@ export function defaultConfig(): GameConfig {
   return {
     seats: Array.from({ length: MIN_PLAYERS }, () => ({ name: '', kind: 'human' as const })),
     size: 'medium',
+    shape: 'squares',
+    cards: true,
   };
 }
 
+/** A turn starts with a card, or without cards at once with a line. */
+const START = { cards: { phase: 'draw', linesLeft: 0 }, lines: { phase: 'lines', linesLeft: 1 } } as const;
+
 export function newGame(
   playerCount: number = MIN_PLAYERS,
-  { rows, cols }: BoardSize = BOARD_SIZES.medium,
+  board: BoardSize = BOARD_SIZES.medium,
   starter: Player = 0,
-  rng: Rng = Math.random
+  rng: Rng = Math.random,
+  cards = true
 ): Game {
   const count = clamp(playerCount, MIN_PLAYERS, MAX_PLAYERS);
   const first = clamp(starter, 0, count - 1);
   return {
-    rows,
-    cols,
+    ...board,
     playerCount: count,
-    lines: Array(lineCount({ rows, cols })).fill(null),
-    boxes: Array(boxCount({ rows, cols })).fill(null),
+    cards,
+    lines: Array(lineCount(board)).fill(null),
+    boxes: Array(boxCount(board)).fill(null),
     starter: first,
     turn: first,
-    phase: 'draw',
+    ...START[cards ? 'cards' : 'lines'],
     card: null,
-    linesLeft: 0,
     deck: shuffledDeck(rng),
     turnLines: [],
     turnWon: 0,
@@ -57,7 +62,7 @@ export function drawCard(game: Game, rng: Rng = Math.random): Game {
 
 const nextTurn = (game: Game): Game => ({
   ...game,
-  phase: 'draw',
+  ...START[game.cards ? 'cards' : 'lines'],
   card: null,
   turn: (game.turn + 1) % game.playerCount,
 });
@@ -74,20 +79,23 @@ export function drawLine(game: Game, line: number): Game {
 
   const closed = boxesOfLine(game, line).filter((b) => linesOfBox(game, b).every((l) => lines[l] !== null));
   const boxes = game.boxes.map((owner, b) => (closed.includes(b) ? game.turn : owner));
-  const turnWon = game.turnWon + closed.length;
+  // without cards nothing else marks the start of a turn: the lines on show are still those of the player before
+  const fresh = !game.cards && game.turnLines.length > 0 && game.lines[game.turnLines[0]] !== game.turn;
+  const turnWon = (fresh ? 0 : game.turnWon) + closed.length;
 
   const next: Game = {
     ...game,
     lines,
     boxes,
-    linesLeft: game.linesLeft - 1,
-    turnLines: [...game.turnLines, line],
+    // without cards, closing a box gives another line
+    linesLeft: game.cards ? game.linesLeft - 1 : Math.min(closed.length, 1),
+    turnLines: [...(fresh ? [] : game.turnLines), line],
     turnWon,
     bestTurn: game.bestTurn.map((n, p) => (p === game.turn ? Math.max(n, turnWon) : n)),
   };
   if (openLines(next).length === 0) return { ...next, phase: 'over' };
   if (next.linesLeft > 0) return next;
-  // the turn always passes, even if a box was closed
+  // with cards the turn passes even if a box was closed
   return nextTurn(next);
 }
 

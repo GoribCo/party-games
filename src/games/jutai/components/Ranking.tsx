@@ -1,6 +1,7 @@
-import { Crown, Home, RotateCcw } from 'lucide-react';
+import { Crown } from 'lucide-react';
+import { PLAYER_COLORS } from '../../shared/playerColors';
+import { ResultButtons } from '../../shared/ResultButtons';
 import { useGameTexts } from '../../shared/texts';
-import { PLAYER_COLORS } from '../logic/colors';
 import type { Result } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -41,20 +42,6 @@ export function Ranking({ results, names, trick, onAgain, onHome }: RankingProps
         ))}
       </ol>
       <ResultButtons onAgain={onAgain} onHome={onHome} />
-    </div>
-  );
-}
-
-export function ResultButtons({ onAgain, onHome }: { onAgain: () => void; onHome: () => void }) {
-  const { s } = useGameTexts(TEXTS);
-  return (
-    <div className="flex w-full gap-3 *:flex *:min-w-0 *:flex-1 *:items-center *:justify-center *:gap-2 *:rounded-full *:px-3 *:py-4 *:font-extrabold *:transition-transform *:active:scale-95 sideways:*:py-2.5">
-      <button onClick={onAgain} className="bg-ink text-paper">
-        <RotateCcw className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.playAgain}
-      </button>
-      <button onClick={onHome} className="border border-ink/25">
-        <Home className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.newGame}
-      </button>
     </div>
   );
 }

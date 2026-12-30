@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { applyRoll, computeRankings, countFilled, createPlayers, knockOff, knockTarget } from './engine';
+import { applyRoll, computeRankings, countFilled, createCardBoard, createPlayers, drawNumber, knockOff, knockTarget, OWN_DIGITS, totalSlots } from './engine';
 
 const players = (...names: string[]) => createPlayers({ rule: 'classic', playerCount: names.length, foldCount: 1, playerNames: names });
 
@@ -43,4 +43,23 @@ test('a covered number knocks a pawn off the leader who has it, if they are ahea
   knockOff(b, 3);
   expect(countFilled(b)).toBe(1);
   expect(applyRoll(b, 3).placed).toBe(true);
+});
+
+test('card boards have the numbers 0 to 9, or five different digits', () => {
+  expect(createCardBoard('draw').flatMap((f) => f.slots.map((s) => s.value))).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  for (let i = 0; i < 50; i++) {
+    const digits = createCardBoard('own').flatMap((f) => f.slots.map((s) => s.value));
+    expect(new Set(digits).size).toBe(OWN_DIGITS);
+    expect(digits.every((d) => d >= 0 && d <= 9)).toBe(true);
+  }
+  expect(drawNumber(() => 0)).toBe(0);
+  expect(drawNumber(() => 0.999)).toBe(9);
+});
+
+test.each(['draw', 'chain', 'own'] as const)('a %s board fills up, and only with its own numbers', (rule) => {
+  const [p] = createPlayers({ rule, playerCount: 2, foldCount: 3, playerNames: [] });
+  const wanted = p.folds.flatMap((f) => f.slots.map((s) => s.value));
+  expect(totalSlots(p)).toBe(wanted.length);
+  for (let n = 0; n <= 9; n++) expect(applyRoll(p, n, rule).placed).toBe(wanted.includes(n));
+  expect(countFilled(p)).toBe(totalSlots(p));
 });

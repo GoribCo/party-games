@@ -6,6 +6,8 @@ import { playerColor } from '../logic/constants';
 
 interface GameResultsProps {
   rankings: PlayerRanking[];
+  /** Played with cards instead of a die. */
+  cards: boolean;
   onPlayAgain: () => void;
   onNewGame: () => void;
 }
@@ -28,7 +30,7 @@ const MEDAL: Record<number, { icon: React.ReactNode; ring: string; chip: string 
   },
 };
 
-export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsProps) {
+export function GameResults({ rankings, cards, onPlayAgain, onNewGame }: GameResultsProps) {
   const { s, num } = useGameTexts(TEXTS);
   const winner = rankings[0];
   const wColor = playerColor(winner.player.colorIndex);
@@ -106,7 +108,7 @@ export function GameResults({ rankings, onPlayAgain, onNewGame }: GameResultsPro
         {/* Stats summary */}
         <div className="grid w-full grid-cols-2 gap-3">
           <StatCard
-            label={s.rolls}
+            label={cards ? s.cardsDrawn : s.rolls}
             value={num(rankings.reduce((sum, r) => sum + r.player.rollsTaken, 0))}
           />
           <StatCard

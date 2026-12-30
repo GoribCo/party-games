@@ -59,17 +59,19 @@ export function useText() {
     const t = (key: StringKey, vars: Record<string, string | number> = {}) =>
       STRINGS[lang][key].replace(/\{(\w+)\}/g, (_, name: string) => (typeof vars[name] === 'number' ? num(vars[name]) : vars[name]));
 
+    const players = (min: number, max: number) =>
+      max === 1 ? t('onePlayer') : min === max ? t('exactPlayers', { n: max }) : t('players', { min, max });
+
     /** A game's own texts, in English where a translation is missing. */
     const game = (info: GameInfo) => {
-      const { min, max } = info.players;
-      const players = max === 1 ? t('onePlayer') : t('players', { min, max });
+      const range = players(info.players.min, info.players.max);
       const texts = info.text[lang] ?? info.text.en;
       return {
         ...texts,
         name: texts.name ?? (lang === 'bn' ? info.bangla : info.name),
-        players: info.computer ? t('orComputer', { players }) : players,
+        players: info.computer ? t('orComputer', { players: range }) : range,
       };
     };
-    return { lang, t, num, game };
+    return { lang, t, num, game, players };
   }, [lang]);
 }

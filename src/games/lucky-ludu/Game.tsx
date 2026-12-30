@@ -3,6 +3,10 @@ import type { GameConfig, GameState, Player } from './logic/types';
 import {
   applyRoll,
   computeRankings,
+  drawNumber,
+  firstEnds,
+  rollsForCards,
+  usesCards,
   createPlayers,
   defaultConfig,
   knockOff,
@@ -20,6 +24,7 @@ import { useDelay } from '../shared/useDelay';
 import { TEXTS } from './texts';
 
 const ROLL_MS = 1000;
+const CARD_MS = 450;
 
 function freshInitialState(): GameState {
   return {
@@ -33,6 +38,8 @@ function freshInitialState(): GameState {
     rolling: false,
     foldCount: 3,
     rule: 'classic',
+    isCard: false,
+    draws: 0,
   };
 }
 
@@ -70,6 +77,8 @@ export default function LuckyLudu() {
       rolling: false,
       foldCount: cfg.foldCount,
       rule: cfg.rule,
+      isCard: false,
+      draws: 0,
     });
     setFreshSlot(null);
   };
@@ -78,44 +87,60 @@ export default function LuckyLudu() {
     const active = state.players[state.activePlayerIndex];
     if (state.rolling || !active || active.finished) return;
 
-    const roll = rollDice();
-    playSound('roll');
-    setState((s) => ({ ...s, rolling: true, lastRoll: roll, message: null }));
+    const { rule } = state;
+    if (rollsForCards(rule) && state.draws === 0) {
+      const n = rollDice();
+      playSound('roll');
+      setState((s) => ({ ...s, rolling: true, lastRoll: n, isCard: false, message: null }));
+      setFreshSlot(null);
+      rollEnd.run(() => setState((s) => ({ ...s, rolling: false, draws: n, message: { kind: 'draws', n } })), ROLL_MS);
+      return;
+    }
+
+    const isCard = usesCards(rule);
+    const roll = isCard ? drawNumber() : rollDice();
+    playSound(isCard ? 'paper' : 'roll');
+    setState((s) => ({ ...s, rolling: true, lastRoll: roll, isCard, message: null }));
 
     // nothing else can change the game while the dice rolls, so the result is worked out from this state
     rollEnd.run(() => {
       const target = clonePlayer(active);
-      const outcome = applyRoll(target, roll, state.rule);
+      const outcome = applyRoll(target, roll, rule);
       if (outcome.finished) {
         target.finished = true;
         target.finishedAtTurn = state.turnNumber;
       }
       const players = state.players.map((p) => (p.id === target.id ? target : p));
       const from = state.activePlayerIndex;
-      const victim = state.rule === 'knock' && !outcome.placed ? knockTarget(players, from, roll) : null;
+      const victim = rule === 'knock' && !outcome.placed ? knockTarget(players, from, roll) : null;
       if (victim !== null) {
         players[victim] = clonePlayer(players[victim]);
         knockOff(players[victim], roll);
       }
       playSound(outcome.finished ? 'win' : outcome.placed ? 'good' : victim !== null ? 'bump' : 'bad');
       vibrate(outcome.placed ? 25 : [30, 60, 30]);
-      const rolled = { ...state, players, rolling: false, lastRoll: roll, message: null };
+      const left = Math.max(0, state.draws - 1);
+      const rolled = { ...state, players, rolling: false, lastRoll: roll, isCard, draws: outcome.finished ? 0 : left, message: null };
       setFreshSlot(outcome.slot);
 
-      if (players.every((p) => p.finished) || (state.rule === 'knock' && outcome.finished)) {
+      if (players.every((p) => p.finished) || (firstEnds(rule) && outcome.finished)) {
         setState({ ...rolled, rankings: computeRankings(players), status: 'results' });
-      } else if (outcome.rollAgain) {
+      } else if (left > 0) {
+        setState({ ...rolled, message: { kind: 'more', roll, placed: outcome.placed, left } });
+      } else if (rule === 'chain' && outcome.placed) {
+        setState({ ...rolled, message: { kind: 'under', roll } });
+      } else if (outcome.rollAgain && !isCard) {
         setState({ ...rolled, message: outcome.placed ? { kind: 'filled', roll } : { kind: 'again' } });
       } else {
         const next = nextActiveIndex(players, from);
         setState({
           ...rolled,
-          message: outcome.finished ? { kind: 'complete', player: from, next } : victim !== null ? { kind: 'knocked', roll, victim, next } : { kind: 'taken', roll, next },
+          message: isCard ? { kind: 'cardEnd', roll, placed: outcome.placed, next } : outcome.finished ? { kind: 'complete', player: from, next } : victim !== null ? { kind: 'knocked', roll, victim, next } : { kind: 'taken', roll, next },
           activePlayerIndex: next,
           turnNumber: next <= from ? state.turnNumber + 1 : state.turnNumber,
         });
       }
-    }, ROLL_MS);
+    }, isCard ? CARD_MS : ROLL_MS);
   };
 
   const handlePass = () => {
@@ -178,7 +203,7 @@ export default function LuckyLudu() {
       {screen === 'results' && state.rankings.length > 0 && (
         <>
           <Confetti />
-          <GameResults rankings={named.rankings} onPlayAgain={playAgain} onNewGame={newGame} />
+          <GameResults rankings={named.rankings} cards={usesCards(state.rule)} onPlayAgain={playAgain} onNewGame={newGame} />
         </>
       )}
     </>

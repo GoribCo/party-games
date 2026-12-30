@@ -1,6 +1,6 @@
 import type {
-  DiceFace,
-  DiceResult,
+  CardRule,
+  Drawn,
   Fold,
   GameConfig,
   Player,
@@ -25,6 +25,29 @@ export function createFolds(foldCount: number): Fold[] {
   return folds;
 }
 
+const CARD_RULES: readonly Rule[] = ['draw', 'chain', 'own'] satisfies CardRule[];
+/** Played with number cards from 0 to 9. */
+export const usesCards = (rule: Rule) => CARD_RULES.includes(rule);
+/** A die says how many cards to draw. */
+export const rollsForCards = (rule: Rule) => rule === 'draw' || rule === 'own';
+/** The first full board ends the game; otherwise the others play on for the next places. */
+export const firstEnds = (rule: Rule) => usesCards(rule) || rule === 'knock';
+
+export const OWN_DIGITS = 5;
+
+const cardSlots = (values: Drawn[]): Slot[] => values.map((value) => ({ value, filled: false }));
+
+/** All ten numbers in two rows, or a number of five different digits that belongs to this player. */
+export function createCardBoard(rule: Rule, random: () => number = Math.random): Fold[] {
+  if (rule !== 'own') return [{ id: 0, slots: cardSlots([0, 1, 2, 3, 4]) }, { id: 1, slots: cardSlots([5, 6, 7, 8, 9]) }];
+  const left = Array.from({ length: 10 }, (_, i) => i);
+  const digits = Array.from({ length: OWN_DIGITS }, () => left.splice(Math.floor(random() * left.length), 1)[0]);
+  return [{ id: 0, slots: cardSlots(digits) }];
+}
+
+/** The deck never runs out: every number is always as likely as the others. */
+export const drawNumber = (random: () => number = Math.random): Drawn => Math.floor(random() * 10);
+
 export function createPlayers(config: GameConfig): Player[] {
   const safeCount = clamp(config.playerCount, MIN_PLAYERS, MAX_PLAYERS);
   const safeFolds = clamp(config.foldCount, MIN_FOLDS, MAX_FOLDS);
@@ -32,7 +55,7 @@ export function createPlayers(config: GameConfig): Player[] {
     id: uid('p'),
     name: config.playerNames[i]?.trim() ?? '',
     colorIndex: i,
-    folds: createFolds(safeFolds),
+    folds: usesCards(config.rule) ? createCardBoard(config.rule) : createFolds(safeFolds),
     finished: false,
     finishedAtTurn: null,
     coinsPlaced: 0,
@@ -50,7 +73,7 @@ export { rollDice } from '../../shared/rollDice';
  * First available matching slot scanning folds left-to-right, slots in order.
  * Returns [foldIndex, slotIndex] or null when the number is fully filled.
  */
-export function findFirstOpenSlot(player: Player, value: DiceFace): [number, number] | null {
+export function findFirstOpenSlot(player: Player, value: Drawn): [number, number] | null {
   for (let f = 0; f < player.folds.length; f += 1) {
     const slots = player.folds[f].slots;
     for (let s = 0; s < slots.length; s += 1) {
@@ -73,7 +96,7 @@ export function countFilled(player: Player): number {
 }
 
 export function totalSlots(player: Player): number {
-  return player.folds.length * FOLD_VALUES.length;
+  return player.folds.reduce((sum, fold) => sum + fold.slots.length, 0);
 }
 
 export function isBoardComplete(player: Player): boolean {
@@ -85,7 +108,7 @@ export function isBoardComplete(player: Player): boolean {
  * Returns the outcome the UI should act on.
  */
 export interface RollOutcome {
-  roll: DiceResult;
+  roll: Drawn;
   placed: boolean;
   /** true when a coin was placed and the player may roll again */
   rollAgain: boolean;
@@ -95,7 +118,7 @@ export interface RollOutcome {
   slot: [number, number] | null;
 }
 
-export function applyRoll(player: Player, roll: DiceResult, rule: Rule = 'classic'): RollOutcome {
+export function applyRoll(player: Player, roll: Drawn, rule: Rule = 'classic'): RollOutcome {
   player.rollsTaken += 1;
   const target = findFirstOpenSlot(player, roll);
 
@@ -138,7 +161,7 @@ export function applyRoll(player: Player, roll: DiceResult, rule: Rule = 'classi
  * Whose pawn is knocked off when `from` rolls a number that is already covered: of the players ahead of them who have it,
  * the one with the most pawns. Null when there is none. (Without "ahead of them" a game would last thousands of rolls.)
  */
-export function knockTarget(players: Player[], from: number, roll: DiceResult): number | null {
+export function knockTarget(players: Player[], from: number, roll: Drawn): number | null {
   let best: number | null = null;
   let most = countFilled(players[from]);
   players.forEach((p, i) => {
@@ -151,7 +174,7 @@ export function knockTarget(players: Player[], from: number, roll: DiceResult): 
 }
 
 /** Takes the last pawn off that number. */
-export function knockOff(player: Player, roll: DiceResult) {
+export function knockOff(player: Player, roll: Drawn) {
   const slot = player.folds.flatMap((f) => f.slots).findLast((s) => s.value === roll && s.filled);
   if (slot) slot.filled = false;
 }

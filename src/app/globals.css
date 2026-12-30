@@ -211,6 +211,32 @@
 .dice-face--3 { transform: rotateX(90deg) translateZ(var(--dice-half)); }
 .dice-face--4 { transform: rotateX(-90deg) translateZ(var(--dice-half)); }
 
+/* ---------- Number cards, used by several games ---------- */
+.number-card {
+  display: grid;
+  flex: none;
+  place-items: center;
+  container-type: size;
+  border-radius: 14% / 10%;
+  background: #fff;
+  color: var(--card);
+  box-shadow: 0 1px 2px rgb(23 32 58 / 0.25), 0 4px 10px rgb(23 32 58 / 0.18), inset 0 0 0 1px rgb(23 32 58 / 0.1);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.number-card-mark { position: absolute; top: 7cqw; left: 9cqw; width: 24cqw; }
+.number-card-value { font: 700 62cqw/1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif; animation: card-in 0.25s ease-out; }
+/* the back: a quiet weave inside a white edge */
+.number-card[data-back] {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.16) 0 2px, transparent 2px 7px),
+    #24407c;
+  box-shadow: 0 1px 2px rgb(23 32 58 / 0.25), 0 4px 10px rgb(23 32 58 / 0.18), inset 0 0 0 3px #fff;
+}
+@keyframes card-in { from { transform: scaleX(0); } }
+
 /* The active player's name; the glow takes the text colour */
 .name-glow { animation: name-glow 1.4s ease-in-out infinite; }
 @keyframes name-glow {
@@ -226,13 +252,16 @@
 }
 .folds {
   --gap: clamp(3px, 1.6cqmin, 10px);
-  --slot: min((100cqw - 5 * var(--gap)) / 6, (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds), 6.5rem);
+  --tall: 1; /* height of a slot for a width of 1 */
+  --slot: min((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols), (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds) / var(--tall), 6.5rem);
   height: 100%;
   display: grid;
-  grid-template-columns: repeat(6, var(--slot));
+  grid-template-columns: repeat(var(--cols), var(--slot));
   gap: var(--gap);
   place-content: center;
 }
+.folds-cards { --tall: 1.4; }
+.fold-slot { height: calc(var(--slot) * var(--tall)); }
 
 .scroll-area {
   scrollbar-width: thin;
@@ -240,7 +269,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-popIn, .animate-bannerIn, .animate-slideInRight, .animate-floatUp, .animate-shake, .animate-glow, .name-glow {
+  .animate-popIn, .animate-bannerIn, .animate-slideInRight, .animate-floatUp, .animate-shake, .animate-glow, .name-glow, .number-card-value {
     animation: none;
   }
   .animate-confetti { display: none; }
