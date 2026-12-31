@@ -5,6 +5,7 @@ export const jutai = {
   name: 'Jutai',
   bangla: 'জুতাই',
   players: { min: 1, max: 6 },
+  kinds: ['skill', 'fun'],
   text: {
     en: {
       about: 'Someone spat out of the auto. Give them a slap with your sandal before they get away.',

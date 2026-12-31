@@ -5,6 +5,7 @@ export const capFlick = {
   name: 'Cap Flick',
   bangla: 'ক্যাপ ফ্লিক',
   players: { min: 2, max: 6 },
+  kinds: ['skill', 'fun'],
   text: {
     en: {
       about: 'Flick your bottle cap at the big circle. Stop inside it to score.',

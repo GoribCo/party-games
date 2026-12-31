@@ -5,6 +5,7 @@ export const diceRace = {
   name: 'Dice Race',
   bangla: 'ডাইস রেস',
   players: { min: 2, max: 6 },
+  kinds: ['luck'],
   text: {
     en: {
       about: 'Roll, add it up and stack ice cream scoops. The biggest total wins.',

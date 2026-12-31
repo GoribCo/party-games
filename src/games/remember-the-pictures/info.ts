@@ -5,6 +5,7 @@ export const rememberThePictures = {
   name: 'Remember the Pictures',
   bangla: 'ছবি মনে রাখি',
   players: { min: 1, max: 6 },
+  kinds: ['brain'],
   text: {
     en: {
       about: 'Everybody looks at the pictures together. Then each player puts them back from memory, in secret.',

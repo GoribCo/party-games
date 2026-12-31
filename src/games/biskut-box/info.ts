@@ -5,6 +5,7 @@ export const biskutBox = {
   name: 'Biskut Box',
   bangla: 'বিস্কুট বক্স',
   players: { min: 2, max: 4 },
+  kinds: ['brain'],
   computer: true,
   text: {
     en: {

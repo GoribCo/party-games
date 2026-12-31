@@ -5,6 +5,7 @@ export const emptyYourHand = {
   name: 'Empty Your Hand',
   bangla: 'হাত খালি',
   players: { min: 2, max: 6 },
+  kinds: ['luck'],
   text: {
     en: {
       about: 'Everybody has number cards. Roll the die, throw away that number, and be the first without cards.',

@@ -5,6 +5,7 @@ export const swapSides = {
   name: 'Swap Sides',
   bangla: 'অদলবদল',
   players: { min: 2, max: 2 },
+  kinds: ['brain'],
   computer: true,
   text: {
     en: {

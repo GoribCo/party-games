@@ -5,6 +5,7 @@ export const chorDakat = {
   name: 'Chor Dakat',
   bangla: 'চোর ডাকাত',
   players: { min: 2, max: 4 },
+  kinds: ['fun'],
   computer: true,
   text: {
     en: {

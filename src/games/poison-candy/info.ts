@@ -5,6 +5,7 @@ export const poisonCandy = {
   name: 'Poison Candy',
   bangla: 'বিষ লজেন্স',
   players: { min: 2, max: 6 },
+  kinds: ['fun'],
   text: {
     en: {
       about: 'Poison one candy in secret. Then take turns taking candies, and do not take a poisoned one!',

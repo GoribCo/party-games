@@ -5,6 +5,7 @@ export const numberTicTacToe = {
   name: 'Number Tic-Tac-Toe',
   bangla: 'সংখ্যার কাটাকুটি',
   players: { min: 2, max: 2 },
+  kinds: ['luck', 'brain'],
   text: {
     en: {
       about: 'Tic-tac-toe where the cards decide. Draw a number, take its square, and get three in a row.',

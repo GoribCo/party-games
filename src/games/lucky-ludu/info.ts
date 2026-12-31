@@ -5,6 +5,7 @@ export const luckyLudu = {
   name: 'Lucky Ludu',
   bangla: 'লাকি লুডু',
   players: { min: 2, max: 6 },
+  kinds: ['luck'],
   text: {
     en: {
       about: 'Roll the dice and be the first to cover every number. Pure luck.',

@@ -5,6 +5,7 @@ export const findInOrder = {
   name: 'Find in Order',
   bangla: 'পরপর খুঁজি',
   players: { min: 1, max: 6 },
+  kinds: ['brain'],
   text: {
     en: {
       about: 'Numbers lie face down. Turn them over in order, 1, 2, 3… and remember where you saw the others.',
