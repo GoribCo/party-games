@@ -81,7 +81,8 @@ These also differ from the videos, for the same reason or to suit one phone:
 
 - **Push**: a player pushes twice in a turn (once in the very first turn), and a pair pushed two steps is off the board. With
   one push the pairs go back and forth, and hardly any game ends.
-- **Find in Order**: "Keep what you found" is new, for children and larger groups.
+- **Find in Order**: "Keep what you found" is new, for children and larger groups. Against each other every turn is secret and the
+  phone is handed over, so nobody learns from somebody else's turn. A team looks together.
 - **Number Tic-Tac-Toe**: a player can also choose one of two cards, so that there is something to decide. Whoever starts has
   the better chance, so the start changes with every new game.
 - **Empty Your Hand**: nobody holds more than 12 cards.

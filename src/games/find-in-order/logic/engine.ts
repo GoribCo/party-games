@@ -49,6 +49,8 @@ export function newGame({ rule, cards, names }: Pick<GameConfig, 'rule' | 'cards
   };
 }
 
+/** Against each other, everybody looks alone, so that nobody learns from another player's turn. A team looks together. */
+export const isSecret = (game: Game) => game.rule !== 'together' && game.players > 1;
 export const isOver = (game: Game) => game.found === game.cards.length;
 export const isFaceUp = (game: Game, place: number) => game.cards[place] <= game.found || place === game.wrong;
 

@@ -1,15 +1,20 @@
 import { ArrowRight } from 'lucide-react';
 import { MAIN_BUTTON, Message } from '../../shared/BoardParts';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import { PassPhone } from '../../shared/PassPhone';
+import { PLAYER_COLORS } from '../../shared/playerColors';
 import { PlayerList } from '../../shared/PlayerList';
 import { ResultButtons } from '../../shared/ResultButtons';
 import { useGameTexts } from '../../shared/texts';
-import { isFaceUp, isOver, winners, type Game } from '../logic/engine';
+import { isFaceUp, isOver, isSecret, winners, type Game } from '../logic/engine';
 import { TEXTS } from '../texts';
 
 interface GameBoardProps {
   game: Game;
   names: string[];
+  /** Whether the player whose turn it is has the phone. */
+  here: boolean;
+  onHere: () => void;
   onFlip: (place: number) => void;
   onTurnBack: () => void;
   onAgain: () => void;
@@ -17,7 +22,7 @@ interface GameBoardProps {
   onQuit: () => void;
 }
 
-export function GameBoard({ game, names, onFlip, onTurnBack, onAgain, onHome, onQuit }: GameBoardProps) {
+export function GameBoard({ game, names, here, onHere, onFlip, onTurnBack, onAgain, onHome, onQuit }: GameBoardProps) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const { wrong, rule, found } = game;
   const over = isOver(game);
@@ -40,6 +45,19 @@ export function GameBoard({ game, names, onFlip, onTurnBack, onAgain, onHome, on
       : found === 0
         ? s.start
         : fill(s.next, { n: found + 1 });
+
+  if (isSecret(game) && !over && !here) {
+    return (
+      <div className="h-(--screen) bg-paper">
+        <GameActions unsaved>
+          <QuitButton onClick={quit} />
+        </GameActions>
+        <PassPhone key={game.mistakes} name={names[game.turn]} color={PLAYER_COLORS[game.turn]} onReady={onHere}>
+          {s.secret}
+        </PassPhone>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-paper text-ink">
@@ -85,7 +103,7 @@ export function GameBoard({ game, names, onFlip, onTurnBack, onAgain, onHome, on
             </div>
           ) : wrong !== null ? (
             <button onClick={onTurnBack} className={MAIN_BUTTON}>
-              {rule === 'keep' ? s.backOne : s.backAll} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {isSecret(game) ? s.hide : rule === 'keep' ? s.backOne : s.backAll} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
             </button>
           ) : (
             <p className="text-center text-sm font-semibold text-dim">{s.tap}</p>

@@ -14,6 +14,8 @@ export default function FindInOrder() {
   const [status, setStatus] = useState<'home' | 'setup' | 'playing'>('home');
   const [config, setConfig] = useState<GameConfig>(defaultConfig);
   const [game, setGame] = useState<Game | null>(null);
+  // with secret turns, the board stays hidden until the next player has the phone
+  const [here, setHere] = useState(false);
   // somebody else starts each time the same people play again
   const [first, setFirst] = useState(0);
 
@@ -21,6 +23,7 @@ export default function FindInOrder() {
     setConfig(cfg);
     setFirst(starter);
     setGame(newGame(cfg, starter));
+    setHere(false);
     setStatus('playing');
   };
   const turnOver = (g: Game, place: number) => {
@@ -40,11 +43,14 @@ export default function FindInOrder() {
           {isOver(game) && <Confetti />}
           <GameBoard
             game={game}
+            here={here}
+            onHere={() => setHere(true)}
             names={config.names.map(playerName)}
             onFlip={(place) => turnOver(game, place)}
             onTurnBack={() => {
               playSound('card');
               setGame(turnBack(game));
+              setHere(false);
             }}
             onAgain={() => start(config, (first + 1) % config.names.length)}
             onHome={() => setStatus('home')}

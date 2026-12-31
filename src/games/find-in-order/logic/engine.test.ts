@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { seeded } from '../../shared/testRandom';
-import { CARD_CHOICES, flip, isFaceUp, isOver, newGame, turnBack, winners, type Game, type Rule } from './engine';
+import { CARD_CHOICES, flip, isFaceUp, isOver, isSecret, newGame, turnBack, winners, type Game, type Rule } from './engine';
 
 const game = (rule: Rule, players = 2): Game => ({ ...newGame({ rule, cards: 6, names: Array(players).fill('') }), cards: [3, 1, 2, 6, 5, 4] });
 
@@ -33,20 +33,25 @@ test('together everybody wins; a draw has several winners', () => {
   expect(winners({ ...game('keep', 3), found: 6, scores: [3, 0, 3] })).toEqual([0, 2]);
 });
 
-// players remember every card they have seen, as people do after a while
+test('players look alone against each other, but not as a team or with one player', () => {
+  expect([game('race'), game('keep'), game('together'), game('race', 1)].map(isSecret)).toEqual([true, true, false, false]);
+});
+
+// everybody remembers what they have seen: only their own turns when these are secret
 test.each(['race', 'keep', 'together'] as Rule[])('a "%s" game ends when players remember the cards', (rule) => {
   for (let seed = 1; seed <= 200; seed++) {
     const next = seeded(seed);
     const cards = CARD_CHOICES[seed % CARD_CHOICES.length];
     let g = newGame({ rule, cards, names: Array(1 + (seed % 6)).fill('') }, 0, next);
-    const seen = new Set<number>();
+    const memories = Array.from({ length: g.players }, () => new Set<number>());
     while (!isOver(g)) {
+      const seen = memories[isSecret(g) ? g.turn : 0];
       const known = g.cards.findIndex((n, place) => n === g.found + 1 && seen.has(place));
       const hidden = g.cards.map((_, place) => place).filter((place) => !seen.has(place) && !isFaceUp(g, place));
       const place = known >= 0 ? known : hidden[Math.floor(next() * hidden.length)];
       seen.add(place);
       g = turnBack(flip(g, place));
-      expect(g.mistakes).toBeLessThan(cards);
+      expect(g.mistakes).toBeLessThan(isSecret(g) ? cards * g.players : cards);
     }
     expect(winners(g).length).toBeGreaterThan(0);
   }
