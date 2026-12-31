@@ -102,4 +102,4 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Cover pictures
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] Sort videos 46–64 once they are downloaded
+- [ ] Sort the videos in `docs/sample-games/reels/` (46 and later), then move them to `docs/sample-games/processed/`

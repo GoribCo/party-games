@@ -80,4 +80,4 @@ These also differ from the videos, for the same reason or to suit one phone:
 - **Guess the Word**: a letter in Bangla and Hindi is a consonant with its vowel sign, so words are short. The right consonant with
   another sign has a mark of its own, and a hint shows a letter for the price of one try. The phone does not check spelling.
 
-Videos 46–64 are not downloaded yet. They are sorted into this table once they are.
+Videos 1–45 are done and lie in `docs/sample-games/processed/`. New ones are in `docs/sample-games/reels/`: once a video is sorted into this table, it moves to `processed/` and its path in the CSV changes with it.

@@ -1,56 +1,54 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { GAMES } from '@/games/catalogue';
-import { AGES, KINDS, LEVELS, TRAINS, type Age, type GameInfo, type Kind, type Level, type Trains } from '@/games/types';
+import type { GameInfo } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
-
-const PEOPLE = [null, ...Array.from({ length: Math.max(...GAMES.map((g) => g.players.max)) }, (_, i) => i + 1)];
 
 /** The fewest people a game needs; the computer can be the second player. */
 const fewest = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
 
-/** Null stands for every game. */
-interface Choice {
-  kind: Kind | null;
-  people: number | null;
-  level: Level | null;
-  /** The age of the youngest player. */
-  age: Age | null;
-  trains: Trains | null;
-}
-const EVERYTHING: Choice = { kind: null, people: null, level: null, age: null, trains: null };
+/** One tap each, named after the moment. Of the first three only one can be on; all others go together. */
+const MOMENTS = {
+  alone: (g) => fewest(g) === 1,
+  forTwo: (g) => g.players.max === 2,
+  group: (g) => g.players.max > 2,
+  kids: (g) => g.level === 'easy' && g.age <= 6,
+  learning: (g) => !!g.trains,
+  brain: (g) => g.kinds.includes('brain'),
+  luck: (g) => g.kinds.includes('luck'),
+  fun: (g) => g.kinds.includes('fun'),
+} satisfies Record<string, (game: GameInfo) => boolean>;
+type Moment = keyof typeof MOMENTS;
+const ALL_MOMENTS = Object.keys(MOMENTS) as Moment[];
+const PEOPLE: readonly Moment[] = ['alone', 'forTwo', 'group'];
 
-const fits = (g: GameInfo, { kind, people, level, age, trains }: Choice) =>
-  (kind === null || g.kinds.includes(kind)) &&
-  (people === null || (fewest(g) <= people && people <= g.players.max)) &&
-  (level === null || g.level === level) &&
-  (age === null || g.age <= age) &&
-  (trains === null || !!g.trains?.includes(trains));
+const gamesFor = (moments: readonly Moment[]) => GAMES.filter((g) => moments.every((m) => MOMENTS[m](g)));
 
-/** The oldest age shows every game, just like "any", so it is left out. */
-const AGE_CHOICES = [null, ...AGES.slice(0, -1)];
+/** Turns one moment on or off. */
+const toggle = (moments: readonly Moment[], moment: Moment) =>
+  moments.includes(moment) ? moments.filter((m) => m !== moment) : [...moments.filter((m) => !(PEOPLE.includes(moment) && PEOPLE.includes(m))), moment];
 
 /** Kept while the site is open, so that the list looks the same after a game. */
-let lastChoice = EVERYTHING;
+let lastChoice: readonly Moment[] = [];
+const remember = (moments: readonly Moment[]) => {
+  lastChoice = moments;
+};
 
 /** The list of games. On wide screens a large picture beside it shows the game being pointed at. */
 export function Catalogue() {
-  const [choice, setChoice] = useState(() => lastChoice);
-  const { kind, people, level, age, trains } = choice;
-  const more = [level, age, trains].filter((c) => c !== null).length;
-  const [open, setOpen] = useState(more > 0);
+  const [chosen, setChosen] = useState(() => lastChoice);
   const [pointed, setPointed] = useState<string>(GAMES[0].slug);
-  const { lang, t, num, game: texts, players } = useText();
-  const choose = (change: Partial<Choice>) => {
-    lastChoice = { ...choice, ...change };
-    setChoice(lastChoice);
+  const { lang, t, game: texts, players } = useText();
+  const choose = (moments: readonly Moment[]) => {
+    remember(moments);
+    setChosen(moments);
   };
-  const shown = GAMES.filter((g) => fits(g, choice));
-  const active = shown.find((g) => g.slug === pointed) ?? shown.at(0);
+  const shown = gamesFor(chosen);
+  const suits = ({ level, age }: GameInfo) => t('suits', { level: t(level), age });
+  const active = shown.find((g) => g.slug === pointed) ?? shown[0];
 
   return (
     <div className="grid flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(47%,38.75rem))] lg:gap-14 xl:gap-20">
@@ -58,37 +56,33 @@ export function Catalogue() {
         <h1 className="max-w-[21em] text-xl leading-[1.3] tracking-[-0.01em] text-balance lg:mt-4 lg:text-[1.65rem] in-lang-indic:leading-normal in-lang-indic:tracking-normal">
           {t('headline')}
         </h1>
-        <div className="mt-3 mb-3 grid gap-1 lg:gap-0">
-          <Filter name="kind" legend={t('kind')} quietLegend options={[null, ...KINDS]} value={kind} show={(k) => t(k ?? 'allKinds')} onChange={(k) => choose({ kind: k })} />
-          <Filter name="people" legend={t('people')} options={PEOPLE} value={people} show={(n) => (n ? num(n) : t('any'))} onChange={(n) => choose({ people: n })} />
-          <button
-            aria-expanded={open}
-            aria-controls="more-filters"
-            onClick={() => setOpen(!open)}
-            className="-ml-2 flex h-11 items-center gap-1.5 justify-self-start rounded-md px-2 text-dim hover:text-ink sm:text-lg"
-          >
-            {t('moreFilters')}
-            {more > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-ink px-1.5 text-sm font-semibold text-paper tabular-nums">{num(more)}</span>}
-            <ChevronDown className={`h-5 w-5 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-          </button>
-          <div id="more-filters" hidden={!open} className="grid gap-1 lg:gap-0 [&[hidden]]:hidden">
-            <Filter name="level" legend={t('level')} options={[null, ...LEVELS]} value={level} show={(l) => t(l ?? 'any')} onChange={(l) => choose({ level: l })} />
-            <Filter name="age" legend={t('age')} options={AGE_CHOICES} value={age} show={(a) => (a ? `${num(a)}+` : t('any'))} onChange={(a) => choose({ age: a })} />
-            <Filter name="trains" legend={t('learning')} options={[null, ...TRAINS]} value={trains} show={(x) => t(x ?? 'any')} onChange={(x) => choose({ trains: x })} />
-          </div>
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t('moment')}>
+          {ALL_MOMENTS.map((moment) => {
+            const on = chosen.includes(moment);
+            const next = toggle(chosen, moment);
+            return (
+              <button
+                key={moment}
+                aria-pressed={on}
+                // a tap never ends at an empty list
+                disabled={gamesFor(next).length === 0}
+                onClick={() => choose(next)}
+                className={`min-h-11 rounded-full px-4 transition-colors disabled:opacity-35 lg:text-lg ${on ? 'bg-ink font-semibold text-paper' : 'bg-tint enabled:hover:bg-line'}`}
+              >
+                {t(moment)}
+              </button>
+            );
+          })}
         </div>
-        <p className="sr-only" aria-live="polite">
-          {t('shown', { n: shown.length })}
-        </p>
-
-        {!active && (
-          <div className="grid justify-items-start gap-4 border-t border-line py-8 text-lg">
-            <p>{t('noGames')}</p>
-            <button onClick={() => choose(EVERYTHING)} className="rounded-full bg-ink px-6 py-3 font-semibold text-paper">
+        <div className="flex min-h-11 items-center justify-between text-dim">
+          <p aria-live="polite">{t('shown', { n: shown.length })}</p>
+          {chosen.length > 0 && (
+            <button onClick={() => choose([])} className="h-11 font-semibold text-ink underline underline-offset-4">
               {t('seeAll')}
             </button>
-          </div>
-        )}
+          )}
+        </div>
+
         <ul className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-3">
           {shown.map((game, i) => {
             const { name, about } = texts(game);
@@ -121,6 +115,7 @@ export function Catalogue() {
                   </span>
                   <span className="max-lg:block max-lg:px-3.5 max-lg:pb-3 max-lg:text-[0.9375rem] max-lg:text-dim lg:text-right">
                     {players(fewest(game), game.players.max)}
+                    <span className="block lg:hidden">{suits(game)}</span>
                   </span>
                   <span className="sr-only">{about}</span>
                 </Link>
@@ -131,7 +126,6 @@ export function Catalogue() {
       </div>
 
       {/* the same link again for the mouse, so it is hidden from keyboards and screen readers */}
-      {active && (
       <Link
         href={`/${active.slug}/`}
         tabIndex={-1}
@@ -148,44 +142,15 @@ export function Catalogue() {
           />
         ))}
         <span className="flex items-end justify-between gap-8 p-7">
-          <span className="max-w-[33ch] text-xl leading-snug text-balance in-lang-indic:leading-normal">{texts(active).about}</span>
+          <span className="max-w-[33ch] text-xl leading-snug text-balance in-lang-indic:leading-normal">
+            {texts(active).about}
+            <span className="mt-1.5 block text-base">{suits(active)}</span>
+          </span>
           <span className="shrink-0 rounded-full bg-ink px-7 py-3 text-lg font-semibold text-paper transition-opacity group-hover:opacity-90">
             {t('play')}
           </span>
         </span>
       </Link>
-      )}
     </div>
-  );
-}
-
-interface FilterProps<T extends string | number | null> {
-  name: string;
-  legend: string;
-  /** Leaves the legend to screen readers on a phone, where the choices speak for themselves. */
-  quietLegend?: boolean;
-  options: readonly T[];
-  value: T;
-  show: (option: T) => string;
-  onChange: (option: T) => void;
-}
-
-/** One row of choices above the list. */
-function Filter<T extends string | number | null>({ name, legend, quietLegend = false, options, value, show, onChange }: FilterProps<T>) {
-  return (
-    <fieldset className="min-w-0">
-      <legend className={`text-dim sm:float-left sm:flex sm:h-11 sm:w-24 sm:items-center ${quietLegend ? 'max-sm:sr-only' : ''}`}>{legend}</legend>
-      <div className="flex flex-wrap max-sm:justify-between">
-        {options.map((option) => (
-          <label
-            key={option ?? 'all'}
-            className="relative grid h-11 min-w-[min(2.5rem,11vw)] cursor-pointer place-items-center rounded-md px-2 text-lg text-dim tabular-nums after:absolute after:bottom-0.5 after:h-1.5 after:w-1.5 after:scale-0 after:rounded-full after:bg-coral after:transition-transform hover:text-ink has-checked:font-semibold has-checked:text-ink has-checked:after:scale-100 has-focus-visible:outline-2 max-lg:rounded-full max-lg:px-3 max-lg:after:hidden max-lg:has-checked:bg-ink max-lg:has-checked:text-paper max-sm:px-2 max-sm:text-base"
-          >
-            <input type="radio" name={name} className="sr-only" checked={value === option} onChange={() => onChange(option)} />
-            {show(option)}
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }

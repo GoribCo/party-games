@@ -42,3 +42,4 @@ yarn-error.log*
 next-env.d.ts
 /art/draft/
 docs/sample-games/reels/*.mp4
+docs/sample-games/processed/*.mp4

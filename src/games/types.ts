@@ -8,7 +8,7 @@ export interface GameText {
   rules: string[];
 }
 
-/** What a game asks for: thinking or memory, luck, a quick or steady hand, or people to laugh with. The filter on the homepage uses this order. */
+/** What a game asks for: thinking or memory, luck, a quick or steady hand, or people to laugh with.  */
 export const KINDS = ['brain', 'luck', 'skill', 'fun'] as const;
 export type Kind = (typeof KINDS)[number];
 
