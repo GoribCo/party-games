@@ -6,6 +6,8 @@ export const chorDakat = {
   bangla: 'চোর ডাকাত',
   players: { min: 2, max: 4 },
   kinds: ['fun'],
+  level: 'easy',
+  age: 6,
   computer: true,
   text: {
     en: {

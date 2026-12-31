@@ -6,14 +6,16 @@ export const inkFold = {
   bangla: 'কালির ভাঁজ',
   players: { min: 2, max: 2 },
   kinds: ['skill', 'fun'],
+  level: 'middle',
+  age: 6,
   text: {
     en: {
-      about: 'Drop ink on your half, fold the paper, and hit the men on the other side.',
+      about: 'Drop ink on your half, fold the paper, and hit the figures on the other side.',
       rules: [
-        'Each player has half of the paper with 3 or 5 men on it.',
+        'Each player has half of the paper with 3 or 5 figures on it.',
         'On your turn, drop ink on your own half. Then the paper is folded, and the ink lands on the mirrored place of the other half.',
-        'A man under the ink is out. Be careful: ink on your own man counts too!',
-        'Whoever puts out all the other men wins. Both always get the same number of drops, so it can be a draw. After 12 drops each, more men left wins.',
+        'A figure under the ink is out. Be careful: ink on your own figure counts too!',
+        'Whoever puts out all the other figures wins. Both always get the same number of drops, so it can be a draw. After 12 drops each, more figures left wins.',
       ],
     },
     bn: {

@@ -6,6 +6,8 @@ export const swapSides = {
   bangla: 'অদলবদল',
   players: { min: 2, max: 2 },
   kinds: ['brain'],
+  level: 'hard',
+  age: 8,
   computer: true,
   text: {
     en: {

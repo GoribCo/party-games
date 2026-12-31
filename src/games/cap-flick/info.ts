@@ -6,6 +6,8 @@ export const capFlick = {
   bangla: 'ক্যাপ ফ্লিক',
   players: { min: 2, max: 6 },
   kinds: ['skill', 'fun'],
+  level: 'easy',
+  age: 4,
   text: {
     en: {
       about: 'Flick your bottle cap at the big circle. Stop inside it to score.',
@@ -26,6 +28,7 @@ export const capFlick = {
       ],
     },
     es: {
+      name: 'Lanza la chapa',
       about: 'Lanza tu chapa hacia el círculo grande. Si se para dentro, puntúas.',
       rules: [
         'Pulsa tu chapa, arrastra hacia atrás y suelta.',
@@ -35,6 +38,7 @@ export const capFlick = {
       ],
     },
     pt: {
+      name: 'Lance a tampinha',
       about: 'Lance sua tampinha no círculo grande. Se parar dentro, você pontua.',
       rules: [
         'Pressione sua tampinha, arraste para trás e solte.',
@@ -44,6 +48,7 @@ export const capFlick = {
       ],
     },
     hi: {
+      name: 'ढक्कन उछालो',
       about: 'बोतल के ढक्कन को बड़े घेरे की ओर उछालें। अंदर रुका तो अंक आपका।',
       rules: [
         'अपने ढक्कन को दबाएँ, पीछे खींचें और छोड़ दें।',

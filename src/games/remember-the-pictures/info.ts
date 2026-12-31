@@ -6,6 +6,9 @@ export const rememberThePictures = {
   bangla: 'ছবি মনে রাখি',
   players: { min: 1, max: 6 },
   kinds: ['brain'],
+  level: 'middle',
+  age: 6,
+  trains: ['memory'],
   text: {
     en: {
       about: 'Everybody looks at the pictures together. Then each player puts them back from memory, in secret.',

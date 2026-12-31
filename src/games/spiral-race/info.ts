@@ -6,6 +6,8 @@ export const spiralRace = {
   bangla: 'পেঁচানো পথের দৌড়',
   players: { min: 2, max: 6 },
   kinds: ['luck', 'fun'],
+  level: 'easy',
+  age: 4,
   text: {
     en: {
       about: 'Roll the die and race along the spiral into the middle.',

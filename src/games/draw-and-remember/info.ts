@@ -6,6 +6,9 @@ export const drawAndRemember = {
   bangla: 'আঁকি আর মনে রাখি',
   players: { min: 1, max: 6 },
   kinds: ['fun', 'brain'],
+  level: 'middle',
+  age: 8,
+  trains: ['words', 'memory'],
   text: {
     en: {
       about: 'Draw many words very fast, then find out what your scribbles were meant to be.',

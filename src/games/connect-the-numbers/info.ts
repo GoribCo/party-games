@@ -6,6 +6,9 @@ export const connectTheNumbers = {
   bangla: 'সংখ্যা মেলাই',
   players: { min: 2, max: 6 },
   kinds: ['brain', 'skill'],
+  level: 'middle',
+  age: 6,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'Join two equal numbers with a line that touches nothing. It gets tighter and tighter!',
@@ -46,7 +49,7 @@ export const connectTheNumbers = {
       ],
     },
     hi: {
-      name: 'अंक जोड़ो',
+      name: 'जोड़ी मिलाओ',
       about: 'दो एक जैसे अंकों को ऐसी लकीर से जोड़ें जो कुछ न छुए। जगह घटती ही जाती है!',
       rules: [
         'हर अंक बोर्ड पर दो बार है। अपनी बारी में कोई भी जोड़ा चुनें और उँगली उठाए बिना एक से दूसरे तक लकीर खींचें।',

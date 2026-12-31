@@ -6,6 +6,8 @@ export const jutai = {
   bangla: 'জুতাই',
   players: { min: 1, max: 6 },
   kinds: ['skill', 'fun'],
+  level: 'easy',
+  age: 6,
   text: {
     en: {
       about: 'Someone spat out of the auto. Give them a slap with your sandal before they get away.',
@@ -44,6 +46,7 @@ export const jutai = {
       ],
     },
     hi: {
+      name: 'जूताई',
       about: 'किसी ने ऑटो से थूका है। भागने से पहले उसे चप्पल लगाएँ।',
       rules: [
         'सामने वाले ड्राइवर और सवारी पर नज़र रखें।',

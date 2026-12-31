@@ -6,6 +6,9 @@ export const emptyYourHand = {
   bangla: 'হাত খালি',
   players: { min: 2, max: 6 },
   kinds: ['luck'],
+  level: 'easy',
+  age: 4,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'Everybody has number cards. Roll the die, throw away that number, and be the first without cards.',

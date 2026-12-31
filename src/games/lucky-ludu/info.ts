@@ -6,6 +6,9 @@ export const luckyLudu = {
   bangla: 'লাকি লুডু',
   players: { min: 2, max: 6 },
   kinds: ['luck'],
+  level: 'easy',
+  age: 4,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'Roll the dice and be the first to cover every number. Pure luck.',
@@ -48,6 +51,7 @@ export const luckyLudu = {
       ],
     },
     hi: {
+      name: 'लकी लूडो',
       about: 'पासा फेंकें और सबसे पहले सारे अंक ढकें। बस क़िस्मत का खेल।',
       rules: [
         'पासा फेंकें और अपने बोर्ड पर वह अंक ढक दें।',

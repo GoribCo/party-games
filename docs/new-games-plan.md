@@ -48,8 +48,8 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 9 | Biskut Box: new boards | 19, 45 | Strategy | Triangles; Lines without cards | New ways to play in the existing game |
 | 10 | Remember the Pictures | 14 | Memory | 6 or 9 pictures; 5, 10 or 15 seconds | Choosing the pictures instead of drawing them |
 | 11 | Number Hunt | 28 | Speed | Fill the grid; Against the clock | Turns on one phone |
-| 12 | Ink Fold | 41 | Aim | 3 or 5 men | Touch drawing, mirrored hit |
-| 13 | Empty Your Side | 3 | Luck | One die; Choose one of two dice; 6 or 8 discs | A limit of rolls, so the game ends |
+| 12 | Ink Fold | 41 | Aim | 3 or 5 figures | Touch drawing, mirrored hit |
+| 13 | Send Across | 3 | Luck | One die; Choose one of two dice; 6 or 8 discs | A limit of rolls, so the game ends |
 | 14 | Spiral Race | 9 | Luck | Short; Long board | Board drawing |
 | 15 | Connect the Numbers | 30 | Strategy | Most pairs; Last one left; 6, 8 or 10 pairs | Drawing with a finger, crossing lines, zoom |
 | 16 | Draw and Remember | 24 | Drawing | Remember your own; Guess the others; 8, 12 or 16 words | Word list in five languages; people judge |
@@ -71,8 +71,8 @@ These also differ from the videos, for the same reason or to suit one phone:
 - **Remember the Pictures**: the players choose from 12 pictures instead of drawing them, so the phone can count the points.
 - **Number Hunt**: whoever looks for a number first has four squares already, because the other one starts to fill at once.
   "Against the clock" is new, for one to six players.
-- **Ink Fold**: both players always get the same number of drops. After 12 drops each, more men left wins.
-- **Empty Your Side**: whoever starts has one disc more, which makes up for the first roll and rules out a draw. After 15 rolls
+- **Ink Fold**: both players always get the same number of drops. After 12 drops each, more figures left wins.
+- **Send Across**: whoever starts has one disc more, which makes up for the first roll and rules out a draw. After 15 rolls
   each, fewer discs wins; without that limit some games take more than 200 rolls.
 - **Spiral Race**: a round is always finished, so everybody rolls equally often and several players can win together.
 - **Connect the Numbers**: a small magnifying glass shows what is under the finger. Lifting the finger early is no mistake.

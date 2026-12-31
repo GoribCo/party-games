@@ -72,7 +72,7 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Cover pictures
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [x] **13. Empty Your Side**
+- [x] **13. Send Across**
   - [x] Rules and tests: one die or a choice of two; a limit, so that every game ends
   - [x] Screens and texts in five languages
   - [x] Cover pictures

@@ -6,6 +6,8 @@ export const biskutBox = {
   bangla: 'বিস্কুট বক্স',
   players: { min: 2, max: 4 },
   kinds: ['brain'],
+  level: 'middle',
+  age: 6,
   computer: true,
   text: {
     en: {
@@ -49,6 +51,7 @@ export const biskutBox = {
       ],
     },
     hi: {
+      name: 'बिस्कुट बॉक्स',
       about: 'कार्ड बताता है कि कितनी लकीरें खींचनी हैं। डिब्बा बंद करें और बिस्कुट जीतें।',
       rules: [
         '1 से 6 तक का एक कार्ड पलटें और बिंदुओं के बीच ठीक उतनी ही लकीरें खींचें।',

@@ -2,10 +2,13 @@ import type { GameInfo } from '../types';
 
 export const diceRace = {
   slug: 'dice-race',
-  name: 'Dice Race',
-  bangla: 'ডাইস রেস',
+  name: 'Ice Cream Dice',
+  bangla: 'আইসক্রিম ছক্কা',
   players: { min: 2, max: 6 },
   kinds: ['luck'],
+  level: 'easy',
+  age: 6,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'Roll, add it up and stack ice cream scoops. The biggest total wins.',
@@ -26,6 +29,7 @@ export const diceRace = {
       ],
     },
     es: {
+      name: 'Dados de helado',
       about: 'Tira el dado, suma y apila bolas de helado. Gana el total más alto.',
       rules: [
         'Tirad el dado por turnos.',
@@ -35,6 +39,7 @@ export const diceRace = {
       ],
     },
     pt: {
+      name: 'Dados de sorvete',
       about: 'Jogue o dado, some e empilhe bolas de sorvete. O maior total vence.',
       rules: [
         'Joguem o dado, um de cada vez.',
@@ -44,6 +49,7 @@ export const diceRace = {
       ],
     },
     hi: {
+      name: 'आइसक्रीम पासा',
       about: 'पासा फेंकें, जोड़ें और आइसक्रीम के स्कूप सजाएँ। सबसे बड़ा जोड़ जीतता है।',
       rules: [
         'बारी-बारी से पासा फेंकें।',

@@ -1,16 +1,16 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Drop ink on your half of the paper and fold it. Where does it land on the other side? Hit all the men there!',
-  facts: ['2 players', '3 or 5 men'],
-  men: 'Men for each player',
-  menLeft: { one: '{n} man left', many: '{n} men left' },
-  start: 'Hit the men on the other half.',
+  intro: 'Drop ink on your half of the paper and fold it. Where does it land on the other side? Hit all the figures there!',
+  facts: ['2 players', '3 or 5 figures'],
+  men: 'Figures for each player',
+  menLeft: { one: '{n} figure left', many: '{n} figures left' },
+  start: 'Hit the figures on the other half.',
   folding: 'Fold, press…',
-  hit: '{name} hit a man!',
-  ownHit: 'Oh no! {name} hit their own man.',
+  hit: '{name} hit a figure!',
+  ownHit: 'Oh no! {name} hit their own figure.',
   miss: '{name} missed. The ink shows by how much.',
-  tap: 'Tap your own half, at the mirrored place of a man.',
+  tap: 'Tap your own half, at the mirrored place of a figure.',
   aim: 'Your half: move with the arrow keys, drop the ink with Enter',
   halfOf: 'Half of player {n}',
 };

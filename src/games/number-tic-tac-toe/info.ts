@@ -6,6 +6,9 @@ export const numberTicTacToe = {
   bangla: 'সংখ্যার কাটাকুটি',
   players: { min: 2, max: 2 },
   kinds: ['luck', 'brain'],
+  level: 'easy',
+  age: 6,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'Tic-tac-toe where the cards decide. Draw a number, take its square, and get three in a row.',

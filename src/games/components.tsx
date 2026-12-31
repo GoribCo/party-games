@@ -17,7 +17,6 @@ export const GAME_COMPONENTS: Record<GameSlug, ComponentType> = {
   'dice-race': dynamic(() => import('./dice-race/Game'), { ssr: false, loading }),
   'draw-and-remember': dynamic(() => import('./draw-and-remember/Game'), { ssr: false, loading }),
   'empty-your-hand': dynamic(() => import('./empty-your-hand/Game'), { ssr: false, loading }),
-  'empty-your-side': dynamic(() => import('./empty-your-side/Game'), { ssr: false, loading }),
   'find-in-order': dynamic(() => import('./find-in-order/Game'), { ssr: false, loading }),
   'guess-my-number': dynamic(() => import('./guess-my-number/Game'), { ssr: false, loading }),
   'guess-the-word': dynamic(() => import('./guess-the-word/Game'), { ssr: false, loading }),
@@ -29,6 +28,7 @@ export const GAME_COMPONENTS: Record<GameSlug, ComponentType> = {
   'poison-candy': dynamic(() => import('./poison-candy/Game'), { ssr: false, loading }),
   push: dynamic(() => import('./push/Game'), { ssr: false, loading }),
   'remember-the-pictures': dynamic(() => import('./remember-the-pictures/Game'), { ssr: false, loading }),
+  'send-across': dynamic(() => import('./send-across/Game'), { ssr: false, loading }),
   'spiral-race': dynamic(() => import('./spiral-race/Game'), { ssr: false, loading }),
   'swap-sides': dynamic(() => import('./swap-sides/Game'), { ssr: false, loading }),
 };

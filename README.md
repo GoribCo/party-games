@@ -21,7 +21,7 @@ another Wi-Fi, start `pnpm dev` again.
 
 1. Make a folder `src/games/<slug>/` with:
    - `Game.tsx`: the game, as the default export. It runs only in the browser.
-   - `info.ts`: name, player count, kinds (brain, luck, skill, fun: for the filter on the homepage), and the description and rules in each language. English is needed;
+   - `info.ts`: name, player count, what the homepage filters by (kinds, level, age, and what it trains, see `types.ts`), and the description and rules in each language. English is needed;
      a missing language falls back to it.
    - `texts.ts`: the words on the game's screens, in each language. Add it to the list in `src/games/shared/texts.test.ts`.
 2. Add its info to the list in `src/games/catalogue.ts`.

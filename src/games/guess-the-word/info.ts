@@ -6,6 +6,9 @@ export const guessTheWord = {
   bangla: 'শব্দ ধরো',
   players: { min: 1, max: 6 },
   kinds: ['brain', 'fun'],
+  level: 'hard',
+  age: 8,
+  trains: ['words'],
   text: {
     en: {
       about: 'Find the hidden word in six tries. Each guess shows which letters fit.',

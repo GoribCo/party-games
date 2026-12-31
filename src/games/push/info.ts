@@ -6,6 +6,8 @@ export const push = {
   bangla: 'ঠেলাঠেলি',
   players: { min: 2, max: 2 },
   kinds: ['luck'],
+  level: 'easy',
+  age: 4,
   text: {
     en: {
       about: 'Two sides, two blocks with the same number in every row. Roll the number and push the other side off the table.',

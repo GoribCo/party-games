@@ -1,9 +1,10 @@
 'use client';
 
+import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { GAMES } from '@/games/catalogue';
-import { KINDS, type GameInfo, type Kind } from '@/games/types';
+import { AGES, KINDS, LEVELS, TRAINS, type Age, type GameInfo, type Kind, type Level, type Trains } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
 
@@ -12,26 +13,43 @@ const PEOPLE = [null, ...Array.from({ length: Math.max(...GAMES.map((g) => g.pla
 /** The fewest people a game needs; the computer can be the second player. */
 const fewest = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
 
+/** Null stands for every game. */
 interface Choice {
-  /** Null for every kind. */
   kind: Kind | null;
   people: number | null;
+  level: Level | null;
+  /** The age of the youngest player. */
+  age: Age | null;
+  trains: Trains | null;
 }
-const EVERYTHING: Choice = { kind: null, people: null };
+const EVERYTHING: Choice = { kind: null, people: null, level: null, age: null, trains: null };
+
+const fits = (g: GameInfo, { kind, people, level, age, trains }: Choice) =>
+  (kind === null || g.kinds.includes(kind)) &&
+  (people === null || (fewest(g) <= people && people <= g.players.max)) &&
+  (level === null || g.level === level) &&
+  (age === null || g.age <= age) &&
+  (trains === null || !!g.trains?.includes(trains));
+
+/** The oldest age shows every game, just like "any", so it is left out. */
+const AGE_CHOICES = [null, ...AGES.slice(0, -1)];
 
 /** Kept while the site is open, so that the list looks the same after a game. */
 let lastChoice = EVERYTHING;
 
 /** The list of games. On wide screens a large picture beside it shows the game being pointed at. */
 export function Catalogue() {
-  const [{ kind, people }, setChoice] = useState(() => lastChoice);
+  const [choice, setChoice] = useState(() => lastChoice);
+  const { kind, people, level, age, trains } = choice;
+  const more = [level, age, trains].filter((c) => c !== null).length;
+  const [open, setOpen] = useState(more > 0);
   const [pointed, setPointed] = useState<string>(GAMES[0].slug);
   const { lang, t, num, game: texts, players } = useText();
-  const choose = (choice: Choice) => {
-    lastChoice = choice;
-    setChoice(choice);
+  const choose = (change: Partial<Choice>) => {
+    lastChoice = { ...choice, ...change };
+    setChoice(lastChoice);
   };
-  const shown = GAMES.filter((g) => (kind === null || g.kinds.includes(kind)) && (people === null || (fewest(g) <= people && people <= g.players.max)));
+  const shown = GAMES.filter((g) => fits(g, choice));
   const active = shown.find((g) => g.slug === pointed) ?? shown.at(0);
 
   return (
@@ -41,8 +59,23 @@ export function Catalogue() {
           {t('headline')}
         </h1>
         <div className="mt-3 mb-3 grid gap-1 lg:gap-0">
-          <Filter name="kind" legend={t('kind')} quietLegend options={[null, ...KINDS]} value={kind} show={(k) => t(k ?? 'allKinds')} onChange={(k) => choose({ kind: k, people })} />
-          <Filter name="people" legend={t('people')} options={PEOPLE} value={people} show={(n) => (n ? num(n) : t('any'))} onChange={(n) => choose({ kind, people: n })} />
+          <Filter name="kind" legend={t('kind')} quietLegend options={[null, ...KINDS]} value={kind} show={(k) => t(k ?? 'allKinds')} onChange={(k) => choose({ kind: k })} />
+          <Filter name="people" legend={t('people')} options={PEOPLE} value={people} show={(n) => (n ? num(n) : t('any'))} onChange={(n) => choose({ people: n })} />
+          <button
+            aria-expanded={open}
+            aria-controls="more-filters"
+            onClick={() => setOpen(!open)}
+            className="-ml-2 flex h-11 items-center gap-1.5 justify-self-start rounded-md px-2 text-dim hover:text-ink sm:text-lg"
+          >
+            {t('moreFilters')}
+            {more > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-ink px-1.5 text-sm font-semibold text-paper tabular-nums">{num(more)}</span>}
+            <ChevronDown className={`h-5 w-5 transition-transform motion-reduce:transition-none ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          </button>
+          <div id="more-filters" hidden={!open} className="grid gap-1 lg:gap-0 [&[hidden]]:hidden">
+            <Filter name="level" legend={t('level')} options={[null, ...LEVELS]} value={level} show={(l) => t(l ?? 'any')} onChange={(l) => choose({ level: l })} />
+            <Filter name="age" legend={t('age')} options={AGE_CHOICES} value={age} show={(a) => (a ? `${num(a)}+` : t('any'))} onChange={(a) => choose({ age: a })} />
+            <Filter name="trains" legend={t('learning')} options={[null, ...TRAINS]} value={trains} show={(x) => t(x ?? 'any')} onChange={(x) => choose({ trains: x })} />
+          </div>
         </div>
         <p className="sr-only" aria-live="polite">
           {t('shown', { n: shown.length })}

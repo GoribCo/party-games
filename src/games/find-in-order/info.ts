@@ -6,6 +6,9 @@ export const findInOrder = {
   bangla: 'পরপর খুঁজি',
   players: { min: 1, max: 6 },
   kinds: ['brain'],
+  level: 'middle',
+  age: 6,
+  trains: ['numbers', 'memory'],
   text: {
     en: {
       about: 'Numbers lie face down. Turn them over in order, 1, 2, 3… and remember where you saw the others.',

@@ -6,6 +6,9 @@ export const numberHunt = {
   bangla: 'সংখ্যা খুঁজি',
   players: { min: 1, max: 6 },
   kinds: ['skill', 'fun'],
+  level: 'middle',
+  age: 6,
+  trains: ['numbers'],
   text: {
     en: {
       about: 'One looks for a number, the other fills squares as fast as possible. Then you swap.',

@@ -6,6 +6,8 @@ export const guessMyNumber = {
   bangla: 'গোপন সংখ্যা',
   players: { min: 1, max: 2 },
   kinds: ['brain'],
+  level: 'hard',
+  age: 10,
   text: {
     en: {
       about: 'Each of you hides a secret number. Guess in turn, use the hints, and be the first to find the other one.',

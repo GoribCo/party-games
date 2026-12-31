@@ -1,11 +1,13 @@
 import type { GameInfo } from '../types';
 
-export const emptyYourSide = {
-  slug: 'empty-your-side',
-  name: 'Empty Your Side',
-  bangla: 'নিজের দিক খালি',
+export const sendAcross = {
+  slug: 'send-across',
+  name: 'Send Across',
+  bangla: 'ওপারে পাঠাও',
   players: { min: 2, max: 2 },
   kinds: ['luck', 'fun'],
+  level: 'easy',
+  age: 4,
   text: {
     en: {
       about: 'Roll the die and send your discs across until your side is empty.',
@@ -28,7 +30,7 @@ export const emptyYourSide = {
       ],
     },
     es: {
-      name: 'Vacía tu lado',
+      name: 'Al otro lado',
       about: 'Tira el dado y manda tus fichas al otro lado hasta vaciar el tuyo.',
       rules: [
         'Cada jugador empieza con 6 u 8 fichas. Quien empieza tiene una más.',
@@ -39,7 +41,7 @@ export const emptyYourSide = {
       ],
     },
     pt: {
-      name: 'Esvazie o seu lado',
+      name: 'Para o outro lado',
       about: 'Jogue o dado e mande suas fichas para o outro lado até esvaziar o seu.',
       rules: [
         'Cada jogador começa com 6 ou 8 fichas. Quem começa tem uma a mais.',
@@ -50,7 +52,7 @@ export const emptyYourSide = {
       ],
     },
     hi: {
-      name: 'अपनी तरफ़ ख़ाली करो',
+      name: 'उस पार भेजो',
       about: 'पासा फेंकें और गोटियाँ उस पार भेजें, जब तक आपकी तरफ़ ख़ाली न हो जाए।',
       rules: [
         'हर खिलाड़ी 6 या 8 गोटियों से शुरू करता है। जो पहले खेलता है, उसके पास एक ज़्यादा।',
