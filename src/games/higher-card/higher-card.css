@@ -1,0 +1,7 @@
+.higher { --cols: 2; --rows: 1; --w: min(100cqw / var(--cols) - 1.5rem, (100cqh / var(--rows) - 2.8rem) / 1.4, 11rem); display: grid; grid-template-columns: repeat(var(--cols), calc(var(--w) + 0.8rem)); gap: 0.5rem; }
+.higher[data-players='3'], .higher[data-players='4'] { --rows: 2; }
+@container (min-aspect-ratio: 5 / 4) { .higher { --cols: 4; } .higher[data-players] { --rows: 1; } .higher[data-players='2'] { --cols: 2; } .higher[data-players='3'] { --cols: 3; } }
+.higher-seat { display: grid; justify-items: center; gap: 0.3rem; min-width: 0; padding: 0.4rem; border-radius: 1rem; transition: opacity 0.2s; }
+.higher-card { width: var(--w); aspect-ratio: 5 / 7; }
+.higher-best { box-shadow: 0 0 0 3px var(--player); }
+.higher-out { opacity: 0.4; }

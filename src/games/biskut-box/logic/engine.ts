@@ -1,7 +1,7 @@
 // The rules as plain functions: no React, no timers, and the random source is passed in.
 // A move that is not allowed returns the same game object, so a mis-tap changes nothing.
 import type { BoardSize, Game, GameConfig, HighCard, Player, Rng } from './types';
-import { BOARD_SIZES, MAX_PLAYERS, MIN_PLAYERS } from './constants';
+import { BOARD_SIZES, MAX_CARD, MAX_PLAYERS, MIN_PLAYERS } from './constants';
 import { boxCount, boxesOfLine, lineCount, linesOfBox } from './board';
 import { shuffledDeck, takeCard } from './deck';
 
@@ -15,6 +15,7 @@ export function defaultConfig(): GameConfig {
     size: 'medium',
     shape: 'squares',
     cards: true,
+    die: false,
   };
 }
 
@@ -26,7 +27,8 @@ export function newGame(
   board: BoardSize = BOARD_SIZES.medium,
   starter: Player = 0,
   rng: Rng = Math.random,
-  cards = true
+  cards = true,
+  die = false
 ): Game {
   const count = clamp(playerCount, MIN_PLAYERS, MAX_PLAYERS);
   const first = clamp(starter, 0, count - 1);
@@ -34,6 +36,7 @@ export function newGame(
     ...board,
     playerCount: count,
     cards,
+    die: cards && die,
     lines: Array(lineCount(board)).fill(null),
     boxes: Array(boxCount(board)).fill(null),
     starter: first,
@@ -51,8 +54,14 @@ export function openLines(game: Game): number[] {
   return game.lines.flatMap((owner, line) => (owner === null ? [line] : []));
 }
 
+/** Draws a card, or rolls the die. */
 export function drawCard(game: Game, rng: Rng = Math.random): Game {
   if (game.phase !== 'draw') return game;
+  if (game.die) {
+    // a die is never too big: near the end it gives the lines that are left
+    const card = 1 + Math.floor(rng() * MAX_CARD);
+    return { ...game, card, turnLines: [], turnWon: 0, phase: 'lines', linesLeft: Math.min(card, openLines(game).length) };
+  }
   const { card, deck } = takeCard(game.deck, rng);
   const drawn = { ...game, card, deck, turnLines: [], turnWon: 0 };
   // near the end only a card up to the number of lines left is accepted

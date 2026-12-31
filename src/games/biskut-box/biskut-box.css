@@ -5,6 +5,7 @@
   --room: calc(var(--screen) - 13.75rem - var(--card) * 1.4);
 }
 .play-area.without-cards { --card: 0rem; }
+.play-area.with-die { --card: 2.6rem; }
 .board-box {
   /* as wide as the screen allows, but never so tall that the card falls off it */
   width: min(100%, var(--room) * var(--ratio));

@@ -1,8 +1,10 @@
 # New games: plan
 
 The games come from the short videos listed in `party-games-reels.csv`. The numbers in "Videos" are its `no` column.
-Videos 1–45 gave games 1–17. Videos 46–96 (without 94, which is not downloaded yet) gave 18–33: 12 new games, and new ways to
+Videos 1–45 gave games 1–17. Videos 46–96 (without 94) gave 18–33: 12 new games, and new ways to
 play for 4 games that were already on the site. All of them are built.
+Videos 94 and 97–188 give 34–56: 15 new games, and new ways to play for 8 games. They were watched in the browser, not downloaded;
+what was seen is in [sample-games/reel-notes.csv](sample-games/reel-notes.csv).
 What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
 
 ## Rules for every game
@@ -71,6 +73,29 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 31 | Spiral Race: new roads | 65, 75 | Luck | Next same number; Meet at the key | New roads beside the spiral |
 | 32 | Number Hunt: cards | 46 | Speed | Fill until the card comes | Turning cards while the other one fills |
 | 33 | Word Ladder | 58, 69 | Words | Together; In turn | Word lists in five languages |
+| 34 | Number Tower | 99, 154, 158, 175, 184 | Luck, numbers | Down from 100; Up and down; each with two dice or cards | Two towers side by side |
+| 35 | Color Numbers | 105, 109, 146 | Luck | Two colors, 2–6; Two colors, 1–9; Face-down cards in four colors | Color never the only sign |
+| 36 | Take the Row | 107 | Cards | 1–4 in four colors | Open hands or hand-over; a limit, so the game ends |
+| 37 | Twelve | 108 | Dice, numbers | Numbers 1–12 with two dice | How the 1 is reached; not too many empty rolls |
+| 38 | Sliding Numbers | 110 | Puzzle | 3×3; 4×4 | Only puzzles that can be solved |
+| 39 | Color Code | 94, 103, 114, 115, 120, 127, 179, 188 | For small children | Arrows; Raindrops; Color numbers; Table; Shapes | One set of rules for five kinds of tasks |
+| 40 | The Witch | 130 | Cards | Two to four players | Hands in secret, hand-over |
+| 41 | Higher Card | 133, 145 | Luck | Two to four players | Equal cards; a limit of rounds |
+| 42 | Bluff | 137 | Bluff | Two to four players | Hands in secret, doubting on one phone |
+| 43 | Three Secret Cards | 142 | Cards, memory | 3 or 4 cards | What each player may see, when the end comes |
+| 44 | Tug of War | 147, 161 | Dice luck | Short; Long road | Equal chances for whoever starts; a limit of rolls |
+| 45 | Steal the Pile | 153 | Cards | Two to four players | Hands in secret |
+| 46 | Go Fish | 152 | Cards | Two to four players | Asking on one phone |
+| 47 | Domino Chain | 166 | Dice luck | 5 or 7 dominoes | Not too many empty rolls |
+| 48 | Snowball Fight | 168 | Dice luck | 9 or 15 figures | Big figures need two hits |
+| 49 | Color It: new sheets | 144, 165, 173, 174, 177, 181, 186 | Luck | Trees; Candies; Present; Circles | Four sheets with the rules of the others |
+| 50 | Biskut Box: with a die | 171, 182 | Strategy, luck | Squares with a die; Small triangles | The die says how many lines |
+| 51 | Lucky Ludu: more cards | 113, 149, 163, 185 | Luck | One number for all; Friends of ten | New ways to play in the existing game |
+| 52 | Swap Sides: three more boards | 126, 160, 180 | Strategy | Hourglass; Two rectangles; Letter A | Boards must pass the test that nobody gets stuck |
+| 53 | Dice Rows: two more ways | 101, 118 | Dice, strategy | Most marks; Two boards | A full column costs the turn |
+| 54 | Number Tic-Tac-Toe: nine boards | 141 | Luck, strategy | Nine boards, cards 1–9 | Small boards on a phone |
+| 55 | Empty Your Hand: called cards | 116 | Luck | One card is called for all | Several can finish at once |
+| 56 | Make Seven: fives | 132 | Cards, numbers | Ten 5s, plus and minus | Same rules with 5 as the target |
 
 15, 16 and 17 were the hardest to make good on one phone. Each started with a small trial before the full game.
 
@@ -140,20 +165,81 @@ The videos have no written rules, and only the pictures were read, not the sound
   that make another word there, so nobody types and nobody argues about a word. In Bangla and Hindi a letter with its vowel sign counts
   as one, and words have two of them. Each language has its own list of 228 to 434 everyday words, all joined with each other.
 
+### How 34–56 are played
+
+Again only the pictures were read. Where they leave something open, the choice made here is written down.
+
+- **Number Tower**: every floor adds or takes away a number, and everybody has equally many floors. Down from 100: always take away,
+  lowest number wins. Up and down: plus and minus take turns, highest number wins, and the number may go below zero.
+- **Color Numbers**: draw a card and cross out that number in that color, if it is yours. Face-down cards: put the card at its place and
+  go on with the card that lay there.
+- **Take the Row**: a 2 of every color lies open. Put a 1, 3 or 4 beside it from your hand; whoever completes 1–4 takes the four cards.
+- **Twelve**: with two dice, cross out both numbers or their sum. That is how the 1 is reached.
+- **Sliding Numbers**: slide the numbers into order. Alone, or everybody solves the same puzzle; fewest moves wins.
+- **Color Code**: a key at the top gives the rule, and one task after another is solved by tapping. A mistake costs nothing.
+- **The Witch**: throw away pairs, draw a card from the next player, and whoever is left with the witch loses.
+- **Higher Card**: everybody turns a card, the highest takes all. Equal cards: one more each.
+- **Bluff**: put one to three cards face down and say a number. The next player believes it or turns them over; whoever was wrong takes the pile.
+- **Three Secret Cards**: draw a card, then swap it with one of yours or throw it away. The highest total wins.
+- **Tug of War**: one candy in the middle of a road. The die says how far it moves toward you; the first to have it at the own end wins.
+- **Steal the Pile**: take a card with the same number from the table, or the whole pile of another player if its top card matches.
+- **Go Fish**: ask somebody for a number you hold. They give all of them, or you draw. Sets are laid down.
+- **Domino Chain**: roll two dice. If one shows the number at the end of the chain, the domino is added.
+- **Snowball Fight**: the die says how many snowballs you throw. Small snowmen need one hit, big ones two. The video has soldiers and
+  tanks; snowmen suit a game for children better.
+
+How they were built, where the videos or the lines above left a choice open:
+- **Twelve** ends with a full board or after 12 rounds; most wins. **Tug of War**: the candy starts two steps nearer the second player, because
+  whoever starts has an advantage; at most 40 rolls. **Domino Chain**: two tries in a turn. **Snowball Fight**: every third snowman is big and
+  needs two snowballs of the same turn.
+- **Color Numbers**: for two; a card counts for whoever owns its color, no matter who drew it. "Bring every card to its place" is for two to four.
+- **Take the Row**: three cards in hand, two rounds of every color, and one card may be changed if none fits. **Steal the Pile**: 1 to 8, four of
+  each; the largest pile that matches is taken before the table. Both can be played with open or secret hands.
+- **The Witch**: 7, 9 or 11 pairs for two, three or four. **Bluff**: the same number is said until somebody turns the pile over. **Three Secret
+  Cards**: nobody sees their own cards. **Go Fish**: sets of four, with 6, 7 or 8 numbers. **Sliding Numbers**: the second player gets the mirrored puzzle.
+- **Biskut Box**: near the end the die gives the lines that are left. Small triangles share no lines.
+- **Lucky Ludu**: "Go on while it fits" is what "Face-down cards" and "Classic" with one row already are, so it became part of Friends of ten.
+- **Swap Sides**: the bridge between the two rectangles needs two places; with one, whoever starts nearly always loses.
+- **Dice Rows**: for most marks everybody rolls equally often and the order turns round after every round, otherwise whoever starts wins too often.
+  Two boards are only for two players: with four, half of the games end without a winner.
+- **Number Tic-Tac-Toe**, nine boards: five boards win; a board with three in a row is closed.
+- **Empty Your Hand**, called cards: numbers 1 to 9, each is called once. **Make Seven**, fives: six of the ten fives win for two players.
+
 ### Videos that need no new work
 
 | Already on the site as | Videos |
 |---|---|
-| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90 |
-| Find in Order | 63, 81 |
-| Spiral Race | 61, 91 |
+| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90, 100, 106, 122, 124, 131, 136, 138, 139, 140, 148, 150, 151, 155, 156, 157, 164, 178, 187 |
+| Find in Order | 63, 81, 121 |
+| Spiral Race | 61, 91, 123 |
 | Guess the Word | 55, 96 |
 | Poison Candy | 54 |
 | Draw and Remember | 53 |
 | Connect the Numbers | 56 |
+| Number Tic-Tac-Toe | 97, 125, 134, 176 |
+| Biskut Box | 102 |
+| Make Seven | 111, 119 |
+| Word Ladder | 112 |
+| Match the Dots | 117 |
+| Six Lanes | 128, 169 |
+| Swap Sides | 129, 162 |
+| Plus or Minus | 135 |
+| Before and After | 159 |
+| Number Hunt | 167, 170, 183 |
 
 Video 70 plays with two dice and the numbers 2–12. That is left out: one player needs about 60 rolls for it.
 
-Two videos are not planned: 67 (crosses on a grid; the video stops before it shows how to win) and 72 (a single riddle, not a game).
+Not planned: 67 (crosses on a grid; the video stops before it shows how to win), 72 (a single riddle, not a game), 98 (an exercise with
+bottle caps for both hands), and 104, 143 and 172 (not games).
 
-Videos 1–93, 95 and 96 are done and lie in `docs/sample-games/processed/`. New ones are in `docs/sample-games/reels/`: once a video is sorted into this table, it moves to `processed/` and its path in the CSV changes with it.
+Videos 1–93, 95 and 96 are done and lie in `docs/sample-games/processed/`. A video in `docs/sample-games/reels/` moves there once it is
+sorted into this table, and its path in the CSV changes with it.
+
+### When more reels are added
+
+1. Add every new post to the end of `party-games-reels.csv` with the next `no` and the status `pending`. The `reel_id` shows whether a
+   post is already there.
+2. Watch it and write one line in `docs/sample-games/reel-notes.csv`: what happens, and what stays unsure. Set the status to `viewed`.
+   With status `downloaded`, the file is on this computer as well.
+3. Compare the notes with the games on the site. Add the number to "Videos that need no new work", or to a new row in the table of games.
+4. Add the new game or way to play to `new-games-tasks.md`, numbered on from the last one.

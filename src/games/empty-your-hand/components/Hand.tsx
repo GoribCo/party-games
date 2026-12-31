@@ -1,4 +1,5 @@
 import { NumberCard } from '../../shared/NumberCard';
+import { PLAYER_COLORS } from '../../shared/playerColors';
 import { SUITS, SuitMark } from '../../shared/suits';
 import type { Card } from '../logic/engine';
 
@@ -19,6 +20,31 @@ export function Hand({ cards, thrown, drawn, label }: HandProps) {
           {cards.map((card) => (
             <li key={card.id} className={thrown.includes(card) ? 'hand-thrown' : card === drawn ? 'hand-drawn' : ''}>
               <NumberCard value={card.number} color={SUITS[card.suit].color} mark={<SuitMark suit={card.suit} />} className="h-full w-full" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/** The cards of everybody, one row each, for a card that is called for all. */
+export function AllHands({ hands, names, thrown }: { hands: Card[][]; names: string[]; thrown: Card[] }) {
+  // with few players there is room for two lines each, so that the cards can be larger
+  const most = Math.max(...hands.map((hand) => hand.length));
+  const inLine = hands.length < 4 && most > 5 ? 5 : most;
+  return (
+    <div className="hand-table">
+      <div className="hand-room">
+        <ul className="all-hands" style={{ '--rows': hands.length, '--cols': inLine, '--lines': Math.ceil(most / inLine) } as React.CSSProperties}>
+          {hands.map((hand, p) => (
+            <li key={p} aria-label={`${names[p]}: ${hand.map((card) => card.number).join(', ')}`}>
+              <span className="all-hands-player" style={{ background: PLAYER_COLORS[p] }} aria-hidden="true" />
+              <span className="all-hands-cards">
+              {hand.map((card) => (
+                <NumberCard key={card.id} value={card.number} color={SUITS[card.suit].color} mark={<SuitMark suit={card.suit} />} className={`all-hands-card ${thrown.includes(card) ? 'hand-thrown' : ''}`} />
+              ))}
+              </span>
             </li>
           ))}
         </ul>

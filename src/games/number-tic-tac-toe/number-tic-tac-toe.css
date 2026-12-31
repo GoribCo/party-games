@@ -56,4 +56,22 @@
 @container (min-aspect-ratio: 3 / 2) {
   .ttt-boards { --cell: min((100cqw - 2.5rem) / 9, 100cqh / 3, 8rem); gap: 1.25rem; width: calc(9 * var(--cell) + 2.5rem); }
 }
+/* nine boards: three by three, each with its number behind the squares */
+.ttt-boards[data-nine] { --gap: min(3cqw, 3cqh, 1rem); --cell: min((100cqw - 2 * var(--gap)) / 9, (100cqh - 2 * var(--gap)) / 9, 5rem); gap: var(--gap); width: calc(9 * var(--cell) + 2 * var(--gap)); }
+[data-nine] .ttt-squares { position: relative; }
+[data-nine] .ttt-squares::after {
+  content: attr(data-number);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 calc(var(--cell) * 2.4) / 1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+  color: rgb(23 32 58 / 0.17);
+  pointer-events: none;
+}
+/* the board of the card stands out, in dark colors too */
+[data-nine]:has(.ttt-open) .ttt-square:not(.ttt-open, .ttt-owned) { opacity: 0.5; }
+[data-nine] .ttt-sign { width: 80%; margin: 0; }
+[data-nine] .ttt-open { outline-width: 2px; outline-offset: 0; }
+[data-nine] .ttt-line { outline-width: 2px; outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) { .ttt-sign, .ttt-open { animation: none; } }

@@ -1,0 +1,5 @@
+.slide-board { position: relative; display: block; width: calc(var(--cell) * var(--size)); height: calc(var(--cell) * var(--size)); }
+.slide-tile { position: absolute; inset: 0 auto auto 0; width: var(--cell); height: var(--cell); padding: 3px; transition: transform 0.12s ease-out; }
+.slide-tile span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 16%; background: #fff; color: #17203a; box-shadow: 0 2px 0 rgb(23 32 58 / 0.25); transition: background 0.2s, color 0.2s; }
+.slide-right span { background: var(--player); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .slide-tile { transition: none; } }

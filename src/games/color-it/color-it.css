@@ -11,3 +11,6 @@
   .kites { --cell: min(100cqw / 6, 100cqh / 2, 8rem); grid-template-columns: repeat(6, var(--cell)); }
 }
 @media (prefers-reduced-motion: reduce) { .kite-owner { animation: none; } }
+.candy { transition: opacity 0.3s, transform 0.3s; }
+.candy[data-gone] { opacity: 0; transform: scale(0.2); }
+@media (prefers-reduced-motion: reduce) { .candy { transition: none; } }

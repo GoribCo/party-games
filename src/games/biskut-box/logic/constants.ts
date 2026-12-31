@@ -16,7 +16,14 @@ const TRIANGLE_SIZES: Record<BoardSizeName, BoardSize> = {
   large: { rows: 5, cols: 3, shape: 'triangles' },
 };
 
-export const SIZES_OF: Record<Shape, Record<BoardSizeName, BoardSize>> = { squares: BOARD_SIZES, triangles: TRIANGLE_SIZES };
+/** A triangle of its own in every box. */
+const SMALL_SIZES: Record<BoardSizeName, BoardSize> = {
+  small: { rows: 3, cols: 4, shape: 'small' },
+  medium: { rows: 4, cols: 5, shape: 'small' },
+  large: { rows: 5, cols: 5, shape: 'small' },
+};
+
+export const SIZES_OF: Record<Shape, Record<BoardSizeName, BoardSize>> = { squares: BOARD_SIZES, triangles: TRIANGLE_SIZES, small: SMALL_SIZES };
 export const boardOf = ({ shape, size }: Pick<GameConfig, 'shape' | 'size'>) => SIZES_OF[shape][size];
 
 /** The deck holds COPIES of each card from 1 to MAX_CARD. */

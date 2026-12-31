@@ -1,0 +1,7 @@
+.twelve-cell { position: relative; display: grid; place-items: center; margin: 5%; border-radius: 22%; background: #fff; color: #17203a; transition: background 0.3s, color 0.3s; }
+.twelve-on { background: var(--player); color: #fff; }
+/* a line through the number, so that color is not the only sign */
+.twelve-on::after { content: ''; position: absolute; width: 90%; height: 7%; border-radius: 99px; background: #fff; rotate: -45deg; }
+.twelve-choice { min-width: 0; flex: 1; border-radius: 99px; background: var(--ink); color: var(--paper, #fff); padding: 0.8rem 0.4rem; font-size: 1.05rem; font-weight: 800; white-space: nowrap; }
+.twelve-choice:active { transform: scale(0.95); }
+.twelve-choice:disabled { opacity: 0.35; }

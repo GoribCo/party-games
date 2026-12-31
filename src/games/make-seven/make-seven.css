@@ -1,7 +1,7 @@
 .seven-table { container-type: size; display: grid; grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: 0.75rem; }
 .seven-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.75rem; }
 .seven-row:has(.seven-card) { flex-wrap: nowrap; gap: 0.3rem; }
-.seven-row .seven-card { width: min(11cqw, 3.5rem, 20cqh); aspect-ratio: 5 / 7; }
+.seven-row .seven-card { width: min(80cqw / var(--n), 3.5rem, 20cqh); aspect-ratio: 5 / 7; }
 .seven-gone { opacity: 0.18; filter: grayscale(1); }
 /* up to six cards: three in a row on a phone held upright, all in one row where there is room */
 .seven-hand { --w: min(27cqw, 27cqh, 6.5rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem 0.75rem; justify-self: center; max-width: calc(var(--w) * 3 + 1.6rem); }

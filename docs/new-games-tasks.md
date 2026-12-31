@@ -195,5 +195,136 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Cover pictures
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **34. Number Tower**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **35. Color Numbers**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **36. Take the Row**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **37. Twelve**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **38. Sliding Numbers**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **39. Color Code**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **40. The Witch**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **41. Higher Card**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **42. Bluff**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **43. Three Secret Cards**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **44. Tug of War**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **45. Steal the Pile**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **46. Go Fish**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **47. Domino Chain**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **48. Snowball Fight**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **49. Color It: new sheets**
+  - [x] Rules and tests: trees, circles, candies, present for two
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **50. Biskut Box: with a die**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **51. Lucky Ludu: more cards**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **52. Swap Sides: three more boards**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **53. Dice Rows: two more ways**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **54. Number Tic-Tac-Toe: nine boards**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **55. Empty Your Hand: called cards**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **56. Make Seven: fives**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [x] Sort videos 46–93, 95 and 96
-- [ ] Sort the videos in `docs/sample-games/reels/` (94, 97 and later), then move them to `docs/sample-games/processed/`
+- [x] Sort videos 94 and 97–188
+- [ ] Move the downloaded videos in `docs/sample-games/reels/` to `docs/sample-games/processed/`, if there are any

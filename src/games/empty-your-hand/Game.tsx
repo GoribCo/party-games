@@ -7,7 +7,7 @@ import { useDelay } from '../shared/useDelay';
 import { GameBoard } from './components/GameBoard';
 import { GameSetup } from './components/GameSetup';
 import { HomeScreen } from './components/HomeScreen';
-import { defaultConfig, newGame, play, type Game, type GameConfig } from './logic/engine';
+import { call, defaultConfig, newGame, play, type Game, type GameConfig } from './logic/engine';
 import { TEXTS } from './texts';
 import './empty-your-hand.css';
 
@@ -37,24 +37,27 @@ export default function EmptyYourHand() {
     setStatus('playing');
   };
 
+  /** Lets everybody see what happened before the game goes on. */
+  const show = (g: Game, next: Game) => {
+    const { thrown, drawn } = next.last!;
+    playSound(thrown.length > 0 ? 'good' : drawn ? 'paper' : 'bad');
+    if (thrown.length > 0) vibrate(25);
+    setGame(next);
+    setBefore(g);
+    setRolling(null);
+    delay.run(() => {
+      setBefore(null);
+      if (next.winners.length > 0) playSound('win');
+    }, SEE_MS);
+  };
+
   const roll = (g: Game) => {
-    if (rolling !== null || before !== null || g.winner !== null) return;
+    if (rolling !== null || before !== null || g.winners.length > 0) return;
+    if (g.rule === 'called') return show(g, call(g));
     const number = rollDice();
     setRolling(number);
     playSound('roll');
-    delay.run(() => {
-      const next = play(g, number);
-      const { thrown, drawn } = next.last!;
-      playSound(thrown.length > 0 ? 'good' : drawn ? 'paper' : 'bad');
-      if (thrown.length > 0) vibrate(25);
-      setGame(next);
-      setBefore(g);
-      setRolling(null);
-      delay.run(() => {
-        setBefore(null);
-        if (next.winner !== null) playSound('win');
-      }, SEE_MS);
-    }, ROLL_MS);
+    delay.run(() => show(g, play(g, number)), ROLL_MS);
   };
 
   return (
@@ -63,7 +66,7 @@ export default function EmptyYourHand() {
       {status === 'setup' && <GameSetup initial={config} onCancel={() => setStatus('home')} onStart={(cfg) => start(cfg, 0)} />}
       {status === 'playing' && game && (
         <>
-          {game.winner !== null && before === null && <Confetti />}
+          {game.winners.length > 0 && before === null && <Confetti />}
           <GameBoard
             game={game}
             before={before}

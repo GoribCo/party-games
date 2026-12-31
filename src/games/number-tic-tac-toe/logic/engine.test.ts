@@ -69,6 +69,20 @@ test('a board with three in a row is closed, and two boards win', () => {
   expect(winnerOf(wins([0, 1, 2, 18, 22, 26]))).toBe(0);
 });
 
+test('on the nine boards a card opens the free squares of its board, and the most boards win', () => {
+  const start = newGame({ board: 'nine', choice: 1 }, 0, seeded(5));
+  expect(start.numbers).toHaveLength(81);
+  const g: Game = { ...start, drawn: [40], deck: start.deck.filter((card) => card !== 40) };
+  expect(openSquares(g)).toEqual([36, 37, 38, 39, 40, 41, 42, 43, 44]);
+  const next = claim(g, 36);
+  expect(next.deck.filter((card) => next.numbers[card] === 5)).toHaveLength(8);
+  const lines = (...boards: number[]) => boards.map((b) => [b * 9, b * 9 + 1, b * 9 + 2]);
+  const owners = start.owners.map((_, i) => (i % 9 < 3 ? (i < 45 ? 0 : 1) : null)) as Game['owners'];
+  expect(winnerOf({ ...start, owners, lines: lines(0, 1, 2, 3, 4) })).toBe(0);
+  expect(isOver({ ...start, owners, lines: lines(0, 1, 2, 3, 5) })).toBe(false);
+  expect(winnerOf({ ...start, owners, deck: [], lines: lines(0, 5, 6) })).toBe(1);
+});
+
 test('two cards on the three boards are always different', () => {
   for (let seed = 1; seed < 60; seed++) {
     const g = draw(newGame({ board: 'three', choice: 2 }, 0, seeded(seed)));
@@ -83,6 +97,8 @@ test.each([
   ['colors', 2],
   ['three', 1],
   ['three', 2],
+  ['nine', 1],
+  ['nine', 2],
 ] as [Board, number][])('every game on the %s board with %i card(s) ends', (board, choice) => {
   const wins = [0, 0, 0];
   let turns = 0;

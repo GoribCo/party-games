@@ -6,6 +6,7 @@ const en = {
   rulesOf: {
     draw: { title: 'Draw when you miss', text: 'No card with that number? Take a new one. Full of ups and downs.' },
     plain: { title: 'Short game', text: 'No card with that number? Nothing happens. Over sooner.' },
+    called: { title: 'Called cards', text: 'No die: one number is turned over for everybody at once. A few minutes.' },
   },
   cards: 'Cards for each player',
   start: 'Roll, and throw away that number.',
@@ -16,6 +17,9 @@ const en = {
   left: { one: '{n} card left', many: '{n} cards left' },
   handOf: 'Cards of {name}',
   empty: 'The first empty hand!',
+  forAll: 'One card for everybody',
+  startCalled: 'Turn over a card. Everybody throws away that number.',
+  calledN: { one: '{number}: {n} card gone.', many: '{number}: {n} cards gone.' },
 };
 
 export const TEXTS: Record<Lang, typeof en> = {
@@ -26,6 +30,7 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       draw: { title: 'না মিললে কার্ড তুলুন', text: 'সেই সংখ্যার কার্ড নেই? নতুন একটা তুলুন। কখনও এগোবেন, কখনও পিছাবেন।' },
       plain: { title: 'ছোট খেলা', text: 'সেই সংখ্যার কার্ড নেই? কিছু হবে না। তাড়াতাড়ি শেষ।' },
+      called: { title: 'কার্ডের ডাক', text: 'ছক্কা নেই: একটা সংখ্যা ওঠে, সবার জন্য একসাথে। কয়েক মিনিটের খেলা।' },
     },
     cards: 'প্রত্যেকের কার্ড',
     start: 'ছক্কা মারুন, আর সেই সংখ্যা ফেলে দিন।',
@@ -36,6 +41,9 @@ export const TEXTS: Record<Lang, typeof en> = {
     left: { one: '{n}টা কার্ড বাকি', many: '{n}টা কার্ড বাকি' },
     handOf: '{name}-এর কার্ড',
     empty: 'সবার আগে হাত খালি!',
+    forAll: 'এক কার্ড, সবার জন্য',
+    startCalled: 'একটা কার্ড উল্টান। সবাই সেই সংখ্যা ফেলে দেবে।',
+    calledN: { one: '{number}: {n}টা কার্ড গেল।', many: '{number}: {n}টা কার্ড গেল।' },
   },
   es: {
     intro: 'Tira un número y descarta todas las cartas que lo tengan. ¿No tienes ninguna? Entonces robas otra. ¡Gana la primera mano vacía!',
@@ -43,6 +51,7 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       draw: { title: 'Robar si fallas', text: '¿No tienes ese número? Roba una carta. Con muchas vueltas.' },
       plain: { title: 'Partida corta', text: '¿No tienes ese número? No pasa nada. Acaba antes.' },
+      called: { title: 'Cartas cantadas', text: 'Sin dado: sale un número para todos a la vez. Unos pocos minutos.' },
     },
     cards: 'Cartas por jugador',
     start: 'Tira y descarta ese número.',
@@ -53,6 +62,9 @@ export const TEXTS: Record<Lang, typeof en> = {
     left: { one: 'queda {n} carta', many: 'quedan {n} cartas' },
     handOf: 'Cartas de {name}',
     empty: '¡La primera mano vacía!',
+    forAll: 'Una carta para todos',
+    startCalled: 'Dale la vuelta a una carta. Todos descartan ese número.',
+    calledN: { one: '{number}: {n} carta menos.', many: '{number}: {n} cartas menos.' },
   },
   pt: {
     intro: 'Tire um número e descarte todas as cartas que o têm. Não tem nenhuma? Então compre outra. A primeira mão vazia vence!',
@@ -60,6 +72,7 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       draw: { title: 'Comprar se errar', text: 'Não tem esse número? Compre uma carta. Cheio de reviravoltas.' },
       plain: { title: 'Jogo curto', text: 'Não tem esse número? Nada acontece. Acaba antes.' },
+      called: { title: 'Cartas cantadas', text: 'Sem dado: sai um número para todos ao mesmo tempo. Poucos minutos.' },
     },
     cards: 'Cartas por jogador',
     start: 'Jogue e descarte esse número.',
@@ -70,6 +83,9 @@ export const TEXTS: Record<Lang, typeof en> = {
     left: { one: 'resta {n} carta', many: 'restam {n} cartas' },
     handOf: 'Cartas de {name}',
     empty: 'A primeira mão vazia!',
+    forAll: 'Uma carta para todos',
+    startCalled: 'Vire uma carta. Todos descartam esse número.',
+    calledN: { one: '{number}: {n} carta a menos.', many: '{number}: {n} cartas a menos.' },
   },
   hi: {
     intro: 'जो अंक आए, उस अंक के सारे कार्ड हटा दें। ऐसा कार्ड नहीं? तो एक और उठाएँ। पहला ख़ाली हाथ जीतता है!',
@@ -77,6 +93,7 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       draw: { title: 'न मिले तो कार्ड उठाएँ', text: 'वह अंक नहीं है? एक नया कार्ड उठाएँ। कभी आगे, कभी पीछे।' },
       plain: { title: 'छोटा खेल', text: 'वह अंक नहीं है? कुछ नहीं होता। जल्दी ख़त्म।' },
+      called: { title: 'पुकारे गए कार्ड', text: 'पासा नहीं: एक अंक खुलता है, सबके लिए एक साथ। बस कुछ मिनट।' },
     },
     cards: 'हर खिलाड़ी के कार्ड',
     start: 'पासा फेंकें और वह अंक हटाएँ।',
@@ -87,5 +104,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     left: { one: '{n} कार्ड बचा', many: '{n} कार्ड बचे' },
     handOf: '{name} के कार्ड',
     empty: 'सबसे पहले हाथ ख़ाली!',
+    forAll: 'एक कार्ड, सबके लिए',
+    startCalled: 'एक कार्ड पलटें। सब वह अंक हटा देंगे।',
+    calledN: { one: '{number}: {n} कार्ड गया।', many: '{number}: {n} कार्ड गए।' },
   },
 };

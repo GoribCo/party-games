@@ -1,4 +1,6 @@
-import { CATERPILLARS, LINES } from '../logic/fill';
+import { PLAYER_COLORS } from '../../shared/playerColors';
+import { SUITS } from '../../shared/suits';
+import { CANDIES, CATERPILLARS, CIRCLES, linesIn, partsOf, PRESENT, TREE } from '../logic/fill';
 
 const GREEN = '#7fbf6a';
 
@@ -27,12 +29,109 @@ export function Lines({ filled }: { filled: number }) {
   return (
     <svg viewBox="0 0 60 88" className="h-full w-full" aria-hidden="true">
       <rect width="60" height="88" rx="4" fill="#fff" />
-      {Array.from({ length: LINES }, (_, i) => {
+      {Array.from({ length: partsOf('lines') }, (_, i) => {
         const [x, y] = [(i % 5) * 11 + 8, Math.floor(i / 5) * 10.4 + 7.6];
         return (
           <g key={i} strokeWidth="1.5" strokeLinecap="round">
             <path d={`M${x} ${y - 3.4}v6.8`} stroke="#8791a5" />
             {i < filled && <path d={`M${x - 3.6} ${y + 1.6}l7.2-3.2`} stroke="var(--player)" strokeWidth="1.9" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const INK = '#17203a';
+
+/** One player's tree: balls from the bottom row up, and the star at the top. */
+export function Tree({ filled }: { filled: number }) {
+  return (
+    <svg viewBox="0 0 80 100" className="h-full w-full" aria-hidden="true">
+      <rect x="35" y="86" width="10" height="11" rx="1.5" fill="#8a5a33" />
+      <path d="M40 10 78 88H2z" fill="#2f8f5b" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+      {TREE.map((balls, row) =>
+        Array.from({ length: balls }, (_, i) => {
+          const on = TREE.slice(0, row).reduce((n, b) => n + b, i) < filled;
+          const [x, y] = [40 + (i - (balls - 1) / 2) * 11, 81 - row * 11.6];
+          if (row === TREE.length - 1)
+            return <path key={`${row}-${i}`} d="m40 1 3 6.2 6.8 1-4.9 4.8 1.1 6.8L40 16.6l-6 3.2 1.1-6.8-4.9-4.8 6.8-1z" fill={on ? '#ffc83d' : '#fff'} stroke={INK} strokeWidth="0.9" strokeLinejoin="round" className="transition-[fill] duration-300" />;
+          return <circle key={`${row}-${i}`} cx={x} cy={y} r="4.5" fill={on ? 'var(--player)' : '#fff'} stroke={INK} strokeWidth="0.8" className="transition-[fill] duration-300" />;
+        })
+      )}
+    </svg>
+  );
+}
+
+/** One player's circles: the dots on each are joined line by line. */
+export function Circles({ filled }: { filled: number }) {
+  return (
+    <svg viewBox="0 0 64 96" className="h-full w-full" aria-hidden="true">
+      {CIRCLES.map((dots, c) => {
+        const before = CIRCLES.slice(0, c).reduce((n, d) => n + linesIn(d), 0);
+        const at = (i: number) => {
+          const angle = (i / dots) * 2 * Math.PI - Math.PI / 2;
+          return [Math.cos(angle) * 12, Math.sin(angle) * 12].map((v) => Number(v.toFixed(2)));
+        };
+        const lines = Array.from({ length: dots }, (_, a) => Array.from({ length: dots - a - 1 }, (_, b) => [a, a + b + 1])).flat();
+        return (
+          <g key={c} transform={`translate(${16 + (c % 2) * 32} ${16 + Math.floor(c / 2) * 32})`}>
+            <circle r="12" fill="#fff" stroke="#8791a5" strokeWidth="1" />
+            {lines.map(([a, b], i) => i + before < filled && <path key={i} d={`M${at(a)}L${at(b)}`} stroke="var(--player)" strokeWidth="1.8" strokeLinecap="round" />)}
+            {Array.from({ length: dots }, (_, i) => (
+              <circle key={i} cx={at(i)[0]} cy={at(i)[1]} r="1.9" fill={INK} />
+            ))}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** The candies in a triangle, mixed so that the colors do not lie in rows; `order` counts the candies of one color. */
+const TRIANGLE = Array.from({ length: 5 }, (_, row) => Array.from({ length: row + 1 }, (_, col) => ({ x: 40 + (col - row / 2) * 15, y: 9 + row * 14 })))
+  .flat()
+  .map((place, i) => ({ ...place, color: i % CANDIES.length, order: Math.floor(i / CANDIES.length) }));
+
+/** One player's candies; the ones taken leave an empty place. */
+export function Candies({ taken }: { taken: number[] }) {
+  return (
+    <svg viewBox="0 0 80 74" className="h-full w-full" aria-hidden="true">
+      {TRIANGLE.map(({ x, y, color, order }, i) => {
+        const gone = order < taken[color];
+        return (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <circle r="6.5" fill="none" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="0.7" strokeDasharray="1.6 1.6" />
+            <g className="candy" data-gone={gone || undefined}>
+              <circle r="6.5" fill={SUITS[color].color} stroke={INK} strokeWidth="0.8" />
+              <g transform="translate(-3.6 -3.6) scale(0.3)" fill="#fff">
+                {SUITS[color].shape}
+              </g>
+            </g>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** One present for two: one colors from the top left, the other from the bottom right. */
+export function Present({ filled }: { filled: number[] }) {
+  const { columns, rows } = PRESENT;
+  const all = columns * rows;
+  return (
+    <svg viewBox="0 0 88 104" className="h-full w-full" aria-hidden="true">
+      <path d="M44 17C30 17 20 12 24 5s17 0 20 12c3-12 16-19 20-12s-6 12-20 12z" fill="#c0392b" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+      <rect x="2" y="17" width="84" height="85" rx="3" fill="#fff" stroke={INK} strokeWidth="1.4" />
+      {Array.from({ length: all }, (_, i) => {
+        // column by column, so that the two meet in the middle
+        const [x, y] = [4 + Math.floor(i / rows) * 11.45, 19 + (i % rows) * 11.6];
+        const owner = i < filled[0] ? 0 : i >= all - filled[1] ? 1 : null;
+        return (
+          <g key={i}>
+            <rect x={x} y={y} width="10.7" height="10.8" rx="1.5" fill={owner === null ? '#eef1f7' : PLAYER_COLORS[owner]} className="transition-[fill] duration-300" />
+            {owner === 0 && <path d={`M${x + 3.35} ${y + 3.4}l4 4m0-4-4 4`} stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />}
+            {owner === 1 && <circle cx={x + 5.35} cy={y + 5.4} r="2.3" fill="none" stroke="#fff" strokeWidth="1.3" />}
           </g>
         );
       })}

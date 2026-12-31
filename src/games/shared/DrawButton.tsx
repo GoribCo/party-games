@@ -9,6 +9,8 @@ interface DrawButtonProps {
   /** The latest cards; null shows the back. */
   cards: (number | null)[];
   color?: string;
+  /** A small sign on the card, so that color is not the only difference. */
+  mark?: React.ReactNode;
   /** What stands between two cards. */
   between?: React.ReactNode;
   disabled?: boolean;
@@ -18,14 +20,14 @@ interface DrawButtonProps {
 }
 
 /** The cards just drawn, and the button to draw. */
-export function DrawButton({ cards, color, between, disabled, onDraw, children }: DrawButtonProps) {
+export function DrawButton({ cards, color, mark, between, disabled, onDraw, children }: DrawButtonProps) {
   const { s } = useGameTexts(NONE);
   return (
     <div className="flex w-full max-w-md items-center justify-center gap-3">
       {cards.map((card, i) => (
         <span key={i} className="contents">
           {i > 0 && between}
-          <NumberCard value={card} color={color} className="h-19 w-14 sideways:h-14 sideways:w-10" />
+          <NumberCard value={card} color={color} mark={mark} className="h-19 w-14 sideways:h-14 sideways:w-10" />
         </span>
       ))}
       {children || (

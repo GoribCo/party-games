@@ -13,8 +13,10 @@ import './biskut-box.css';
 import { Confetti } from '../shared/Confetti';
 import { playSound, vibrate } from '../shared/sound';
 import { useGameTexts } from '../shared/texts';
+import { useDelay } from '../shared/useDelay';
 import { TEXTS } from './texts';
 
+const ROLL_MS = 700;
 const flipSound = () => playSound('card');
 
 export default function BiskutBox() {
@@ -23,15 +25,18 @@ export default function BiskutBox() {
   const [highCard, setHighCard] = useState<HighCard | null>(null);
   const [game, setGame] = useState<Game | null>(null);
   const [saved, setSaved] = useState(loadGame);
+  /** What the die will show, while it rolls. */
+  const [rolling, setRolling] = useState<number | null>(null);
+  const { run, cancel } = useDelay();
 
   const startGame = (cfg: GameConfig, starter: Player) => {
-    setGame(newGame(cfg.seats.length, boardOf(cfg), starter, Math.random, cfg.cards));
+    setGame(newGame(cfg.seats.length, boardOf(cfg), starter, Math.random, cfg.cards, cfg.die));
     setStatus('playing');
   };
   const startSetup = (cfg: GameConfig) => {
     setConfig(cfg);
     saveConfig(cfg);
-    if (!cfg.cards) return startGame(cfg, 0);
+    if (!cfg.cards || cfg.die) return startGame(cfg, 0);
     setHighCard(drawHighCard(cfg.seats.length));
     setStatus('highcard');
   };
@@ -51,11 +56,16 @@ export default function BiskutBox() {
     (g: Game) => {
       const next = drawCard(g);
       if (next === g) return;
-      playSound('card');
+      playSound(g.die ? 'roll' : 'card');
       vibrate(15);
-      setGame(next);
+      if (!g.die) return setGame(next);
+      setRolling(next.card);
+      run(() => {
+        setRolling(null);
+        setGame(next);
+      }, ROLL_MS);
     },
-    []
+    [run]
   );
   const putLine = useCallback(
     (g: Game, line: number) => {
@@ -109,6 +119,8 @@ export default function BiskutBox() {
     setStatus('setup');
   };
   const quit = () => {
+    cancel();
+    setRolling(null);
     saveGame(null);
     toSetup();
   };
@@ -139,6 +151,7 @@ export default function BiskutBox() {
         <GameBoard
           game={game}
           seats={seats}
+          rolling={rolling}
           onCard={() => takeCard(game)}
           onLine={(line) => putLine(game, line)}
           onQuit={quit}

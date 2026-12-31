@@ -1,0 +1,12 @@
+.fish-table { grid-template-rows: auto minmax(0, 1fr); }
+.fish-others { display: flex; justify-content: center; gap: 0.5rem; min-width: 0; }
+.fish-others li { flex: 1; min-width: 0; max-width: 12rem; }
+.fish-others button { display: grid; width: 100%; height: 100%; align-content: start; gap: 0.1rem; border-radius: 1rem; border: 3px solid transparent; background: var(--color-paper, #fff); padding: 0.4rem 0.5rem; font-weight: 700; }
+.fish-others button[aria-pressed='true'] { border-color: var(--player); }
+.fish-sets { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 2.1rem; }
+.fish-set { width: 1.5rem; height: 2.1rem; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .fish-table { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr); }
+  .fish-others { flex-direction: column; justify-content: center; }
+  .fish-others li { flex: 0 1 auto; }
+}

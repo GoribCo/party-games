@@ -8,7 +8,7 @@ import { TurnIndicator } from './TurnIndicator';
 import { PlayerBoard, PlayerSummary } from './PlayerBoard';
 import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
 import { NumberCard } from '../../shared/NumberCard';
-import { usesCards } from '../logic/engine';
+import { coveredBy, goesOn, usesCards } from '../logic/engine';
 
 interface GameBoardProps {
   state: GameState;
@@ -26,9 +26,9 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
   const { s, fill } = useGameTexts(TEXTS);
   const { message, players } = state;
   const cards = usesCards(state.rule);
-  const start = state.rule === 'chain' ? s.startChain : s.startTurn;
+  const start = goesOn(state.rule) ? s.startChain : s.startTurn;
   /** The next tap takes a card, not the die. */
-  const drawing = state.rule === 'chain' || state.draws > 0;
+  const drawing = goesOn(state.rule) || state.draws > 0;
   const text = !message
     ? ''
     : message.kind === 'turn'
@@ -41,6 +41,10 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
           ? fill(message.n === 1 ? s.drawOne : s.drawMany, { n: message.n })
         : message.kind === 'under'
           ? fill(s.under, { n: message.roll })
+        : message.kind === 'tens'
+          ? fill(s.makesTen, { a: message.roll, n: coveredBy('ten', message.roll) })
+        : message.kind === 'cardEnd' && state.rule === 'ten'
+          ? `${fill(s.tenGone, { a: message.roll, n: coveredBy('ten', message.roll) })} ${fill(s.turn, { name: players[message.next].name })}`
         : message.kind === 'more'
           ? `${fill(message.placed ? s.covered : s.noPlace, { n: message.roll })} ${fill(s.left, { n: message.left })}`
         : message.kind === 'cardEnd'
@@ -132,7 +136,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
 type MessageKind = 'idle' | 'good' | 'bad' | 'win';
 
-const KIND: Record<Exclude<Message['kind'], 'more' | 'cardEnd'>, MessageKind> = { turn: 'idle', filled: 'good', again: 'good', draws: 'idle', under: 'good', knocked: 'bad', taken: 'bad', complete: 'win' };
+const KIND: Record<Exclude<Message['kind'], 'more' | 'cardEnd'>, MessageKind> = { turn: 'idle', filled: 'good', again: 'good', draws: 'idle', under: 'good', tens: 'good', knocked: 'bad', taken: 'bad', complete: 'win' };
 
 function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
   if (!text) return <div className="min-h-[2.5rem]" />;

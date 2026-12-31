@@ -18,6 +18,7 @@ export const emptyYourHand = {
         'If you have no such card, you draw a new one. A hand never has more than 12 cards.',
         'In the short game you draw nothing: your turn is simply over.',
         'The first player without cards wins. The others follow by how many cards they have left.',
+        'With called cards there is no die: a card from 1 to 9 is turned over, and everybody throws away that number. Each number comes only once. If several hands are empty at the same time, all of them win.',
       ],
     },
     bn: {
@@ -28,6 +29,7 @@ export const emptyYourHand = {
         'সেই সংখ্যার কার্ড না থাকলে একটা নতুন কার্ড তুলতে হবে। হাতে কখনও ১২টার বেশি কার্ড থাকে না।',
         'ছোট খেলায় কার্ড তুলতে হয় না, শুধু পালা শেষ হয়।',
         'যার হাত আগে খালি হবে, সে জিতবে। বাকিদের স্থান হবে হাতে কয়টা কার্ড রইল তা দিয়ে।',
+        'কার্ডের ডাকে ছক্কা নেই: ১ থেকে ৯-এর একটা কার্ড উল্টানো হয়, আর সবাই সেই সংখ্যা ফেলে দেয়। প্রতিটা সংখ্যা একবারই আসে। একসাথে কয়েকজনের হাত খালি হলে সবাই জেতে।',
       ],
     },
     es: {
@@ -39,6 +41,7 @@ export const emptyYourHand = {
         'Si no tienes ninguna, robas una carta nueva. Una mano nunca pasa de 12 cartas.',
         'En la partida corta no robas nada: simplemente termina tu turno.',
         'Gana quien se queda antes sin cartas. Los demás se ordenan por las cartas que les quedan.',
+        'Con cartas cantadas no hay dado: se da la vuelta a una carta del 1 al 9 y todos descartan ese número. Cada número sale una sola vez. Si varias manos quedan vacías a la vez, ganan todas.',
       ],
     },
     pt: {
@@ -50,6 +53,7 @@ export const emptyYourHand = {
         'Se não tiver nenhuma, você compra uma carta nova. A mão nunca passa de 12 cartas.',
         'No jogo curto você não compra nada: a sua vez apenas termina.',
         'Vence quem ficar primeiro sem cartas. Os outros são ordenados pelas cartas que sobraram.',
+        'Com cartas cantadas não há dado: vira-se uma carta de 1 a 9 e todos descartam esse número. Cada número sai só uma vez. Se várias mãos ficarem vazias ao mesmo tempo, todas vencem.',
       ],
     },
     hi: {
@@ -61,6 +65,7 @@ export const emptyYourHand = {
         'वह अंक न हो, तो एक नया कार्ड उठाना पड़ता है। हाथ में कभी 12 से ज़्यादा कार्ड नहीं होते।',
         'छोटे खेल में कुछ नहीं उठाते, बस बारी ख़त्म हो जाती है।',
         'जिसका हाथ पहले ख़ाली हो, वह जीतता है। बाक़ी का स्थान बचे कार्डों से तय होता है।',
+        'पुकारे गए कार्डों में पासा नहीं होता: 1 से 9 का एक कार्ड पलटा जाता है, और सब वह अंक हटा देते हैं। हर अंक सिर्फ़ एक बार आता है। एक साथ कई हाथ ख़ाली हों तो सब जीतते हैं।',
       ],
     },
   },

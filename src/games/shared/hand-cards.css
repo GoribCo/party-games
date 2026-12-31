@@ -1,0 +1,16 @@
+/* the cards never give the room its size, otherwise both would grow with each other */
+.cards-room { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.cards { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; margin: auto; }
+.cards-one { display: block; border-radius: 14% / 10%; transition: transform 0.15s ease-out, opacity 0.2s; }
+.cards-face { width: var(--w); height: calc(var(--w) * 1.4); }
+.cards-chosen { transform: translateY(-6px); outline: 3px solid var(--player, var(--ink)); outline-offset: 2px; }
+.cards-pale { opacity: 0.45; }
+.cards-fresh { animation: cards-in 0.35s ease-out; }
+@keyframes cards-in { from { opacity: 0; transform: translateY(-1.5rem); } }
+
+/* a table with several parts one under the other; side by side where it is wide and low */
+.card-table { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 0.6rem; }
+.card-part { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.35rem; min-width: 0; min-height: 0; }
+.card-part > h3 { text-align: center; font-size: 0.85rem; font-weight: 700; opacity: 0.75; }
+@media (orientation: landscape) and (max-height: 500px) { .card-table { grid-auto-rows: auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cards-fresh { animation: none; } .cards-one { transition: none; } }

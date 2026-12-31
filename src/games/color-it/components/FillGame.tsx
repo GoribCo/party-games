@@ -5,12 +5,13 @@ import type { PlayProps } from '../../shared/GameFlow';
 import { OwnBoards } from '../../shared/OwnBoards';
 import { RollButton } from '../../shared/RollButton';
 import { playSound, vibrate } from '../../shared/sound';
+import { SuitMark, SUITS } from '../../shared/suits';
 import { useGameTexts } from '../../shared/texts';
 import { useLag } from '../../shared/useLag';
 import type { GameConfig } from '../logic/config';
-import { drawCard, newFill, partsOf, rollPair, type Fill, type FillRule } from '../logic/fill';
+import { drawCard, newFill, partsOf, rollOne, rollPair, usesCards, type Fill, type FillRule } from '../logic/fill';
 import { TEXTS } from '../texts';
-import { Caterpillars, Lines } from './Boards';
+import { Candies, Caterpillars, Circles, Lines, Present, Tree } from './Boards';
 
 export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig> & { rule: FillRule }) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
@@ -27,41 +28,56 @@ export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayPr
     vibrate(25);
     setGame(next);
   };
-  const news = over
-    ? s.fullBoard
-    : !last
-      ? rule === 'lines'
-        ? s.startLines
-        : s.startCaterpillars
-      : rule === 'lines'
-        ? last.added === 0 && last.shown[0] > 0
-          ? fill(s.tooHigh, { n: last.shown[0] })
-          : fill(s.crossed, { name: names[last.player], n: last.added })
-        : fill(s.difference, { a: last.shown[0], b: last.shown[1], n: last.shown[0] - last.shown[1] });
+  const news = () => {
+    if (over) return s.ends[rule];
+    if (!last) return s.starts[rule];
+    if (rule === 'caterpillars') return fill(s.difference, { a: last.shown[0], b: last.shown[1], n: last.shown[0] - last.shown[1] });
+    if (rule === 'lines') return last.added === 0 && last.shown[0] > 0 ? fill(s.tooHigh, { n: last.shown[0] }) : fill(s.crossed, { name: names[last.player], n: last.added });
+    if (rule === 'candies') return last.added === 0 ? s.noCandy : fill(s.takes, { name: names[last.player], n: last.added });
+    if (rule === 'present' && game.left === 2) return s.twice;
+    return fill(s.colored, { name: names[last.player], n: last.added });
+  };
+  const sheet = (p: number) => {
+    if (rule === 'lines') return <Lines filled={game.filled[p]} />;
+    if (rule === 'trees') return <Tree filled={game.filled[p]} />;
+    if (rule === 'circles') return <Circles filled={game.filled[p]} />;
+    if (rule === 'candies') return <Candies taken={game.taken[p]} />;
+    return <Caterpillars filled={game.filled[p]} />;
+  };
 
   return (
     <BoardLayout
       names={names}
       active={over ? (game.winners.length === 1 ? game.winners[0] : null) : active}
-      value={(p) => `${num(game.filled[p])}/${num(all)}`}
+      value={(p) => (rule === 'present' ? num(game.filled[p]) : `${num(game.filled[p])}/${num(all)}`)}
       valueLabel={(p) => fill(s.filled, { n: game.filled[p], all })}
       title={over ? winTitle(game.winners.map((p) => names[p])) : fill(s.turn, { name: names[active] })}
-      news={news}
+      news={news()}
       over={over}
       action={
-        rule === 'lines' ? (
-          <DrawButton cards={[last ? last.shown[0] : null]} disabled={waiting} onDraw={() => show(drawCard(game))} />
+        usesCards(rule) ? (
+          <DrawButton cards={[last ? last.shown[0] : null]} color={rule === 'candies' && last ? SUITS[last.color].color : undefined} mark={rule === 'candies' && last ? <SuitMark suit={last.color} /> : undefined} disabled={waiting} onDraw={() => show(drawCard(game))} />
         ) : (
-          <RollButton dice={2} disabled={waiting} onRolled={([a, b]) => show(rollPair(game, a, b))} />
+          <RollButton
+            dice={rule === 'caterpillars' ? 2 : 1}
+            disabled={waiting}
+            onRolled={([a, b]) => show(rule === 'caterpillars' ? rollPair(game, a, b) : rollOne(game, a))}
+          />
         )
       }
       onAgain={onAgain}
       onHome={onHome}
       onQuit={onQuit}
     >
-      <OwnBoards players={names.length} active={active}>
-        {(p) => (rule === 'lines' ? <Lines filled={game.filled[p]} /> : <Caterpillars filled={game.filled[p]} />)}
-      </OwnBoards>
+      {rule === 'present' ? (
+        <div className="board-table">
+          <Present filled={game.filled} />
+        </div>
+      ) : (
+        <OwnBoards players={names.length} active={active}>
+          {sheet}
+        </OwnBoards>
+      )}
     </BoardLayout>
   );
 }

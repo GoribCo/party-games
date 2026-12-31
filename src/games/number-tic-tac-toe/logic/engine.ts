@@ -3,8 +3,9 @@ import { shuffle } from '../../shared/shuffle';
 export type Player = 0 | 1;
 /**
  * `numbers`: the numbers 1 to 9 on three by three squares. `colors`: four colours with the numbers 1 to 6.
- * `three`: three boards beside each other, with a number for each of the nine columns. */
-export type Board = 'numbers' | 'colors' | 'three';
+ * `three`: three boards beside each other, with a number for each of the nine columns.
+ * `nine`: nine boards with a number each. */
+export type Board = 'numbers' | 'colors' | 'three' | 'nine';
 
 export interface GameConfig {
   board: Board;
@@ -19,13 +20,13 @@ export interface Game {
   /** The number on each square, row by row and board by board. On the colour board the column is the colour. */
   numbers: number[];
   owners: (Player | null)[];
-  /** Cards still in the deck. There is one card for each square, so a card is the place of its square. On the three boards the cards of a column are all the same. */
+  /** Cards still in the deck. There is one card for each square, so a card is the place of its square. With several boards the cards of a column or board are all the same. */
   deck: number[];
   /** Cards the player may choose from now. */
   drawn: number[];
   turn: Player;
   last: { player: Player; square: number } | null;
-  /** Three squares in a row. On the three boards there may be one on each. */
+  /** Three squares in a row. With several boards there may be one on each. */
   lines: number[][];
 }
 
@@ -33,9 +34,12 @@ export const BOARDS: Record<Board, { columns: number; rows: number; boards: numb
   numbers: { columns: 3, rows: 3, boards: 1 },
   colors: { columns: 4, rows: 6, boards: 1 },
   three: { columns: 3, rows: 3, boards: 3 },
+  nine: { columns: 3, rows: 3, boards: 9 },
 };
 export const CHOICES = [1, 2] as const;
 export const IN_A_ROW = 3;
+/** With several boards a card names a column or a board, and the player chooses a square in it. */
+export const isMany = (board: Board) => BOARDS[board].boards > 1;
 
 export const defaultConfig = (): GameConfig => ({ board: 'numbers', choice: 1, names: ['', ''] });
 export const other = (player: Player): Player => (player === 0 ? 1 : 0);
@@ -46,7 +50,7 @@ export function newGame({ board, choice }: Pick<GameConfig, 'board' | 'choice'>,
   return {
     board,
     choice,
-    numbers: board === 'numbers' ? shuffle(squares, random).map((n) => n + 1) : board === 'colors' ? squares.map((i) => Math.floor(i / columns) + 1) : squares.map((i) => boardOf(board, i) * columns + (i % columns) + 1),
+    numbers: board === 'numbers' ? shuffle(squares, random).map((n) => n + 1) : board === 'colors' ? squares.map((i) => Math.floor(i / columns) + 1) : board === 'nine' ? squares.map((i) => boardOf(board, i) + 1) : squares.map((i) => boardOf(board, i) * columns + (i % columns) + 1),
     owners: squares.map(() => null),
     deck: shuffle(squares, random),
     drawn: [],
@@ -63,7 +67,7 @@ export const boardsWon = (game: Game, player: Player) => game.lines.filter(([squ
 /** Whether somebody has three in a row on the board of this square, so that nobody can go there any more. */
 export const isClosed = (game: Game, square: number) => game.lines.some((line) => boardOf(game.board, line[0]) === boardOf(game.board, square));
 
-/** One of one board, or two of three. */
+/** One of one board, two of three, or five of nine. */
 const enough = (board: Board) => Math.ceil(BOARDS[board].boards / 2);
 export const isOver = (game: Game) => ([0, 1] as const).some((player) => boardsWon(game, player) >= enough(game.board)) || game.deck.length + game.drawn.length === 0;
 /** Null for a draw, and while the game goes on. */
@@ -75,13 +79,13 @@ export function winnerOf(game: Game): Player | null {
 /** Takes the cards for this turn from the deck. Two cards are never the same. */
 export function draw(game: Game): Game {
   if (isOver(game) || game.drawn.length > 0) return game;
-  const drawn = game.deck.filter((card, i) => (game.board === 'three' ? game.deck.findIndex((c) => game.numbers[c] === game.numbers[card]) === i : true)).slice(0, game.choice);
+  const drawn = game.deck.filter((card, i) => (isMany(game.board) ? game.deck.findIndex((c) => game.numbers[c] === game.numbers[card]) === i : true)).slice(0, game.choice);
   return { ...game, drawn, deck: game.deck.filter((card) => !drawn.includes(card)) };
 }
 
-/** The squares the player may take now: those of the drawn cards, and on the three boards any free one in their columns. */
+/** The squares the player may take now: those of the drawn cards, and with several boards any free one in their column or board. */
 export const openSquares = (game: Game): number[] =>
-  game.board !== 'three' ? game.drawn : game.owners.flatMap((owner, square) => (owner === null && !isClosed(game, square) && game.drawn.some((card) => game.numbers[card] === game.numbers[square]) ? [square] : []));
+  !isMany(game.board) ? game.drawn : game.owners.flatMap((owner, square) => (owner === null && !isClosed(game, square) && game.drawn.some((card) => game.numbers[card] === game.numbers[square]) ? [square] : []));
 
 /** Plays one of the drawn cards. The other card goes back into the deck. */
 export function claim(game: Game, square: number, random: () => number = Math.random): Game {
@@ -89,7 +93,7 @@ export function claim(game: Game, square: number, random: () => number = Math.ra
   const owners = game.owners.with(square, game.turn);
   const line = findLine(game.board, owners, square);
   const after: Game = { ...game, owners, drawn: [], turn: other(game.turn), last: { player: game.turn, square }, lines: line ? [...game.lines, line] : game.lines };
-  const played = game.drawn.find((card) => game.numbers[card] === game.numbers[square] && (game.board === 'three' || card === square));
+  const played = game.drawn.find((card) => game.numbers[card] === game.numbers[square] && (isMany(game.board) || card === square));
   // the deck keeps as many cards of a number as there are free squares for it
   const spare = [...game.deck, ...game.drawn.filter((card) => card !== played)].map((card) => (card === square ? played! : card));
   return { ...after, deck: shuffle(spare.filter((card) => !isClosed(after, card)), random) };

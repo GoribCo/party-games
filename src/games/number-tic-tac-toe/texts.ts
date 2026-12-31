@@ -2,12 +2,13 @@ import type { Lang } from '@/i18n/strings';
 
 const en = {
   intro: 'You know tic-tac-toe, but here the cards say where you go. Draw, take the square, and get three in a row first!',
-  facts: ['2 players', '3 boards'],
+  facts: ['2 players', '4 kinds of board'],
   board: 'Board',
   boards: {
     numbers: { title: 'Numbers 1 to 9', text: 'Three by three squares. Over in a minute.' },
     colors: { title: 'Colors and numbers', text: 'Four colors, numbers 1 to 6. More ways to win.' },
     three: { title: 'Three boards', text: 'A card names a column. Win two of three boards.' },
+    nine: { title: 'Nine boards', text: 'A card names a board, and you choose the square. Most boards win.' },
   },
   cards: 'Cards each turn',
   choices: {
@@ -31,18 +32,22 @@ const en = {
   threeInRow: 'Three in a row.',
   draw: 'A draw!',
   drawText: 'The board is full, and nobody has three in a row.',
+  startNine: 'Draw a card. It names a board.',
+  chooseBoard: 'Take a free square on that board.',
+  squareOf: 'Board {n}, square {i}',
 };
 
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
     intro: 'কাটাকুটি তো জানেনই, তবে এখানে কোন ঘরে যাবেন সেটা কার্ড বলে। কার্ড তুলুন, ঘর নিন, আর আগে পরপর তিনটা মেলান!',
-    facts: ['২ জন', '৩টা বোর্ড'],
+    facts: ['২ জন', '৪ রকম বোর্ড'],
     board: 'বোর্ড',
     boards: {
       numbers: { title: '১ থেকে ৯', text: 'তিন বাই তিন ঘর। এক মিনিটেই শেষ।' },
       colors: { title: 'রং আর সংখ্যা', text: 'চার রং, ১ থেকে ৬। জেতার পথ বেশি।' },
       three: { title: 'তিনটা বোর্ড', text: 'কার্ড বলে কোন সারি। তিনটার মধ্যে দুটো জিতুন।' },
+      nine: { title: 'নয়টা বোর্ড', text: 'কার্ড বলে কোন বোর্ড, ঘর বাছবেন আপনি। বেশি বোর্ড যার, সে জেতে।' },
     },
     cards: 'প্রতি পালায় কার্ড',
     choices: {
@@ -66,15 +71,19 @@ export const TEXTS: Record<Lang, typeof en> = {
     threeInRow: 'পরপর তিনটা মিলেছে।',
     draw: 'ড্র!',
     drawText: 'বোর্ড ভরে গেছে, কারও পরপর তিনটা হয়নি।',
+    startNine: 'একটা কার্ড তুলুন। সেটাই বলবে কোন বোর্ড।',
+    chooseBoard: 'ওই বোর্ডের একটা খালি ঘর নিন।',
+    squareOf: 'বোর্ড {n}, ঘর {i}',
   },
   es: {
     intro: 'Ya conoces el tres en raya, pero aquí las cartas dicen dónde juegas. ¡Roba, toma la casilla y haz tres seguidas antes que nadie!',
-    facts: ['2 jugadores', '3 tableros'],
+    facts: ['2 jugadores', '4 tipos de tablero'],
     board: 'Tablero',
     boards: {
       numbers: { title: 'Números del 1 al 9', text: 'Tres por tres casillas. Dura un minuto.' },
       colors: { title: 'Colores y números', text: 'Cuatro colores, números del 1 al 6. Más formas de ganar.' },
       three: { title: 'Tres tableros', text: 'La carta dice la columna. Gana dos de los tres tableros.' },
+      nine: { title: 'Nueve tableros', text: 'La carta dice el tablero y tú eliges la casilla. Ganan más tableros.' },
     },
     cards: 'Cartas por turno',
     choices: {
@@ -98,15 +107,19 @@ export const TEXTS: Record<Lang, typeof en> = {
     threeInRow: 'Tres seguidas.',
     draw: '¡Empate!',
     drawText: 'El tablero está lleno y nadie tiene tres seguidas.',
+    startNine: 'Roba una carta. Dice el tablero.',
+    chooseBoard: 'Elige una casilla libre de ese tablero.',
+    squareOf: 'Tablero {n}, casilla {i}',
   },
   pt: {
     intro: 'Você conhece o jogo da velha, mas aqui as cartas dizem onde jogar. Compre, pegue a casa e faça três seguidas primeiro!',
-    facts: ['2 jogadores', '3 tabuleiros'],
+    facts: ['2 jogadores', '4 tipos de tabuleiro'],
     board: 'Tabuleiro',
     boards: {
       numbers: { title: 'Números de 1 a 9', text: 'Três por três casas. Acaba em um minuto.' },
       colors: { title: 'Cores e números', text: 'Quatro cores, números de 1 a 6. Mais jeitos de vencer.' },
       three: { title: 'Três tabuleiros', text: 'A carta diz a coluna. Vença dois dos três tabuleiros.' },
+      nine: { title: 'Nove tabuleiros', text: 'A carta diz o tabuleiro e você escolhe a casa. Mais tabuleiros vencem.' },
     },
     cards: 'Cartas por vez',
     choices: {
@@ -130,15 +143,19 @@ export const TEXTS: Record<Lang, typeof en> = {
     threeInRow: 'Três seguidas.',
     draw: 'Empate!',
     drawText: 'O tabuleiro encheu e ninguém fez três seguidas.',
+    startNine: 'Compre uma carta. Ela diz o tabuleiro.',
+    chooseBoard: 'Escolha uma casa livre desse tabuleiro.',
+    squareOf: 'Tabuleiro {n}, casa {i}',
   },
   hi: {
     intro: 'काटा-ज़ीरो तो आप जानते हैं, पर यहाँ कार्ड बताते हैं कि कहाँ जाना है। कार्ड निकालें, खाना लें और पहले लगातार तीन बनाएँ!',
-    facts: ['2 खिलाड़ी', '3 बोर्ड'],
+    facts: ['2 खिलाड़ी', '4 तरह के बोर्ड'],
     board: 'बोर्ड',
     boards: {
       numbers: { title: 'अंक 1 से 9', text: 'तीन गुणा तीन खाने। एक मिनट में ख़त्म।' },
       colors: { title: 'रंग और अंक', text: 'चार रंग, अंक 1 से 6। जीतने के ज़्यादा रास्ते।' },
       three: { title: 'तीन बोर्ड', text: 'कार्ड खड़ी कतार बताता है। तीन में से दो बोर्ड जीतें।' },
+      nine: { title: 'नौ बोर्ड', text: 'कार्ड बोर्ड बताता है, ख़ाना आप चुनते हैं। ज़्यादा बोर्ड वाला जीतता है।' },
     },
     cards: 'हर बारी के कार्ड',
     choices: {
@@ -162,5 +179,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     threeInRow: 'लगातार तीन बन गए।',
     draw: 'बराबरी!',
     drawText: 'बोर्ड भर गया और किसी के लगातार तीन नहीं बने।',
+    startNine: 'एक कार्ड निकालें। वह बोर्ड बताएगा।',
+    chooseBoard: 'उस बोर्ड का एक ख़ाली ख़ाना लें।',
+    squareOf: 'बोर्ड {n}, ख़ाना {i}',
   },
 };

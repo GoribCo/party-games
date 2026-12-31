@@ -56,7 +56,24 @@ test('card boards have the numbers 0 to 9, or five different digits', () => {
   expect(drawNumber(() => 0.999)).toBe(9);
 });
 
-test.each(['draw', 'chain', 'own'] as const)('a %s board fills up, and only with its own numbers', (rule) => {
+test('with the same number for everybody, each player still has a board of their own', () => {
+  const [a, b] = createPlayers({ rule: 'same', playerCount: 2, foldCount: 1, playerNames: [] });
+  expect(a.folds).toEqual(b.folds);
+  expect(totalSlots(a)).toBe(OWN_DIGITS);
+  applyRoll(a, a.folds[0].slots[0].value, 'same');
+  expect([countFilled(a), countFilled(b)]).toEqual([1, 0]);
+});
+
+test('friends of ten: a card covers the number that makes ten with it', () => {
+  const [p] = createPlayers({ rule: 'ten', playerCount: 2, foldCount: 1, playerNames: [] });
+  expect(applyRoll(p, 3, 'ten')).toMatchObject({ placed: true, slot: [2, 0] });
+  expect(applyRoll(p, 3, 'ten').placed).toBe(false);
+  for (const n of [1, 2, 4, 5, 6, 7, 8]) expect(applyRoll(p, n, 'ten').finished).toBe(false);
+  expect(applyRoll(p, 9, 'ten').finished).toBe(true);
+  expect([drawNumber(() => 0, 'ten'), drawNumber(() => 0.999, 'ten')]).toEqual([1, 9]);
+});
+
+test.each(['draw', 'chain', 'own', 'same'] as const)('a %s board fills up, and only with its own numbers', (rule) => {
   const [p] = createPlayers({ rule, playerCount: 2, foldCount: 3, playerNames: [] });
   const wanted = p.folds.flatMap((f) => f.slots.map((s) => s.value));
   expect(totalSlots(p)).toBe(wanted.length);

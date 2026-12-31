@@ -6,7 +6,7 @@ import { PLAYER_COLORS } from '../../shared/playerColors';
 import { ResultButtons } from '../../shared/ResultButtons';
 import { SUITS, SuitMark } from '../../shared/suits';
 import { useGameTexts } from '../../shared/texts';
-import { boardsWon, isOver, openSquares, winnerOf, type Game, type Player } from '../logic/engine';
+import { boardsWon, isMany, isOver, openSquares, winnerOf, type Game, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Squares, suitOf } from './Squares';
 
@@ -24,7 +24,8 @@ export function GameBoard({ game, names, onDraw, onTake, onAgain, onHome, onQuit
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const over = isOver(game);
   const winner = winnerOf(game);
-  const three = game.board === 'three';
+  const three = isMany(game.board);
+  const nine = game.board === 'nine';
   const choosing = openSquares(game).length > 1;
   const quit = () => {
     if (over || window.confirm(s.quitAsk)) onQuit();
@@ -41,16 +42,22 @@ export function GameBoard({ game, names, onDraw, onTake, onAgain, onHome, onQuit
       : !three
         ? s.threeInRow
         : boardsWon(game, winner) > 1
-          ? s.twoBoards
+          ? nine
+            ? s.moreBoards
+            : s.twoBoards
           : s.moreBoards
     : choosing
       ? three
-        ? s.chooseColumn
+        ? nine
+          ? s.chooseBoard
+          : s.chooseColumn
         : s.chooseText
       : game.last
         ? fill(s.took, { name: names[game.last.player], card: cardName(game.last.square) })
         : three
-          ? s.startThree
+          ? nine
+            ? s.startNine
+            : s.startThree
           : s.start;
   // the cards of this turn, or the latest one
   const shown = game.drawn.length > 0 ? game.drawn : game.last ? [game.last.square] : [];

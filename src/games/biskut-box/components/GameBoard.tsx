@@ -1,9 +1,13 @@
+import { Dices } from 'lucide-react';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { Game, Seat } from '../logic/types';
 import { extent } from '../logic/board';
 import { openLines, scores } from '../logic/engine';
 import { MAX_CARD, playerStyle } from '../logic/constants';
+import { MAIN_BUTTON } from '../../shared/BoardParts';
+import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
 import { GameActions, QuitButton } from '../../shared/GameActions';
+import type { DiceFace } from '../../shared/rollDice';
 import { useGameTexts } from '../../shared/texts';
 import { TEXTS } from '../texts';
 import { Board } from './Board';
@@ -14,12 +18,14 @@ import { ScoreBar } from './ScoreBar';
 interface GameBoardProps {
   game: Game;
   seats: Seat[];
+  /** What the die will show, while it rolls. */
+  rolling: number | null;
   onCard: () => void;
   onLine: (line: number) => void;
   onQuit: () => void;
 }
 
-export function GameBoard({ game, seats, onCard, onLine, onQuit }: GameBoardProps) {
+export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: GameBoardProps) {
   const { s, fill, count } = useGameTexts(TEXTS);
   const rootRef = useRef<HTMLDivElement>(null);
   const boxesRef = useRef(game.boxes);
@@ -59,7 +65,9 @@ export function GameBoard({ game, seats, onCard, onLine, onQuit }: GameBoardProp
       ? fill(open === 1 ? s.tooBig.one : s.tooBig.many, { card: game.card!, n: open })
       : drawing
         ? !human
-          ? s.drawing
+          ? game.die ? s.rolling : s.drawing
+          : game.die
+            ? s.startDie
           : open < MAX_CARD
             ? count(s.only, open)
             : s.flip
@@ -76,7 +84,7 @@ export function GameBoard({ game, seats, onCard, onLine, onQuit }: GameBoardProp
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-3 py-3">
         <ScoreBar seats={seats} scores={scores(game)} active={over ? null : game.turn} />
 
-        <div className={`play-area ${game.cards ? '' : 'without-cards'} flex flex-1 flex-col items-center justify-evenly gap-3`}>
+        <div className={`play-area ${!game.cards ? 'without-cards' : game.die ? 'with-die' : ''} flex flex-1 flex-col items-center justify-evenly gap-3`}>
           <div className="board-box" style={{ '--ratio': (width * 20 + 14) / (height * 20 + 14) } as React.CSSProperties}>
             <Board game={game} canPlay={human && game.phase === 'lines'} onLine={onLine} />
           </div>
@@ -92,7 +100,15 @@ export function GameBoard({ game, seats, onCard, onLine, onQuit }: GameBoardProp
               <span className={`block text-sm font-bold ${tooBig ? 'text-warn' : 'text-accent'}`}>{message}</span>
             </p>
             {/* the turn changes with every card, so each turn starts with a fresh one on the deck */}
-            {game.cards && <FlipCard
+            {game.die && !over && (
+              <div className="flex w-full max-w-xs items-center gap-3">
+                <DiceRollAnimation rolling={rolling !== null} value={(rolling ?? game.card ?? 6) as DiceFace} size={48} />
+                <button onClick={onCard} disabled={!drawing || !human || rolling !== null} className={MAIN_BUTTON}>
+                  <Dices className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.roll}
+                </button>
+              </div>
+            )}
+            {game.cards && !game.die && <FlipCard
               key={game.turn}
               value={game.card}
               canFlip={drawing && human}

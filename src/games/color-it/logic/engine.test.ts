@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { seeded } from '../../shared/testRandom';
-import { drawCard, newFill, partsOf, rollPair, type FillRule } from './fill';
+import { CANDIES, drawCard, newFill, partsOf, rollOne, rollPair, usesCards, type FillRule } from './fill';
 import { color, isOver, kitesOf, newKites, PARTS, rolled, winnersOf, type Kites } from './kites';
 
 test('kites: the die gives parts, and the last part gives the kite', () => {
@@ -44,7 +44,7 @@ test('kites: every game ends, and careful players win equally often', () => {
 
 test('caterpillars: the difference of the dice is colored', () => {
   let game = rollPair(newFill('caterpillars', 2), 2, 6);
-  expect([game.filled, game.last]).toEqual([[4, 0], { player: 0, shown: [6, 2], added: 4 }]);
+  expect([game.filled, game.last]).toEqual([[4, 0], { player: 0, shown: [6, 2], color: 0, added: 4 }]);
   game = rollPair(game, 3, 3);
   expect(game.filled).toEqual([4, 0]);
   const end = rollPair(rollPair({ ...game, filled: [partsOf('caterpillars') - 1, 0] }, 1, 6), 1, 2);
@@ -53,13 +53,39 @@ test('caterpillars: the difference of the dice is colored', () => {
 });
 
 test('lines: a card that is too high does nothing', () => {
-  const game = { ...newFill('lines', 2), filled: [36, 0], piles: [[5, 4], [9, 9]] };
+  const game = { ...newFill('lines', 2), filled: [36, 0], piles: [[5, 4], [9, 9]].map((pile) => pile.map((value) => ({ value, color: 0 }))) };
   const one = drawCard(game);
   expect([one.filled, one.last?.added]).toEqual([[36, 0], 0]);
   expect(drawCard(drawCard(one)).filled).toEqual([40, 9]);
 });
 
-test.each(['caterpillars', 'lines'] as FillRule[])('%s: every game ends, and nobody waits for ever', (rule) => {
+test('candies: a card takes candies of its color only', () => {
+  const card = (value: number, color: number) => ({ value, color });
+  const game = { ...newFill('candies', 2), piles: [[card(3, 1), card(3, 1), card(2, 0)], [card(1, 3), card(1, 3), card(1, 3)]] };
+  const later = drawCard(drawCard(drawCard(game)));
+  expect([later.taken[0], later.filled, later.last?.added]).toEqual([[0, 4, 0, 0], [4, 1], 1]);
+});
+
+test('present: one sheet from both ends, most boxes win, and the start gives no advantage', () => {
+  let game = rollOne(newFill('present', 2), 6);
+  expect([game.turn, game.left]).toEqual([1, 2]);
+  game = rollOne(game, 1);
+  expect([game.turn, game.left]).toEqual([1, 1]);
+  expect(rollOne(game, 1).turn).toBe(0);
+  const random = seeded(8);
+  const wins = [0, 0];
+  for (let i = 0; i < 3000; i++) {
+    let g = newFill('present', 2);
+    while (g.winners.length === 0) g = rollOne(g, Math.floor(random() * 6) + 1);
+    expect(g.filled[0] + g.filled[1]).toBe(partsOf('present'));
+    // an odd number of boxes: no draw
+    expect(g.winners).toHaveLength(1);
+    wins[g.winners[0]]++;
+  }
+  expect(Math.max(...wins) / Math.min(...wins)).toBeLessThan(1.2);
+});
+
+test.each(['caterpillars', 'lines', 'trees', 'circles', 'candies'] as FillRule[])('%s: every game ends, and nobody waits for ever', (rule) => {
   const random = seeded(5);
   for (const players of [2, 4]) {
     const wins = Array(players).fill(0);
@@ -68,9 +94,11 @@ test.each(['caterpillars', 'lines'] as FillRule[])('%s: every game ends, and nob
       let game = newFill(rule, players, 0, random);
       let turns = 0;
       while (game.winners.length === 0) {
-        game = rule === 'lines' ? drawCard(game, random) : rollPair(game, Math.floor(random() * 6) + 1, Math.floor(random() * 6) + 1);
+        const die = () => Math.floor(random() * 6) + 1;
+        game = usesCards(rule) ? drawCard(game, random) : rule === 'caterpillars' ? rollPair(game, die(), die()) : rollOne(game, die());
         turns++;
       }
+      if (rule === 'candies') expect(game.taken[game.winners[0]]).toEqual(CANDIES);
       game.winners.forEach((p) => wins[p]++);
       rounds.push(turns / players);
     }

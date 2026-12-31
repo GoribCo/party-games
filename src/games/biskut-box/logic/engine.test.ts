@@ -7,6 +7,7 @@ import { shuffledDeck, takeCard } from './deck';
 import {
   defaultConfig, drawCard, drawHighCard, drawLine, newGame, openLines, passTurn, rematchStarter, scores, winners,
 } from './engine';
+import { seeded } from '../../shared/testRandom';
 import { chooseLine } from './ai';
 import { validConfig, validSave } from './storage';
 
@@ -269,4 +270,39 @@ test('a game saved before the new boards still loads', () => {
   const game = without(newGame(), 'cards');
   assert.deepEqual(validSave({ config, game }), { config: defaultConfig(), game: { ...game, cards: true } });
   assert.equal(validSave({ config: { ...config, shape: 'triangles' }, game }), null);
+});
+
+test('small triangles: every line belongs to one box, and a tap on its middle means it', () => {
+  for (const s of Object.values(SIZES_OF.small)) {
+    assert.equal(lineCount(s), 3 * boxCount(s));
+    const empty: null[] = Array(lineCount(s)).fill(null);
+    for (let b = 0; b < boxCount(s); b++)
+      for (const l of linesOfBox(s, b)) {
+        assert.deepEqual(boxesOfLine(s, l), [b]);
+        const [[ax, ay], [bx, by]] = lineEnds(s, l);
+        assert.equal(lineAt(s, empty, (ax + bx) / 2, (ay + by) / 2), l);
+        // inside its own box
+        for (const [x, y] of [[ax, ay], [bx, by]]) assert.equal(Math.floor(y) * s.cols + Math.floor(x), b);
+      }
+  }
+});
+
+test('a die says how many lines, and is never too big', () => {
+  const start = newGame(2, SIZES_OF.small.small, 0, Math.random, true, true);
+  const g = drawCard(start, () => 0.99);
+  assert.deepEqual([g.card, g.linesLeft, g.phase, g.deck], [6, 6, 'lines', start.deck]);
+  const ending = { ...start, lines: start.lines.map((_, l) => (l < 34 ? 0 : null)) };
+  assert.deepEqual([drawCard(ending, () => 0.99).phase, drawCard(ending, () => 0.99).linesLeft], ['lines', 2]);
+  // two good players: whoever starts does not always win
+  for (const board of Object.values(SIZES_OF).map((sizes) => sizes.medium)) {
+    let first = 0;
+    for (let seed = 0; seed < 200; seed++) {
+      const random = seeded(seed);
+      let game = newGame(2, board, 0, random, true, true);
+      while (game.phase !== 'over') game = game.phase === 'draw' ? drawCard(game, random) : drawLine(game, chooseLine(game, 'normal', random));
+      const [a, b] = scores(game);
+      first += a > b ? 1 : a === b ? 0.5 : 0;
+    }
+    assert.ok(first > 60 && first < 140, `the starter wins ${first} of 200`);
+  }
 });

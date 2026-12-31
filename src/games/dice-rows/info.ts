@@ -17,6 +17,8 @@ export const diceRows = {
         'Three of your marks in a row are a point: across, down or slanting. A fourth one in the same row is another point.',
         'The other way to play: you also choose the sign, round or square. Whoever finishes round–square–round gets the point, no matter who made the other signs.',
         'A full column does not count: the die rolls on. When the board is full, most points wins.',
+        'Most marks: rows do not count, only how many marks you have. If the column is full, your turn is over. The order turns round after every round, so that nobody has an advantage.',
+        'Two boards: 1 to 3 are the columns of one board, 4 to 6 those of the other. You take any free square in your column, and the first three in a row wins.',
       ],
     },
     bn: {
@@ -27,6 +29,8 @@ export const diceRows = {
         'নিজের তিনটা চিহ্ন পরপর মিললে এক পয়েন্ট: পাশাপাশি, ওপর-নিচ বা কোনাকুনি। একই লাইনে চার নম্বরটা মিললে আরও এক পয়েন্ট।',
         'অন্য নিয়মে চিহ্নও নিজে বাছবেন: গোল বা চারকোনা। যে গোল–চারকোনা–গোল শেষ করে, পয়েন্ট তার, বাকি চিহ্ন যারই হোক।',
         'ভরা সারি ধরা হয় না: ছক্কা আবার ঘোরে। বোর্ড ভরে গেলে যার পয়েন্ট বেশি, সে জেতে।',
+        'বেশি চিহ্ন: এখানে লাইন নয়, কার কয়টা চিহ্ন সেটাই আসল। সারি ভরা থাকলে পালা শেষ। প্রতি দফার পর পালার ক্রম উল্টে যায়, যাতে কারও বাড়তি সুবিধা না হয়।',
+        'দুটো বোর্ড: ১ থেকে ৩ এক বোর্ডের সারি, ৪ থেকে ৬ অন্যটার। ওই সারির যেকোনো খালি ঘর নিন। যে আগে পরপর তিনটা মেলায়, সে জেতে।',
       ],
     },
     es: {
@@ -38,6 +42,8 @@ export const diceRows = {
         'Tres marcas tuyas seguidas valen un punto: en horizontal, vertical o diagonal. Una cuarta en la misma fila vale otro punto.',
         'La otra forma de jugar: eliges también el signo, círculo o cuadrado. Quien completa círculo–cuadrado–círculo gana el punto, sin importar de quién sean los otros signos.',
         'Una columna llena no cuenta: el dado sigue rodando. Con el tablero lleno, gana quien tiene más puntos.',
+        'Más marcas: no cuentan las líneas, solo cuántas marcas tienes. Si la columna está llena, pierdes el turno. Después de cada ronda el orden se invierte, para que nadie tenga ventaja.',
+        'Dos tableros: del 1 al 3 son las columnas de uno, y del 4 al 6 las del otro. Eliges cualquier casilla libre de tu columna, y gana el primer tres en raya.',
       ],
     },
     pt: {
@@ -49,6 +55,8 @@ export const diceRows = {
         'Três marcas suas seguidas valem um ponto: na horizontal, vertical ou diagonal. Uma quarta na mesma linha vale outro ponto.',
         'O outro modo: você também escolhe o sinal, círculo ou quadrado. Quem completa círculo–quadrado–círculo ganha o ponto, não importa de quem são os outros sinais.',
         'Coluna cheia não conta: o dado continua rolando. Com o tabuleiro cheio, vence quem tiver mais pontos.',
+        'Mais marcas: as linhas não contam, só quantas marcas você tem. Se a coluna estiver cheia, você perde a vez. Depois de cada rodada a ordem se inverte, para que ninguém tenha vantagem.',
+        'Dois tabuleiros: de 1 a 3 são as colunas de um, e de 4 a 6 as do outro. Você escolhe qualquer casa livre da sua coluna, e vence o primeiro três em linha.',
       ],
     },
     hi: {
@@ -60,6 +68,8 @@ export const diceRows = {
         'अपने तीन निशान लगातार हों तो एक अंक: आड़े, खड़े या तिरछे। उसी क़तार में चौथा भी हो, तो एक अंक और।',
         'दूसरा तरीका: निशान भी आप चुनते हैं, गोल या चौकोर। जो गोल–चौकोर–गोल पूरा करे, अंक उसका, बाक़ी निशान चाहे किसी के हों।',
         'भरा हुआ कॉलम नहीं गिना जाता: पासा फिर घूमता है। बोर्ड भरने पर सबसे ज़्यादा अंक वाला जीतता है।',
+        'सबसे ज़्यादा निशान: यहाँ लाइन नहीं, सिर्फ़ निशानों की गिनती मायने रखती है। कॉलम भरा हो तो बारी ख़त्म। हर दौर के बाद क्रम उलट जाता है, ताकि किसी को फ़ायदा न हो।',
+        'दो बोर्ड: 1 से 3 एक बोर्ड के कॉलम हैं, 4 से 6 दूसरे के। अपने कॉलम का कोई भी ख़ाली ख़ाना लें। जिसके पहले लगातार तीन हों, वह जीतता है।',
       ],
     },
   },

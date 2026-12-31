@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { seeded } from '../../shared/testRandom';
-import { draw, keep, LIMIT, makesSeven, mustPutAway, newGame, putAway, sevensLeft, take, type Game, type Rule } from './engine';
+import { draw, keep, LIMIT, makesSeven, mustPutAway, newGame, putAway, sevensLeft, stackOf, take, type Game, type Rule } from './engine';
 
 test('what makes seven', () => {
   expect(makesSeven('plus', [3, 4])).toEqual([4, 3]);
@@ -10,6 +10,8 @@ test('what makes seven', () => {
   expect(makesSeven('both', [6, 1, 5, 5])).not.toBeNull();
   expect(makesSeven('both', [2, 4])).toBeNull();
   expect(makesSeven('plus', [])).toBeNull();
+  expect(makesSeven('fives', [3, 8])).toEqual([8, -3]);
+  expect(makesSeven('fives', [3, 4])).toBeNull();
 });
 
 test('draw, then take a seven or keep the cards', () => {
@@ -41,7 +43,7 @@ function play(game: Game, random: () => number): Game {
   return ways.length > 0 ? take(game, ways[0]) : mustPutAway(game) ? putAway(game, Math.floor(random() * hand.length)) : keep(game);
 }
 
-test.each(['plus', 'both'] as Rule[])('%s: every game ends, and no card gets lost', (rule) => {
+test.each(['plus', 'both', 'fives'] as Rule[])('%s: every game ends, and no card gets lost', (rule) => {
   const random = seeded(6);
   for (const players of [2, 4]) {
     const wins = Array(players).fill(0);
@@ -53,11 +55,11 @@ test.each(['plus', 'both'] as Rule[])('%s: every game ends, and no card gets los
         turns++;
         expect(game.hands.flat().length + game.pile.length + game.used.length).toBe(48);
       }
-      expect(sevensLeft(game)).toBeLessThan(players === 2 ? 4 : 1);
+      expect(sevensLeft(game)).toBeLessThan(players === 2 ? stackOf(rule) / 2 : 1);
       game.winners.forEach((p) => wins[p]++);
     }
     expect(turns / 800).toBeGreaterThan(6);
-    expect(turns / 800).toBeLessThan(25);
+    expect(turns / 800).toBeLessThan(30);
     if (players === 2) expect(Math.max(...wins) / Math.min(...wins)).toBeLessThan(1.7);
   }
 });

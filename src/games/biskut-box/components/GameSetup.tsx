@@ -26,7 +26,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   const [playerCount, setPlayerCount] = useState(initial.seats.length);
   const [size, setSize] = useState(initial.size);
   const [shape, setShape] = useState(initial.shape);
-  const [cards, setCards] = useState(initial.cards);
+  const [way, setWay] = useState<'cards' | 'die' | 'lines'>(!initial.cards ? 'lines' : initial.die ? 'die' : 'cards');
   const [names, setNames] = useNames(initial.seats.map((seat) => (seat.kind === 'human' ? seat.name : '')));
   // `name` counts for computers only: the names of people are shared with the other games
   const [seats, setSeats] = useState<Seat[]>(() =>
@@ -53,7 +53,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
       seats: seats.slice(0, playerCount).map((seat, i) => ({ ...seat, name: nameOf(seat, i).trim() })),
       size,
       shape,
-      cards,
+      cards: way !== 'lines',
+      die: way === 'die',
     });
   };
 
@@ -108,7 +109,7 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
         </section>
 
         <SetupSection icon={<Spade className="h-4 w-4" />} title={s.rules}>
-          <RulePicker label={s.rules} value={cards ? 'cards' : 'lines'} options={s.waysOf} onChange={(way) => setCards(way === 'cards')} />
+          <RulePicker label={s.rules} value={way} options={s.waysOf} onChange={setWay} />
         </SetupSection>
 
         {/* Board: its shape and size */}
@@ -156,7 +157,7 @@ function SizePicture({ board }: { board: BoardSize }) {
     <svg viewBox="0 0 60 50" className="h-10" aria-hidden="true">
       {Array.from({ length: boxCount(board) }, (_, box) => {
         const [x, y] = boxCentre(board, box);
-        return <circle key={box} cx={30 + (x - width / 2) * 10} cy={25 + (y - height / 2) * 10} r={board.shape === 'triangles' ? 2.4 : 3.8} fill="#e0a458" />;
+        return <circle key={box} cx={30 + (x - width / 2) * 10} cy={25 + (y - height / 2) * 10} r={board.shape !== undefined && board.shape !== 'squares' ? 2.4 : 3.8} fill="#e0a458" />;
       })}
     </svg>
   );

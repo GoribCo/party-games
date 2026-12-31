@@ -2,7 +2,7 @@ import type { Lang } from '@/i18n/strings';
 
 const en = {
   intro: 'Bring your pieces to the other side before the other player does. Move to the next empty place and jump over whatever is in the way!',
-  facts: ['1–2 players', '7 boards'],
+  facts: ['1–2 players', '10 boards'],
   board: 'Board',
   boards: {
     line: { title: 'Line', text: 'Short and quick.' },
@@ -12,6 +12,9 @@ const en = {
     circle: { title: 'Circle', text: 'Two ways round, or straight on.' },
     corridor: { title: 'Corridor', text: 'One narrow way with two side loops.' },
     ladders: { title: 'Ladders', text: 'Four pieces each, and one crossing.' },
+    hourglass: { title: 'Hourglass', text: 'Everybody meets at one point.' },
+    rectangles: { title: 'Two rectangles', text: 'A narrow bridge between them.' },
+    letterA: { title: 'Letter A', text: 'Over the top, or straight across.' },
   },
   alone: 'The computer plays the other side.',
   computer: 'Computer',
@@ -32,7 +35,7 @@ export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
     intro: 'অন্যজনের আগে নিজের সব গুটি ওপারে নিয়ে যান। পরের খালি ঘরে যান, পথে যা পড়বে টপকে যান!',
-    facts: ['১–২ জন', '৭টা বোর্ড'],
+    facts: ['১–২ জন', '১০টা বোর্ড'],
     board: 'বোর্ড',
     boards: {
       line: { title: 'সোজা', text: 'ছোট আর তাড়াতাড়ি।' },
@@ -42,6 +45,9 @@ export const TEXTS: Record<Lang, typeof en> = {
       circle: { title: 'গোল', text: 'ঘুরে যান, নয়তো সোজা।' },
       corridor: { title: 'গলি', text: 'সরু একটা পথ, পাশে দুটো বাঁক।' },
       ladders: { title: 'মই', text: 'চারটা করে গুটি, মাঝে একটাই মোড়।' },
+      hourglass: { title: 'বালিঘড়ি', text: 'সবার দেখা হয় এক বিন্দুতে।' },
+      rectangles: { title: 'দুই আয়তক্ষেত্র', text: 'মাঝে সরু একটা সেতু।' },
+      letterA: { title: 'A অক্ষর', text: 'চূড়া ঘুরে, বা সোজা মাঝখান দিয়ে।' },
     },
     alone: 'অন্য পাশে কম্পিউটার খেলবে।',
     computer: 'কম্পিউটার',
@@ -59,7 +65,7 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   es: {
     intro: 'Lleva tus fichas al otro lado antes que tu rival. Muévete al siguiente lugar vacío y salta lo que haya en medio.',
-    facts: ['1–2 jugadores', '7 tableros'],
+    facts: ['1–2 jugadores', '10 tableros'],
     board: 'Tablero',
     boards: {
       line: { title: 'Línea', text: 'Corto y rápido.' },
@@ -69,6 +75,9 @@ export const TEXTS: Record<Lang, typeof en> = {
       circle: { title: 'Círculo', text: 'Por los dos lados o recto.' },
       corridor: { title: 'Pasillo', text: 'Un paso estrecho con dos desvíos.' },
       ladders: { title: 'Escaleras', text: 'Cuatro fichas cada uno y un solo cruce.' },
+      hourglass: { title: 'Reloj de arena', text: 'Todos se cruzan en un punto.' },
+      rectangles: { title: 'Dos rectángulos', text: 'Con un puente estrecho en medio.' },
+      letterA: { title: 'Letra A', text: 'Por la punta o por el centro.' },
     },
     alone: 'La máquina juega en el otro lado.',
     computer: 'Máquina',
@@ -86,7 +95,7 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   pt: {
     intro: 'Leve suas peças para o outro lado antes do adversário. Vá até o próximo lugar vazio e pule o que estiver no caminho.',
-    facts: ['1–2 jogadores', '7 tabuleiros'],
+    facts: ['1–2 jogadores', '10 tabuleiros'],
     board: 'Tabuleiro',
     boards: {
       line: { title: 'Linha', text: 'Curto e rápido.' },
@@ -96,6 +105,9 @@ export const TEXTS: Record<Lang, typeof en> = {
       circle: { title: 'Círculo', text: 'Pelos dois lados ou em frente.' },
       corridor: { title: 'Corredor', text: 'Uma passagem estreita com dois desvios.' },
       ladders: { title: 'Escadas', text: 'Quatro peças cada um e um só cruzamento.' },
+      hourglass: { title: 'Ampulheta', text: 'Todos se encontram num ponto.' },
+      rectangles: { title: 'Dois retângulos', text: 'Com uma ponte estreita no meio.' },
+      letterA: { title: 'Letra A', text: 'Pelo topo ou direto pelo meio.' },
     },
     alone: 'O computador joga do outro lado.',
     computer: 'Computador',
@@ -113,7 +125,7 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   hi: {
     intro: 'दूसरे से पहले अपनी सारी गोटियाँ उस पार पहुँचाएँ। अगली ख़ाली जगह पर जाएँ और रास्ते में जो आए उसे लाँघ जाएँ!',
-    facts: ['1–2 खिलाड़ी', '7 बोर्ड'],
+    facts: ['1–2 खिलाड़ी', '10 बोर्ड'],
     board: 'बोर्ड',
     boards: {
       line: { title: 'सीधी रेखा', text: 'छोटा और तेज़।' },
@@ -123,6 +135,9 @@ export const TEXTS: Record<Lang, typeof en> = {
       circle: { title: 'गोला', text: 'घूमकर जाएँ, या सीधे।' },
       corridor: { title: 'गलियारा', text: 'एक तंग रास्ता, बग़ल में दो मोड़।' },
       ladders: { title: 'सीढ़ियाँ', text: 'चार-चार गोटियाँ, और बीच में एक ही चौराहा।' },
+      hourglass: { title: 'रेतघड़ी', text: 'सब एक बिंदु पर मिलते हैं।' },
+      rectangles: { title: 'दो आयत', text: 'बीच में एक तंग पुल।' },
+      letterA: { title: 'अक्षर A', text: 'ऊपर से घूमकर, या सीधे बीच से।' },
     },
     alone: 'दूसरी तरफ़ कंप्यूटर खेलेगा।',
     computer: 'कंप्यूटर',

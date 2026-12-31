@@ -32,8 +32,9 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
   const { lines, boxes, turnLines } = game;
   const triangles = game.shape === 'triangles';
   const [width, height] = extent(game).map((n) => n * CELL + PAD * 2);
+  const small = game.shape === 'small';
   // a triangle has less room than a square
-  const room = triangles ? 0.66 : 1;
+  const room = small ? 0.5 : triangles ? 0.66 : 1;
   const colour = playerStyle(game.turn).solid;
   const lastLine = turnLines.length ? turnLines[turnLines.length - 1] : null;
 
@@ -51,6 +52,7 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
 
   const describe = (line: number) => {
     const { row, col, across } = linePlace(game, line);
+    if (small) return fill(s.smallLine, { i: (line % 3) + 1, col: col + 1, row: row + 1 });
     return fill(across ? s.across : triangles ? s.slant : s.down, { col: col + 1, row: row + 1 });
   };
 

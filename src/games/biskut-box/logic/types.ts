@@ -12,7 +12,8 @@ export interface Seat {
   kind: SeatKind;
 }
 
-export type Shape = 'squares' | 'triangles';
+/** `small`: in every box three dots of its own, for a triangle that shares no line with another one. */
+export type Shape = 'squares' | 'triangles' | 'small';
 
 export interface BoardSize {
   /** Squares unless it says otherwise. Boxes on a board of triangles have three sides. */
@@ -30,11 +31,14 @@ export interface GameConfig {
   shape: Shape;
   /** True: a card says how many lines. False: one line in a turn, and another one after closing a box. */
   cards: boolean;
+  /** With `cards`: a die says how many lines instead. */
+  die: boolean;
 }
 
 export interface Game extends BoardSize {
   playerCount: number;
   cards: boolean;
+  die: boolean;
   /** Who drew each line, null while open. */
   lines: (Player | null)[];
   /** Who won each cookie, null while it is still there. */
@@ -43,7 +47,7 @@ export interface Game extends BoardSize {
   turn: Player;
   /** 'toobig': the card is higher than the lines left, so the turn is about to pass. */
   phase: 'draw' | 'lines' | 'toobig' | 'over';
-  /** The current card, null until one is drawn, and always without cards. */
+  /** The current card or roll, null until one is drawn, and always without cards. */
   card: number | null;
   /** Lines the current player still has to draw. */
   linesLeft: number;

@@ -9,7 +9,7 @@ import { PassPhone } from '../../shared/PassPhone';
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { playSound, vibrate } from '../../shared/sound';
 import { useGameTexts } from '../../shared/texts';
-import { draw, keep, makesSeven, mustPutAway, newGame, putAway, SEVENS, sevensLeft, take, type Game, type GameConfig } from '../logic/engine';
+import { draw, keep, makesSeven, mustPutAway, newGame, putAway, sevensLeft, stackOf, take, targetOf, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../make-seven.css';
 
@@ -27,9 +27,11 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   const cards = chosen.map((i) => hand[i]);
   const terms = makesSeven(game.rule, cards);
   const full = mustPutAway(game);
+  const t = targetOf(game.rule);
+  const countN = game.rule === 'fives' ? s.fivesN : s.sevensN;
 
-  const equation = (numbers: number[]) => `${numbers.map((n, i) => `${i === 0 ? '' : n < 0 ? ' − ' : ' + '}${num(Math.abs(n))}`).join('')} = ${num(7)}`;
-  const whatHappened = last && (last.terms ? fill(s.took, { name: names[last.player], how: equation(last.terms) }) : fill(s.kept, { name: names[last.player] }));
+  const equation = (numbers: number[]) => `${numbers.map((n, i) => `${i === 0 ? '' : n < 0 ? ' − ' : ' + '}${num(Math.abs(n))}`).join('')} = ${num(t)}`;
+  const whatHappened = last && (last.terms ? fill(s.took, { t, name: names[last.player], how: equation(last.terms) }) : fill(s.kept, { t, name: names[last.player] }));
 
   if (!ready && !over)
     return (
@@ -62,13 +64,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     setChosen(chosen.includes(i) ? chosen.filter((c) => c !== i) : [...chosen, i]);
   };
 
-  const news = over ? whatHappened : game.drawn === null ? s.start : terms ? equation(terms) : full ? s.full : s.choose;
+  const news = over ? whatHappened : game.drawn === null ? s.start : terms ? equation(terms) : fill(full ? s.full : s.choose, { t });
   return (
     <BoardLayout
       names={names}
       active={over ? (winners.length === 1 ? winners[0] : null) : turn}
       value={(p) => num(game.sevens[p])}
-      valueLabel={(p) => count(s.sevensN, game.sevens[p])}
+      valueLabel={(p) => count(countN, game.sevens[p])}
       title={over ? winTitle(winners.map((p) => names[p])) : fill(s.turn, { name: names[turn] })}
       news={news}
       over={over}
@@ -88,7 +90,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         ) : (
           <div className="flex w-full max-w-md gap-2">
             <button onClick={() => end(take(game, chosen))} disabled={!terms} className="min-w-0 flex-1 rounded-full bg-ink px-3 py-3 leading-tight font-extrabold text-paper transition active:scale-95 disabled:opacity-40">
-              {s.take}
+              {fill(s.take, { t })}
             </button>
             <button
               onClick={() => end(full ? putAway(game, chosen[0]) : keep(game))}
@@ -105,10 +107,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       onQuit={onQuit}
     >
       <div className="board-table seven-table">
-        <div className="seven-row" role="img" aria-label={count(s.sevensN, sevensLeft(game))}>
-          {Array.from({ length: SEVENS }, (_, i) => (
+        <div className="seven-row" style={{ '--n': stackOf(game.rule) } as React.CSSProperties} role="img" aria-label={count(countN, sevensLeft(game))}>
+          {Array.from({ length: stackOf(game.rule) }, (_, i) => (
             <span key={i} className={i < sevensLeft(game) ? '' : 'seven-gone'}>
-              <NumberCard value={7} color={SEVEN_COLOR} className="seven-card" />
+              <NumberCard value={t} color={SEVEN_COLOR} className="seven-card" />
             </span>
           ))}
         </div>
@@ -117,7 +119,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
             {/* everybody's sevens */}
             {game.sevens.map((n, p) => (
               <p key={p} className="flex min-w-0 items-center gap-2 font-bold">
-                <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: PLAYER_COLORS[p] }} /> {count(s.sevensN, n)}
+                <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: PLAYER_COLORS[p] }} /> {count(countN, n)}
               </p>
             ))}
           </div>

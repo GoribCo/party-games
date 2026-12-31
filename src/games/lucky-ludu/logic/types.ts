@@ -49,6 +49,7 @@ export type Message =
   | { kind: 'again' }
   | { kind: 'draws'; n: number }
   | { kind: 'under'; roll: Drawn }
+  | { kind: 'tens'; roll: Drawn }
   | { kind: 'more'; roll: Drawn; placed: boolean; left: number }
   | { kind: 'cardEnd'; roll: Drawn; placed: boolean; next: number }
   | { kind: 'knocked'; roll: Drawn; victim: number; next: number }
@@ -80,8 +81,9 @@ export type DiceRule = 'classic' | 'six' | 'knock';
 /**
  * With number cards, 0 to 9. The first full board ends the game.
  * `draw`: a die says how many cards you draw. `chain`: under each number you cover is your next card. `own`: like `draw`, for a number of your own.
+ * `same`: like `own`, but everybody has the same number. `ten`: numbers 1 to 9; a card covers the number that makes ten with it, and then you draw again.
  */
-export type CardRule = 'draw' | 'chain' | 'own';
+export type CardRule = 'draw' | 'chain' | 'own' | 'same' | 'ten';
 export type Rule = DiceRule | CardRule;
 
 export interface GameConfig {

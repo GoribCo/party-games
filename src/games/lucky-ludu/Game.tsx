@@ -5,6 +5,7 @@ import {
   computeRankings,
   drawNumber,
   firstEnds,
+  goesOn,
   rollsForCards,
   usesCards,
   createPlayers,
@@ -98,7 +99,7 @@ export default function LuckyLudu() {
     }
 
     const isCard = usesCards(rule);
-    const roll = isCard ? drawNumber() : rollDice();
+    const roll = isCard ? drawNumber(Math.random, rule) : rollDice();
     playSound(isCard ? 'paper' : 'roll');
     setState((s) => ({ ...s, rolling: true, lastRoll: roll, isCard, message: null }));
 
@@ -127,8 +128,8 @@ export default function LuckyLudu() {
         setState({ ...rolled, rankings: computeRankings(players), status: 'results' });
       } else if (left > 0) {
         setState({ ...rolled, message: { kind: 'more', roll, placed: outcome.placed, left } });
-      } else if (rule === 'chain' && outcome.placed) {
-        setState({ ...rolled, message: { kind: 'under', roll } });
+      } else if (goesOn(rule) && outcome.placed) {
+        setState({ ...rolled, message: { kind: rule === 'ten' ? 'tens' : 'under', roll } });
       } else if (outcome.rollAgain && !isCard) {
         setState({ ...rolled, message: outcome.placed ? { kind: 'filled', roll } : { kind: 'again' } });
       } else {

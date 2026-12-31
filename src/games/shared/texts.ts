@@ -36,6 +36,11 @@ const en = {
   roll: 'Roll',
   drawCard: 'Draw a card',
   drawCards: 'Draw two cards',
+  secretHand: 'Only you may look at your cards.',
+  handsTitle: 'Cards in the hand',
+  handsOf: { open: { title: 'Open', text: 'Everybody may see them.' }, secret: { title: 'Secret', text: 'You hand over the phone after each turn.' } },
+  suits: ['blue circle', 'green triangle', 'yellow square', 'red diamond'],
+  goOn: 'Go on',
 };
 
 /** Words that several games use. */
@@ -75,6 +80,11 @@ export const COMMON: Record<Lang, typeof en> = {
     roll: 'চালুন',
     drawCard: 'একটা কার্ড তুলুন',
     drawCards: 'দুটো কার্ড তুলুন',
+    secretHand: 'নিজের কার্ড শুধু আপনি দেখবেন।',
+    handsTitle: 'হাতের কার্ড',
+    handsOf: { open: { title: 'খোলা', text: 'সবাই দেখতে পারে।' }, secret: { title: 'গোপন', text: 'প্রতি পালার পর ফোন হাতবদল হয়।' } },
+    suits: ['নীল গোল', 'সবুজ ত্রিভুজ', 'হলুদ চারকোনা', 'লাল রুইতন'],
+    goOn: 'এগিয়ে যান',
   },
   es: {
     back: 'Atrás',
@@ -110,6 +120,11 @@ export const COMMON: Record<Lang, typeof en> = {
     roll: 'Tirar',
     drawCard: 'Robar una carta',
     drawCards: 'Robar dos cartas',
+    secretHand: 'Solo tú puedes mirar tus cartas.',
+    handsTitle: 'Cartas en la mano',
+    handsOf: { open: { title: 'A la vista', text: 'Todos pueden verlas.' }, secret: { title: 'Secretas', text: 'El teléfono se pasa después de cada turno.' } },
+    suits: ['círculo azul', 'triángulo verde', 'cuadrado amarillo', 'rombo rojo'],
+    goOn: 'Seguir',
   },
   pt: {
     back: 'Voltar',
@@ -145,6 +160,11 @@ export const COMMON: Record<Lang, typeof en> = {
     roll: 'Jogar',
     drawCard: 'Comprar uma carta',
     drawCards: 'Comprar duas cartas',
+    secretHand: 'Só você pode olhar as suas cartas.',
+    handsTitle: 'Cartas na mão',
+    handsOf: { open: { title: 'Abertas', text: 'Todos podem ver.' }, secret: { title: 'Secretas', text: 'O celular passa de mão depois de cada vez.' } },
+    suits: ['círculo azul', 'triângulo verde', 'quadrado amarelo', 'losango vermelho'],
+    goOn: 'Continuar',
   },
   hi: {
     back: 'वापस',
@@ -180,6 +200,11 @@ export const COMMON: Record<Lang, typeof en> = {
     roll: 'फेंकें',
     drawCard: 'एक कार्ड निकालें',
     drawCards: 'दो कार्ड निकालें',
+    secretHand: 'अपने कार्ड सिर्फ़ आप देखें।',
+    handsTitle: 'हाथ के कार्ड',
+    handsOf: { open: { title: 'खुले', text: 'सब देख सकते हैं।' }, secret: { title: 'छिपे हुए', text: 'हर बारी के बाद फ़ोन अगले को दें।' } },
+    suits: ['नीला गोला', 'हरा तिकोना', 'पीला चौकोर', 'लाल ईंट'],
+    goOn: 'आगे बढ़ें',
   },
 };
 

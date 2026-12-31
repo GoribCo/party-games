@@ -18,6 +18,7 @@ export const makeSeven = {
         'Plus only: add the cards, like 3 + 4. Plus and minus: you may also take away, like 9 − 2.',
         'Cards you do not need stay in your hand. With six cards, one of them has to go.',
         'Two players: the first with four sevens wins. Three or four players: when the table is empty, most sevens wins.',
+        'Ten fives: ten cards with a 5 lie on the table, and you make 5, with plus and minus. With two players, six fives win.',
       ],
     },
     bn: {
@@ -28,6 +29,7 @@ export const makeSeven = {
         'শুধু যোগ: কার্ড যোগ করুন, যেমন ৩ + ৪। যোগ আর বিয়োগ: বিয়োগও করা যায়, যেমন ৯ − ২।',
         'যে কার্ড লাগে না, সেগুলো হাতে থাকে। ছয়টা হয়ে গেলে একটা ফেলতে হয়।',
         'দুজন হলে যে আগে চারটা সাত পায়, সে জেতে। তিন বা চারজন হলে টেবিল খালি হওয়ার পর যার সাত বেশি, সে জেতে।',
+        'দশটা পাঁচ: টেবিলে ৫ লেখা দশটা কার্ড থাকে, আর যোগ-বিয়োগ করে ৫ বানাতে হয়। দুজন হলে ছয়টা পাঁচে জয়।',
       ],
     },
     es: {
@@ -39,6 +41,7 @@ export const makeSeven = {
         'Solo sumar: suma las cartas, como 3 + 4. Sumar y restar: también puedes restar, como 9 − 2.',
         'Las cartas que no necesitas se quedan en tu mano. Con seis cartas, una tiene que irse.',
         'Dos jugadores: gana quien tenga antes cuatro sietes. Tres o cuatro: cuando la mesa está vacía, gana quien tiene más.',
+        'Diez cincos: hay diez cartas con un 5 en la mesa y hay que dar 5, sumando y restando. Con dos jugadores ganan seis cincos.',
       ],
     },
     pt: {
@@ -50,6 +53,7 @@ export const makeSeven = {
         'Só somar: some as cartas, como 3 + 4. Somar e subtrair: você também pode subtrair, como 9 − 2.',
         'As cartas de que você não precisa ficam na mão. Com seis cartas, uma tem que sair.',
         'Dois jogadores: vence quem tiver quatro setes primeiro. Três ou quatro: quando a mesa ficar vazia, vence quem tiver mais.',
+        'Dez cincos: há dez cartas com um 5 na mesa e é preciso fazer 5, somando e subtraindo. Com dois jogadores, seis cincos vencem.',
       ],
     },
     hi: {
@@ -61,6 +65,7 @@ export const makeSeven = {
         'सिर्फ़ जोड़: कार्ड जोड़ें, जैसे 3 + 4। जोड़ और घटाव: घटा भी सकते हैं, जैसे 9 − 2।',
         'जिन कार्डों की ज़रूरत नहीं, वे हाथ में रहते हैं। छह कार्ड हो जाएँ, तो एक हटाना पड़ता है।',
         'दो खिलाड़ी: जिसके पास पहले चार सात हों, वह जीतता है। तीन या चार: मेज़ ख़ाली होने पर सबसे ज़्यादा सात वाला जीतता है।',
+        'दस पाँच: मेज़ पर 5 वाले दस कार्ड होते हैं, और जोड़-घटाव से 5 बनाना होता है। दो खिलाड़ी हों तो छह पाँच से जीत।',
       ],
     },
   },

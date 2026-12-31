@@ -1,5 +1,5 @@
-/** `kites`: everybody colors the same kites. `caterpillars` and `lines`: everybody fills a board of their own. */
-export type Rule = 'kites' | 'caterpillars' | 'lines';
+/** `kites`: everybody colors the same kites. `present`: two color one sheet from both ends. The others: everybody fills a sheet of their own. */
+export type Rule = 'kites' | 'caterpillars' | 'lines' | 'trees' | 'circles' | 'candies' | 'present';
 
 export interface GameConfig {
   rule: Rule;
@@ -7,5 +7,5 @@ export interface GameConfig {
   names: string[];
 }
 
-export const MAX_PLAYERS = 4;
+export const maxPlayers = (rule: Rule) => (rule === 'present' ? 2 : 4);
 export const defaultConfig = (): GameConfig => ({ rule: 'kites', names: ['', ''] });

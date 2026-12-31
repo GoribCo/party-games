@@ -1,0 +1,9 @@
+.tower { grid-template-columns: calc(var(--cell) * 3); padding-top: calc(var(--cell) * 0.5); position: relative; }
+/* the roof */
+.tower::before { content: ''; position: absolute; top: 0; left: calc(var(--cell) * 0.85); width: calc(var(--cell) * 2.1); height: calc(var(--cell) * 0.5); background: var(--player); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.tower-row { display: grid; grid-template-columns: 0.8fr 2.2fr; align-items: center; text-align: center; }
+.tower-sign { color: var(--ink); opacity: 0.7; }
+.tower-floor { display: grid; place-items: center; height: calc(var(--cell) - 3px); border-radius: 0.3rem; border: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent); }
+.tower-built { border: 0; background: var(--player); color: #fff; animation: tower-in 0.3s ease-out; }
+@keyframes tower-in { from { opacity: 0; transform: translateY(-60%); } }
+@media (prefers-reduced-motion: reduce) { .tower-built { animation: none; } }

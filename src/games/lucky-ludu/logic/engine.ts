@@ -25,11 +25,15 @@ export function createFolds(foldCount: number): Fold[] {
   return folds;
 }
 
-const CARD_RULES: readonly Rule[] = ['draw', 'chain', 'own'] satisfies CardRule[];
-/** Played with number cards from 0 to 9. */
+const CARD_RULES: readonly Rule[] = ['draw', 'chain', 'own', 'same', 'ten'] satisfies CardRule[];
+/** Played with number cards. */
 export const usesCards = (rule: Rule) => CARD_RULES.includes(rule);
 /** A die says how many cards to draw. */
-export const rollsForCards = (rule: Rule) => rule === 'draw' || rule === 'own';
+export const rollsForCards = (rule: Rule) => rule === 'draw' || rule === 'own' || rule === 'same';
+/** A card that fits lets the player take another one. */
+export const goesOn = (rule: Rule) => rule === 'chain' || rule === 'ten';
+/** The number a die or card covers: itself, or what makes ten with it. */
+export const coveredBy = (rule: Rule, roll: Drawn): Drawn => (rule === 'ten' ? 10 - roll : roll);
 /** The first full board ends the game; otherwise the others play on for the next places. */
 export const firstEnds = (rule: Rule) => usesCards(rule) || rule === 'knock';
 
@@ -37,25 +41,28 @@ export const OWN_DIGITS = 5;
 
 const cardSlots = (values: Drawn[]): Slot[] => values.map((value) => ({ value, filled: false }));
 
-/** All ten numbers in two rows, or a number of five different digits that belongs to this player. */
+/** All ten numbers in two rows, 1 to 9 in three rows, or a number of five different digits. */
 export function createCardBoard(rule: Rule, random: () => number = Math.random): Fold[] {
-  if (rule !== 'own') return [{ id: 0, slots: cardSlots([0, 1, 2, 3, 4]) }, { id: 1, slots: cardSlots([5, 6, 7, 8, 9]) }];
+  if (rule === 'ten') return [1, 4, 7].map((n, id) => ({ id, slots: cardSlots([n, n + 1, n + 2]) }));
+  if (rule !== 'own' && rule !== 'same') return [{ id: 0, slots: cardSlots([0, 1, 2, 3, 4]) }, { id: 1, slots: cardSlots([5, 6, 7, 8, 9]) }];
   const left = Array.from({ length: 10 }, (_, i) => i);
   const digits = Array.from({ length: OWN_DIGITS }, () => left.splice(Math.floor(random() * left.length), 1)[0]);
   return [{ id: 0, slots: cardSlots(digits) }];
 }
 
 /** The deck never runs out: every number is always as likely as the others. */
-export const drawNumber = (random: () => number = Math.random): Drawn => Math.floor(random() * 10);
+export const drawNumber = (random: () => number = Math.random, rule: Rule = 'draw'): Drawn => (rule === 'ten' ? 1 + Math.floor(random() * 9) : Math.floor(random() * 10));
 
 export function createPlayers(config: GameConfig): Player[] {
   const safeCount = clamp(config.playerCount, MIN_PLAYERS, MAX_PLAYERS);
   const safeFolds = clamp(config.foldCount, MIN_FOLDS, MAX_FOLDS);
+  // everybody covers the same number, on a board of their own
+  const same = config.rule === 'same' ? createCardBoard('same') : null;
   return Array.from({ length: safeCount }, (_, i) => ({
     id: uid('p'),
     name: config.playerNames[i]?.trim() ?? '',
     colorIndex: i,
-    folds: usesCards(config.rule) ? createCardBoard(config.rule) : createFolds(safeFolds),
+    folds: same ? structuredClone(same) : usesCards(config.rule) ? createCardBoard(config.rule) : createFolds(safeFolds),
     finished: false,
     finishedAtTurn: null,
     coinsPlaced: 0,
@@ -120,7 +127,7 @@ export interface RollOutcome {
 
 export function applyRoll(player: Player, roll: Drawn, rule: Rule = 'classic'): RollOutcome {
   player.rollsTaken += 1;
-  const target = findFirstOpenSlot(player, roll);
+  const target = findFirstOpenSlot(player, coveredBy(rule, roll));
 
   if (!target) {
     return {
