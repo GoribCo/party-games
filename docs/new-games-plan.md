@@ -1,7 +1,8 @@
 # New games: plan
 
 The games come from the short videos listed in `party-games-reels.csv`. The numbers in "Videos" are its `no` column.
-45 different videos show 17 games: 2 are already on the site and get new ways to play, 15 are new.
+Videos 1–45 gave games 1–17, and these are built. Videos 46–96 (without 94, which is not downloaded yet) give 18–33:
+12 new games, and new ways to play for 4 games that are already on the site.
 What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
 
 ## Rules for every game
@@ -54,8 +55,24 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 15 | Connect the Numbers | 30 | Strategy | Most pairs; Last one left; 6, 8 or 10 pairs | Drawing with a finger, crossing lines, zoom |
 | 16 | Draw and Remember | 24 | Drawing | Remember your own; Guess the others; 8, 12 or 16 words | Word list in five languages; people judge |
 | 17 | Guess the Word | 1, 18 | Words | The phone chooses; Players choose for each other | Letters and word length differ by language |
+| 18 | Before and After | 49, 50, 89 | Luck, numbers | One before and one after; 6 or 9 numbers | Two places can fit one card, so the player chooses |
+| 19 | Dice Rows | 88, 92 | Dice, strategy | Three in a row; Round–square–round | The die gives the column, points for every row |
+| 20 | Colour It | 77, 79, 85 | Dice luck, counting | Kites (one die); Caterpillars (difference of two dice); Lines (cards) | Three boards with one set of rules |
+| 21 | Make Ten | 57 | Numbers | Two neighbours; Two or three neighbours | Making boards that are fair and have enough tens |
+| 22 | Make Seven | 93 | Cards, numbers | Plus only; Plus and minus | Hand of cards in secret, hand-over |
+| 23 | Plus or Minus | 95 | Cards, numbers | Numbers 1–6; Numbers 1–9 | Choosing between plus and minus |
+| 24 | Bingo | 51 | Luck | Call in turn; The phone calls | Two to four boards on one phone, equal chances |
+| 25 | Butterflies | 68 | Dice luck | Two dice; 10 or 14 butterflies | Limit of rolls, so the game ends |
+| 26 | Six Lanes | 86 | Dice luck | 4 or 5 steps to the star | A full lane must not waste too many rolls |
+| 27 | Round Jump | 52 | Strategy | Pieces side by side; Pieces mixed | Jumping rules, limit of moves, a computer player |
+| 28 | Match the Dots | 74, 83, 87 | For small children | Same colour; Count the dots; Copy the shape | Drawing with a finger, colour never the only sign |
+| 29 | Swap Sides: new boards | 47, 59, 60 | Strategy | Circle; Ladders (4 pieces each); Corridor | Boards must pass the test that nobody gets stuck |
+| 30 | Number Tic-Tac-Toe: three boards | 84 | Luck, strategy | Three boards, cards 1–9 | The card gives the column; two boards win |
+| 31 | Spiral Race: new roads | 65, 75 | Luck | Next same number; Meet at the key | New roads beside the spiral |
+| 32 | Number Hunt: cards | 46 | Speed | Fill until the card comes | Turning cards while the other one fills |
+| 33 | Word Ladder | 58, 69 | Words | Together; In turn | Word lists in five languages |
 
-The last three were the hardest to make good on one phone. Each started with a small trial before the full game.
+15, 16 and 17 were the hardest to make good on one phone. Each started with a small trial before the full game.
 
 Swap Sides differs from the videos on purpose. There, pieces can also move back, and two careful players then block
 each other for ever. Here a piece goes to the next empty place, over any pieces in between, and never back.
@@ -80,4 +97,50 @@ These also differ from the videos, for the same reason or to suit one phone:
 - **Guess the Word**: a letter in Bangla and Hindi is a consonant with its vowel sign, so words are short. The right consonant with
   another sign has a mark of its own, and a hint shows a letter for the price of one try. The phone does not check spelling.
 
-Videos 1–45 are done and lie in `docs/sample-games/processed/`. New ones are in `docs/sample-games/reels/`: once a video is sorted into this table, it moves to `processed/` and its path in the CSV changes with it.
+### How 18–33 are played
+
+The videos have no written rules, and only the pictures were read, not the sound. Where the pictures leave something open, it says so.
+
+- **Before and After**: everybody has a column of numbers. Draw a card and put it one before or one after its neighbour: a 3 goes
+  after the 2 or before the 4. No place left: the card is gone. The first full board wins.
+- **Dice Rows**: the die gives the column, and the mark goes on the next free square there. Three in a row is a point. In the second
+  way the player chooses the sign too, and round–square–round is a point (the video uses the letters O and S). A full column: roll again.
+- **Colour It**: kites have four parts, and the die says how many to colour; most parts wins. Caterpillars are coloured by the
+  difference of two dice, lines by the number on a card; there the first full board wins.
+- **Make Ten**: find neighbouring numbers that make 10 together, a point each. A number counts once. No ten left: most points wins.
+- **Make Seven**: seven 7s lie open. Draw a card, then take a 7 for cards from your hand that make 7. The first with four 7s wins.
+- **Plus or Minus**: draw two cards and cross out their sum or their difference. The first to cross out every number wins.
+- **Bingo**: numbers 1–25. A called number is crossed out on every board; the first with five full lines wins. In the video the boards
+  are secret. On one phone they are open, and handing it over for every number would take too long.
+- **Butterflies**: each has two numbers. Roll both dice and take the matching butterfly. Most butterflies wins.
+- **Six Lanes**: roll a die and go one step in that lane. Who fills their half first takes its star. Most stars wins. The video has
+  coins; stars look less like playing for money.
+- **Round Jump**: eight places in a circle and one in the middle, four pieces each. Move to a free neighbour, or jump over a piece of
+  the other player and take it. Whether a jump along the circle is allowed is not clear; a trial decides what plays better.
+- **Match the Dots**: join equal colours, join a number with as many dots, or copy a figure. Lines may cross, and nobody loses.
+- **Swap Sides, Circle, Ladders and Corridor**: same rules as before. A board that lets somebody get stuck is changed or left out.
+- **Number Tic-Tac-Toe, three boards**: cards 1–3 are the columns of the first board, 4–6 of the second, 7–9 of the third.
+- **Spiral Race, next same number**: roll, and go to the next field with that number. **Meet at the key**: two start at the two ends,
+  fields have one to four parts, the die says how many parts to colour, and the first at the key in the middle wins.
+- **Number Hunt, cards**: one fills squares while the other turns cards, until a certain card comes. Which card is not clear from the
+  video; here it is a number shown before the start.
+- **Word Ladder**: from one word to another, one letter at a time, and every step is a word. It is last because every language needs its
+  own list. A trial first shows whether Bangla and Hindi have enough such words; if not, the game does not come.
+
+### Videos that need no new work
+
+| Already on the site as | Videos |
+|---|---|
+| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90 |
+| Find in Order | 63, 81 |
+| Spiral Race | 61, 91 |
+| Guess the Word | 55, 96 |
+| Poison Candy | 54 |
+| Draw and Remember | 53 |
+| Connect the Numbers | 56 |
+
+Video 70 plays with two dice and the numbers 2–12. That is left out: one player needs about 60 rolls for it.
+
+Two videos are not planned: 67 (crosses on a grid; the video stops before it shows how to win) and 72 (a single riddle, not a game).
+
+Videos 1–93, 95 and 96 are done and lie in `docs/sample-games/processed/`. New ones are in `docs/sample-games/reels/`: once a video is sorted into this table, it moves to `processed/` and its path in the CSV changes with it.
