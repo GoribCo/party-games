@@ -7,6 +7,8 @@
   border-radius: 1.5rem;
   background: var(--table);
   padding: 0.75rem;
+  /* a pair springs a little too far before it lies still */
+  overflow-x: clip;
 }
 .push-row {
   position: relative;

@@ -15,7 +15,6 @@ const en = {
   nothing: 'No {n}. Next player!',
   left: { one: '{n} card left', many: '{n} cards left' },
   handOf: 'Cards of {name}',
-  wins: '{name} wins!',
   empty: 'The first empty hand!',
 };
 
@@ -36,7 +35,6 @@ export const TEXTS: Record<Lang, typeof en> = {
     nothing: '{n} নেই। পরের জন!',
     left: { one: '{n}টা কার্ড বাকি', many: '{n}টা কার্ড বাকি' },
     handOf: '{name}-এর কার্ড',
-    wins: '{name} জিতেছে!',
     empty: 'সবার আগে হাত খালি!',
   },
   es: {
@@ -54,7 +52,6 @@ export const TEXTS: Record<Lang, typeof en> = {
     nothing: 'No hay {n}. ¡Siguiente!',
     left: { one: 'queda {n} carta', many: 'quedan {n} cartas' },
     handOf: 'Cartas de {name}',
-    wins: '¡Gana {name}!',
     empty: '¡La primera mano vacía!',
   },
   pt: {
@@ -72,7 +69,6 @@ export const TEXTS: Record<Lang, typeof en> = {
     nothing: 'Não tem {n}. Próximo!',
     left: { one: 'resta {n} carta', many: 'restam {n} cartas' },
     handOf: 'Cartas de {name}',
-    wins: '{name} venceu!',
     empty: 'A primeira mão vazia!',
   },
   hi: {
@@ -90,7 +86,6 @@ export const TEXTS: Record<Lang, typeof en> = {
     nothing: '{n} नहीं है। अगला खिलाड़ी!',
     left: { one: '{n} कार्ड बचा', many: '{n} कार्ड बचे' },
     handOf: '{name} के कार्ड',
-    wins: '{name} की जीत!',
     empty: 'सबसे पहले हाथ ख़ाली!',
   },
 };

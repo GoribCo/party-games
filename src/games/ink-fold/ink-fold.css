@@ -1,0 +1,38 @@
+/* A sheet of paper with a fold in the middle, as large as the room allows. */
+.ink-room { display: grid; place-items: center; container-type: size; }
+.ink-sheet {
+  --along: min(100cqw, 100cqh / 1.2, 34rem);
+  display: grid;
+  width: var(--along);
+  height: calc(var(--along) * 1.2);
+  grid-template-rows: 1fr 1fr;
+  perspective: 1100px;
+}
+.ink-half { position: relative; background: #fff; box-shadow: 0 2px 4px rgb(23 32 58 / 0.18), 0 8px 20px rgb(23 32 58 / 0.14); touch-action: none; }
+.ink-half svg { display: block; outline: none; touch-action: none; }
+.ink-half::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+/* the fold */
+.ink-near { border-radius: 0 0 1rem 1rem; transform-origin: top; border-top: 1px dashed #a9b7cb; }
+.ink-far { border-radius: 1rem 1rem 0 0; transform-origin: bottom; border-bottom: 1px dashed #a9b7cb; }
+.ink-active { cursor: crosshair; }
+.ink-active::after { border-radius: inherit; box-shadow: inset 0 0 0 3px var(--accent); }
+.ink-active:has(:focus-visible)::after { box-shadow: inset 0 0 0 5px var(--accent); }
+
+/* over to the other half, a moment of pressing, and back */
+.ink-folding { z-index: 1; --turn: rotateX(180deg); animation: ink-fold 1.5s ease-in-out; }
+.ink-near.ink-folding { --turn: rotateX(180deg); }
+.ink-far.ink-folding { --turn: rotateX(-180deg); }
+@keyframes ink-fold { 0%, 12% { transform: none; } 45%, 62% { transform: var(--turn); } 100% { transform: none; } }
+.ink-cross { animation: ink-cross 0.25s ease-out; }
+@keyframes ink-cross { from { opacity: 0; scale: 1.8; } }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .ink-sheet { --along: min(100cqh, 100cqw / 1.2); width: calc(var(--along) * 1.2); height: var(--along); grid-template: 1fr / 1fr 1fr; }
+  .ink-near { border-radius: 0 1rem 1rem 0; transform-origin: left; border-top: 0; border-left: 1px dashed #a9b7cb; }
+  .ink-far { border-radius: 1rem 0 0 1rem; transform-origin: right; border-bottom: 0; border-right: 1px dashed #a9b7cb; }
+  .ink-near.ink-folding { --turn: rotateY(-180deg); }
+  .ink-far.ink-folding { --turn: rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-folding, .ink-cross { animation: none; }
+}

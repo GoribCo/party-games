@@ -25,6 +25,14 @@ const en = {
   rules: 'Way to play',
   pass: 'Give the phone to {name}',
   iAm: 'I am {name}',
+  wins: '{name} wins!',
+  winTogether: '{name} win together!',
+  itsDraw: 'A draw!',
+  pointsN: { one: '{n} point', many: '{n} points' },
+  roundOf: 'Round {n} of {all}',
+  nextRound: 'Next round',
+  seeResult: 'See the result',
+  finished: 'Finished!',
 };
 
 /** Words that several games use. */
@@ -53,6 +61,14 @@ export const COMMON: Record<Lang, typeof en> = {
     rules: 'কোন নিয়মে খেলবেন',
     pass: 'ফোনটা {name}-কে দিন',
     iAm: 'আমিই {name}',
+    wins: '{name} জিতেছে!',
+    winTogether: '{name} একসাথে জিতেছে!',
+    itsDraw: 'ড্র!',
+    pointsN: { one: '{n} পয়েন্ট', many: '{n} পয়েন্ট' },
+    roundOf: 'রাউন্ড {n}, মোট {all}',
+    nextRound: 'পরের রাউন্ড',
+    seeResult: 'ফল দেখুন',
+    finished: 'শেষ!',
   },
   es: {
     back: 'Atrás',
@@ -77,6 +93,14 @@ export const COMMON: Record<Lang, typeof en> = {
     rules: 'Forma de jugar',
     pass: 'Pasa el teléfono a {name}',
     iAm: 'Soy {name}',
+    wins: '¡Gana {name}!',
+    winTogether: '¡{name} ganan juntos!',
+    itsDraw: '¡Empate!',
+    pointsN: { one: '{n} punto', many: '{n} puntos' },
+    roundOf: 'Ronda {n} de {all}',
+    nextRound: 'Siguiente ronda',
+    seeResult: 'Ver el resultado',
+    finished: '¡Terminado!',
   },
   pt: {
     back: 'Voltar',
@@ -101,6 +125,14 @@ export const COMMON: Record<Lang, typeof en> = {
     rules: 'Modo de jogar',
     pass: 'Passe o telefone para {name}',
     iAm: 'Sou {name}',
+    wins: '{name} venceu!',
+    winTogether: '{name} venceram juntos!',
+    itsDraw: 'Empate!',
+    pointsN: { one: '{n} ponto', many: '{n} pontos' },
+    roundOf: 'Rodada {n} de {all}',
+    nextRound: 'Próxima rodada',
+    seeResult: 'Ver o resultado',
+    finished: 'Fim!',
   },
   hi: {
     back: 'वापस',
@@ -125,6 +157,14 @@ export const COMMON: Record<Lang, typeof en> = {
     rules: 'खेलने का तरीका',
     pass: 'फ़ोन {name} को दें',
     iAm: 'मैं {name} हूँ',
+    wins: '{name} की जीत!',
+    winTogether: '{name} साथ में जीते!',
+    itsDraw: 'बराबरी!',
+    pointsN: { one: '{n} अंक', many: '{n} अंक' },
+    roundOf: 'राउंड {n}, कुल {all}',
+    nextRound: 'अगला राउंड',
+    seeResult: 'नतीजा देखें',
+    finished: 'पूरा हुआ!',
   },
 };
 
@@ -145,9 +185,11 @@ export function useGameTexts<T extends object>(texts: Record<Lang, T>) {
     /** Puts values in the {places} of a text, with numbers in the language's own digits. */
     const fill = (text: string, vars: Record<string, string | number>) =>
       text.replace(/\{(\w+)\}/g, (_, key: string) => (typeof vars[key] === 'number' ? num(vars[key]) : vars[key]));
-    const count = (c: Count, n: number) => fill(n === 1 ? c.one : c.many, { n });
+    const count = (c: Count, n: number, vars: Record<string, string | number> = {}) => fill(n === 1 ? c.one : c.many, { ...vars, n });
     /** Players who typed no name are "Player 1" and so on, in whatever language is chosen now. */
     const playerName = (name: string, i: number) => name || fill(s.player, { n: i + 1 });
-    return { s, lang, num, fill, count, playerName };
+    /** Who has won, one or several. */
+    const winTitle = (names: string[]) => fill(names.length > 1 ? s.winTogether : s.wins, { name: names.join(' & ') });
+    return { s, lang, num, fill, count, playerName, winTitle };
   }, [lang, num, texts]);
 }

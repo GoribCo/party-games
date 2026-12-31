@@ -60,11 +60,46 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Cover pictures
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **11. Number Hunt**
-- [ ] **12. Ink Fold**
-- [ ] **13. Empty Your Side**
-- [ ] **14. Spiral Race**
-- [ ] **15. Connect the Numbers**: trial first
-- [ ] **16. Draw and Remember**: trial first
-- [ ] **17. Guess the Word**: trial first
+- [x] **11. Number Hunt**
+  - [x] Rules and tests: two at the same time, and against the clock
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **12. Ink Fold**
+  - [x] Rules and tests: equal drops for both, and a limit
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **13. Empty Your Side**
+  - [x] Rules and tests: one die or a choice of two; a limit, so that every game ends
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **14. Spiral Race**
+  - [x] Rules and tests: short and long board
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **15. Connect the Numbers**
+  - [x] Rules and tests: most pairs, last one left; tried first whether the boards can be solved
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **16. Draw and Remember**
+  - [x] Rules and tests: own drawings, drawings of others; word list in five languages
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **17. Guess the Word**
+  - [x] Rules and tests: the phone or a player chooses; letters with signs in Bangla and Hindi
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [ ] Sort videos 46–64 once they are downloaded
