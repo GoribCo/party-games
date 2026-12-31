@@ -26,10 +26,12 @@ interface GameFlowProps<Config> {
   /** Starts a new game when it appears, so its state can live inside it. */
   play: React.ComponentType<PlayProps<Config>>;
   defaultConfig: () => Config;
+  /** How many take turns, when that is more than there are names: the computer has none. */
+  seats?: number;
 }
 
 /** The way through a game: its first screen, the setup, the game, and again. */
-export function GameFlow<Config extends { names: string[] }>({ home: Home, setup: Setup, play: Play, defaultConfig }: GameFlowProps<Config>) {
+export function GameFlow<Config extends { names: string[] }>({ home: Home, setup: Setup, play: Play, defaultConfig, seats = 1 }: GameFlowProps<Config>) {
   const { playerName } = useGameTexts(NONE);
   const [status, setStatus] = useState<'home' | 'setup' | 'playing'>('home');
   const [config, setConfig] = useState(defaultConfig);
@@ -53,7 +55,7 @@ export function GameFlow<Config extends { names: string[] }>({ home: Home, setup
       key={round}
       config={config}
       names={config.names.map(playerName)}
-      first={round % config.names.length}
+      first={round % Math.max(seats, config.names.length)}
       onAgain={() => setRound(round + 1)}
       onHome={() => setStatus('home')}
       onQuit={() => setStatus('setup')}

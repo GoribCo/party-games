@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
 import { GameFrame } from '../../shared/GameFrame';
@@ -6,6 +6,7 @@ import type { PlayProps } from '../../shared/GameFlow';
 import { PlayerList } from '../../shared/PlayerList';
 import { ResultScreen } from '../../shared/ResultScreen';
 import { playSound, vibrate } from '../../shared/sound';
+import { useCountdown } from '../../shared/useCountdown';
 import { useDelay } from '../../shared/useDelay';
 import { useGameTexts } from '../../shared/texts';
 import { find, newClock, startHunt, timeUp, type Clock } from '../logic/clock';
@@ -87,16 +88,9 @@ interface HuntProps {
 
 function Hunt({ game, name, seconds, onNumber, onTimeUp }: HuntProps) {
   const { s, fill, num } = useGameTexts(TEXTS);
-  const [left, setLeft] = useState(seconds);
+  const { left, take } = useCountdown(seconds, onTimeUp);
   const [wrong, setWrong] = useState<number | null>(null);
   const { run } = useDelay();
-  useEffect(() => {
-    if (left <= 0) return onTimeUp();
-    const id = window.setInterval(() => setLeft((n) => n - 1), 1000);
-    return () => window.clearInterval(id);
-    // onTimeUp is new on every render, and must not start the second again
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [left <= 0]);
 
   const tap = (n: number) => {
     if (onNumber(n)) {
@@ -105,7 +99,7 @@ function Hunt({ game, name, seconds, onNumber, onTimeUp }: HuntProps) {
     }
     playSound('bad');
     vibrate([30, 60, 30]);
-    setLeft((l) => l - PENALTY);
+    take(PENALTY);
     setWrong(n);
     run(() => setWrong(null), 400);
   };

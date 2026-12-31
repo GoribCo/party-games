@@ -10,14 +10,14 @@ export interface GameConfig {
 }
 
 export interface Move {
-  /** Which of the player's three pieces. */
+  /** Which of the player's pieces. */
   piece: number;
   to: Place;
 }
 
 export interface Game {
   board: BoardName;
-  /** The places of each player's three pieces. */
+  /** The places of each player's pieces. */
   pieces: readonly [readonly Place[], readonly Place[]];
   turn: Player;
   /** Moves made by both players together. */
@@ -26,13 +26,15 @@ export interface Game {
   skipped: boolean;
 }
 
-export const PIECES = 3;
 /** Far more than a game needs. It only stops two players who slide up and down for ever. */
-export const MAX_MOVES = 60;
+export const MAX_MOVES = 120;
 
 export const defaultConfig = (): GameConfig => ({ board: 'line', names: ['', ''] });
 
 export const newGame = (board: BoardName, first: Player = 0): Game => ({ board, pieces: BOARDS[board].homes, turn: first, moves: 0, skipped: false });
+
+/** How many pieces each player has on this board. */
+export const piecesOn = (board: BoardName) => BOARDS[board].homes[0].length;
 
 export const other = (player: Player): Player => (player === 0 ? 1 : 0);
 
@@ -49,7 +51,10 @@ const waysFrom = ({ lines }: Board, from: Place): Place[][] =>
 export function movesOf({ board: name, pieces }: Game, player: Player): Move[] {
   const board = BOARDS[name];
   const taken = (place: Place) => pieces[0].includes(place) || pieces[1].includes(place);
+  const [toGoal, toHome] = [STEPS[name][player], STEPS[name][other(player)]];
   const isBack = (from: Place, to: Place) => {
+    // along the edge of the board only outwards from the own side, and only deeper into the other one: sliding to and fro there would block for ever
+    if (board.homes.some((home) => home.includes(from) && home.includes(to))) return toGoal[to] >= toGoal[from] && toHome[to] <= toHome[from];
     const right = board.places[to][0] - board.places[from][0];
     return player === 0 ? right < 0 : right > 0;
   };
@@ -83,7 +88,7 @@ export const across = ({ board, pieces }: Game, player: Player) => pieces[player
 
 /** Over when somebody is across with every piece. Rarely, nobody can move any more. */
 export const isOver = (game: Game) =>
-  game.moves >= MAX_MOVES || ([0, 1] as const).some((player) => across(game, player) === PIECES) || ([0, 1] as const).every((player) => movesOf(game, player).length === 0);
+  game.moves >= MAX_MOVES || ([0, 1] as const).some((player) => across(game, player) === piecesOn(game.board)) || ([0, 1] as const).every((player) => movesOf(game, player).length === 0);
 
 /** More pieces across wins, then being closer. Null when that is equal too. */
 export function winnerOf(game: Game): Player | null {

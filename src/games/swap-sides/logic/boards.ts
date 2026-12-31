@@ -1,4 +1,4 @@
-export type BoardName = 'line' | 'vee' | 'rows' | 'star';
+export type BoardName = 'line' | 'vee' | 'rows' | 'star' | 'circle' | 'corridor' | 'ladders';
 /** Index of a place on the board. */
 export type Place = number;
 
@@ -9,6 +9,8 @@ export interface Board {
   lines: readonly (readonly Place[])[];
   /** Where the pieces of each player start. The other player has to get there. */
   homes: readonly [readonly Place[], readonly Place[]];
+  /** Lines between places on this circle are drawn round. */
+  ring?: { center: readonly [x: number, y: number]; radius: number };
 }
 
 // Sizes and lines are chosen by letting the computer play itself: every game ends, and either player can win.
@@ -34,6 +36,23 @@ export const BOARDS: Record<BoardName, Board> = {
     places: [[0, 0], [2.6, 0], [5.2, 0], [0, 1.9], [1.3, 1.9], [3.9, 1.9], [5.2, 1.9], [0, 3.8], [5.2, 3.8]],
     lines: [[0, 1, 2], [3, 4, 5, 6], [1, 4, 7], [1, 5, 8]],
     homes: [[0, 3, 7], [2, 6, 8]],
+  },
+  // going up and down through the middle of the circle would block for ever
+  circle: {
+    places: [[0, 0], [0, 1.7], [0, 3.4], [1.3, 1.7], [2.8, 0.2], [2.8, 1.7], [2.8, 3.2], [4.3, 1.7], [5.6, 0], [5.6, 1.7], [5.6, 3.4]],
+    lines: [[0, 1, 2], [1, 3, 5, 7, 9], [3, 4, 7], [3, 6, 7], [8, 9, 10]],
+    homes: [[0, 1, 2], [8, 9, 10]],
+    ring: { center: [2.8, 1.7], radius: 1.5 },
+  },
+  corridor: {
+    places: [[0, 0], [0, 1.4], [0, 2.8], [1.4, 1.4], [2.8, 1.4], [4.2, 1.4], [5.6, 0], [5.6, 1.4], [5.6, 2.8], [2.1, 0.2], [3.5, 2.6]],
+    lines: [[0, 1, 2], [1, 3, 4, 5, 7], [3, 9, 4], [4, 10, 5], [6, 7, 8]],
+    homes: [[0, 1, 2], [6, 7, 8]],
+  },
+  ladders: {
+    places: [[0, 0], [0, 1.2], [0, 2.4], [0, 3.6], [1.3, 0], [1.3, 1.2], [1.3, 2.4], [1.3, 3.6], [2.9, 1.8], [4.5, 0], [4.5, 1.2], [4.5, 2.4], [4.5, 3.6], [5.8, 0], [5.8, 1.2], [5.8, 2.4], [5.8, 3.6]],
+    lines: [[0, 1, 2, 3], [4, 5, 6, 7], [0, 4], [1, 5, 8, 11, 15], [2, 6, 8, 10, 14], [3, 7], [9, 10, 11, 12], [13, 14, 15, 16], [9, 13], [12, 16]],
+    homes: [[0, 1, 2, 3], [13, 14, 15, 16]],
   },
 };
 

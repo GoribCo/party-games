@@ -6,7 +6,7 @@ import { useDelay } from '../shared/useDelay';
 import { GameBoard } from './components/GameBoard';
 import { GameSetup } from './components/GameSetup';
 import { HomeScreen } from './components/HomeScreen';
-import { claim, defaultConfig, draw, isOver, newGame, other, winnerOf, type Game, type GameConfig, type Player } from './logic/engine';
+import { claim, defaultConfig, draw, isOver, newGame, openSquares, other, winnerOf, type Game, type GameConfig, type Player } from './logic/engine';
 import { TEXTS } from './texts';
 import './number-tic-tac-toe.css';
 
@@ -30,7 +30,7 @@ export default function NumberTicTacToe() {
   };
   const take = (g: Game, square: number) => {
     const next = claim(g, square);
-    playSound(!isOver(next) ? 'tap' : winnerOf(next) === null ? 'bad' : 'win');
+    playSound(!isOver(next) ? (next.lines.length > g.lines.length ? 'good' : 'tap') : winnerOf(next) === null ? 'bad' : 'win');
     vibrate(25);
     setGame(next);
   };
@@ -39,8 +39,9 @@ export default function NumberTicTacToe() {
     if (next === g) return;
     playSound('paper');
     setGame(next);
-    // one card needs no choice, and neither does the last one in the deck
-    if (next.drawn.length === 1) delay.run(() => take(next, next.drawn[0]), SHOW_MS);
+    // one square needs no choice
+    const open = openSquares(next);
+    if (open.length === 1) delay.run(() => take(next, open[0]), SHOW_MS);
   };
 
   return (

@@ -102,98 +102,98 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Cover pictures
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **18. Before and After**
-  - [ ] Rules and tests: one before, one after; 6 or 9 numbers; every game ends
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **18. Before and After**
+  - [x] Rules and tests: one before, one after; 6 or 9 numbers; every game ends
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **19. Dice Rows**
-  - [ ] Rules and tests: three in a row, round–square–round; full columns
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **19. Dice Rows**
+  - [x] Rules and tests: three in a row, round–square–round; full columns
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **20. Colour It**
-  - [ ] Rules and tests: kites, caterpillars, lines; both players get equal turns
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **20. Color It**
+  - [x] Rules and tests: kites, caterpillars, lines; both players get equal turns
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **21. Make Ten**
-  - [ ] Rules and tests: boards with enough tens; neither player has a big advantage
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **21. Make Ten**
+  - [x] Rules and tests: boards with enough tens; neither player has a big advantage
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **22. Make Seven**
-  - [ ] Rules and tests: plus only, plus and minus; limit on hand size
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **22. Make Seven**
+  - [x] Rules and tests: plus only, plus and minus; limit on hand size
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **23. Plus or Minus**
-  - [ ] Rules and tests: numbers 1–6 and 1–9; every game ends
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **23. Plus or Minus**
+  - [x] Rules and tests: numbers 1–6 and 1–9; every game ends
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **24. Bingo**
-  - [ ] Rules and tests: call in turn, the phone calls; equal chances, shared wins
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **24. Bingo**
+  - [x] Rules and tests: call in turn, cards call; equal chances, shared wins
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **25. Butterflies**
-  - [ ] Rules and tests: matching pairs, a limit of rolls
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **25. Butterflies**
+  - [x] Rules and tests: matching pairs, two equal dice take any one; every game ends
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **26. Six Lanes**
-  - [ ] Rules and tests: 4 or 5 steps; full lanes; draws
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **26. Six Lanes**
+  - [x] Rules and tests: 3, 4 or 5 steps; one or two dice; three stars win
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **27. Round Jump**
-  - [ ] Rules and tests: trial of the jumping rules first; a limit of moves; a computer player
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **27. Round Jump**
+  - [x] Rules and tests: trial of the jumping rules first; a limit of moves; a computer player
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **28. Match the Dots**
-  - [ ] Rules and tests: same colour, count the dots, copy the shape
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **28. Match the Dots**
+  - [x] Rules and tests: same colour, count the dots, copy the shape
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **29. Swap Sides: new boards**
-  - [ ] Rules and tests: circle, ladders with 4 pieces, corridor; nobody gets stuck; older saved games still load
-  - [ ] Screens and texts in five languages
-  - [ ] Played and checked in the browser
+- [x] **29. Swap Sides: new boards**
+  - [x] Rules and tests: circle, ladders with 4 pieces, corridor; the computer played them against itself: every game ends and both sides win
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **30. Number Tic-Tac-Toe: three boards**
-  - [ ] Rules and tests: columns by card, two boards win, draws; older saved games still load
-  - [ ] Screens and texts in five languages
-  - [ ] Played and checked in the browser
+- [x] **30. Number Tic-Tac-Toe: three boards**
+  - [x] Rules and tests: columns by card, two boards win, draws
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **31. Spiral Race: new roads**
-  - [ ] Rules and tests: next same number, meet at the key; older saved games still load
-  - [ ] Screens and texts in five languages
-  - [ ] Played and checked in the browser
+- [x] **31. Spiral Race: new roads**
+  - [x] Rules and tests: next same number, meet at the key
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **32. Number Hunt: cards**
-  - [ ] Rules and tests: fill until the card comes, for two
-  - [ ] Screens and texts in five languages
-  - [ ] Played and checked in the browser
+- [x] **32. Number Hunt: cards**
+  - [x] Rules and tests: fill until the card comes, for two
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
-- [ ] **33. Word Ladder**
-  - [ ] Trial: are there enough words with one letter changed in all five languages?
-  - [ ] Rules and tests: word lists in five languages; every ladder can be solved
-  - [ ] Screens and texts in five languages
-  - [ ] Cover pictures
-  - [ ] Played and checked in the browser
+- [x] **33. Word Ladder**
+  - [x] Trial: are there enough words with one letter changed in all five languages? Yes: 228 to 434 words, all joined, Bangla and Hindi best
+  - [x] Rules and tests: word lists in five languages; every ladder can be solved
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [x] Sort videos 46–93, 95 and 96
 - [ ] Sort the videos in `docs/sample-games/reels/` (94, 97 and later), then move them to `docs/sample-games/processed/`

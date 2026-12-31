@@ -13,6 +13,7 @@ import { useDelay } from '../../shared/useDelay';
 import { useGameTexts } from '../../shared/texts';
 import { BOARDS, newGame, roll, type GameConfig, type Move } from '../logic/engine';
 import { TEXTS } from '../texts';
+import { KeyBoard } from './KeyBoard';
 import { SpiralBoard } from './SpiralBoard';
 
 const ROLL_MS = 700;
@@ -25,14 +26,14 @@ const wayOf = ({ from, landed, to }: Move) => [...Array.from({ length: landed - 
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.length, names.length, first));
+  const [game, setGame] = useState(() => newGame(config.road, names.length, first));
   const [die, setDie] = useState<DiceFace>(6);
   const [rolling, setRolling] = useState(false);
   // how far the last move is drawn; null when the piece has arrived
   const [step, setStep] = useState<number | null>(null);
   const { run } = useDelay();
   const { last, places } = game;
-  const { goal } = BOARDS[config.length];
+  const { goal } = BOARDS[config.road];
   const moving = step !== null;
   const over = game.winners.length > 0 && !moving;
   const way = last ? wayOf(last) : [];
@@ -74,15 +75,20 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   const active = moving ? last!.player : game.turn;
   const shown = moving ? places.with(last!.player, way[step]) : places;
   const name = last ? names[last.player] : '';
+  // on these two the fields have no numbers of their own, so what is left says more
+  const countDown = config.road === 'numbers' || config.road === 'key';
+  const toGo = config.road === 'key' ? s.partsLeft : s.fieldsLeft;
   const news = !last
-    ? s.start
+    ? s.starts[config.road]
     : moving || rolling
       ? s.runs
       : over
         ? s.reached
         : last.to === goal
           ? fill(s.lastRolls, { name })
-          : !jumps
+          : countDown
+            ? `${name}: ${count(toGo, goal - last.to)}`
+            : !jumps
             ? fill(s.nowOn, { name, n: last.to })
             : last.to === 0
               ? fill(s.toStart, { name })
@@ -95,12 +101,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         <PlayerList
           names={names}
           active={over ? (game.winners.length === 1 ? game.winners[0] : null) : active}
-          value={(p) => (shown[p] === goal ? '★' : num(shown[p]))}
-          valueLabel={(p) => (shown[p] === goal ? s.reached : fill(s.field, { n: shown[p] }))}
+          value={(p) => (shown[p] === goal ? '★' : num(countDown ? goal - shown[p] : shown[p]))}
+          valueLabel={(p) => (shown[p] === goal ? s.reached : countDown ? count(toGo, goal - shown[p]) : fill(s.field, { n: shown[p] }))}
         />
         <Message title={over ? winTitle(game.winners.map((p) => names[p])) : fill(s.turn, { name: names[active] })}>{news}</Message>
         <div className={BOARD_AREA}>
-          <SpiralBoard length={config.length} places={shown} active={over ? null : active} />
+          {config.road === 'key' ? <KeyBoard done={shown} active={over ? null : active} /> : <SpiralBoard road={config.road} numbers={game.numbers} places={shown} active={over ? null : active} />}
         </div>
         <div className="grid min-h-14 w-full place-items-center">
           {over ? (

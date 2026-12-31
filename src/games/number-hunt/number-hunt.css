@@ -59,6 +59,11 @@
 .hunt-square-lit { background: #fff; box-shadow: 0 0 0 3px var(--mine), 0 3px 10px rgb(23 32 58 / 0.3); animation: hunt-lit 0.12s ease-out; }
 @keyframes hunt-lit { from { scale: 0.6; } }
 
+/* the cards to turn, and the last one beside them */
+.hunt-deck { display: grid; grid-auto-flow: column; width: 100%; height: 100%; place-content: center; align-items: center; gap: 1.25rem; container-type: size; touch-action: none; }
+.hunt-card { width: min(30cqw, 58cqh); height: min(43cqw, 84cqh); }
+.hunt-deck:active > :first-child { scale: 0.96; }
+
 @media (orientation: landscape) and (max-height: 500px) {
   .hunt-duel { max-width: none; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); }
   .hunt-half:first-child { grid-area: 1 / 2; }

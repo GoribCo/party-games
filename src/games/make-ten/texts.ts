@@ -1,0 +1,86 @@
+import type { Lang } from '@/i18n/strings';
+
+const en = {
+  intro: 'Find numbers side by side that make 10 together. Two are good, three are better!',
+  facts: ['1–6 players', '2 ways to play'],
+  rulesOf: {
+    turns: { title: 'In turn', text: 'One board for everybody, one ten in each turn. For 2–4.' },
+    clock: { title: 'Against the clock', text: 'A minute each, as many tens as you can. For 1–6.' },
+  },
+  how: 'Tap two or three neighbors that make 10.',
+  nothing: 'I find nothing',
+  hint: 'Nobody found one? Here is a ten!',
+  lastRound: 'That was the last round.',
+  clockHow: 'You have {n} seconds. Tap two or three neighbors that make 10. Every number is a point.',
+  go: 'Go!',
+  secondsN: '{n} s',
+  inSeconds: 'In {n} seconds',
+};
+
+export const TEXTS: Record<Lang, typeof en> = {
+  en,
+  bn: {
+    intro: 'পাশাপাশি এমন সংখ্যা খুঁজুন যেগুলো মিলে ১০ হয়। দুটো ভালো, তিনটা আরও ভালো!',
+    facts: ['১–৬ জন', '২ রকম নিয়ম'],
+    rulesOf: {
+      turns: { title: 'পালা করে', text: 'সবার জন্য একটাই বোর্ড, প্রতি পালায় একটা দশ। ২–৪ জনের জন্য।' },
+      clock: { title: 'ঘড়ির সাথে', text: 'প্রত্যেকে এক মিনিট, যত পারেন দশ খুঁজুন। ১–৬ জনের জন্য।' },
+    },
+    how: 'পাশাপাশি দুটো বা তিনটা সংখ্যা ছুঁয়ে দিন, যেগুলো মিলে ১০।',
+    nothing: 'কিছু পাচ্ছি না',
+    hint: 'কেউ পাননি? এই যে একটা দশ!',
+    lastRound: 'এটাই ছিল শেষ রাউন্ড।',
+    clockHow: 'আপনার হাতে {n} সেকেন্ড। পাশাপাশি দুটো বা তিনটা সংখ্যা ছুঁয়ে ১০ বানান। প্রতি সংখ্যায় এক পয়েন্ট।',
+    go: 'শুরু!',
+    secondsN: '{n} সে.',
+    inSeconds: '{n} সেকেন্ডে',
+  },
+  es: {
+    intro: 'Busca números vecinos que juntos sumen 10. Dos está bien, ¡tres es mejor!',
+    facts: ['1–6 jugadores', '2 formas de jugar'],
+    rulesOf: {
+      turns: { title: 'Por turnos', text: 'Un tablero para todos, un diez en cada turno. Para 2–4.' },
+      clock: { title: 'Contra el reloj', text: 'Un minuto por persona, tantos dieces como puedas. Para 1–6.' },
+    },
+    how: 'Toca dos o tres vecinos que sumen 10.',
+    nothing: 'No encuentro nada',
+    hint: '¿Nadie lo ha encontrado? ¡Aquí hay un diez!',
+    lastRound: 'Era la última ronda.',
+    clockHow: 'Tienes {n} segundos. Toca dos o tres vecinos que sumen 10. Cada número es un punto.',
+    go: '¡Ya!',
+    secondsN: '{n} s',
+    inSeconds: 'En {n} segundos',
+  },
+  pt: {
+    intro: 'Ache números vizinhos que juntos somam 10. Dois é bom, três é melhor!',
+    facts: ['1–6 jogadores', '2 modos de jogar'],
+    rulesOf: {
+      turns: { title: 'Um por vez', text: 'Um tabuleiro para todos, um dez em cada vez. Para 2–4.' },
+      clock: { title: 'Contra o relógio', text: 'Um minuto para cada um, quantos dez você conseguir. Para 1–6.' },
+    },
+    how: 'Toque em dois ou três vizinhos que somem 10.',
+    nothing: 'Não acho nada',
+    hint: 'Ninguém achou? Aqui está um dez!',
+    lastRound: 'Foi a última rodada.',
+    clockHow: 'Você tem {n} segundos. Toque em dois ou três vizinhos que somem 10. Cada número vale um ponto.',
+    go: 'Já!',
+    secondsN: '{n} s',
+    inSeconds: 'Em {n} segundos',
+  },
+  hi: {
+    intro: 'आस-पास के ऐसे अंक ढूँढें जो मिलकर 10 बनें। दो अच्छे हैं, तीन और भी अच्छे!',
+    facts: ['1–6 खिलाड़ी', 'खेलने के 2 तरीके'],
+    rulesOf: {
+      turns: { title: 'बारी-बारी', text: 'सबके लिए एक बोर्ड, हर बारी में एक दस। 2–4 के लिए।' },
+      clock: { title: 'घड़ी के साथ', text: 'हर किसी को एक मिनट, जितने दस मिलें। 1–6 के लिए।' },
+    },
+    how: 'आस-पास के दो या तीन अंक छुएँ जो मिलकर 10 बनें।',
+    nothing: 'कुछ नहीं मिल रहा',
+    hint: 'किसी को नहीं मिला? यह रहा एक दस!',
+    lastRound: 'यह आख़िरी राउंड था।',
+    clockHow: 'आपके पास {n} सेकंड हैं। आस-पास के दो या तीन अंक छूकर 10 बनाएँ। हर अंक का एक पॉइंट।',
+    go: 'शुरू!',
+    secondsN: '{n} से.',
+    inSeconds: '{n} सेकंड में',
+  },
+};

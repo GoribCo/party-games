@@ -1,11 +1,12 @@
 import { memo } from 'react';
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { useGameTexts } from '../../shared/texts';
-import { BOARDS, type Length } from '../logic/engine';
+import { BOARDS, type Road } from '../logic/engine';
 import { fieldRadius, GOAL_RADIUS, SIZE, spiral, type Point } from '../logic/spiral';
 import { TEXTS } from '../texts';
 
-const FIELDS: Record<Length, Point[]> = { short: spiral(BOARDS.short.goal), long: spiral(BOARDS.long.goal) };
+type SpiralRoad = Exclude<Road, 'key'>;
+const FIELDS: Record<SpiralRoad, Point[]> = { short: spiral(BOARDS.short.goal), long: spiral(BOARDS.long.goal), numbers: spiral(BOARDS.numbers.goal) };
 
 /** Where the pieces on one field stand, so that all of them can be seen. */
 function spread(count: number, i: number, r: number): Point {
@@ -15,26 +16,28 @@ function spread(count: number, i: number, r: number): Point {
 }
 
 interface SpiralBoardProps {
-  length: Length;
+  road: SpiralRoad;
+  /** What is written on the fields, when it is not their place on the road. */
+  numbers: number[];
   /** Where each piece is drawn. */
   places: number[];
   /** Whose piece stands out. */
   active: number | null;
 }
 
-export function SpiralBoard({ length, places, active }: SpiralBoardProps) {
+export function SpiralBoard({ road, numbers, places, active }: SpiralBoardProps) {
   const { num } = useGameTexts(TEXTS);
-  const { goal } = BOARDS[length];
+  const { goal } = BOARDS[road];
   const r = fieldRadius(goal);
   // the active piece is drawn last, on top
   const order = places.map((_, p) => p).sort((a, b) => Number(a === active) - Number(b === active));
   return (
     <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-full w-full select-none" aria-hidden="true">
-      <Track length={length} />
+      <Track road={road} numbers={numbers} />
       {order.map((p) => {
         const here = places.flatMap((place, q) => (place === places[p] ? [q] : []));
         const off = spread(here.length, here.indexOf(p), places[p] === goal ? GOAL_RADIUS * 0.55 : r * 0.62);
-        const { x, y } = FIELDS[length][places[p]];
+        const { x, y } = FIELDS[road][places[p]];
         const size = r * (here.length > 1 ? 0.62 : 0.82);
         return (
           <g key={p} style={{ transform: `translate(${x + off.x}px, ${y + off.y}px)` }} className="transition-transform duration-150 motion-reduce:transition-none">
@@ -51,10 +54,10 @@ export function SpiralBoard({ length, places, active }: SpiralBoardProps) {
 }
 
 /** The path itself never changes during a game. */
-const Track = memo(function Track({ length }: { length: Length }) {
+const Track = memo(function Track({ road, numbers }: Pick<SpiralBoardProps, 'road' | 'numbers'>) {
   const { s, num } = useGameTexts(TEXTS);
-  const { goal, jumps } = BOARDS[length];
-  const fields = FIELDS[length];
+  const { goal, jumps } = BOARDS[road];
+  const fields = FIELDS[road];
   const r = fieldRadius(goal);
   return (
     <>
@@ -72,8 +75,8 @@ const Track = memo(function Track({ length }: { length: Length }) {
             ) : n === 0 ? (
               <path d="M-1.4-2.2 2 0-1.4 2.2z" transform={`scale(${r / 4.3})`} fill="#17203a" stroke="#17203a" strokeWidth="0.6" strokeLinejoin="round" />
             ) : (
-              <text textAnchor="middle" dy="0.35em" fontSize={r * (jump === undefined ? 0.85 : 1)} fontWeight="800" fill={jump === undefined ? '#5a657c' : '#fff'}>
-                {jump === undefined ? num(n) : `${jump > 0 ? '+' : '−'}${num(Math.abs(jump))}`}
+              <text textAnchor="middle" dy="0.35em" fontSize={r * (road === 'numbers' ? 1.25 : jump === undefined ? 0.85 : 1)} fontWeight="800" fill={road === 'numbers' ? '#17203a' : jump === undefined ? '#5a657c' : '#fff'}>
+                {jump === undefined ? num(numbers[n - 1] ?? n) : `${jump > 0 ? '+' : '−'}${num(Math.abs(jump))}`}
               </text>
             )}
           </g>

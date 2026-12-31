@@ -1,8 +1,8 @@
 # New games: plan
 
 The games come from the short videos listed in `party-games-reels.csv`. The numbers in "Videos" are its `no` column.
-Videos 1–45 gave games 1–17, and these are built. Videos 46–96 (without 94, which is not downloaded yet) give 18–33:
-12 new games, and new ways to play for 4 games that are already on the site.
+Videos 1–45 gave games 1–17. Videos 46–96 (without 94, which is not downloaded yet) gave 18–33: 12 new games, and new ways to
+play for 4 games that were already on the site. All of them are built.
 What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
 
 ## Rules for every game
@@ -57,14 +57,14 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 17 | Guess the Word | 1, 18 | Words | The phone chooses; Players choose for each other | Letters and word length differ by language |
 | 18 | Before and After | 49, 50, 89 | Luck, numbers | One before and one after; 6 or 9 numbers | Two places can fit one card, so the player chooses |
 | 19 | Dice Rows | 88, 92 | Dice, strategy | Three in a row; Round–square–round | The die gives the column, points for every row |
-| 20 | Colour It | 77, 79, 85 | Dice luck, counting | Kites (one die); Caterpillars (difference of two dice); Lines (cards) | Three boards with one set of rules |
-| 21 | Make Ten | 57 | Numbers | Two neighbours; Two or three neighbours | Making boards that are fair and have enough tens |
+| 20 | Color It | 77, 79, 85 | Dice luck, counting | Kites (one die); Caterpillars (difference of two dice); Lines (cards) | Three boards with one set of rules |
+| 21 | Make Ten | 57 | Numbers | In turn; Against the clock | Making boards that are fair and have enough tens |
 | 22 | Make Seven | 93 | Cards, numbers | Plus only; Plus and minus | Hand of cards in secret, hand-over |
 | 23 | Plus or Minus | 95 | Cards, numbers | Numbers 1–6; Numbers 1–9 | Choosing between plus and minus |
-| 24 | Bingo | 51 | Luck | Call in turn; The phone calls | Two to four boards on one phone, equal chances |
-| 25 | Butterflies | 68 | Dice luck | Two dice; 10 or 14 butterflies | Limit of rolls, so the game ends |
-| 26 | Six Lanes | 86 | Dice luck | 4 or 5 steps to the star | A full lane must not waste too many rolls |
-| 27 | Round Jump | 52 | Strategy | Pieces side by side; Pieces mixed | Jumping rules, limit of moves, a computer player |
+| 24 | Bingo | 51 | Luck | You call; Cards call | Two to four boards on one phone, equal chances |
+| 25 | Butterflies | 68 | Dice luck | 9 or 15 butterflies | Equal chances for whoever starts |
+| 26 | Six Lanes | 86 | Dice luck | One or two dice; 3, 4 or 5 steps to the star | A full lane must not waste too many rolls |
+| 27 | Round Jump | 52 | Strategy | Two players; One against the computer | Jumping rules, limit of moves, a computer player |
 | 28 | Match the Dots | 74, 83, 87 | For small children | Same colour; Count the dots; Copy the shape | Drawing with a finger, colour never the only sign |
 | 29 | Swap Sides: new boards | 47, 59, 60 | Strategy | Circle; Ladders (4 pieces each); Corridor | Boards must pass the test that nobody gets stuck |
 | 30 | Number Tic-Tac-Toe: three boards | 84 | Luck, strategy | Three boards, cards 1–9 | The card gives the column; two boards win |
@@ -105,27 +105,39 @@ The videos have no written rules, and only the pictures were read, not the sound
   after the 2 or before the 4. No place left: the card is gone. The first full board wins.
 - **Dice Rows**: the die gives the column, and the mark goes on the next free square there. Three in a row is a point. In the second
   way the player chooses the sign too, and round–square–round is a point (the video uses the letters O and S). A full column: roll again.
-- **Colour It**: kites have four parts, and the die says how many to colour; most parts wins. Caterpillars are coloured by the
-  difference of two dice, lines by the number on a card; there the first full board wins.
-- **Make Ten**: find neighbouring numbers that make 10 together, a point each. A number counts once. No ten left: most points wins.
-- **Make Seven**: seven 7s lie open. Draw a card, then take a 7 for cards from your hand that make 7. The first with four 7s wins.
+- **Color It**: kites have four parts, and the die says how many to color. Whoever colors the last part of a kite gets it, because
+  counting parts was decided by the dice alone; most kites wins. Caterpillars are colored by the difference of two dice, lines by the
+  number on a card; there the first full board wins, and at the end of the lines the card must fit exactly.
+- **Make Ten**: two or three numbers that touch and make 10 together give a point each and are gone. In turn, everybody has equally many
+  turns, because whoever started won twice as often. Against the clock, everybody has a minute and a board of their own.
+- **Make Seven**: seven 7s lie open. Draw a card, then take a 7 for cards from your hand that make 7. With six cards one has to go. For
+  two, the first with four 7s wins; for three or four, most 7s.
 - **Plus or Minus**: draw two cards and cross out their sum or their difference. The first to cross out every number wins.
-- **Bingo**: numbers 1–25. A called number is crossed out on every board; the first with five full lines wins. In the video the boards
-  are secret. On one phone they are open, and handing it over for every number would take too long.
-- **Butterflies**: each has two numbers. Roll both dice and take the matching butterfly. Most butterflies wins.
-- **Six Lanes**: roll a die and go one step in that lane. Who fills their half first takes its star. Most stars wins. The video has
-  coins; stars look less like playing for money.
-- **Round Jump**: eight places in a circle and one in the middle, four pieces each. Move to a free neighbour, or jump over a piece of
-  the other player and take it. Whether a jump along the circle is allowed is not clear; a trial decides what plays better.
-- **Match the Dots**: join equal colours, join a number with as many dots, or copy a figure. Lines may cross, and nobody loses.
-- **Swap Sides, Circle, Ladders and Corridor**: same rules as before. A board that lets somebody get stuck is changed or left out.
-- **Number Tic-Tac-Toe, three boards**: cards 1–3 are the columns of the first board, 4–6 of the second, 7–9 of the third.
-- **Spiral Race, next same number**: roll, and go to the next field with that number. **Meet at the key**: two start at the two ends,
-  fields have one to four parts, the die says how many parts to colour, and the first at the key in the middle wins.
+- **Bingo**: numbers 1–25. A called number is crossed out on every board; the first with five full lines wins. The players call in
+  turn, or cards do. In the video the boards are secret. On one phone they are open, and handing it over for every number would take
+  too long.
+- **Butterflies**: each has two numbers. Roll both dice and take the matching butterfly; two equal dice take any one. Most butterflies
+  wins. The order goes there and back (1, 2, 3, 3, 2, 1), otherwise whoever starts has the better chances.
+- **Six Lanes**: roll a die and go one step in that lane. Who fills their half first takes its star, and three stars win; playing for all
+  six ended in a draw three times out of four. The first player starts with one roll, then everybody has two, which makes it even. The
+  video has coins; stars look less like playing for money.
+- **Round Jump**: eight places in a circle and one in the middle, four pieces each. Move to a free neighbor, or jump straight over a
+  piece of the other player in the middle and take it. The computer tried the starts and the jumps: with all pieces of one color side by
+  side, one side nearly always wins, so the colors take turns around the circle. After 40 moves more pieces win.
+- **Match the Dots**: join paint with a thing in the same color, join a number with as many dots, or copy a figure. Every color has a
+  small sign too. Lines may cross, and nobody loses.
+- **Swap Sides, Circle, Ladders and Corridor**: same rules as before. On the edges pieces only move out of their own side and deeper into
+  the other one; sliding to and fro there would block for ever. For the same reason the circle has no line up and down through its middle,
+  and the corridor has two side loops instead of two dead ends.
+- **Number Tic-Tac-Toe, three boards**: cards 1–3 are the columns of the first board, 4–6 of the second, 7–9 of the third. There is a card
+  for every square, so a card always has a free one. A won board is closed.
+- **Spiral Race, next number**: roll, and go to the next field with that number; if it does not come any more, into the middle. **The key**:
+  two start at the two ends, fields have one to four parts, the die says how many parts to color, and the first at the key wins.
 - **Number Hunt, cards**: one fills squares while the other turns cards, until a certain card comes. Which card is not clear from the
-  video; here it is a number shown before the start.
-- **Word Ladder**: from one word to another, one letter at a time, and every step is a word. It is last because every language needs its
-  own list. A trial first shows whether Bangla and Hindi have enough such words; if not, the game does not come.
+  video; here it is a new number each time, shown at the top. Every number is on two of 20 cards, so it takes seven cards on average.
+- **Word Ladder**: from one word to another, one letter at a time, and every step is a word. Tap a letter, and the phone offers the ones
+  that make another word there, so nobody types and nobody argues about a word. In Bangla and Hindi a letter with its vowel sign counts
+  as one, and words have two of them. Each language has its own list of 228 to 434 everyday words, all joined with each other.
 
 ### Videos that need no new work
 

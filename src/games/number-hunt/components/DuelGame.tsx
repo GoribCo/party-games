@@ -3,30 +3,34 @@ import { RotateCw } from 'lucide-react';
 import { Confetti } from '../../shared/Confetti';
 import { GameFrame } from '../../shared/GameFrame';
 import type { PlayProps } from '../../shared/GameFlow';
+import { NumberCard } from '../../shared/NumberCard';
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { ResultButtons } from '../../shared/ResultButtons';
 import { playSound, vibrate } from '../../shared/sound';
 import { useDelay } from '../../shared/useDelay';
 import { useGameTexts } from '../../shared/texts';
 import type { GameConfig } from '../logic/config';
-import { fillSquare, newDuel, seek, SQUARES, type Duel, type Player } from '../logic/duel';
+import { fillSquare, FULL_DECK, newDuel, seek, SQUARES, turnCard, type Duel, type Player } from '../logic/duel';
 import { TEXTS } from '../texts';
 import { NumberMap, onPress } from './NumberMap';
 
 /** After the roles swap, a finger that was still filling squares must not hit a number. */
 const SWAP_MS = 600;
+/** Cards cannot be turned faster than one can look at them. */
+const CARD_MS = 220;
 
 /** Both players at once, each on one half of the phone. The upper half is turned round for somebody sitting opposite. */
-export function DuelGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
+export function DuelGame({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s } = useGameTexts(TEXTS);
   const [started, setStarted] = useState(false);
-  const [game, setGame] = useState(() => newDuel(first as Player));
+  const [game, setGame] = useState(() => newDuel(first as Player, Math.random, config.rule === 'cards'));
   const [turned, setTurned] = useState(true);
   const [wrong, setWrong] = useState<number | null>(null);
   const [swapping, setSwapping] = useState(false);
   const wrongDelay = useDelay();
   const swapDelay = useDelay();
   const over = game.winner !== null;
+  const turnedAt = useRef(0);
 
   // both players tap at the same moment, so every tap starts from the newest state
   const now = useRef(game);
@@ -61,7 +65,20 @@ export function DuelGame({ names, first, onAgain, onHome, onQuit }: PlayProps<Ga
     }
     change(next);
   };
-  const half = (player: Player) => <Half player={player} game={game} name={names[player]} wrong={wrong} swapping={swapping} waiting={!started} onSquare={onSquare} onNumber={onNumber} />;
+  const onCard = () => {
+    if (swapping || performance.now() - turnedAt.current < CARD_MS) return;
+    turnedAt.current = performance.now();
+    const next = turnCard(now.current);
+    if (next === now.current) return;
+    if (next.seeker === now.current.seeker) playSound('paper');
+    else {
+      playSound('good');
+      vibrate(30);
+      setSwapping(true);
+    }
+    change(next);
+  };
+  const half = (player: Player) => <Half player={player} game={game} name={names[player]} wrong={wrong} swapping={swapping} waiting={!started} onSquare={onSquare} onNumber={onNumber} onCard={onCard} />;
 
   return (
     <GameFrame over={over} onQuit={onQuit}>
@@ -106,13 +123,15 @@ interface HalfProps {
   waiting: boolean;
   onSquare: (square: number) => void;
   onNumber: (n: number) => void;
+  onCard: () => void;
 }
 
-function Half({ player, game, name, wrong, swapping, waiting, onSquare, onNumber }: HalfProps) {
+function Half({ player, game, name, wrong, swapping, waiting, onSquare, onNumber, onCard }: HalfProps) {
   const { s, fill, num } = useGameTexts(TEXTS);
   const seeks = game.seeker === player;
   const mine = game.filled[player];
   const over = game.winner !== null;
+  const cards = game.deck !== null;
   return (
     <section className="hunt-player" style={{ '--mine': PLAYER_COLORS[player] } as React.CSSProperties}>
       <header className="flex items-center gap-2">
@@ -122,7 +141,7 @@ function Half({ player, game, name, wrong, swapping, waiting, onSquare, onNumber
         <p className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-sm font-bold text-dim">{name}</span>
           <span className="block truncate font-display text-lg font-bold">
-            {over ? (game.winner === player ? s.youWin : s.youLose) : waiting ? (seeks ? s.willSeek : s.willFill) : seeks ? s.seek : s.fill}
+            {over ? (game.winner === player ? s.youWin : s.youLose) : waiting ? (seeks ? (cards ? s.willTurn : s.willSeek) : s.willFill) : seeks ? (cards ? s.turnUntil : s.seek) : s.fill}
           </span>
         </p>
         {seeks && !waiting && !over && <span className="hunt-target">{num(game.target)}</span>}
@@ -131,10 +150,18 @@ function Half({ player, game, name, wrong, swapping, waiting, onSquare, onNumber
         </span>
       </header>
       {waiting ? (
-        <p className="grid min-h-0 flex-1 place-content-center rounded-2xl bg-table p-3 text-center font-semibold sideways:text-sm">{seeks ? s.howSeek : s.howFill}</p>
+        <p className="grid min-h-0 flex-1 place-content-center rounded-2xl bg-table p-3 text-center font-semibold sideways:text-sm">{seeks ? (cards ? s.howTurn : s.howSeek) : cards ? s.howFillCards : s.howFill}</p>
       ) : seeks && !over ? (
         <div className={`hunt-table ${swapping ? 'opacity-60' : ''}`}>
-          <NumberMap map={game.map} found={game.found} wrong={wrong} onNumber={onNumber} />
+          {cards ? (
+            <button className="hunt-deck" aria-label={s.turnCard} {...onPress(onCard)}>
+              <NumberCard value={null} className="hunt-card" />
+              {/* after the swap the last card still belongs to the other player */}
+              <NumberCard value={swapping || game.deck!.length === FULL_DECK ? null : game.card} color={PLAYER_COLORS[player]} className="hunt-card" />
+            </button>
+          ) : (
+            <NumberMap map={game.map} found={game.found} wrong={wrong} onNumber={onNumber} />
+          )}
         </div>
       ) : (
         <div className="hunt-table">

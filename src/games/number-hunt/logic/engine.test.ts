@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { seeded } from '../../shared/testRandom';
 import { find, newClock, startHunt, timeUp } from './clock';
-import { fillSquare, HEAD_START, newDuel, other, seek, SQUARES, type Duel } from './duel';
+import { fillSquare, HEAD_START, newDuel, other, seek, SQUARES, turnCard, type Duel } from './duel';
 import { scatter } from './map';
 
 test('every number is on the map once, inside it and not on top of another', () => {
@@ -81,4 +81,41 @@ test('clock: a point for each number, a new map for each player, and an end', ()
   expect(maps.size).toBe(3);
   expect([game.phase, game.scores]).toEqual(['over', [43, 41, 42]]);
   expect(timeUp(game)).toBe(game);
+});
+
+test('cards: the right number swaps the roles, and it always comes', () => {
+  const random = seeded(12);
+  let game = newDuel(0, random, true);
+  expect([...game.deck!].sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, i) => Math.floor(i / 2) + 1));
+  const turned: number[] = [];
+  for (let i = 0; i < 2000; i++) {
+    let n = 0;
+    const { seeker } = game;
+    while (game.seeker === seeker) {
+      const { target } = game;
+      game = turnCard(game, random);
+      n++;
+      expect(game.seeker === seeker).toBe(game.card !== target);
+    }
+    expect(game.target).not.toBe(game.card);
+    turned.push(n);
+  }
+  expect(Math.max(...turned)).toBeLessThan(20);
+  expect(turned.reduce((sum, n) => sum + n) / turned.length).toBeCloseTo(7, 0);
+  expect(turnCard(newDuel(0, random)).card).toBeNull();
+});
+
+test('cards: it does not matter much who turns first', () => {
+  const random = seeded(21);
+  const wins = [0, 0];
+  for (let i = 0; i < 2000; i++) {
+    let game = newDuel(0, random, true);
+    // two cards in the time of one to two squares
+    while (game.winner === null) {
+      game = turnCard(game, random);
+      if (random() < 0.7) game = fillSquare(game, game.lit, random);
+    }
+    wins[game.winner]++;
+  }
+  expect(Math.max(...wins) / Math.min(...wins)).toBeLessThan(1.35);
 });

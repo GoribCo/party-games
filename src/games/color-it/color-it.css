@@ -1,0 +1,13 @@
+.kites { --cell: min(100cqw / 3, 100cqh / 4, 8rem); display: grid; grid-template-columns: repeat(3, var(--cell)); }
+.kite { width: var(--cell); height: var(--cell); padding: 4%; border-radius: 20%; }
+.kite:not(:disabled):hover { background: rgb(255 255 255 / 0.3); }
+.kite:not(:disabled):active { transform: scale(0.94); }
+.kite-owner { animation: kite-in 0.3s ease-out; }
+@keyframes kite-in { from { opacity: 0; } }
+@container (min-aspect-ratio: 1) {
+  .kites { --cell: min(100cqw / 4, 100cqh / 3, 8rem); grid-template-columns: repeat(4, var(--cell)); }
+}
+@container (min-aspect-ratio: 5 / 2) {
+  .kites { --cell: min(100cqw / 6, 100cqh / 2, 8rem); grid-template-columns: repeat(6, var(--cell)); }
+}
+@media (prefers-reduced-motion: reduce) { .kite-owner { animation: none; } }

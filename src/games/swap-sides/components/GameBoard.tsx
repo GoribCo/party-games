@@ -3,7 +3,7 @@ import { GameActions, QuitButton } from '../../shared/GameActions';
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { ResultButtons } from '../../shared/ResultButtons';
 import { useGameTexts } from '../../shared/texts';
-import { across, isOver, other, PIECES, winnerOf, type Game, type Move, type Player } from '../logic/engine';
+import { across, isOver, other, piecesOn, winnerOf, type Game, type Move, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Board } from './Board';
 
@@ -29,7 +29,7 @@ export function GameBoard({ game, names, computer, onMove, onAgain, onHome, onQu
   const news = over
     ? winner === null
       ? s.drawText
-      : across(game, winner) === PIECES
+      : across(game, winner) === piecesOn(game.board)
         ? s.allAcross
         : s.closer
     : game.skipped
@@ -58,8 +58,8 @@ export function GameBoard({ game, names, computer, onMove, onAgain, onHome, onQu
                   <i />
                 </span>
                 <span className="min-w-0 flex-1 truncate text-sm font-bold">{names[p]}</span>
-                <span className="text-sm font-extrabold tabular-nums" aria-label={fill(s.acrossN, { n: across(game, p), total: PIECES })}>
-                  {num(across(game, p))}/{num(PIECES)}
+                <span className="text-sm font-extrabold tabular-nums" aria-label={fill(s.acrossN, { n: across(game, p), total: piecesOn(game.board) })}>
+                  {num(across(game, p))}/{num(piecesOn(game.board))}
                 </span>
               </li>
             );

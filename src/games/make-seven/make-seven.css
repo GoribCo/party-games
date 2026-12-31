@@ -1,0 +1,16 @@
+.seven-table { container-type: size; display: grid; grid-template-rows: auto minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.seven-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.75rem; }
+.seven-row:has(.seven-card) { flex-wrap: nowrap; gap: 0.3rem; }
+.seven-row .seven-card { width: min(11cqw, 3.5rem, 20cqh); aspect-ratio: 5 / 7; }
+.seven-gone { opacity: 0.18; filter: grayscale(1); }
+/* up to six cards: three in a row on a phone held upright, all in one row where there is room */
+.seven-hand { --w: min(27cqw, 27cqh, 6.5rem); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem 0.75rem; justify-self: center; max-width: calc(var(--w) * 3 + 1.6rem); }
+.seven-hand .seven-card { width: 100%; aspect-ratio: 5 / 7; }
+@container (min-aspect-ratio: 6 / 5) {
+  .seven-hand { --w: min(14cqw, 36cqh, 6.5rem); max-width: none; }
+}
+.seven-pick { width: var(--w); border-radius: 14% / 10%; transition: transform 0.15s ease-out; }
+.seven-chosen { transform: translateY(-0.5rem); outline: 3px solid var(--player); outline-offset: 2px; }
+.seven-new { animation: seven-in 0.35s ease-out; }
+@keyframes seven-in { from { opacity: 0; transform: translateY(-2rem); } }
+@media (prefers-reduced-motion: reduce) { .seven-new { animation: none; } }

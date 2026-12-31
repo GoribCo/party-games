@@ -39,4 +39,21 @@
   }
   .ttt-squares > li { grid-area: var(--x) / var(--y); }
 }
+/* three boards: two above one, or all in a row where there is room */
+.ttt-boards {
+  --cell: min((100cqw - 1rem) / 6, (100cqh - 1rem) / 6, 6rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: calc(6 * var(--cell) + 1rem);
+}
+.ttt-squares.ttt-one-of { --cell: inherit; grid-template-columns: repeat(3, var(--cell)); }
+.ttt-one-of > li { grid-area: var(--y) / var(--x); }
+.ttt-one-of .ttt-line { outline-width: 3px; outline-offset: -4px; }
+.ttt-closed { opacity: 0.8; }
+.ttt-closed .ttt-square:not(.ttt-owned) { background: transparent; box-shadow: none; opacity: 0.35; }
+@container (min-aspect-ratio: 3 / 2) {
+  .ttt-boards { --cell: min((100cqw - 2.5rem) / 9, 100cqh / 3, 8rem); gap: 1.25rem; width: calc(9 * var(--cell) + 2.5rem); }
+}
 @media (prefers-reduced-motion: reduce) { .ttt-sign, .ttt-open { animation: none; } }

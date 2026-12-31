@@ -33,6 +33,9 @@ const en = {
   nextRound: 'Next round',
   seeResult: 'See the result',
   finished: 'Finished!',
+  roll: 'Roll',
+  drawCard: 'Draw a card',
+  drawCards: 'Draw two cards',
 };
 
 /** Words that several games use. */
@@ -69,6 +72,9 @@ export const COMMON: Record<Lang, typeof en> = {
     nextRound: 'পরের রাউন্ড',
     seeResult: 'ফল দেখুন',
     finished: 'শেষ!',
+    roll: 'চালুন',
+    drawCard: 'একটা কার্ড তুলুন',
+    drawCards: 'দুটো কার্ড তুলুন',
   },
   es: {
     back: 'Atrás',
@@ -101,6 +107,9 @@ export const COMMON: Record<Lang, typeof en> = {
     nextRound: 'Siguiente ronda',
     seeResult: 'Ver el resultado',
     finished: '¡Terminado!',
+    roll: 'Tirar',
+    drawCard: 'Robar una carta',
+    drawCards: 'Robar dos cartas',
   },
   pt: {
     back: 'Voltar',
@@ -133,6 +142,9 @@ export const COMMON: Record<Lang, typeof en> = {
     nextRound: 'Próxima rodada',
     seeResult: 'Ver o resultado',
     finished: 'Fim!',
+    roll: 'Jogar',
+    drawCard: 'Comprar uma carta',
+    drawCards: 'Comprar duas cartas',
   },
   hi: {
     back: 'वापस',
@@ -165,6 +177,9 @@ export const COMMON: Record<Lang, typeof en> = {
     nextRound: 'अगला राउंड',
     seeResult: 'नतीजा देखें',
     finished: 'पूरा हुआ!',
+    roll: 'फेंकें',
+    drawCard: 'एक कार्ड निकालें',
+    drawCards: 'दो कार्ड निकालें',
   },
 };
 

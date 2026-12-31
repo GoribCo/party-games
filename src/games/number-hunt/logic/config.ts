@@ -1,5 +1,5 @@
-/** `duel`: two players at the same time. `clock`: one after the other against the time. */
-export type Rule = 'duel' | 'clock';
+/** `duel`: two players at the same time. `cards`: the same, but with cards instead of numbers to look for. `clock`: one after the other against the time. */
+export type Rule = 'duel' | 'cards' | 'clock';
 
 export interface GameConfig {
   rule: Rule;

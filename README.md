@@ -42,6 +42,10 @@ Useful parts for a game:
   background and the Quit button around a game, and `shared/ResultScreen` is an end without a board.
 - `shared/BoardParts`: a board on one screen without scrolling, upright and sideways (`BOARD_SCREEN`, `BOARD_AREA`), the message
   above it and the large button under it.
+- `shared/BoardLayout`: the usual screen of a game made of these: points, message, board, and what to do now under it.
+  `shared/OwnBoards` shows a board for each player, and `shared/SimpleSetup` is a setup screen with players and a few choices.
+- `shared/RollButton` and `shared/DrawButton`: roll one or two dice, or draw cards, each with its animation.
+- `shared/useCountdown` and `shared/useLag`: a clock that runs down, and a value as it was a moment ago, so that a move can be seen.
 - `shared/playerColors` and `shared/ResultButtons`: six player colours that suit white text, and "Play Again" with "New Game".
 - `shared/PlayerList` and `shared/ResultList`: everybody's points during a game, and the final order with the winners.
 - `shared/NumberCard`, `shared/suits` and `shared/shuffle`: number cards, their four colours with a sign each, and a fair shuffle.

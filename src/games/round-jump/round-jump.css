@@ -1,0 +1,11 @@
+.jump-line { fill: none; stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-width: 1.2; }
+.jump-place { fill: var(--table); stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 1; }
+.jump-piece { transition: transform 0.35s ease-in-out, opacity 0.35s; outline: none; }
+.jump-taken { opacity: 0; pointer-events: none; }
+.jump-movable { cursor: pointer; }
+.jump-movable > :first-child { stroke: var(--ink); stroke-width: 1; }
+.jump-picked > :first-child, .jump-movable:focus-visible > :first-child { stroke-width: 2.4; }
+.jump-target { fill: #fff; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 2; cursor: pointer; outline: none; animation: jump-target 1s ease-in-out infinite alternate; }
+.jump-target:focus-visible { stroke-width: 2.4; }
+@keyframes jump-target { from { fill-opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .jump-piece { transition: none; } .jump-target { animation: none; } }

@@ -14,7 +14,7 @@ export function GameSetup({ initial, onCancel, onStart }: SetupProps<GameConfig>
   const [people, setPeople] = useState(initial.names.length);
   const [names, setNames] = useNames(initial.names);
   const [seconds, setSeconds] = useState(initial.seconds);
-  const duel = rule === 'duel';
+  const duel = rule !== 'clock';
   const count = duel ? 2 : people;
 
   return (

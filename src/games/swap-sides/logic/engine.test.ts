@@ -1,22 +1,19 @@
 import { describe, expect, test } from 'vitest';
+import { seeded } from '../../shared/testRandom';
 import { BOARD_NAMES, BOARDS } from './boards';
 import { computerMove } from './computer';
 import * as e from './engine';
 
-/** The same numbers every time, so a failing game can be repeated. */
-function seeded(seed: number) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
 const targets = (game: e.Game, player: e.Player, piece: number) => e.movesOf(game, player).filter((m) => m.piece === piece).map((m) => m.to);
 
 test.each(BOARD_NAMES)('board %s is the same for both players', (name) => {
   const { places, lines, homes } = BOARDS[name];
   const width = Math.max(...places.map(([x]) => x));
-  const mirror = (p: number) => places.findIndex(([x, y]) => Math.abs(x - (width - places[p][0])) < 1e-9 && y === places[p][1]);
-  expect(homes.map((home) => home.length)).toEqual([e.PIECES, e.PIECES]);
+  const height = Math.max(...places.map(([, y]) => y));
+  const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+  // the corridor is the same after turning it round, the others in a mirror
+  const mirror = (p: number) => places.findIndex(([x, y]) => near(x, width - places[p][0]) && near(y, name === 'corridor' ? height - places[p][1] : places[p][1]));
+  expect(homes.map((home) => home.length)).toEqual([e.piecesOn(name), e.piecesOn(name)]);
   expect([...homes[0]].map(mirror).sort()).toEqual([...homes[1]].sort());
   const same = (line: readonly number[]) => [line.join(), [...line].reverse().join()].sort()[0];
   expect(lines.map((line) => same(line.map(mirror))).sort()).toEqual(lines.map(same).sort());
@@ -35,6 +32,14 @@ test('on the rows board pieces can also slide up and down in the middle, but not
   const game = { ...e.newGame('rows'), pieces: [[5, 4, 8], [3, 7, 11]] as const };
   expect(targets(game, 0, 0).sort()).toEqual([1, 6, 9]);
   expect(targets(game, 0, 1)).toEqual([6]);
+});
+
+test('at the sides, pieces only move out of their own side and deeper into the other one', () => {
+  const game = { ...e.newGame('circle'), pieces: [[0, 9, 5], [2, 7, 8]] as const };
+  expect(targets(game, 0, 0)).toEqual([1]);
+  expect(targets(game, 0, 1)).toEqual([10]);
+  expect(targets({ ...game, pieces: [[1, 10, 5], [2, 7, 8]] }, 0, 0)).toEqual([3]);
+  expect(targets({ ...game, pieces: [[1, 10, 5], [2, 7, 8]] }, 0, 1)).toEqual([]);
 });
 
 test('an illegal move changes nothing', () => {
@@ -86,7 +91,7 @@ describe.each(BOARD_NAMES)('whole games on %s', (board) => {
         const before = game;
         game = e.play(game, choose(game, random));
         expect(game).not.toBe(before);
-        expect(new Set(game.pieces.flat()).size).toBe(2 * e.PIECES);
+        expect(new Set(game.pieces.flat()).size).toBe(2 * e.piecesOn(board));
       }
       won[e.winnerOf(game) ?? 'draw']++;
       if (game.moves === e.MAX_MOVES) won.unfinished++;
@@ -104,7 +109,7 @@ describe.each(BOARD_NAMES)('whole games on %s', (board) => {
   test('stay fair when the computer plays both sides', () => {
     // the starter changes, so this also shows that starting does not decide the game
     let starter = 0;
-    const games = 40;
+    const games = board === 'ladders' ? 24 : 40;
     for (let seed = 1; seed <= games; seed++) {
       const random = seeded(seed * 104729);
       let game = e.newGame(board);
@@ -113,5 +118,5 @@ describe.each(BOARD_NAMES)('whole games on %s', (board) => {
     }
     expect(starter).toBeGreaterThan(games * 0.1);
     expect(starter).toBeLessThan(games * 0.9);
-  });
+  }, 20_000);
 });

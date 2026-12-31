@@ -1,10 +1,12 @@
 import { expect, test } from 'vitest';
 import type { DiceFace } from '../../shared/rollDice';
 import { seeded } from '../../shared/testRandom';
-import { BOARDS, newGame, roll, type Length } from './engine';
-import { fieldRadius, GOAL_RADIUS, spiral } from './spiral';
+import { BOARDS, maxPlayers, newGame, PARTS, roll, type Road } from './engine';
+import { fieldRadius, GOAL_RADIUS, KEY_RADIUS, spiral, twoSpirals } from './spiral';
 
-const LENGTHS: Length[] = ['short', 'long'];
+const ROADS = Object.keys(BOARDS) as Road[];
+/** The most rolls for each player in half of the games. */
+const ROLLS: Record<Road, number> = { short: 10, long: 18, numbers: 10, key: 12 };
 
 test('a jump always ends on a plain field', () => {
   for (const { goal, jumps } of Object.values(BOARDS))
@@ -17,7 +19,7 @@ test('a jump always ends on a plain field', () => {
 });
 
 test('fields do not touch and stay on the drawing', () => {
-  for (const { goal } of Object.values(BOARDS)) {
+  for (const { goal } of [BOARDS.short, BOARDS.long, BOARDS.numbers]) {
     const fields = spiral(goal);
     expect(fields).toHaveLength(goal + 1);
     const r = fieldRadius(goal);
@@ -29,6 +31,29 @@ test('fields do not touch and stay on the drawing', () => {
       });
     });
   }
+});
+
+test('the two paths to the key do not touch each other or the key', () => {
+  const paths = twoSpirals(PARTS.length);
+  const all = paths.flat();
+  expect(paths.map((path) => path.length)).toEqual([PARTS.length + 1, PARTS.length + 1]);
+  all.forEach((a, i) => {
+    expect(Math.min(a.x, a.y) - KEY_RADIUS).toBeGreaterThan(0.5);
+    expect(Math.hypot(a.x - 50, a.y - 50)).toBeGreaterThan(KEY_RADIUS + GOAL_RADIUS);
+    all.forEach((b, j) => j > i && expect(Math.hypot(a.x - b.x, a.y - b.y), `${i} ${j}`).toBeGreaterThan(2 * KEY_RADIUS));
+  });
+});
+
+test('next number: to the next field with it, and into the middle when it does not come any more', () => {
+  const game = { ...newGame('numbers', 2), numbers: [3, 1, 2, 3, 6, 5, 4] };
+  const one = roll(game, 3);
+  expect(one.places).toEqual([1, 0]);
+  const again = roll(roll(one, 6), 3);
+  expect(again.places).toEqual([4, 5]);
+  expect(roll(again, 1).winners).toEqual([1]);
+  const { numbers } = newGame('numbers', 2, 0, seeded(3));
+  expect(numbers).toHaveLength(BOARDS.numbers.goal - 1);
+  expect(numbers.some((n, i) => n === numbers[i + 1])).toBe(false);
 });
 
 test('forward, back, to the start, and past the middle', () => {
@@ -53,12 +78,12 @@ test('the others finish the round, and can win together', () => {
 
 test('games end, not too long, and the starter does not win more often', () => {
   const random = seeded(4);
-  for (const length of LENGTHS)
-    for (const players of [2, 6]) {
+  for (const road of ROADS)
+    for (const players of new Set([2, maxPlayers(road)])) {
       const wins = Array(players).fill(0);
       const rolls: number[] = [];
       for (let i = 0; i < 3000; i++) {
-        let game = newGame(length, players);
+        let game = newGame(road, players, 0, random);
         let n = 0;
         while (game.winners.length === 0) {
           game = roll(game, (Math.floor(random() * 6) + 1) as DiceFace);
@@ -67,7 +92,7 @@ test('games end, not too long, and the starter does not win more often', () => {
         game.winners.forEach((p) => wins[p]++);
         rolls.push(n / players);
       }
-      expect(rolls.sort((a, b) => a - b)[1500]).toBeLessThan(length === 'short' ? 10 : 18);
+      expect(rolls.sort((a, b) => a - b)[1500]).toBeLessThan(ROLLS[road]);
       expect(Math.max(...wins) / Math.min(...wins)).toBeLessThan(1.25);
     }
 });
