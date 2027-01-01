@@ -41,10 +41,18 @@
   border-radius: 1.25rem 1.25rem 0 0;
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
   animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 /* the page behind an open sheet stays where it is */
 :root:has(dialog.sheet[open]) {
   overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet::backdrop {
+    animation: fadeIn 0.25s ease-out;
+  }
 }
 @keyframes sheet-up {
   from {

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { FileText, Info, Mail, Menu, MessageCircleQuestionMark, ShieldCheck, X, type LucideIcon } from 'lucide-react';
 import type { PageId } from '@/content/pageIds';
+import { playSound } from '@/games/shared/sound';
 import { useText } from '@/i18n/settings';
 import { TAB } from './SettingsMenu';
 
@@ -52,7 +53,10 @@ export function MoreMenu({ links }: { links: Record<string, string> }) {
     <>
       <button
         type="button"
-        onClick={() => sheet.current?.showModal()}
+        onClick={() => {
+          playSound('open');
+          sheet.current?.showModal();
+        }}
         aria-haspopup="dialog"
         aria-current={pages.some(([id]) => isOpen(id)) || undefined}
         className={TAB}
@@ -94,12 +98,13 @@ export function MoreMenu({ links }: { links: Record<string, string> }) {
           </button>
         </div>
         <nav aria-label={t('thisSite')} className="grid grid-cols-3 gap-x-2 gap-y-5 px-5 pt-2">
-          {pages.map(([id, Icon]) => (
+          {pages.map(([id, Icon], i) => (
             <Link
               key={id}
               href={`/${id}/`}
               aria-current={isOpen(id) ? 'page' : undefined}
-              className="group flex min-w-0 flex-col items-center gap-1.5 text-center text-[0.9375rem] leading-snug font-medium transition-transform active:scale-95 aria-[current]:font-bold motion-reduce:transition-none"
+              style={{ animationDelay: `${60 + i * 40}ms` }}
+              className="group flex min-w-0 animate-rise flex-col items-center gap-1.5 text-center text-[0.9375rem] leading-snug font-medium transition-transform active:scale-95 aria-[current]:font-bold motion-reduce:transition-none"
             >
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-tint text-accent group-aria-[current]:bg-ink group-aria-[current]:text-paper">
                 <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />

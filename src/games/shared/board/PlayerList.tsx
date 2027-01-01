@@ -23,16 +23,20 @@ export function PlayerList({ names, active, value, valueLabel }: PlayerListProps
         <li
           key={p}
           aria-current={active === p || undefined}
-          className={`flex min-w-0 items-center gap-1.5 rounded-xl border px-2 py-1.5 sideways:py-1 ${active === p ? 'border-accent bg-accent/10' : 'border-line bg-tint'}`}
+          className={`flex min-w-0 items-center gap-1.5 rounded-xl border px-2 py-1.5 transition-colors duration-300 sideways:py-1 ${active === p ? 'border-accent bg-accent/10' : 'border-line bg-tint'}`}
         >
           <span
-            className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white"
+            className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white ${active === p ? 'animate-bump' : ''}`}
             style={{ background: PLAYER_COLORS[p] }}
           >
             {num(p + 1)}
           </span>
           <span className="min-w-0 flex-1 truncate text-sm font-bold">{name}</span>
-          <span className="shrink-0 text-sm font-extrabold tabular-nums" aria-label={valueLabel(p)}>
+          <span
+            key={value(p)}
+            className="shrink-0 animate-bump text-sm font-extrabold tabular-nums"
+            aria-label={valueLabel(p)}
+          >
             {value(p)}
           </span>
         </li>

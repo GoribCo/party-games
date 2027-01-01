@@ -16,7 +16,7 @@ export function GameFrame({
     if (over || window.confirm(s.quitAsk)) onQuit();
   };
   return (
-    <div className="bg-paper text-ink">
+    <div className="animate-fadeIn bg-paper text-ink">
       <GameActions unsaved={!over}>
         <QuitButton onClick={quit} />
       </GameActions>

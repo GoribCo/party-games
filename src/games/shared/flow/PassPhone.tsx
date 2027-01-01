@@ -14,7 +14,12 @@ export function PassPhone({ name, color, children, onReady }: PassPhoneProps) {
   const { s, fill } = useCommonTexts();
   return (
     <div className="grid h-full min-h-0 place-content-center justify-items-center gap-4 p-4 text-center text-ink sideways:gap-2">
-      <svg viewBox="0 0 64 64" className="h-28 w-28 sideways:h-16 sideways:w-16" fill="none" aria-hidden="true">
+      <svg
+        viewBox="0 0 64 64"
+        className="h-28 w-28 animate-nudge sideways:h-16 sideways:w-16"
+        fill="none"
+        aria-hidden="true"
+      >
         <rect x="21" y="8" width="22" height="42" rx="4" fill={color} />
         <rect x="24" y="13" width="16" height="30" rx="1.5" fill="#fff" />
         <path d="M6 44c7 12 20 16 26 16s19-4 26-16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />

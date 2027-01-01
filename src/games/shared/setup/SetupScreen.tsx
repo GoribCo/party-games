@@ -17,7 +17,7 @@ export function SetupScreen({ onBack, onStart, children }: SetupScreenProps) {
   const s = COMMON[lang];
   return (
     <div className="min-h-(--screen) bg-paper px-4 pt-4 sm:pt-6">
-      <div className="mx-auto flex max-w-lg flex-col gap-3 sm:gap-5">
+      <div className="mx-auto flex max-w-lg animate-rise flex-col gap-3 sm:gap-5">
         <header className="flex items-center justify-between gap-2">
           <button
             onClick={onBack}

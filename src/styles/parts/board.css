@@ -43,6 +43,21 @@
   opacity: 1;
   box-shadow: 0 0 0 3px var(--player);
 }
+/* A piece, number or card that comes onto a board grows into its place. With no weight, so a game's own animation wins. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.board-table, .fit-grid) :where(button) > :where(*),
+    :where(.fit-grid > * > *) {
+      animation: piece-in 0.22s ease-out backwards;
+    }
+  }
+}
+@keyframes piece-in {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
 .shake-no {
   animation: shake 0.4s ease-in-out;
 }

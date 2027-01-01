@@ -66,7 +66,7 @@ export function Catalogue() {
                 // a tap never ends at an empty list
                 disabled={gamesFor(next).length === 0}
                 onClick={() => choose(next)}
-                className={`min-h-11 rounded-full px-4 transition-colors disabled:opacity-35 lg:text-lg ${on ? 'bg-ink font-semibold text-paper' : 'bg-tint enabled:hover:bg-line'}`}
+                className={`min-h-11 rounded-full px-4 transition enabled:active:scale-95 disabled:opacity-35 lg:text-lg ${on ? 'bg-ink font-semibold text-paper' : 'bg-tint enabled:hover:bg-line'}`}
               >
                 {t(moment)}
               </button>
@@ -88,7 +88,12 @@ export function Catalogue() {
             // two tiles in a row; with an odd number the first one is wide
             const wide = i === 0 && shown.length % 2 === 1;
             return (
-              <li key={game.slug} className={`lg:border-t lg:border-line ${wide ? 'max-lg:col-span-2' : ''}`}>
+              <li
+                key={game.slug}
+                // one after the other, as far as the first screen shows them
+                style={{ animationDelay: `${i < 8 ? i * 35 : 0}ms` }}
+                className={`animate-rise lg:border-t lg:border-line ${wide ? 'max-lg:col-span-2' : ''}`}
+              >
                 <Link
                   href={gamePath(game.slug)}
                   onPointerEnter={() => setPointed(game.slug)}

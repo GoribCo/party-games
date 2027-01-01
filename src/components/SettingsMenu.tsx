@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Palette } from 'lucide-react';
 import { LANGUAGES } from '@/i18n/strings';
+import { playSound } from '@/games/shared/sound';
 import { useLang, useSetting, useText } from '@/i18n/settings';
 
 const never = () => () => {};
@@ -52,7 +53,10 @@ export function SettingsMenu({
       <button
         ref={button}
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (!open) playSound('open');
+          setOpen(!open);
+        }}
         aria-expanded={open}
         aria-haspopup="dialog"
         aria-label={t('settings')}
@@ -69,16 +73,14 @@ export function SettingsMenu({
         <div
           role="dialog"
           aria-label={t('settings')}
-          className="z-50 space-y-5 border-line bg-paper p-5 font-site text-base text-ink shadow-2xl max-lg:sheet lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:w-80 lg:rounded-lg lg:border"
+          className="z-50 space-y-5 border-line bg-paper p-5 font-site text-base text-ink shadow-2xl max-lg:sheet lg:motion-safe:animate-rise lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:w-80 lg:rounded-lg lg:border"
         >
-          {inGame && (
-            <Choice
-              label={t('sound')}
-              value={sound ?? 'on'}
-              options={{ on: t('on'), off: t('off') }}
-              onChange={(v) => setSound(v === 'on' ? null : v)}
-            />
-          )}
+          <Choice
+            label={t('sound')}
+            value={sound ?? 'on'}
+            options={{ on: t('on'), off: t('off') }}
+            onChange={(v) => setSound(v === 'on' ? null : v)}
+          />
           <Choice
             label={t('theme')}
             value={theme ?? 'system'}
@@ -103,7 +105,7 @@ export function SettingsMenu({
 
 /** One button of the bar at the bottom of the phone site. The open page, or an open menu, is filled. */
 export const TAB =
-  'flex h-14 flex-auto flex-col items-center justify-center gap-0.5 rounded-[0.85rem] px-1 text-xs font-medium whitespace-nowrap text-dim transition-transform active:scale-95 motion-reduce:transition-none aria-[current]:bg-tint aria-[current]:font-bold aria-[current]:text-accent aria-expanded:bg-tint aria-expanded:text-accent';
+  'flex h-14 flex-auto flex-col items-center justify-center gap-0.5 rounded-[0.85rem] px-1 text-xs font-medium whitespace-nowrap text-dim transition-transform active:scale-95 motion-reduce:transition-none aria-[current]:bg-tint aria-[current]:font-bold aria-[current]:text-accent motion-safe:aria-[current]:*:animate-bump aria-expanded:bg-tint aria-expanded:text-accent';
 
 interface ChoiceProps {
   label: string;

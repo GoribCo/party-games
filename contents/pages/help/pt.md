@@ -16,7 +16,7 @@ Na maioria dos jogos o celular fica na mesa e todos olham. Quando há segredos, 
 
 ## Idioma, tema e som
 
-O botão com a paleta abre as configurações: idioma, tema claro ou escuro e tamanho do texto. Com um jogo aberto, ali também se desliga o som. Todos os jogos lembram disso.
+O botão com a paleta abre as configurações: som, idioma, tema claro ou escuro e tamanho do texto. Se você desligar o som ali, o site todo e todos os jogos ficam em silêncio.
 
 ## Usar como um app
 

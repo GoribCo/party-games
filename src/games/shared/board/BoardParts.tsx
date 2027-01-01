@@ -20,7 +20,12 @@ export function Message({
 }) {
   return (
     <div aria-live="polite" className="min-h-16 text-center sideways:min-h-0">
-      <p className="font-display text-2xl leading-tight font-bold wrap-break-word sideways:text-xl">{title}</p>
+      <p
+        key={title}
+        className="animate-rise font-display text-2xl leading-tight font-bold wrap-break-word sideways:text-xl"
+      >
+        {title}
+      </p>
       <p className={`mt-1 font-semibold sideways:mt-0 sideways:text-sm ${warn ? 'text-warn' : 'text-dim'}`}>
         {children}
       </p>

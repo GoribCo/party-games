@@ -32,7 +32,7 @@ export function GameHome({ info, intro, children, facts, onNewGame, extra }: Gam
         alt=""
         className="min-h-0 w-full flex-1 object-cover md:h-full md:min-h-(--screen) sideways:h-(--screen) sideways:min-h-0"
       />
-      <div className="flex shrink-0 flex-col justify-center px-6 pt-5 pb-6 sideways:py-2 md:py-7 md:px-[clamp(2rem,5vw,5rem)]">
+      <div className="flex shrink-0 animate-rise flex-col justify-center px-6 pt-5 pb-6 sideways:py-2 md:py-7 md:px-[clamp(2rem,5vw,5rem)]">
         <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl sideways:text-3xl">
           {game(info).name}
         </h1>

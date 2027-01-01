@@ -17,7 +17,7 @@ In most games the phone lies on the table and everybody looks at it. When a game
 
 ## Language, theme and sound
 
-The button with the palette opens the settings: language, light or dark theme and font size. The sound can be switched off there while a game is open. Every game remembers it.
+The button with the palette opens the settings: sound, language, light or dark theme and font size. Switch the sound off there, and the whole site and every game stay silent.
 
 ## Use it like an app
 

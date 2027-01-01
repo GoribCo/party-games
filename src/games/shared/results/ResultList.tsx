@@ -14,10 +14,11 @@ export function ResultList({ rows, names }: { rows: ResultRow[]; names: string[]
   const { s, num } = useCommonTexts();
   return (
     <ol className={`result-list grid gap-1.5 ${rows.length > 4 ? 'sideways:grid-cols-2' : ''}`}>
-      {rows.map(({ player, won, text }) => (
+      {rows.map(({ player, won, text }, i) => (
         <li
           key={player}
-          className={`flex min-w-0 items-center gap-3 rounded-2xl border px-3 py-2 sideways:py-1 ${won ? 'border-accent bg-accent/12' : 'border-line bg-tint'}`}
+          style={{ animationDelay: `${i * 90}ms` }}
+          className={`flex min-w-0 animate-rise items-center gap-3 rounded-2xl border px-3 py-2 sideways:py-1 ${won ? 'border-accent bg-accent/12' : 'border-line bg-tint'}`}
         >
           <span
             className="grid h-8 w-8 shrink-0 place-items-center rounded-full font-extrabold text-white sideways:h-6 sideways:w-6 sideways:text-sm"

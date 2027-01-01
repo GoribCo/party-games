@@ -22,7 +22,7 @@ export function ContentRoute({ id }: { id: PageId }) {
   const article = (lang: Lang, { title, description, body }: Page) => {
     const date = new Date(updated).toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' });
     return (
-      <article lang={lang} className="max-w-[42rem] text-lg leading-relaxed wrap-break-word">
+      <article lang={lang} className="max-w-[42rem] animate-rise text-lg leading-relaxed wrap-break-word">
         <h1 className="text-4xl leading-tight font-medium tracking-tight text-balance in-lang-indic:leading-normal in-lang-indic:tracking-normal">
           {title}
         </h1>

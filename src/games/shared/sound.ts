@@ -2,6 +2,8 @@ import { soundIsOn } from '@/i18n/settings';
 
 // Small synthesised sounds, so there are no audio files to download. Browsers keep audio silent until the first tap.
 export type Sound =
+  | 'press' // any button
+  | 'open' // a menu
   | 'tap'
   | 'roll'
   | 'good'
@@ -49,6 +51,8 @@ function noise(ac: AudioContext, at: number, length: number, freq: number, volum
 }
 
 const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void> = {
+  press: (ac, at) => tone(ac, at, 620, 0.045, 0.07, 480),
+  open: (ac, at) => tone(ac, at, 380, 0.13, 0.08, 720),
   tap: (ac, at) => tone(ac, at, 440, 0.08, 0.15),
   roll: (ac, at) =>
     [0, 0.09, 0.2, 0.33, 0.5, 0.72, 0.95].forEach((d, i) => noise(ac, at + d, 0.04, 1500 + (i % 3) * 500, 0.8)),
@@ -84,15 +88,23 @@ const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void>
   },
 };
 
+let lastSound = -Infinity;
+
 export function playSound(name: Sound, level = 1) {
   if (!soundIsOn()) return;
   try {
     ctx ??= new AudioContext();
     void ctx.resume();
     PLAY[name](ctx, ctx.currentTime, level);
+    lastSound = performance.now(); // after the start, which can be slow the first time
   } catch {
     // no audio on this device
   }
+}
+
+/** The click of a button; silent when the tap has just made another sound. */
+export function playTap() {
+  if (performance.now() - lastSound > 300) playSound('press');
 }
 
 export function vibrate(pattern: number | number[]) {

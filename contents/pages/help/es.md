@@ -16,7 +16,7 @@ En la mayoría de los juegos el teléfono está en la mesa y todos miran. Cuando
 
 ## Idioma, tema y sonido
 
-El botón con la paleta abre los ajustes: idioma, tema claro u oscuro y tamaño del texto. Con un juego abierto, ahí también se apaga el sonido. Todos los juegos lo recuerdan.
+El botón con la paleta abre los ajustes: sonido, idioma, tema claro u oscuro y tamaño del texto. Si apagas ahí el sonido, todo el sitio y todos los juegos quedan en silencio.
 
 ## Usarlo como una app
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Fredoka, Hind, Hind_Siliguri, Nunito, Patrick_Hand } from 'next/font/google';
 import { ApplySettings, SETTINGS_SCRIPT } from '@/components/ApplySettings';
 import { ServiceWorker } from '@/components/ServiceWorker';
+import { TapSounds } from '@/components/TapSounds';
 import { SITE } from '@/content';
 import { BASE_PATH, SITE_ORIGIN } from '@/site';
 import './globals.css';
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <ApplySettings />
+        <TapSounds />
         {children}
         <ServiceWorker />
       </body>

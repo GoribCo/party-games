@@ -24,9 +24,9 @@ export function SiteHeader() {
       <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-3 sm:gap-5">
         <Link
           href="/"
-          className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
+          className="group mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
         >
-          <BrandMark className="h-8 w-8" />
+          <BrandMark className="h-8 w-8 transition-transform group-hover:-rotate-6 group-active:-rotate-12 motion-reduce:transition-none" />
           {SITE.name}
         </Link>
         <InstallButton />
