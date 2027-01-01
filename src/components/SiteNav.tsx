@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutGrid, Shuffle } from 'lucide-react';
+import { CircleHelp, LayoutGrid, Shuffle } from 'lucide-react';
 import { PAGE_IDS, type PageId } from '@/content/pageIds';
 import { GAMES, gamePath } from '@/games/catalogue';
 import { useText } from '@/i18n/settings';
@@ -39,19 +39,23 @@ export function FooterNav({ links }: { links: Record<string, string> }) {
   );
 }
 
-/** The bar at the bottom of the site on phones, as in an app. */
+/** The bar that floats at the bottom of the site on phones, as in an app. */
 export function TabBar({ links }: { links: Record<string, string> }) {
   const { t } = useText();
   const router = useRouter();
-  const home = usePathname() === '/';
+  const path = usePathname();
   const surprise = () => router.push(gamePath(GAMES[Math.floor(Math.random() * GAMES.length)].slug));
   return (
-    <nav className="sticky bottom-0 z-30 grid grid-cols-4 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <Link href="/" aria-current={home ? 'page' : undefined} className={TAB}>
+    <nav className="sticky bottom-[calc(0.6rem+env(safe-area-inset-bottom))] z-30 mx-auto mb-[calc(0.6rem+env(safe-area-inset-bottom))] flex w-[min(34rem,100%-1.5rem)] gap-0.5 rounded-[1.2rem] border-2 border-line bg-paper p-1 shadow-[0_0.5rem_1.6rem_rgb(23_32_58/0.28)] no-select lg:hidden">
+      <Link href="/" aria-current={path === '/' ? 'page' : undefined} className={TAB}>
         <LayoutGrid className="h-6 w-6" aria-hidden="true" />
         {t('games')}
       </Link>
-      <button type="button" onClick={surprise} className={TAB}>
+      <Link href="/help/" aria-current={path.startsWith('/help') ? 'page' : undefined} className={TAB}>
+        <CircleHelp className="h-6 w-6" aria-hidden="true" />
+        {t('help')}
+      </Link>
+      <button type="button" onClick={surprise} className={`${TAB} bg-accent px-2! font-bold! text-paper!`}>
         <Shuffle className="h-6 w-6" aria-hidden="true" />
         {t('surprise')}
       </button>

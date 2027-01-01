@@ -48,7 +48,7 @@ export function SettingsMenu({
   }, [open]);
 
   return (
-    <div ref={box} className={tab ? 'grid' : 'relative'}>
+    <div ref={box} className={tab ? 'grid flex-auto' : 'relative'}>
       <button
         ref={button}
         type="button"
@@ -101,9 +101,9 @@ export function SettingsMenu({
   );
 }
 
-/** One button of the bar at the bottom of the phone site. */
+/** One button of the bar at the bottom of the phone site. The open page, or an open menu, is filled. */
 export const TAB =
-  'flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium text-dim active:text-ink aria-[current]:text-ink aria-expanded:text-ink';
+  'flex h-14 flex-auto flex-col items-center justify-center gap-0.5 rounded-[0.85rem] px-1 text-xs font-medium whitespace-nowrap text-dim transition-transform active:scale-95 motion-reduce:transition-none aria-[current]:bg-tint aria-[current]:font-bold aria-[current]:text-accent aria-expanded:bg-tint aria-expanded:text-accent';
 
 interface ChoiceProps {
   label: string;

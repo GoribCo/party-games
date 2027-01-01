@@ -3,24 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
-import {
-  CircleHelp,
-  FileText,
-  Info,
-  Mail,
-  Menu,
-  MessageCircleQuestionMark,
-  ShieldCheck,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
-import { PAGE_IDS, type PageId } from '@/content/pageIds';
+import { FileText, Info, Mail, Menu, MessageCircleQuestionMark, ShieldCheck, X, type LucideIcon } from 'lucide-react';
+import type { PageId } from '@/content/pageIds';
 import { useText } from '@/i18n/settings';
 import { TAB } from './SettingsMenu';
 
-const ICONS: Record<PageId, LucideIcon> = {
+/** The pages without a tab of their own. */
+const ICONS: Record<Exclude<PageId, 'help'>, LucideIcon> = {
   about: Info,
-  help: CircleHelp,
   faq: MessageCircleQuestionMark,
   contact: Mail,
   privacy: ShieldCheck,
@@ -34,6 +24,8 @@ const PULL = 60;
 export function MoreMenu({ links }: { links: Record<string, string> }) {
   const { t } = useText();
   const path = usePathname();
+  const pages = Object.entries(ICONS) as [PageId, LucideIcon][];
+  const isOpen = (id: PageId) => path.startsWith(`/${id}`);
   const sheet = useRef<HTMLDialogElement>(null);
   const pulledFrom = useRef<number | null>(null);
   const close = () => sheet.current?.close();
@@ -58,7 +50,13 @@ export function MoreMenu({ links }: { links: Record<string, string> }) {
 
   return (
     <>
-      <button type="button" onClick={() => sheet.current?.showModal()} aria-haspopup="dialog" className={TAB}>
+      <button
+        type="button"
+        onClick={() => sheet.current?.showModal()}
+        aria-haspopup="dialog"
+        aria-current={pages.some(([id]) => isOpen(id)) || undefined}
+        className={TAB}
+      >
         <Menu className="h-6 w-6" aria-hidden="true" />
         {t('more')}
       </button>
@@ -96,22 +94,19 @@ export function MoreMenu({ links }: { links: Record<string, string> }) {
           </button>
         </div>
         <nav aria-label={t('thisSite')} className="grid grid-cols-3 gap-x-2 gap-y-5 px-5 pt-2">
-          {PAGE_IDS.map((id) => {
-            const Icon = ICONS[id];
-            return (
-              <Link
-                key={id}
-                href={`/${id}/`}
-                aria-current={path.startsWith(`/${id}`) ? 'page' : undefined}
-                className="group flex min-w-0 flex-col items-center gap-1.5 text-center text-[0.9375rem] leading-snug font-medium transition-transform active:scale-95 aria-[current]:font-bold motion-reduce:transition-none"
-              >
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-tint text-accent group-aria-[current]:bg-ink group-aria-[current]:text-paper">
-                  <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <span className="max-w-full wrap-break-word">{t(id)}</span>
-              </Link>
-            );
-          })}
+          {pages.map(([id, Icon]) => (
+            <Link
+              key={id}
+              href={`/${id}/`}
+              aria-current={isOpen(id) ? 'page' : undefined}
+              className="group flex min-w-0 flex-col items-center gap-1.5 text-center text-[0.9375rem] leading-snug font-medium transition-transform active:scale-95 aria-[current]:font-bold motion-reduce:transition-none"
+            >
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-tint text-accent group-aria-[current]:bg-ink group-aria-[current]:text-paper">
+                <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <span className="max-w-full wrap-break-word">{t(id)}</span>
+            </Link>
+          ))}
         </nav>
         <p className="mt-5 flex items-center justify-center gap-x-4 text-dim">
           © {new Date().getFullYear()}
