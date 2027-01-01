@@ -16,11 +16,11 @@ En la mayoría de los juegos el teléfono está en la mesa y todos miran. Cuando
 
 ## Idioma, tema y sonido
 
-El botón con la paleta abre los ajustes: sonido, idioma, tema claro u oscuro y tamaño del texto. Si apagas ahí el sonido, todo el sitio y todos los juegos quedan en silencio.
+El botón con la paleta abre los ajustes: sonido, idioma, tema claro u oscuro y tamaño del texto. El altavoz de arriba apaga y enciende el sonido con un toque, en todo el sitio y en todos los juegos.
 
 ## Usarlo como una app
 
-En Android y en el ordenador, toca «Instalar la app» arriba cuando tu navegador lo ofrezca. En un iPhone, abre el sitio en Safari, toca Compartir y luego «Añadir a pantalla de inicio».
+En Android y en el ordenador, toca «Instalar la app» (en el móvil, la flecha hacia abajo) arriba cuando tu navegador lo ofrezca. En un iPhone, abre el sitio en Safari, toca Compartir y luego «Añadir a pantalla de inicio».
 
 ## Jugar sin internet
 

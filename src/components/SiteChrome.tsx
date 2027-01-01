@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE } from '@/content';
 import { T } from '@/i18n/T';
 import { InstallButton } from './InstallButton';
+import { MuteButton } from './MuteButton';
 import { SettingsMenu } from './SettingsMenu';
 import { FooterNav, PageLink, TabBar } from './SiteNav';
 
@@ -21,7 +22,7 @@ export function BrandMark({ className }: { className?: string }) {
 export function SiteHeader() {
   return (
     <header className="z-30 bg-paper pt-[env(safe-area-inset-top)] max-lg:sticky max-lg:top-0">
-      <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-3 sm:gap-5">
+      <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-1 sm:gap-5">
         <Link
           href="/"
           className="group mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
@@ -32,8 +33,11 @@ export function SiteHeader() {
         <InstallButton />
         <PageLink id="about" className="max-sm:hidden" />
         <PageLink id="help" className="max-sm:hidden" />
-        <div className="max-lg:hidden">
-          <SettingsMenu />
+        <div className="flex items-center">
+          <MuteButton />
+          <div className="max-lg:hidden">
+            <SettingsMenu />
+          </div>
         </div>
       </div>
     </header>

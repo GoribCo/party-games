@@ -5,13 +5,15 @@ import { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CircleHelp, Maximize, Minimize, X } from 'lucide-react';
 import { findGame, type GameSlug } from '@/games/catalogue';
 import { GAME_COMPONENTS } from '@/games/components';
+import { rememberPlayed } from '@/games/myGames';
 import { GameBarContext } from '@/games/shared/flow/GameActions';
 import { useFullScreen } from '@/games/shared/flow/fullScreen';
 import { useText } from '@/i18n/settings';
+import { MuteButton } from './MuteButton';
 import { SettingsMenu } from './SettingsMenu';
 
 const barButton =
-  'flex h-10 items-center gap-2 rounded-lg px-2.5 max-[22rem]:px-1.5 text-[0.9375rem] font-medium hover:bg-white/10';
+  'flex h-10 items-center gap-2 rounded-lg px-2.5 max-sm:px-1.5 text-[0.9375rem] font-medium hover:bg-white/10';
 
 /** The bar every game shares, with the game filling the screen under it. */
 export function GamePage({ slug }: { slug: GameSlug }) {
@@ -21,7 +23,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
   const rules = useRef<HTMLDialogElement>(null);
   const [bar, setBar] = useState<HTMLElement | null>(null);
   const [unsaved, setUnsaved] = useState(false);
-  const barContext = useMemo(() => ({ bar, setUnsaved }), [bar]);
+  const barContext = useMemo(() => ({ bar, setUnsaved, onPlay: () => rememberPlayed(slug) }), [bar, slug]);
 
   const fullScreen = useFullScreen();
 
@@ -33,7 +35,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
     <div className="game-page bg-navy">
       <header
         data-game-bar
-        className="flex h-(--bar) items-center gap-1 px-2 max-[22rem]:gap-0 max-[22rem]:px-1 font-site text-white"
+        className="flex h-(--bar) items-center gap-1 px-2 max-sm:gap-0 max-[22rem]:px-1 font-site text-white"
       >
         <Link href="/" onClick={leave} className={barButton}>
           <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
@@ -62,6 +64,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
             )}
           </button>
         )}
+        <MuteButton className={barButton} />
         <SettingsMenu inGame />
 
         <dialog

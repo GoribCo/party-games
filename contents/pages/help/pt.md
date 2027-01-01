@@ -16,11 +16,11 @@ Na maioria dos jogos o celular fica na mesa e todos olham. Quando há segredos, 
 
 ## Idioma, tema e som
 
-O botão com a paleta abre as configurações: som, idioma, tema claro ou escuro e tamanho do texto. Se você desligar o som ali, o site todo e todos os jogos ficam em silêncio.
+O botão com a paleta abre as configurações: som, idioma, tema claro ou escuro e tamanho do texto. O alto-falante no topo desliga e liga o som com um toque, no site todo e em todos os jogos.
 
 ## Usar como um app
 
-No Android e no computador, toque em “Instalar o app” no alto quando o navegador oferecer. No iPhone, abra o site no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.
+No Android e no computador, toque em “Instalar o app” (no celular, a seta para baixo) no alto quando o navegador oferecer. No iPhone, abra o site no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.
 
 ## Jogar sem internet
 

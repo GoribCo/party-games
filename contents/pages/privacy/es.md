@@ -9,6 +9,7 @@ Esto se guarda solo en tu propio navegador. No podemos verlo y no se envía a na
 
 - tus ajustes: tema, tamaño del texto, idioma y sonido
 - los nombres de los jugadores que has escrito
+- tus juegos favoritos y los últimos que has jugado
 - tus mejores resultados en Jutai
 - tus ajustes y una partida sin terminar en Biskut Box y El ladrón
 - una copia de las páginas y los juegos, para que se abran sin internet

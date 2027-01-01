@@ -60,7 +60,8 @@
   }
 }
 @utility site-wrap {
-  width: min(82.5rem, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  --site-edge: clamp(1.25rem, 4vw, 3rem);
+  width: min(82.5rem, 100% - 2 * var(--site-edge));
   margin-inline: auto;
 }
 @utility no-select {

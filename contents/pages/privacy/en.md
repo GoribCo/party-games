@@ -10,6 +10,7 @@ These things are stored only in your own browser. We cannot see them, and nothin
 
 - your settings: theme, font size, language and sound
 - the names of the players you typed
+- your favorite games and the games you played last
 - your best scores in Jutai
 - your settings and a game you have not finished in Biskut Box and Chor Dakat
 - a copy of the pages and games, so that they open without internet

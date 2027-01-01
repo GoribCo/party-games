@@ -134,6 +134,9 @@ This needs Google Chrome. Set `CHROME` to its path if it is not in the usual pla
 The button at the top right sets theme, font size and language. It saves them as `theme`, `fontSize` and `uiLang`,
 the same names as gorib.tech, so on goribco.github.io both sites share the choice.
 
+The home page keeps two lists in the browser, the favorites and the last six games played (`src/games/myGames.ts`). A game
+counts as played when it starts, not when its page opens. The search is in `src/games/search.ts`.
+
 The site's texts are in `contents/`. To add a language, add its files there and the language to `src/i18n/strings.ts`.
 The screens inside the games follow the language too: each game has its words in `src/games/<slug>/texts.ts`, and the words
 they share are in `src/games/shared/texts.ts`. A test checks that no language misses a text.

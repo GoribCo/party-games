@@ -17,11 +17,11 @@ In most games the phone lies on the table and everybody looks at it. When a game
 
 ## Language, theme and sound
 
-The button with the palette opens the settings: sound, language, light or dark theme and font size. Switch the sound off there, and the whole site and every game stay silent.
+The button with the palette opens the settings: sound, language, light or dark theme and font size. The speaker at the top switches the sound off and on with one tap, for the whole site and every game.
 
 ## Use it like an app
 
-On Android and on a computer, tap “Install app” at the top when your browser offers it. On an iPhone, open the website in Safari, tap Share and then “Add to Home Screen”.
+On Android and on a computer, tap “Install app” (on a phone, the arrow pointing down) at the top when your browser offers it. On an iPhone, open the website in Safari, tap Share and then “Add to Home Screen”.
 
 ## Play without internet
 

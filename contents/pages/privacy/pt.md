@@ -9,6 +9,7 @@ Isto fica guardado só no seu próprio navegador. Não podemos ver, e nada é en
 
 - suas configurações: tema, tamanho do texto, idioma e som
 - os nomes dos jogadores que você digitou
+- seus jogos favoritos e os últimos que você jogou
 - seus melhores resultados no Jutai
 - suas configurações e uma partida não terminada no Biskut Box e em O ladrão
 - uma cópia das páginas e dos jogos, para abrirem sem internet
