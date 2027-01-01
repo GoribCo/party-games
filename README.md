@@ -87,7 +87,7 @@ setup, `sholo-guti` has a computer player.
    and `facts` from `texts.ts`. Chor Dakat and Biskut Box do without `GameFlow`, because they have computers at the table and a saving of their own.
 
    The state of the game goes in `useKept` instead of `useState`. Then an unfinished game is kept after every move, and the
-   winners count for the evening. When the form of a state changes, raise `VERSION` in `flow/kept.ts`, so that nobody goes on
+   winners get on the score page. When the form of a state changes, raise `VERSION` in `flow/kept.ts`, so that nobody goes on
    with a game the new code cannot read.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
@@ -141,7 +141,7 @@ The button at the top right sets theme, font size and language. It saves them as
 the same names as gorib.tech, so on goribco.github.io both sites share the choice.
 
 The home page keeps two lists in the browser, the favorites and the last six games played (`src/games/myGames.ts`). A game
-counts as played when it starts, not when its page opens. The score of the evening is in `src/games/shared/evening.ts`. The search is in `src/games/search.ts`.
+counts as played when it starts, not when its page opens. The score page `/score/` shows the finished games of the last three days, from `src/games/shared/scores.ts`. The search is in `src/games/search.ts`.
 
 The site's texts are in `contents/`. To add a language, add its files there and the language to `src/i18n/strings.ts`.
 The screens inside the games follow the language too: each game has its words in `src/games/<slug>/texts.ts`, and the words

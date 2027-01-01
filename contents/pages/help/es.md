@@ -14,9 +14,9 @@ description: "Cómo elegir y empezar un juego, pasar el teléfono, cambiar los a
 
 La mayoría de los juegos se guardan después de cada jugada. Toca la flecha de arriba a la izquierda, cierra la página o atiende una llamada: «Continuar», en la primera pantalla del juego, sigue donde lo dejaste. Una partida nueva ocupa su lugar después de la primera jugada.
 
-## Marcador de la noche
+## Puntos de los últimos tres días
 
-Cuando juegan dos o más personas, la página de inicio cuenta cuántas veces ha ganado cada una, en todos los juegos juntos. Usad los mismos nombres en todos los juegos. El marcador vuelve a empezar solo doce horas después de la última partida.
+Toca «Puntos» en la barra de abajo; en un ordenador está arriba. Muestra todas las partidas terminadas de hoy, ayer y anteayer, y cuántas veces ha ganado cada persona. Para las victorias solo cuentan las partidas de dos o más personas. Usad los mismos nombres en todos los juegos. «Borrar» elimina todo el marcador.
 
 ## Un teléfono para todos
 

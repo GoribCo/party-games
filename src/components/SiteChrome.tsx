@@ -31,6 +31,7 @@ export function SiteHeader() {
           {SITE.name}
         </LocalLink>
         <InstallButton />
+        <PageLink id="score" className="max-sm:hidden" />
         <PageLink id="about" className="max-sm:hidden" />
         <PageLink id="help" className="max-sm:hidden" />
         <div className="flex items-center">

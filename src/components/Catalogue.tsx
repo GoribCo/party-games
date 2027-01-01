@@ -8,7 +8,6 @@ import { matchesSearch } from '@/games/search';
 import type { GameInfo } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
-import { EveningScore } from './EveningScore';
 import { FavoriteButton } from './FavoriteButton';
 import { LastPlayed } from './LastPlayed';
 import { LocalLink } from './LocalLink';
@@ -127,7 +126,6 @@ export function Catalogue() {
         </div>
         {!filtered && (
           <>
-            <EveningScore />
             <LastPlayed />
           </>
         )}

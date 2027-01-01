@@ -15,9 +15,9 @@ updated: 2027-01-01
 
 Most games are kept after every move. Tap the arrow at the top left, close the page, or let the phone ring: “Continue” on the first screen of the game goes on where you stopped. A new game takes its place after the first move.
 
-## Score of the evening
+## Score of the last three days
 
-When two or more people play, the home page counts who has won how often, in all games together. Use the same names in every game. The score starts again by itself twelve hours after the last game.
+Tap “Score” in the bar at the bottom, or at the top on a computer. It shows every finished game of today, yesterday and the day before, and who has won how often. Only games with two or more people count for the wins. Use the same names in every game. “Clear” deletes the whole score.
 
 ## One phone for everybody
 

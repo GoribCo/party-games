@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { CircleHelp, LayoutGrid, Shuffle } from 'lucide-react';
+import { LayoutGrid, Shuffle, Trophy } from 'lucide-react';
 import { PAGE_IDS, type PageId } from '@/content/pageIds';
 import { GAMES, gamePath } from '@/games/catalogue';
 import { playSound } from '@/games/shared/sound';
@@ -13,8 +13,8 @@ import { LocalLink } from './LocalLink';
 
 const navLink = 'py-2 font-medium underline-offset-4 hover:underline aria-[current]:underline';
 
-/** A link to a page of contents/pages/, marked while it is open. */
-export function PageLink({ id, className = '' }: { id: PageId; className?: string }) {
+/** A link to the score or a page of contents/pages/, marked while it is open. */
+export function PageLink({ id, className = '' }: { id: PageId | 'score'; className?: string }) {
   const { t } = useText();
   const here = splitPath(usePathname()).path.startsWith(`/${id}`);
   return (
@@ -56,9 +56,9 @@ export function TabBar({ links }: { links: Record<string, string> }) {
         <LayoutGrid className="h-6 w-6" aria-hidden="true" />
         {t('games')}
       </LocalLink>
-      <LocalLink href="/help/" aria-current={path.startsWith('/help') ? 'page' : undefined} className={TAB}>
-        <CircleHelp className="h-6 w-6" aria-hidden="true" />
-        {t('help')}
+      <LocalLink href="/score/" aria-current={path.startsWith('/score') ? 'page' : undefined} className={TAB}>
+        <Trophy className="h-6 w-6" aria-hidden="true" />
+        {t('score')}
       </LocalLink>
       <button
         type="button"

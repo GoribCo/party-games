@@ -14,9 +14,9 @@ description: "Como escolher e começar um jogo, passar o celular, mudar as confi
 
 A maioria dos jogos fica guardada depois de cada jogada. Toque na seta no alto à esquerda, feche a página ou atenda uma ligação: “Continuar”, na primeira tela do jogo, segue de onde você parou. Um novo jogo toma o lugar dele depois da primeira jogada.
 
-## Placar da noite
+## Placar dos últimos três dias
 
-Quando duas ou mais pessoas jogam, a página inicial conta quantas vezes cada uma venceu, em todos os jogos juntos. Use os mesmos nomes em todos os jogos. O placar recomeça sozinho doze horas depois do último jogo.
+Toque em “Placar” na barra de baixo; no computador fica no alto. Ele mostra todos os jogos terminados de hoje, ontem e anteontem, e quantas vezes cada pessoa venceu. Para as vitórias só contam os jogos com duas ou mais pessoas. Use os mesmos nomes em todos os jogos. “Apagar” elimina todo o placar.
 
 ## Um celular para todos
 

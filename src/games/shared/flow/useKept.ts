@@ -11,7 +11,7 @@ export const KeeperContext = createContext<{
 
 /**
  * `useState` for the state of a whole game. It is kept after every move, so that the game can go on another day, and the
- * winners count for the evening. The state has to survive JSON.
+ * winners get on the score page. The state has to survive JSON.
  * @param ended The winners once the game is over, and null before that.
  * @param steady False for a state that cannot be picked up again, such as rolling dice. The one before it is kept.
  */

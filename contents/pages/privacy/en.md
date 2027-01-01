@@ -13,7 +13,7 @@ These things are stored only in your own browser. We cannot see them, and nothin
 - your favorite games and the games you played last
 - your best scores in Jutai
 - the games you have not finished, and your settings in Biskut Box and Chor Dakat
-- the names and wins of the evening
+- the finished games of the last three days, with names and winners
 - a copy of the pages and games, so that they open without internet
 
 ## How to delete it

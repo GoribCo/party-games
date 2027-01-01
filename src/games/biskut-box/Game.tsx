@@ -22,7 +22,7 @@ import './biskut-box.css';
 import { BarBack } from '@/games/shared/flow/BarBack';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
-import { countGame } from '@/games/shared/evening';
+import { rememberGame } from '@/games/shared/scores';
 import { useGameTexts } from '@/games/shared/texts';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { later } from '@/games/shared/clock';
@@ -89,7 +89,8 @@ export default function BiskutBox() {
       vibrate(won ? 40 : 10);
       setGame(next);
       if (next.phase === 'over')
-        countGame(
+        rememberGame(
+          'biskut-box',
           config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
           winners(next)
         );

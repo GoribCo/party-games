@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { countGame } from '@/games/shared/evening';
+import { rememberGame } from '@/games/shared/scores';
 import { BarBack } from '@/games/shared/flow/BarBack';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
@@ -92,7 +92,8 @@ export default function ChorDakat() {
     if (isLastRound(game, config)) {
       saveGame(null);
       playSound('win');
-      countGame(
+      rememberGame(
+        'chor-dakat',
         config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
         ranking(game).flatMap((r) => (r.place === 1 ? [r.player] : []))
       );

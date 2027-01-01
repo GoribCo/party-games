@@ -2,7 +2,16 @@
 
 import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
-import { FileText, Info, Mail, Menu, MessageCircleQuestionMark, ShieldCheck, type LucideIcon } from 'lucide-react';
+import {
+  CircleHelp,
+  FileText,
+  Info,
+  Mail,
+  Menu,
+  MessageCircleQuestionMark,
+  ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 import type { PageId } from '@/content/pageIds';
 import { playSound } from '@/games/shared/sound';
 import { splitPath } from '@/i18n/paths';
@@ -11,8 +20,9 @@ import { TAB } from './SettingsMenu';
 import { LocalLink } from './LocalLink';
 import { Sheet } from './Sheet';
 
-/** The pages without a tab of their own. */
-const ICONS: Record<Exclude<PageId, 'help'>, LucideIcon> = {
+/** The pages to read. */
+const ICONS: Record<PageId, LucideIcon> = {
+  help: CircleHelp,
   about: Info,
   faq: MessageCircleQuestionMark,
   contact: Mail,

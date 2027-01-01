@@ -12,7 +12,7 @@ Esto se guarda solo en tu propio navegador. No podemos verlo y no se envía a na
 - tus juegos favoritos y los últimos que has jugado
 - tus mejores resultados en Jutai
 - las partidas sin terminar, y tus ajustes en Biskut Box y El ladrón
-- los nombres y las victorias de la noche
+- las partidas terminadas de los últimos tres días, con nombres y ganadores
 - una copia de las páginas y los juegos, para que se abran sin internet
 
 ## Cómo borrarlo

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { countGame } from '@/games/shared/evening';
+import { rememberGame } from '@/games/shared/scores';
 import type { GameInfo } from '@/games/types';
 import type { Lang } from '@/i18n/strings';
 import { useGameTexts } from '../texts';
@@ -62,7 +62,7 @@ export function GameFlow<Config extends { names: string[] }>({
       end: (winners: readonly number[]) => {
         saveKept(info.slug, null);
         // with only one name in it, somebody played alone or against the computer
-        countGame(config.names, winners);
+        rememberGame(info.slug, config.names, winners);
       },
     }),
     [resumed, info, config, round]
