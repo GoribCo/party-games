@@ -60,7 +60,14 @@ export function drawCard(game: Game, rng: Rng = Math.random): Game {
   if (game.die) {
     // a die is never too big: near the end it gives the lines that are left
     const card = 1 + Math.floor(rng() * MAX_CARD);
-    return { ...game, card, turnLines: [], turnWon: 0, phase: 'lines', linesLeft: Math.min(card, openLines(game).length) };
+    return {
+      ...game,
+      card,
+      turnLines: [],
+      turnWon: 0,
+      phase: 'lines',
+      linesLeft: Math.min(card, openLines(game).length),
+    };
   }
   const { card, deck } = takeCard(game.deck, rng);
   const drawn = { ...game, card, deck, turnLines: [], turnWon: 0 };

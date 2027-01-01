@@ -3,11 +3,27 @@
   animation: pull-hint 1.8s ease-in-out infinite;
 }
 @keyframes pull-hint {
-  0%, 15% { transform: translateY(0); opacity: 0; }
-  30% { opacity: 1; }
-  75% { transform: translateY(17px); opacity: 1; }
-  90%, 100% { transform: translateY(17px); opacity: 0; }
+  0%,
+  15% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(17px);
+    opacity: 1;
+  }
+  90%,
+  100% {
+    transform: translateY(17px);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pull-hint { animation: none; transform: translateY(12px); }
+  .pull-hint {
+    animation: none;
+    transform: translateY(12px);
+  }
 }

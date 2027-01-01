@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { PARTS } from '../logic/engine';
 import { GOAL_RADIUS, KEY_RADIUS, SIZE, twoSpirals } from '../logic/spiral';
 import { TEXTS } from '../texts';
@@ -33,18 +33,44 @@ export const KeyBoard = memo(function KeyBoard({ done, active }: KeyBoardProps) 
       <rect width={SIZE} height={SIZE} rx="5" fill="var(--table)" />
       {PATHS.map(([start, ...fields], p) => (
         <g key={p}>
-          <polyline points={[start, ...fields, { x: SIZE / 2, y: SIZE / 2 }].map((f) => `${f.x.toFixed(2)},${f.y.toFixed(2)}`).join(' ')} fill="none" stroke="#fff" strokeWidth="3" strokeLinejoin="round" opacity="0.6" />
+          <polyline
+            points={[start, ...fields, { x: SIZE / 2, y: SIZE / 2 }]
+              .map((f) => `${f.x.toFixed(2)},${f.y.toFixed(2)}`)
+              .join(' ')}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            opacity="0.6"
+          />
           {fields.map(({ x, y }, i) => (
-            <g key={i} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`} stroke="#17203a" strokeWidth="0.45" strokeLinejoin="round">
+            <g
+              key={i}
+              transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}
+              stroke="#17203a"
+              strokeWidth="0.45"
+              strokeLinejoin="round"
+            >
               {PARTS[i] === 1 ? (
                 <circle r={KEY_RADIUS - 0.4} fill={done[p] > BEFORE[i] ? PLAYER_COLORS[p] : '#fff'} />
               ) : (
-                Array.from({ length: PARTS[i] }, (_, part) => <path key={part} d={slice(part, PARTS[i], KEY_RADIUS - 0.4)} fill={done[p] > BEFORE[i] + part ? PLAYER_COLORS[p] : '#fff'} />)
+                Array.from({ length: PARTS[i] }, (_, part) => (
+                  <path
+                    key={part}
+                    d={slice(part, PARTS[i], KEY_RADIUS - 0.4)}
+                    fill={done[p] > BEFORE[i] + part ? PLAYER_COLORS[p] : '#fff'}
+                  />
+                ))
               )}
             </g>
           ))}
           <g transform={`translate(${start.x.toFixed(2)} ${start.y.toFixed(2)})`}>
-            <circle r={KEY_RADIUS} fill={PLAYER_COLORS[p]} stroke={p === active ? '#17203a' : '#fff'} strokeWidth={p === active ? 1.2 : 0.8} />
+            <circle
+              r={KEY_RADIUS}
+              fill={PLAYER_COLORS[p]}
+              stroke={p === active ? '#17203a' : '#fff'}
+              strokeWidth={p === active ? 1.2 : 0.8}
+            />
             <text textAnchor="middle" dy="0.35em" fontSize="6" fontWeight="800" fill="#fff">
               {num(p + 1)}
             </text>

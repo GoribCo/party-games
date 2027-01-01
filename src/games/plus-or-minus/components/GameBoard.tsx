@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DrawButton } from '../../shared/DrawButton';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DrawButton } from '@/games/shared/cards/DrawButton';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { cross, draw, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../plus-or-minus.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.numbers, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.numbers, names.length, first), byWinners);
   // a number that was tapped by mistake
   const [wrong, setWrong] = useState<{ n: number; times: number } | null>(null);
   const over = game.winners.length > 0;
@@ -51,7 +52,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         ? s.start
         : last.number === null
           ? fill(s.nothing, sums(last.cards))
-          : fill(last.number === last.cards[0] + last.cards[1] ? '{a} + {b} = {sum}' : '{a} − {b} = {less}', sums(last.cards));
+          : fill(
+              last.number === last.cards[0] + last.cards[1] ? '{a} + {b} = {sum}' : '{a} − {b} = {less}',
+              sums(last.cards)
+            );
 
   return (
     <BoardLayout

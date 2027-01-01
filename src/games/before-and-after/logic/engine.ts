@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** The column in the middle shows the numbers from 1 up to this one. */
@@ -34,7 +34,8 @@ export const defaultConfig = (): GameConfig => ({ numbers: 6, names: ['', ''] })
 export const cardFor = (place: number) => Math.floor(place / 2) + (place % 2 === 0 ? 0 : 2);
 
 /** The free places for a card: after the number before it, and before the number after it. */
-export const placesFor = (board: boolean[], card: number) => board.flatMap((filled, place) => (!filled && cardFor(place) === card ? [place] : []));
+export const placesFor = (board: boolean[], card: number) =>
+  board.flatMap((filled, place) => (!filled && cardFor(place) === card ? [place] : []));
 
 export const filled = (board: boolean[]) => board.filter(Boolean).length;
 
@@ -57,14 +58,21 @@ export function draw(game: Game): Game {
   if (game.card !== null || game.winners.length > 0) return game;
   const [card, ...pile] = game.piles[game.turn];
   const next = { ...game, piles: game.piles.with(game.turn, pile) };
-  return placesFor(game.boards[game.turn], card).length > 0 ? { ...next, card } : endTurn({ ...next, last: { player: game.turn, card, place: null } });
+  return placesFor(game.boards[game.turn], card).length > 0
+    ? { ...next, card }
+    : endTurn({ ...next, last: { player: game.turn, card, place: null } });
 }
 
 /** Puts the card in a place. In a wrong place nothing happens. */
 export function put(game: Game, place: number): Game {
   const board = game.boards[game.turn];
   if (game.card === null || !placesFor(board, game.card).includes(place)) return game;
-  return endTurn({ ...game, boards: game.boards.with(game.turn, board.with(place, true)), card: null, last: { player: game.turn, card: game.card, place } });
+  return endTurn({
+    ...game,
+    boards: game.boards.with(game.turn, board.with(place, true)),
+    card: null,
+    last: { player: game.turn, card: game.card, place },
+  });
 }
 
 /** The round is always finished, so that everybody has drawn equally often. */

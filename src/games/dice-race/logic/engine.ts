@@ -8,10 +8,10 @@ export function uid(prefix = 'id'): string {
 }
 
 export function createPlayers(config: GameConfig): Player[] {
-  const safeCount = clamp(config.playerCount, MIN_PLAYERS, MAX_PLAYERS);
+  const safeCount = clamp(config.names.length, MIN_PLAYERS, MAX_PLAYERS);
   return Array.from({ length: safeCount }, (_, i) => ({
     id: uid('p'),
-    name: config.playerNames[i]?.trim() ?? '',
+    name: config.names[i]?.trim() ?? '',
     colorIndex: i,
     scoops: [],
     finished: false,
@@ -23,7 +23,7 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
-export { rollDice } from '../../shared/rollDice';
+export { rollDice } from '@/games/shared/dice/rollDice';
 
 export function currentTotal(player: Player): number {
   return player.scoops[player.scoops.length - 1] ?? 0;
@@ -56,8 +56,7 @@ export function computeRankings(players: Player[]): PlayerRanking[] {
 export function defaultConfig(): GameConfig {
   return {
     rule: 'classic',
-    playerCount: MIN_PLAYERS,
     stackSize: clamp(DEFAULT_STACK, MIN_STACK, MAX_STACK),
-    playerNames: ['', ''],
+    names: ['', ''],
   };
 }

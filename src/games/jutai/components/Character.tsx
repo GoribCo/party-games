@@ -21,53 +21,72 @@ export function Head({ dir, state, hair = '#1c1917', cap, tuft }: HeadProps) {
   const turn = state === 'spit' ? dir * 80 : state === 'talk' ? dir * 62 : state === 'slapped' ? dir * 25 : 0;
   return (
     <>
-    <g className="char" style={{ transform: `rotate(${turn}deg)` }}>
-      <circle cx={-r - 1} cy="2" r="6.5" fill={SKIN_DARK} />
-      <circle cx={r + 1} cy="2" r="6.5" fill={SKIN_DARK} />
-      <circle r={r} fill={SKIN} />
-      <path d={`M-3.5 ${-r + 1} L0 ${-r - 5} L3.5 ${-r + 1}Z`} fill={SKIN} stroke={SKIN_DARK} strokeWidth=".8" />
-      {cap ? (
-        <g>
-          <circle cy="5" r={r} fill={cap} />
-          <rect x="-10" y={-r - 3} width="20" height="8" rx="3" fill="#172554" />
-        </g>
-      ) : (
-        <g>
-          <circle cy="5" r={r - 1} fill={hair} />
-          {tuft && <path d="M-5 -6 L-9 -14 M0 -8 L0 -17 M5 -6 L9 -14" stroke={hair} strokeWidth="3.2" strokeLinecap="round" fill="none" />}
-        </g>
-      )}
-      {state === 'spit' && (
-        <g>
-          <circle cx={-r * 0.8} cy={-r * 0.45} r="5.5" fill={SKIN} stroke="#00000022" />
-          <circle cx={r * 0.8} cy={-r * 0.45} r="5.5" fill={SKIN} stroke="#00000022" />
-          <ellipse cy={-r + 1} rx="4" ry="3" fill="#b91c1c" />
-          <rect x="-1.6" y={-r - 1} width="3.4" height="4.5" rx="1" fill="#fff" stroke="#9ca3af" strokeWidth=".5" />
-          <g className="spit-drop">
-            <path d={`M0 ${-r - 26} C7 ${-r - 14} 6 ${-r - 6} 0 ${-r - 6} C-6 ${-r - 6} -7 ${-r - 14} 0 ${-r - 26}Z`} fill="#e8f3ff" stroke="#5a93c9" strokeWidth="1.5" />
-            <circle cx="-10" cy={-r - 20} r="3.5" fill="#e8f3ff" stroke="#5a93c9" />
-            <circle cx="9" cy={-r - 28} r="2.8" fill="#e8f3ff" stroke="#5a93c9" />
+      <g className="char" style={{ transform: `rotate(${turn}deg)` }}>
+        <circle cx={-r - 1} cy="2" r="6.5" fill={SKIN_DARK} />
+        <circle cx={r + 1} cy="2" r="6.5" fill={SKIN_DARK} />
+        <circle r={r} fill={SKIN} />
+        <path d={`M-3.5 ${-r + 1} L0 ${-r - 5} L3.5 ${-r + 1}Z`} fill={SKIN} stroke={SKIN_DARK} strokeWidth=".8" />
+        {cap ? (
+          <g>
+            <circle cy="5" r={r} fill={cap} />
+            <rect x="-10" y={-r - 3} width="20" height="8" rx="3" fill="#172554" />
           </g>
-        </g>
-      )}
-      {state === 'slapped' && (
-        <g>
-          <circle cx={-r * 0.6} cy={-r * 0.2} r="6" fill="#ef4444" opacity=".55" />
-          <g fill="#facc15" stroke="#ca8a04" strokeWidth=".5">
-            <path d="M-20 -22 l1.6 4 4 .4 -3 2.5 1 4 -3.6 -2.4 -3.6 2.4 1 -4 -3 -2.5 4 -.4z" />
-            <path d="M14 -26 l1.3 3.2 3.2 .3 -2.4 2 .8 3.2 -2.9 -1.9 -2.9 1.9 .8 -3.2 -2.4 -2 3.2 -.3z" />
+        ) : (
+          <g>
+            <circle cy="5" r={r - 1} fill={hair} />
+            {tuft && (
+              <path
+                d="M-5 -6 L-9 -14 M0 -8 L0 -17 M5 -6 L9 -14"
+                stroke={hair}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                fill="none"
+              />
+            )}
           </g>
-        </g>
-      )}
-    </g>
-    {state === 'talk' && (
-      <g className="talk" transform={`translate(${dir * 44} -34)`}>
-        <path d={`M-20 -14 H20 a6 6 0 0 1 6 6 V8 a6 6 0 0 1 -6 6 H${-dir * 4} L${-dir * 20} 26 L${-dir * 16} 14 H-20 a6 6 0 0 1 -6 -6 V-8 a6 6 0 0 1 6 -6Z`} fill="#fff" stroke="#24324f" strokeWidth="1.5" strokeLinejoin="round" />
-        {[-10, 0, 10].map((x) => (
-          <circle key={x} cx={x} r="3" fill="#24324f" />
-        ))}
+        )}
+        {state === 'spit' && (
+          <g>
+            <circle cx={-r * 0.8} cy={-r * 0.45} r="5.5" fill={SKIN} stroke="#00000022" />
+            <circle cx={r * 0.8} cy={-r * 0.45} r="5.5" fill={SKIN} stroke="#00000022" />
+            <ellipse cy={-r + 1} rx="4" ry="3" fill="#b91c1c" />
+            <rect x="-1.6" y={-r - 1} width="3.4" height="4.5" rx="1" fill="#fff" stroke="#9ca3af" strokeWidth=".5" />
+            <g className="spit-drop">
+              <path
+                d={`M0 ${-r - 26} C7 ${-r - 14} 6 ${-r - 6} 0 ${-r - 6} C-6 ${-r - 6} -7 ${-r - 14} 0 ${-r - 26}Z`}
+                fill="#e8f3ff"
+                stroke="#5a93c9"
+                strokeWidth="1.5"
+              />
+              <circle cx="-10" cy={-r - 20} r="3.5" fill="#e8f3ff" stroke="#5a93c9" />
+              <circle cx="9" cy={-r - 28} r="2.8" fill="#e8f3ff" stroke="#5a93c9" />
+            </g>
+          </g>
+        )}
+        {state === 'slapped' && (
+          <g>
+            <circle cx={-r * 0.6} cy={-r * 0.2} r="6" fill="#ef4444" opacity=".55" />
+            <g fill="#facc15" stroke="#ca8a04" strokeWidth=".5">
+              <path d="M-20 -22 l1.6 4 4 .4 -3 2.5 1 4 -3.6 -2.4 -3.6 2.4 1 -4 -3 -2.5 4 -.4z" />
+              <path d="M14 -26 l1.3 3.2 3.2 .3 -2.4 2 .8 3.2 -2.9 -1.9 -2.9 1.9 .8 -3.2 -2.4 -2 3.2 -.3z" />
+            </g>
+          </g>
+        )}
       </g>
-    )}
+      {state === 'talk' && (
+        <g className="talk" transform={`translate(${dir * 44} -34)`}>
+          <path
+            d={`M-20 -14 H20 a6 6 0 0 1 6 6 V8 a6 6 0 0 1 -6 6 H${-dir * 4} L${-dir * 20} 26 L${-dir * 16} 14 H-20 a6 6 0 0 1 -6 -6 V-8 a6 6 0 0 1 6 -6Z`}
+            fill="#fff"
+            stroke="#24324f"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          {[-10, 0, 10].map((x) => (
+            <circle key={x} cx={x} r="3" fill="#24324f" />
+          ))}
+        </g>
+      )}
     </>
   );
 }
@@ -84,7 +103,12 @@ export function Sandal({ foot = false, sole = true }: { foot?: boolean; sole?: b
             stroke="#1f5fd0"
             strokeWidth="3"
           />
-          <path d="M0 -42 C11 -42 13 -30 12 -16 C11 0 9 14 10 28 C10 38 6 42 0 42" fill="none" stroke="#dbe5ef" strokeWidth="3" />
+          <path
+            d="M0 -42 C11 -42 13 -30 12 -16 C11 0 9 14 10 28 C10 38 6 42 0 42"
+            fill="none"
+            stroke="#dbe5ef"
+            strokeWidth="3"
+          />
         </g>
       )}
       {foot && (

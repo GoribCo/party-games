@@ -1,4 +1,4 @@
-import { pathOf } from '../../shared/strokes';
+import { pathOf } from '@/games/shared/logic/strokes';
 import type { Drawing } from '../logic/engine';
 
 /** A drawing is SIZE by SIZE. */
@@ -22,7 +22,15 @@ export function Sketch({ drawing, label, className = '', ...props }: SketchProps
         {...props}
       >
         {drawing.map((line, i) => (
-          <path key={i} d={pathOf(line)} fill="none" stroke="#17203a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            key={i}
+            d={pathOf(line)}
+            fill="none"
+            stroke="#17203a"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         ))}
       </svg>
     </div>

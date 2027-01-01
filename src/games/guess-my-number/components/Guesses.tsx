@@ -1,9 +1,11 @@
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import type { Guess } from '../logic/engine';
 import { TEXTS } from '../texts';
 
 /** A full dot: right place. A ring: right digit in another place. */
-export const Mark = ({ kind }: { kind: 'place' | 'other' }) => <i className={`guess-mark guess-${kind}`} aria-hidden="true" />;
+export const Mark = ({ kind }: { kind: 'place' | 'other' }) => (
+  <i className={`guess-mark guess-${kind}`} aria-hidden="true" />
+);
 
 /** What one player has tried, the newest first. */
 export function Guesses({ guesses, color, title }: { guesses: Guess[]; color: string; title: string }) {
@@ -22,7 +24,9 @@ export function Guesses({ guesses, color, title }: { guesses: Guess[]; color: st
               className="mb-1 flex items-center gap-1.5 rounded-lg bg-white/70 px-2 py-1 text-navy"
               aria-label={`${[...number].map((d) => num(+d)).join(' ')}: ${fill(s.result, { places, others })}`}
             >
-              <span className="min-w-0 flex-1 font-display text-lg leading-tight font-bold tracking-widest tabular-nums">{[...number].map((d) => num(+d)).join('')}</span>
+              <span className="min-w-0 flex-1 font-display text-lg leading-tight font-bold tracking-widest tabular-nums">
+                {[...number].map((d) => num(+d)).join('')}
+              </span>
               <span className="flex items-center gap-1 text-sm font-extrabold tabular-nums">
                 {num(places)}
                 <Mark kind="place" />

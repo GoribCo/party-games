@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Check, Eraser } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN } from '../../shared/BoardParts';
-import { pointOf } from '../../shared/strokes';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_AREA, BOARD_SCREEN } from '@/games/shared/board/BoardParts';
+import { pointOf } from '@/games/shared/logic/strokes';
+import { useGameTexts } from '@/games/shared/texts';
+import { later } from '@/games/shared/clock';
 import type { Drawing } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { SIZE, Sketch } from './Sketch';
@@ -25,8 +26,7 @@ export function DrawTurn({ word, progress, seconds, onDone }: DrawTurnProps) {
   // when the time is over, whatever is on the paper counts
   const tick = useEffectEvent(() => (left > 1 ? setLeft(left - 1) : onDone(drawing)));
   useEffect(() => {
-    const id = window.setTimeout(tick, 1000);
-    return () => window.clearTimeout(id);
+    return later(tick, 1000);
   }, [left]);
 
   return (
@@ -39,10 +39,16 @@ export function DrawTurn({ word, progress, seconds, onDone }: DrawTurnProps) {
           </span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-line">
-          <div className="h-full rounded-full bg-accent transition-[width] duration-1000 ease-linear" style={{ width: `${((left - 1) / seconds) * 100}%` }} />
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-1000 ease-linear"
+            style={{ width: `${((left - 1) / seconds) * 100}%` }}
+          />
         </div>
       </div>
-      <h2 className="text-center font-display text-4xl leading-tight font-bold wrap-break-word sideways:self-center sideways:text-3xl" aria-live="assertive">
+      <h2
+        className="text-center font-display text-4xl leading-tight font-bold wrap-break-word sideways:self-center sideways:text-3xl"
+        aria-live="assertive"
+      >
         {word}
       </h2>
       <div className={BOARD_AREA}>
@@ -73,7 +79,10 @@ export function DrawTurn({ word, progress, seconds, onDone }: DrawTurnProps) {
         >
           <Eraser className="h-5 w-5" aria-hidden="true" /> {s.erase}
         </button>
-        <button onClick={() => onDone(drawing)} className="flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 font-bold text-paper transition active:scale-95 sideways:py-2">
+        <button
+          onClick={() => onDone(drawing)}
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-3 font-bold text-paper transition active:scale-95 sideways:py-2"
+        >
           <Check className="h-5 w-5" aria-hidden="true" /> {s.done}
         </button>
       </div>

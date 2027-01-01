@@ -1,9 +1,17 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { effect, HIGHEST, newGame, play, type Game } from './engine';
 
 test('a card steals a pile, takes from the table, or stays there', () => {
-  let game: Game = { ...newGame(2), table: [1, 4], hands: [[4, 2, 8], [4, 5, 6]], pile: [7, 7, 7, 7] };
+  let game: Game = {
+    ...newGame(2),
+    table: [1, 4],
+    hands: [
+      [4, 2, 8],
+      [4, 5, 6],
+    ],
+    pile: [7, 7, 7, 7],
+  };
   game = play(game, 0);
   expect([game.table, game.piles[0], game.last?.how]).toEqual([[1], [4, 4], 'took']);
   expect(effect(game, 4)).toEqual({ how: 'stole', from: 0 });
@@ -22,9 +30,14 @@ test('no card is lost, every game ends, and choosing well helps', () => {
       let game = newGame(players, i % players, random);
       while (game.winners.length === 0) {
         const hand = game.hands[game.turn];
-        const index = game.turn === 0 ? hand.indexOf([...hand].sort((a, b) => order[effect(game, a).how] - order[effect(game, b).how])[0]) : Math.floor(random() * hand.length);
+        const index =
+          game.turn === 0
+            ? hand.indexOf([...hand].sort((a, b) => order[effect(game, a).how] - order[effect(game, b).how])[0])
+            : Math.floor(random() * hand.length);
         game = play(game, index);
-        expect(game.pile.length + game.table.length + game.hands.flat().length + game.piles.flat().length).toBe(HIGHEST * 4);
+        expect(game.pile.length + game.table.length + game.hands.flat().length + game.piles.flat().length).toBe(
+          HIGHEST * 4
+        );
       }
       game.winners.forEach((p) => wins[p]++);
     }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { cardFor, draw, NUMBERS, newGame, placesFor, put } from './engine';
 
 test('a card belongs one after the smaller number or one before the larger one', () => {
@@ -13,7 +13,13 @@ test('a card belongs one after the smaller number or one before the larger one',
 });
 
 test('a card goes only where it belongs, and one without a place ends the turn', () => {
-  const start = { ...newGame(6, 2, 0, seeded(1)), piles: [[3, 0, 0], [5, 5, 5]] };
+  const start = {
+    ...newGame(6, 2, 0, seeded(1)),
+    piles: [
+      [3, 0, 0],
+      [5, 5, 5],
+    ],
+  };
   const drawn = draw(start);
   expect([drawn.card, drawn.turn]).toEqual([3, 0]);
   expect(draw(drawn)).toBe(drawn);

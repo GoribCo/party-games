@@ -26,7 +26,7 @@ export type Trains = (typeof TRAINS)[number];
 
 /** What the site needs to know about a game to list it. Its picture is public/games/<slug>.webp. */
 export interface GameInfo {
-  /** The address of the game: /slug/ */
+  /** The address of the game: /g/slug/ */
   slug: string;
   name: string;
   /** The name in Bangla letters. */

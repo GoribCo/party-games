@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameEvent, Spitter } from '../logic/engine';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
+import { later } from '@/games/shared/clock';
 import { TEXTS } from '../texts';
 import { Head, Sandal, type CharState } from './Character';
 
@@ -50,11 +51,11 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
   const hitId = event?.type === 'hit' || event?.type === 'oops' ? event.id : null;
   useEffect(() => {
     if (hitId === null) return;
-    const t1 = setTimeout(() => setPhase({ id: hitId, landed: true, done: false }), 150);
-    const t2 = setTimeout(() => setPhase({ id: hitId, landed: true, done: true }), 650);
+    const stop1 = later(() => setPhase({ id: hitId, landed: true, done: false }), 150);
+    const stop2 = later(() => setPhase({ id: hitId, landed: true, done: true }), 650);
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      stop1();
+      stop2();
     };
   }, [hitId]);
   const current = phase.id === hitId ? phase : null;
@@ -110,7 +111,7 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
               <path d={`M${s * 24} 12 L${s * 13} -20`} stroke={p.shirt} strokeWidth="9" strokeLinecap="round" />
               <circle cx={s * 13} cy="-22" r="5" fill={SKIN} />
             </g>
-          ),
+          )
         )}
         <Head dir={1} state="idle" hair={p.id === 'M' ? '#44403c' : '#1c1917'} />
       </g>
@@ -144,7 +145,9 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
   }
 
   const treads = (w: number, y0: number) =>
-    Array.from({ length: 8 }, (_, i) => <rect key={i} x={-w / 2} y={y0 + 12 * i} width={w} height="5" fill="#52525b" />);
+    Array.from({ length: 8 }, (_, i) => (
+      <rect key={i} x={-w / 2} y={y0 + 12 * i} width={w} height="5" fill="#52525b" />
+    ));
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#c3dbe9]">
@@ -170,7 +173,16 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
           {Array.from({ length: 10 }, (_, i) => (
             <g key={i} transform={`translate(0 ${-480 + i * 240})`}>
               {PAVE.map((b, j) => (
-                <rect key={`s${j}`} x={b.x + 7} y={b.y + 9} width={b.w} height={b.h} rx="4" fill="#17203a" opacity=".12" />
+                <rect
+                  key={`s${j}`}
+                  x={b.x + 7}
+                  y={b.y + 9}
+                  width={b.w}
+                  height={b.h}
+                  rx="4"
+                  fill="#17203a"
+                  opacity=".12"
+                />
               ))}
               {PAVE.map((b, j) => (
                 <rect key={j} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" fill={b.c} />
@@ -199,7 +211,11 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
           ))}
 
           {/* its shadow on the road */}
-          <path d="M84 176 Q84 140 122 124 L150 96 Q194 66 238 96 L266 124 Q304 140 304 176 L304 440 Q304 462 282 462 L106 462 Q84 462 84 440Z" fill="#17203a" opacity=".22" />
+          <path
+            d="M84 176 Q84 140 122 124 L150 96 Q194 66 238 96 L266 124 Q304 140 304 176 L304 440 Q304 462 282 462 L106 462 Q84 462 84 440Z"
+            fill="#17203a"
+            opacity=".22"
+          />
 
           {/* body: nose, green shell, interior floor, seats */}
           <path
@@ -232,14 +248,36 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
           {swing}
 
           {/* translucent roof so the passengers stay visible from above */}
-          <path d="M76 150 Q76 130 110 116 L250 116 Q284 130 284 150 L284 430 Q284 440 270 440 L90 440 Q76 440 76 430Z" fill="#1c7659" opacity=".12" stroke="#1c7659" strokeOpacity=".5" strokeWidth="3" pointerEvents="none" />
-          {[[86, 126], [274, 126], [86, 432], [274, 432]].map(([x, y]) => (
+          <path
+            d="M76 150 Q76 130 110 116 L250 116 Q284 130 284 150 L284 430 Q284 440 270 440 L90 440 Q76 440 76 430Z"
+            fill="#1c7659"
+            opacity=".12"
+            stroke="#1c7659"
+            strokeOpacity=".5"
+            strokeWidth="3"
+            pointerEvents="none"
+          />
+          {[
+            [86, 126],
+            [274, 126],
+            [86, 432],
+            [274, 432],
+          ].map(([x, y]) => (
             <circle key={x + '-' + y} cx={x} cy={y} r="5" fill="#1c7659" pointerEvents="none" />
           ))}
 
           {/* tap the spitting head (drawn last so nothing sits on top of it) */}
           {spitter && (
-            <rect x={FRONT[spitter].x - 46} y={FRONT[spitter].y - 46} width="92" height="92" fill="transparent" style={{ cursor: 'pointer' }} onPointerDown={onSpitterTap} aria-label={s.shout} />
+            <rect
+              x={FRONT[spitter].x - 46}
+              y={FRONT[spitter].y - 46}
+              width="92"
+              height="92"
+              fill="transparent"
+              style={{ cursor: 'pointer' }}
+              onPointerDown={onSpitterTap}
+              aria-label={s.shout}
+            />
           )}
         </g>
       </svg>

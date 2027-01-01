@@ -325,6 +325,118 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Screens and texts in five languages
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **57. L-Game**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **58. Black Hole**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **59. Triangles**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **60. Circle the Dots**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **61. Star Rows**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **62. Spider Web**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **63. Maze Race**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **64. Secret Code**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **65. Countdown**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **66. Odd and Even**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **67. Matching Sides**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **68. Left or Right**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **69. Sliding Numbers: two more ways**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **70. Spiral Race: the star**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **71. Color It: into the box**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **72. Stop or Roll**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **73. Hot Potato**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **74. Odd One Out**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **75. Sholo Guti**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages, and a computer player
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [x] Sort videos 46–93, 95 and 96
 - [x] Sort videos 94 and 97–188
+- [x] Sort videos 189–235
 - [ ] Move the downloaded videos in `docs/sample-games/reels/` to `docs/sample-games/processed/`, if there are any

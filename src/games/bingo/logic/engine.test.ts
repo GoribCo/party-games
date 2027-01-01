@@ -1,12 +1,15 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { call, drawNumber, fullLines, LINES, newGame, type Game } from './engine';
 
 const inOrder = Array.from({ length: 25 }, (_, i) => i + 1);
 
 test('twelve lines: rows, columns and both slanting ones', () => {
   expect(LINES).toHaveLength(12);
-  expect(LINES.slice(-2)).toEqual([[0, 6, 12, 18, 24], [4, 8, 12, 16, 20]]);
+  expect(LINES.slice(-2)).toEqual([
+    [0, 6, 12, 18, 24],
+    [4, 8, 12, 16, 20],
+  ]);
   expect(fullLines(inOrder, [1, 2, 3, 4, 5, 6, 11, 16, 21])).toHaveLength(2);
 });
 
@@ -30,7 +33,11 @@ test('two players can win at the same time', () => {
 /** Calls the number that brings the caller closest to full lines. */
 function wanted(game: Game, random: () => number): number {
   const board = game.boards[game.turn];
-  const worth = (n: number) => LINES.filter((line) => line.includes(board.indexOf(n))).reduce((sum, line) => sum + 4 ** line.filter((s) => game.called.includes(board[s])).length, random());
+  const worth = (n: number) =>
+    LINES.filter((line) => line.includes(board.indexOf(n))).reduce(
+      (sum, line) => sum + 4 ** line.filter((s) => game.called.includes(board[s])).length,
+      random()
+    );
   return game.pile.map((n) => ({ n, w: worth(n) })).sort((a, b) => b.w - a.w)[0].n;
 }
 

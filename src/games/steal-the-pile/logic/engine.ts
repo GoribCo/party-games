@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** Whether everybody may see the cards of the player whose turn it is, or the phone is handed over. */
 export type Hands = 'open' | 'secret';
@@ -31,7 +31,10 @@ const TABLE = 4;
 export const defaultConfig = (): GameConfig => ({ hands: 'open', names: ['', ''] });
 
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
-  const cards = shuffle(Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1), random);
+  const cards = shuffle(
+    Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1),
+    random
+  );
   const dealt = TABLE + players * HAND;
   return {
     table: cards.slice(0, TABLE),
@@ -46,7 +49,11 @@ export function newGame(players: number, first = 0, random: () => number = Math.
 
 /** What a card would do: steal the largest pile with the same number on top, take one from the table, or stay there. */
 export function effect(game: Game, card: number): { how: 'stole' | 'took' | 'left'; from: number | null } {
-  const from = game.piles.reduce<number | null>((best, pile, p) => (p !== game.turn && pile.at(-1) === card && pile.length > (best === null ? 0 : game.piles[best].length) ? p : best), null);
+  const from = game.piles.reduce<number | null>(
+    (best, pile, p) =>
+      p !== game.turn && pile.at(-1) === card && pile.length > (best === null ? 0 : game.piles[best].length) ? p : best,
+    null
+  );
   return from !== null ? { how: 'stole', from } : { how: game.table.includes(card) ? 'took' : 'left', from: null };
 }
 
@@ -58,11 +65,19 @@ export function play(game: Game, index: number): Game {
   const { how, from } = effect(game, card);
   const got = how === 'left' ? [] : how === 'took' ? [card, card] : [...game.piles[from!], card];
   const piles = (from === null ? game.piles : game.piles.with(from, [])).with(player, [...game.piles[player], ...got]);
-  const hands = game.hands.with(player, game.pile.length > 0 ? hand.with(index, game.pile[0]) : hand.toSpliced(index, 1));
+  const hands = game.hands.with(
+    player,
+    game.pile.length > 0 ? hand.with(index, game.pile[0]) : hand.toSpliced(index, 1)
+  );
   const next: Game = {
     ...game,
     pile: game.pile.slice(1),
-    table: how === 'left' ? [...game.table, card] : how === 'took' ? game.table.toSpliced(game.table.indexOf(card), 1) : game.table,
+    table:
+      how === 'left'
+        ? [...game.table, card]
+        : how === 'took'
+          ? game.table.toSpliced(game.table.indexOf(card), 1)
+          : game.table,
     hands,
     piles,
     last: { player, card, how, from, count: got.length },

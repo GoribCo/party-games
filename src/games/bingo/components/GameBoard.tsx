@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DrawButton } from '../../shared/DrawButton';
-import type { PlayProps } from '../../shared/GameFlow';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DrawButton } from '@/games/shared/cards/DrawButton';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { call, drawNumber, fullLines, LINES_TO_WIN, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Card } from './Card';
@@ -12,7 +12,7 @@ import '../bingo.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const over = game.winners.length > 0;
   const inTurn = config.rule === 'turns';
   // after a call the caller sees their own board for a moment
@@ -29,7 +29,16 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     setGame(next);
   };
   const card = (p: number, onCall?: (n: number) => void, small = false) => (
-    <Card key={p} name={names[p]} player={p} numbers={game.boards[p]} called={game.called} lines={lines(p)} small={small} onCall={onCall} />
+    <Card
+      key={p}
+      name={names[p]}
+      player={p}
+      numbers={game.boards[p]}
+      called={game.called}
+      lines={lines(p)}
+      small={small}
+      onCall={onCall}
+    />
   );
   const others = names.map((_, p) => p).filter((p) => p !== active);
 
@@ -39,10 +48,32 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       active={over ? (game.winners.length === 1 ? game.winners[0] : null) : inTurn ? active : null}
       value={(p) => `${num(Math.min(LINES_TO_WIN, lines(p).length))}/${num(LINES_TO_WIN)}`}
       valueLabel={(p) => fill(s.linesOf, { n: lines(p).length, all: LINES_TO_WIN })}
-      title={over ? winTitle(game.winners.map((p) => names[p])) : inTurn ? fill(s.turn, { name: names[active] }) : latest === null ? s.drawFirst : fill(s.number, { n: latest })}
-      news={over ? s.bingo : inTurn ? (latest === null ? s.choose : fill(waiting ? s.crossed : s.lastCall, { n: latest })) : s.watch}
+      title={
+        over
+          ? winTitle(game.winners.map((p) => names[p]))
+          : inTurn
+            ? fill(s.turn, { name: names[active] })
+            : latest === null
+              ? s.drawFirst
+              : fill(s.number, { n: latest })
+      }
+      news={
+        over
+          ? s.bingo
+          : inTurn
+            ? latest === null
+              ? s.choose
+              : fill(waiting ? s.crossed : s.lastCall, { n: latest })
+            : s.watch
+      }
       over={over}
-      action={inTurn ? <div className="bingo-others">{others.map((p) => card(p, undefined, true))}</div> : <DrawButton cards={[latest]} onDraw={() => show(drawNumber(game))} />}
+      action={
+        inTurn ? (
+          <div className="bingo-others">{others.map((p) => card(p, undefined, true))}</div>
+        ) : (
+          <DrawButton cards={[latest]} onDraw={() => show(drawNumber(game))} />
+        )
+      }
       onAgain={onAgain}
       onHome={onHome}
       onQuit={onQuit}

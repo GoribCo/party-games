@@ -1,9 +1,16 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { choose, COUNTS, draw, newGame, total } from './engine';
 
 test('the drawn card is swapped or thrown away', () => {
-  const start = { ...newGame(3, 2), hands: [[1, 2, 3], [4, 5, 6]], pile: [9, 1, 7, 7] };
+  const start = {
+    ...newGame(3, 2),
+    hands: [
+      [1, 2, 3],
+      [4, 5, 6],
+    ],
+    pile: [9, 1, 7, 7],
+  };
   expect(choose(start, 0)).toBe(start);
   let game = choose(draw(start), 1);
   expect([game.hands[0], game.last, game.turn]).toEqual([[1, 9, 3], { player: 0, thrown: 2, place: 1 }, 1]);

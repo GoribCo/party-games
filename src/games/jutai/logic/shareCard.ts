@@ -49,7 +49,9 @@ export function renderCard(s: CardTexts): Promise<Blob> {
   write(s.title, 1160, 800, 96, '#1f55b5');
   write(s.message, 1230, 600, 46);
 
-  return new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
+  return new Promise((resolve, reject) =>
+    c.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png')
+  );
 }
 
 /** Shares the card via the Web Share API; falls back to a PNG download + copied text. */

@@ -1,10 +1,25 @@
 import { appendFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { boardsWon, claim, draw, isClosed, isOver, newGame, openSquares, winnerOf, type Board, type Game } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  boardsWon,
+  claim,
+  draw,
+  isClosed,
+  isOver,
+  newGame,
+  openSquares,
+  winnerOf,
+  type Board,
+  type Game,
+} from './engine';
 
 /** Plays these squares in turn, whatever is in the deck. */
-const played = (board: Board, squares: number[]) => squares.reduce<Game>((g, square) => claim({ ...g, drawn: [square], deck: g.deck.filter((s) => s !== square) }, square), newGame({ board, choice: 1 }, 0, seeded(1)));
+const played = (board: Board, squares: number[]) =>
+  squares.reduce<Game>(
+    (g, square) => claim({ ...g, drawn: [square], deck: g.deck.filter((s) => s !== square) }, square),
+    newGame({ board, choice: 1 }, 0, seeded(1))
+  );
 
 test('there is one card for every square', () => {
   const g = newGame({ board: 'numbers', choice: 1 }, 0, seeded(2));
@@ -56,13 +71,25 @@ test('on the three boards a card opens the free squares of its column', () => {
   const next = claim(g, 12);
   // two cards with the number 4 are left, for two free squares
   expect(next.deck.filter((card) => next.numbers[card] === 4)).toHaveLength(2);
-  expect(openSquares({ ...next, drawn: next.deck.filter((card) => next.numbers[card] === 4).slice(0, 1) })).toEqual([9, 15]);
+  expect(openSquares({ ...next, drawn: next.deck.filter((card) => next.numbers[card] === 4).slice(0, 1) })).toEqual([
+    9, 15,
+  ]);
 });
 
 test('a board with three in a row is closed, and two boards win', () => {
-  const wins = (squares: number[]) => squares.reduce<Game>((g, square) => claim({ ...g, turn: 0, drawn: [square], deck: g.deck.filter((s) => s !== square) }, square), newGame({ board: 'three', choice: 1 }, 0, seeded(1)));
+  const wins = (squares: number[]) =>
+    squares.reduce<Game>(
+      (g, square) => claim({ ...g, turn: 0, drawn: [square], deck: g.deck.filter((s) => s !== square) }, square),
+      newGame({ board: 'three', choice: 1 }, 0, seeded(1))
+    );
   const one = wins([0, 1, 2]);
-  expect([isOver(one), winnerOf(one), boardsWon(one, 0), isClosed(one, 8), isClosed(one, 9)]).toEqual([false, null, 1, true, false]);
+  expect([isOver(one), winnerOf(one), boardsWon(one, 0), isClosed(one, 8), isClosed(one, 9)]).toEqual([
+    false,
+    null,
+    1,
+    true,
+    false,
+  ]);
   expect([...one.deck].sort((a, b) => a - b)).toEqual(Array.from({ length: 18 }, (_, i) => i + 9));
   // the end of one board and the start of the next are not beside each other
   expect(wins([7, 8, 9]).lines).toEqual([]);
@@ -114,7 +141,8 @@ test.each([
     }
     wins[winnerOf(g) ?? 2]++;
   }
-  if (process.env.MEASURE) appendFileSync(process.env.MEASURE, `ttt ${board} ${choice} turns ${turns / 1000} wins ${wins}\n`);
+  if (process.env.MEASURE)
+    appendFileSync(process.env.MEASURE, `ttt ${board} ${choice} turns ${turns / 1000} wins ${wins}\n`);
   expect(wins[2]).toBeLessThan(200);
   // whoever starts has a little more luck, and the starter changes
   expect(Math.min(wins[0], wins[1])).toBeGreaterThan(200);

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Confetti } from '../shared/Confetti';
-import { playSound, vibrate } from '../shared/sound';
+import { rememberGame } from '@/games/shared/scores';
+import { BarBack } from '@/games/shared/flow/BarBack';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { later } from '@/games/shared/clock';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { GameSetup } from './components/GameSetup';
@@ -16,6 +19,7 @@ import {
   nextPicker,
   nextRound,
   playerWith,
+  ranking,
   takeChit,
   type Game,
   type GameConfig,
@@ -57,58 +61,57 @@ export default function ChorDakat() {
     if (status === 'playing' && game) saveGame({ config, game });
   }, [status, game, config]);
 
-  const take = useCallback(
-    (g: Game, player: Player, chit: number) => {
-      playSound('paper');
-      setGame(takeChit(g, player, chit));
-    },
-    []
-  );
-  const point = useCallback(
-    (g: Game, suspect: Player) => {
-      const next = accuse(g, suspect);
-      playSound(isCorrect(next) ? 'good' : 'bad');
-      vibrate(isCorrect(next) ? 40 : [30, 60, 30]);
-      setGame(next);
-    },
-    []
-  );
+  const take = useCallback((g: Game, player: Player, chit: number) => {
+    playSound('paper');
+    setGame(takeChit(g, player, chit));
+  }, []);
+  const point = useCallback((g: Game, suspect: Player) => {
+    const next = accuse(g, suspect);
+    playSound(isCorrect(next) ? 'good' : 'bad');
+    vibrate(isCorrect(next) ? 40 : [30, 60, 30]);
+    setGame(next);
+  }, []);
 
   // Computers take what is left once every person has a chit, and point at someone when they are the Police.
   useEffect(() => {
     if (status !== 'playing' || !game || viewing !== null || game.guess !== null) return;
     const picker = nextPicker(game, config.seats);
     if (config.seats[picker ?? playerWith(game, 'police')].kind === 'human') return;
-    const t = window.setTimeout(
+    return later(
       () => (picker === null ? point(game, computerGuess(game)) : take(game, picker, computerChit(game))),
       picker === null ? COMPUTER_GUESS_MS : COMPUTER_CHIT_MS
     );
-    return () => window.clearTimeout(t);
   }, [status, game, config, viewing, take, point]);
 
   const goHome = () => {
     setSaved(loadGame());
     setStatus('home');
   };
-  const quit = () => {
-    saveGame(null);
-    setStatus('setup');
-  };
   const next = () => {
     if (!game) return;
     if (isLastRound(game, config)) {
       saveGame(null);
       playSound('win');
+      rememberGame(
+        'chor-dakat',
+        config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
+        ranking(game).flatMap((r) => (r.place === 1 ? [r.player] : []))
+      );
       setStatus('results');
     } else setGame(nextRound(game));
   };
 
   // seats without a name of their own get one in the site's language
-  const named = { ...config, seats: config.seats.map((seat, i) => ({ ...seat, name: seat.name || defaultName(i, seat.kind) })) };
+  const named = {
+    ...config,
+    seats: config.seats.map((seat, i) => ({ ...seat, name: seat.name || defaultName(i, seat.kind) })),
+  };
 
   return (
     <>
-      {status === 'home' && <HomeScreen onNewGame={() => setStatus('setup')} onContinue={saved ? continueGame : undefined} />}
+      {status === 'home' && (
+        <HomeScreen onNewGame={() => setStatus('setup')} onContinue={saved ? continueGame : undefined} />
+      )}
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={start} />}
       {status === 'playing' && game && (
         <GameBoard
@@ -124,12 +127,13 @@ export default function ChorDakat() {
           onHide={() => setViewing(null)}
           onAccuse={(suspect) => point(game, suspect)}
           onNext={next}
-          onQuit={quit}
+          onQuit={goHome}
         />
       )}
       {status === 'results' && game && (
         <>
           <Confetti />
+          <BarBack onBack={goHome} />
           <GameResults game={game} seats={named.seats} onPlayAgain={() => start(config)} onNewGame={goHome} />
         </>
       )}

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { choices, cross, draw, newGame, NUMBERS } from './engine';
 
 test('the sum or the difference of two cards is crossed out', () => {
@@ -10,14 +10,25 @@ test('the sum or the difference of two cards is crossed out', () => {
   expect(cross(drawn, 4)).toBe(drawn);
   // 5 and 5: ten is too high, and there is no zero
   const passed = draw(cross(drawn, 6));
-  expect([passed.crossed, passed.turn, passed.last]).toEqual([[[6], []], 0, { player: 1, cards: [5, 5], number: null }]);
+  expect([passed.crossed, passed.turn, passed.last]).toEqual([
+    [[6], []],
+    0,
+    { player: 1, cards: [5, 5], number: null },
+  ]);
   const again = cross(draw(passed), 2);
   expect(again.crossed[0]).toEqual([6, 2]);
   expect(choices(cross(draw(again), 5), [4, 2])).toEqual([]);
 });
 
 test('the round is finished before somebody wins', () => {
-  const game = { ...newGame(6, 2), crossed: [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5]], pile: [6, 0, 5, 1] };
+  const game = {
+    ...newGame(6, 2),
+    crossed: [
+      [1, 2, 3, 4, 5],
+      [1, 2, 3, 4, 5],
+    ],
+    pile: [6, 0, 5, 1],
+  };
   const one = cross(draw(game), 6);
   expect(one.winners).toEqual([]);
   expect(cross(draw(one), 6).winners).toEqual([0, 1]);

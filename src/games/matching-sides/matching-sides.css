@@ -1,0 +1,42 @@
+.sides-board {
+  position: relative;
+}
+.sides-tile {
+  position: relative;
+  padding: 2%;
+  border-radius: 8%;
+}
+.sides-tile > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8%;
+  overflow: hidden;
+  transition: rotate 0.2s;
+}
+.sides-tile:disabled {
+  cursor: default;
+}
+.sides-chosen {
+  box-shadow: 0 0 0 4px var(--player);
+  background: var(--player);
+  z-index: 1;
+}
+/* between two tiles whose colors match */
+.sides-check {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--cell) * 0.24);
+  height: calc(var(--cell) * 0.24);
+  translate: -50% -50%;
+  z-index: 2;
+  pointer-events: none;
+  left: calc(var(--x) * var(--cell));
+  top: calc(var(--y) * var(--cell));
+  border-radius: 50%;
+  background: #fff;
+  color: #157d62;
+  font: 800 calc(var(--cell) * 0.16) / 1 var(--font-display);
+  box-shadow: 0 1px 3px rgb(23 32 58 / 0.5);
+}

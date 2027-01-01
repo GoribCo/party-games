@@ -1,0 +1,151 @@
+/* One step on the board is --a to the side and --b down. Where the room is not square one of them is longer, so that fingers have more room. */
+.guti-board {
+  --small: min(100cqw / var(--w), 100cqh / var(--h), 6rem);
+  --a: min(100cqw / var(--w), var(--small) * 1.45);
+  --b: min(100cqh / var(--h), var(--small) * 1.45);
+  --u: var(--small);
+  position: relative;
+  width: calc(var(--w) * var(--a));
+  height: calc(var(--h) * var(--b));
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.guti-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.guti-lines line {
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.guti-dot {
+  position: absolute;
+  left: calc(var(--x) / var(--w) * 100%);
+  top: calc(var(--y) / var(--h) * 100%);
+  translate: -50% -50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.guti,
+.guti-to,
+.guti-from,
+.guti-gone {
+  position: absolute;
+  left: calc(var(--x) / var(--w) * 100%);
+  top: calc(var(--y) / var(--h) * 100%);
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+/* the button fills its whole place, the piece is a little smaller */
+.guti {
+  display: grid;
+  place-items: center;
+  width: var(--a);
+  height: var(--b);
+  border-radius: 30%;
+}
+.guti i {
+  display: grid;
+  place-items: center;
+  width: calc(0.78 * var(--u));
+  height: calc(0.78 * var(--u));
+  border-radius: 50%;
+  background: var(--piece);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.55),
+    0 2px 3px rgb(23 32 58 / 0.35);
+  transition: scale 0.15s;
+}
+.guti i::after {
+  content: '';
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: #fff;
+}
+/* the second player's pieces have a ring instead of a dot */
+.guti-1 i::after {
+  box-sizing: border-box;
+  width: 52%;
+  height: 52%;
+  border: calc(0.07 * var(--u)) solid #fff;
+  background: none;
+}
+.guti-mine {
+  cursor: pointer;
+}
+.guti-picked {
+  z-index: 1;
+}
+.guti-picked i {
+  scale: 1.15;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--color-navy);
+}
+.guti-moved {
+  z-index: 1;
+  animation: guti-move 0.28s ease-out;
+}
+.guti-from {
+  width: calc(0.4 * var(--u));
+  height: calc(0.4 * var(--u));
+  border: 2px dashed var(--ink);
+  opacity: 0.6;
+}
+.guti-gone {
+  width: calc(0.74 * var(--u));
+  height: calc(0.74 * var(--u));
+  background: var(--piece);
+  opacity: 0;
+  animation: guti-gone 0.5s ease-in;
+  pointer-events: none;
+}
+.guti-to {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--a);
+  height: var(--b);
+  border-radius: 30%;
+  cursor: pointer;
+}
+.guti-to::after {
+  content: '';
+  width: calc(0.56 * var(--u));
+  height: calc(0.56 * var(--u));
+  border: 3px dashed var(--color-navy);
+  border-radius: 50%;
+  background: #fff;
+}
+.guti-take::after {
+  width: calc(0.72 * var(--u));
+  height: calc(0.72 * var(--u));
+  border-style: solid;
+  background: radial-gradient(circle, var(--color-navy) 25%, #fff 28%);
+}
+@keyframes guti-move {
+  from {
+    transform: translate(calc(var(--dx) * var(--a)), calc(var(--dy) * var(--b)));
+  }
+}
+@keyframes guti-gone {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guti-moved,
+  .guti-gone {
+    animation: none;
+  }
+}

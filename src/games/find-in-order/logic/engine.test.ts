@@ -1,8 +1,22 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { CARD_CHOICES, flip, isFaceUp, isOver, isSecret, newGame, turnBack, winners, type Game, type Rule } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  CARD_CHOICES,
+  flip,
+  isFaceUp,
+  isOver,
+  isSecret,
+  newGame,
+  turnBack,
+  winners,
+  type Game,
+  type Rule,
+} from './engine';
 
-const game = (rule: Rule, players = 2): Game => ({ ...newGame({ rule, cards: 6, names: Array(players).fill('') }), cards: [3, 1, 2, 6, 5, 4] });
+const game = (rule: Rule, players = 2): Game => ({
+  ...newGame({ rule, cards: 6, names: Array(players).fill('') }),
+  cards: [3, 1, 2, 6, 5, 4],
+});
 
 test('the right card stays and the player goes on', () => {
   const g = flip(flip(game('race'), 1), 2);
@@ -34,7 +48,12 @@ test('together everybody wins; a draw has several winners', () => {
 });
 
 test('players look alone against each other, but not as a team or with one player', () => {
-  expect([game('race'), game('keep'), game('together'), game('race', 1)].map(isSecret)).toEqual([true, true, false, false]);
+  expect([game('race'), game('keep'), game('together'), game('race', 1)].map(isSecret)).toEqual([
+    true,
+    true,
+    false,
+    false,
+  ]);
 });
 
 // everybody remembers what they have seen: only their own turns when these are secret

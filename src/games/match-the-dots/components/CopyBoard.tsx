@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import type { Point } from '../../shared/strokes';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import type { Point } from '@/games/shared/logic/strokes';
+import { useGameTexts } from '@/games/shared/texts';
 import { areNext, edge, GRID, hasEdge, type Edge, type Figure } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { svgPoint } from './svgPoint';
@@ -31,13 +31,25 @@ export function CopyBoard({ board, player, onDraw }: CopyBoardProps) {
 
   const near = (p: Point, reach: number) => DOTS.find((dot) => Math.hypot(at(dot).x - p.x, at(dot).y - p.y) < reach);
   const visit = (dot: number) => {
-    if (from !== null && from !== dot && areNext(from, dot) && !hasEdge(board.done, edge(from, dot)) && !onDraw(from, dot)) setWrong(wrong + 1);
+    if (
+      from !== null &&
+      from !== dot &&
+      areNext(from, dot) &&
+      !hasEdge(board.done, edge(from, dot)) &&
+      !onDraw(from, dot)
+    )
+      setWrong(wrong + 1);
     setFrom(dot);
   };
 
   return (
     <div className="copy-pair">
-      <svg viewBox="0 0 100 100" className="copy-model" role="img" aria-label={fill(s.figure, { lines: board.figure.map(([a, b]) => `${a + 1}–${b + 1}`).join(', ') })}>
+      <svg
+        viewBox="0 0 100 100"
+        className="copy-model"
+        role="img"
+        aria-label={fill(s.figure, { lines: board.figure.map(([a, b]) => `${a + 1}–${b + 1}`).join(', ') })}
+      >
         <Dots lines={board.figure} color="var(--ink)" />
       </svg>
       <svg
@@ -74,7 +86,13 @@ export function CopyBoard({ board, player, onDraw }: CopyBoardProps) {
         }}
       >
         <Dots lines={board.done} color={PLAYER_COLORS[player]} />
-        {from !== null && finger && <path d={`M${at(from).x} ${at(from).y}L${finger.x} ${finger.y}`} stroke={PLAYER_COLORS[player]} className="copy-line match-loose" />}
+        {from !== null && finger && (
+          <path
+            d={`M${at(from).x} ${at(from).y}L${finger.x} ${finger.y}`}
+            stroke={PLAYER_COLORS[player]}
+            className="copy-line match-loose"
+          />
+        )}
         {DOTS.map((dot) => (
           <circle
             key={dot}
@@ -100,7 +118,12 @@ function Dots({ lines, color }: { lines: readonly Edge[]; color: string }) {
   return (
     <>
       {lines.map(([a, b]) => (
-        <path key={`${a}-${b}`} d={`M${at(a).x} ${at(a).y}L${at(b).x} ${at(b).y}`} stroke={color} className="copy-line" />
+        <path
+          key={`${a}-${b}`}
+          d={`M${at(a).x} ${at(a).y}L${at(b).x} ${at(b).y}`}
+          stroke={color}
+          className="copy-line"
+        />
       ))}
       {DOTS.map((dot) => (
         <circle key={dot} cx={at(dot).x} cy={at(dot).y} r="4" fill="var(--ink)" />

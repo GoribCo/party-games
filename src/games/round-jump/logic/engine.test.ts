@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { computerMove } from './computer';
 import { isOver, left, MAX_MOVES, MIDDLE, movesOf, newGame, play, winnerOf, type Game, type Player } from './engine';
 
@@ -10,25 +10,79 @@ test('at the start only the middle is free', () => {
 });
 
 test('a piece jumps straight over the middle and takes what is there', () => {
-  const game: Game = { ...newGame(), pieces: [[0, 2, null, null], [MIDDLE, 3, null, null]] };
+  const game: Game = {
+    ...newGame(),
+    pieces: [
+      [0, 2, null, null],
+      [MIDDLE, 3, null, null],
+    ],
+  };
   // 0 can go to 1, 7 and over the middle to 4; 2 only to 1 and over to 6
-  expect(movesOf(game).filter((m) => m.piece === 0).map((m) => m.to)).toEqual([1, 7, 4]);
+  expect(
+    movesOf(game)
+      .filter((m) => m.piece === 0)
+      .map((m) => m.to)
+  ).toEqual([1, 7, 4]);
   const next = play(game, { piece: 0, to: 4 });
-  expect([next.pieces, next.last?.took, left(next, 1)]).toEqual([[[4, 2, null, null], [null, 3, null, null]], true, 1]);
+  expect([next.pieces, next.last?.took, left(next, 1)]).toEqual([
+    [
+      [4, 2, null, null],
+      [null, 3, null, null],
+    ],
+    true,
+    1,
+  ]);
   // not over a piece of one's own, and not onto a taken place
-  expect(movesOf({ ...game, pieces: [[0, MIDDLE, null, null], [4, 3, null, null]] }).filter((m) => m.piece === 0).map((m) => m.to)).toEqual([1, 7]);
+  expect(
+    movesOf({
+      ...game,
+      pieces: [
+        [0, MIDDLE, null, null],
+        [4, 3, null, null],
+      ],
+    })
+      .filter((m) => m.piece === 0)
+      .map((m) => m.to)
+  ).toEqual([1, 7]);
 });
 
 test('whoever cannot move loses; after the last move more pieces win', () => {
-  const stuck: Game = { ...newGame(), pieces: [[0, null, null, null], [1, 7, MIDDLE, 4]] };
+  const stuck: Game = {
+    ...newGame(),
+    pieces: [
+      [0, null, null, null],
+      [1, 7, MIDDLE, 4],
+    ],
+  };
   expect([isOver(stuck), winnerOf(stuck)]).toEqual([true, 1]);
-  const end: Game = { ...newGame(), pieces: [[0, 1, null, null], [4, null, null, null]], moves: MAX_MOVES };
+  const end: Game = {
+    ...newGame(),
+    pieces: [
+      [0, 1, null, null],
+      [4, null, null, null],
+    ],
+    moves: MAX_MOVES,
+  };
   expect([isOver(end), winnerOf(end)]).toEqual([true, 0]);
-  expect(winnerOf({ ...end, pieces: [[0, null, null, null], [4, null, null, null]] })).toBeNull();
+  expect(
+    winnerOf({
+      ...end,
+      pieces: [
+        [0, null, null, null],
+        [4, null, null, null],
+      ],
+    })
+  ).toBeNull();
 });
 
 test('the computer takes a piece it can take, and does not give one away', () => {
-  const game: Game = { ...newGame(), pieces: [[0, 2, null, null], [MIDDLE, 3, null, null]] };
+  const game: Game = {
+    ...newGame(),
+    pieces: [
+      [0, 2, null, null],
+      [MIDDLE, 3, null, null],
+    ],
+  };
   expect(play(game, computerMove(game)).last?.took).toBe(true);
 });
 

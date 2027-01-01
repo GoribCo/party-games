@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { useGameTexts } from '../../shared/texts';
+import { Message } from '@/games/shared/board/BoardParts';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { isFull, PICTURES, type Game, type Picture } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { PictureTile } from './PictureTile';
@@ -34,7 +35,10 @@ export function PicturePlaces({ game, name, onPut, onDone }: PicturePlacesProps)
                   if (picture !== null) onPut(place, null);
                 }}
                 aria-pressed={place === marked}
-                aria-label={fill(picture === null ? s.emptyPlace : s.takeAway, { n: place + 1, picture: picture === null ? '' : s.pictures[picture] })}
+                aria-label={fill(picture === null ? s.emptyPlace : s.takeAway, {
+                  n: place + 1,
+                  picture: picture === null ? '' : s.pictures[picture],
+                })}
                 className={place === marked ? 'picture-marked' : ''}
               >
                 <PictureTile picture={picture} />
@@ -46,15 +50,19 @@ export function PicturePlaces({ game, name, onPut, onDone }: PicturePlacesProps)
       <ul className="picture-choices" aria-label={s.choose}>
         {Array.from({ length: PICTURES }, (_, picture) => (
           <li key={picture}>
-            <button disabled={full || mine.includes(picture)} onClick={() => onPut(marked, picture)} aria-label={s.pictures[picture]}>
+            <button
+              disabled={full || mine.includes(picture)}
+              onClick={() => onPut(marked, picture)}
+              aria-label={s.pictures[picture]}
+            >
               <PictureTile picture={picture} />
             </button>
           </li>
         ))}
       </ul>
-      <button disabled={!full} onClick={onDone} className={MAIN_BUTTON}>
+      <Button disabled={!full} onClick={onDone} wide>
         <Check className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.done}
-      </button>
+      </Button>
     </div>
   );
 }

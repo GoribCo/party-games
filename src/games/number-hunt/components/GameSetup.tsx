@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Search, Timer } from 'lucide-react';
-import type { SetupProps } from '../../shared/GameFlow';
-import { useNames } from '../../shared/names';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { PlayerNames, RulePicker, SetupScreen, SetupSection, ValuePicker } from '../../shared/SetupScreen';
-import { useGameTexts } from '../../shared/texts';
+import type { SetupProps } from '@/games/shared/flow/GameFlow';
+import { useNames } from '@/games/shared/players/names';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { PlayerNames, RulePicker, SetupScreen, SetupSection, ValuePicker } from '@/games/shared/setup/SetupScreen';
+import { useGameTexts } from '@/games/shared/texts';
 import { MAX_PLAYERS, SECONDS, type GameConfig } from '../logic/config';
 import { TEXTS } from '../texts';
 
@@ -18,7 +18,10 @@ export function GameSetup({ initial, onCancel, onStart }: SetupProps<GameConfig>
   const count = duel ? 2 : people;
 
   return (
-    <SetupScreen onBack={onCancel} onStart={() => onStart({ rule, seconds, names: names.slice(0, count).map((n) => n.trim()) })}>
+    <SetupScreen
+      onBack={onCancel}
+      onStart={() => onStart({ rule, seconds, names: names.slice(0, count).map((n) => n.trim()) })}
+    >
       <SetupSection icon={<Search className="h-4 w-4" />} title={s.rules}>
         <RulePicker label={s.rules} value={rule} options={s.rulesOf} onChange={setRule} />
       </SetupSection>

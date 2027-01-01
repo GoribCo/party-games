@@ -1,10 +1,22 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { drawFrom, endTurn, newGame, source, WITCH, withoutPairs } from './engine';
 
 test('pairs are thrown away', () => {
   expect(withoutPairs([3, 1, WITCH, 3, 2])).toEqual([1, WITCH, 2]);
-  const game = drawFrom({ hands: [[1, 2], [2, WITCH]], turn: 0, drawn: null, last: null, loser: null }, 0);
+  const game = drawFrom(
+    {
+      hands: [
+        [1, 2],
+        [2, WITCH],
+      ],
+      turn: 0,
+      drawn: null,
+      last: null,
+      loser: null,
+    },
+    0
+  );
   expect([game.hands, game.last?.pair]).toEqual([[[1], [WITCH]], 2]);
   expect(drawFrom(game, 0)).toBe(game);
 });

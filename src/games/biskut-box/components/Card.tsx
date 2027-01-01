@@ -97,7 +97,12 @@ export function FlipCard({ value, canFlip, onFlip, label, stack = false, classNa
     >
       {stack &&
         [3, 2, 1].map((n) => (
-          <span key={n} className="absolute inset-0" style={{ transform: `translate(${n * 1.5}px, ${n * 2}px)` }} aria-hidden="true">
+          <span
+            key={n}
+            className="absolute inset-0"
+            style={{ transform: `translate(${n * 1.5}px, ${n * 2}px)` }}
+            aria-hidden="true"
+          >
             <CardBack />
           </span>
         ))}

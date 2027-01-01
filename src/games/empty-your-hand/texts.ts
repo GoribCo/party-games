@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Roll a number and throw away every card that has it. No such card? Then take another one. The first empty hand wins!',
+  intro:
+    'Roll a number and throw away every card that has it. No such card? Then take another one. The first empty hand wins!',
   facts: ['2–6 players', '5–9 cards each'],
   rulesOf: {
     draw: { title: 'Draw when you miss', text: 'No card with that number? Take a new one. Full of ups and downs.' },
@@ -46,7 +47,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     calledN: { one: '{number}: {n}টা কার্ড গেল।', many: '{number}: {n}টা কার্ড গেল।' },
   },
   es: {
-    intro: 'Tira un número y descarta todas las cartas que lo tengan. ¿No tienes ninguna? Entonces robas otra. ¡Gana la primera mano vacía!',
+    intro:
+      'Tira un número y descarta todas las cartas que lo tengan. ¿No tienes ninguna? Entonces robas otra. ¡Gana la primera mano vacía!',
     facts: ['2–6 jugadores', '5–9 cartas cada uno'],
     rulesOf: {
       draw: { title: 'Robar si fallas', text: '¿No tienes ese número? Roba una carta. Con muchas vueltas.' },
@@ -67,7 +69,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     calledN: { one: '{number}: {n} carta menos.', many: '{number}: {n} cartas menos.' },
   },
   pt: {
-    intro: 'Tire um número e descarte todas as cartas que o têm. Não tem nenhuma? Então compre outra. A primeira mão vazia vence!',
+    intro:
+      'Tire um número e descarte todas as cartas que o têm. Não tem nenhuma? Então compre outra. A primeira mão vazia vence!',
     facts: ['2–6 jogadores', '5–9 cartas cada um'],
     rulesOf: {
       draw: { title: 'Comprar se errar', text: 'Não tem esse número? Compre uma carta. Cheio de reviravoltas.' },

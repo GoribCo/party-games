@@ -1,7 +1,7 @@
 import { memo, useEffect, useId, useRef, useState } from 'react';
 import { Star } from 'lucide-react';
 import type { Player } from '../logic/types';
-import { nameWidth, useGameTexts } from '../../shared/texts';
+import { nameWidth, useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { currentTotal } from '../logic/engine';
 
@@ -21,7 +21,12 @@ function Cone({ width }: { width: number }) {
       <g clipPath={`url(#${id})`}>
         <rect width="64" height="72" fill="#dda75c" />
         <path d="M36 0H64V72H28Z" fill="#c98f43" opacity=".45" />
-        <path d="M-10 6 44 76M6 0 60 70M24-4 78 66M-28 12 26 82M74 6 20 76M58 0 4 70M40-4-14 66M92 12 38 82" stroke="#a8702d" strokeWidth="2" opacity=".6" />
+        <path
+          d="M-10 6 44 76M6 0 60 70M24-4 78 66M-28 12 26 82M74 6 20 76M58 0 4 70M40-4-14 66M92 12 38 82"
+          stroke="#a8702d"
+          strokeWidth="2"
+          opacity=".6"
+        />
         <rect width="64" height="9" fill="#17203a" opacity=".14" />
       </g>
     </svg>
@@ -30,16 +35,41 @@ function Cone({ width }: { width: number }) {
 
 /** One ball of ice cream with an uneven lower edge. An empty place is only an outline. */
 function Scoop({ flavour, empty, next }: { flavour: string; empty: boolean; next: boolean }) {
-  const edge = 'M4 30C4 12 18 2 35 2s31 10 31 28c0 5-1 9-4 12-3 4-7 1-10 3-4 4-8 5-12 2-4-3-7 3-12 3-5 1-7-5-11-4-5 1-9 1-11-4-2-3-2-7-2-12Z';
+  const edge =
+    'M4 30C4 12 18 2 35 2s31 10 31 28c0 5-1 9-4 12-3 4-7 1-10 3-4 4-8 5-12 2-4-3-7 3-12 3-5 1-7-5-11-4-5 1-9 1-11-4-2-3-2-7-2-12Z';
   return (
-    <svg viewBox="0 0 70 52" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      viewBox="0 0 70 52"
+      className="absolute inset-0 h-full w-full overflow-visible"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       {empty ? (
-        <path d={edge} fill={next ? flavour : 'none'} fillOpacity=".3" stroke={flavour} strokeWidth={next ? 2.5 : 1.5} strokeDasharray="5 4" vectorEffect="non-scaling-stroke" />
+        <path
+          d={edge}
+          fill={next ? flavour : 'none'}
+          fillOpacity=".3"
+          stroke={flavour}
+          strokeWidth={next ? 2.5 : 1.5}
+          strokeDasharray="5 4"
+          vectorEffect="non-scaling-stroke"
+        />
       ) : (
         <>
           <path d={edge} fill={flavour} />
-          <path d="M66 30c0 5-1 9-4 12-3 4-7 1-10 3-4 4-8 5-12 2-4-3-7 3-12 3-5 1-7-5-11-4-5 1-9 1-11-4 14 4 44 4 52-22 3-8 1-13-2-17 7 5 10 14 10 27Z" fill={INK} opacity=".09" />
-          <path d="M14 20c2-7 8-11 15-12" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity=".75" />
+          <path
+            d="M66 30c0 5-1 9-4 12-3 4-7 1-10 3-4 4-8 5-12 2-4-3-7 3-12 3-5 1-7-5-11-4-5 1-9 1-11-4 14 4 44 4 52-22 3-8 1-13-2-17 7 5 10 14 10 27Z"
+            fill={INK}
+            opacity=".09"
+          />
+          <path
+            d="M14 20c2-7 8-11 15-12"
+            stroke="#fff"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            fill="none"
+            opacity=".75"
+          />
         </>
       )}
     </svg>
@@ -99,7 +129,14 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
             <div
               key={i}
               className={`relative grid place-items-center font-display leading-none font-bold ${fresh && i === top ? 'animate-popIn' : ''} ${active && i === filled ? 'animate-pulse' : ''}`}
-              style={{ width: w, height: h, marginBottom: -Math.round(h * OVERLAP), zIndex: i + 1, color: INK, fontSize: h * (h < 24 ? 0.62 : 0.5) }}
+              style={{
+                width: w,
+                height: h,
+                marginBottom: -Math.round(h * OVERLAP),
+                zIndex: i + 1,
+                color: INK,
+                fontSize: h * (h < 24 ? 0.62 : 0.5),
+              }}
             >
               <Scoop flavour={FLAVOURS[player.colorIndex]} empty={!isFilled} next={active && i === filled} />
               {/* a little under the middle, as the next scoop will cover the top of this one */}
@@ -110,9 +147,16 @@ function ScoopStackBase({ player, stackSize, active = false, fresh = false, winn
       </div>
       <div className="relative">
         <Cone width={Math.round(w * 0.92)} />
-        {winner && <Star className="absolute -top-2 -right-4 h-8 w-8 animate-popIn fill-[#ffd34d] text-[#d98806]" strokeWidth={1.5} />}
+        {winner && (
+          <Star
+            className="absolute -top-2 -right-4 h-8 w-8 animate-popIn fill-[#ffd34d] text-[#d98806]"
+            strokeWidth={1.5}
+          />
+        )}
       </div>
-      <span className="mt-1.5 font-display text-2xl leading-none font-bold tabular-nums">{num(currentTotal(player))}</span>
+      <span className="mt-1.5 font-display text-2xl leading-none font-bold tabular-nums">
+        {num(currentTotal(player))}
+      </span>
     </div>
   );
 }
@@ -143,11 +187,10 @@ export function PaperBoard({ players, stackSize, activeId, freshId, winnerIds = 
   }, [fit]);
 
   return (
-    <div
-      ref={box}
-      className={`scroll-area flex overflow-auto rounded-3xl bg-table text-ink ${fit ? 'h-full' : ''}`}
-    >
-      <div className={`m-auto flex w-max items-end gap-0.5 px-2 py-2 sm:gap-1 ${players.length < 4 ? 'sm:gap-14' : ''}`}>
+    <div ref={box} className={`scroll-area flex overflow-auto rounded-3xl bg-table text-ink ${fit ? 'h-full' : ''}`}>
+      <div
+        className={`m-auto flex w-max items-end gap-0.5 px-2 py-2 sm:gap-1 ${players.length < 4 ? 'sm:gap-14' : ''}`}
+      >
         {paper &&
           players.map((p) => (
             <ScoopStack

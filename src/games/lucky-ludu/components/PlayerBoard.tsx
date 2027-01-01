@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { Crown, CheckCircle2 } from 'lucide-react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { nameWidth, useGameTexts } from '../../shared/texts';
+import { nameWidth, useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { Fold } from './Fold';
 import { countFilled, totalSlots } from '../logic/engine';
@@ -32,7 +32,9 @@ function PlayerBoardBase({ player, active, cards = false, freshSlot, className =
       {!active && (
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${color.bg} text-sm font-extrabold text-white no-select`}>
+            <span
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${color.bg} text-sm font-extrabold text-white no-select`}
+            >
               {player.name.charAt(0).toUpperCase()}
             </span>
             <span className="truncate text-sm font-extrabold text-ink sm:text-base">{player.name}</span>
@@ -50,9 +52,21 @@ function PlayerBoardBase({ player, active, cards = false, freshSlot, className =
 
       {/* the slots are as large as the width and the number of folds allow */}
       <div className="fold-area">
-        <div role="group" className={`folds ${cards ? 'folds-cards' : ''}`} style={{ '--folds': player.folds.length, '--cols': player.folds[0].slots.length } as React.CSSProperties} aria-label={fill(s.boardOf, { name: player.name })}>
+        <div
+          role="group"
+          className={`folds ${cards ? 'folds-cards' : ''}`}
+          style={{ '--folds': player.folds.length, '--cols': player.folds[0].slots.length } as React.CSSProperties}
+          aria-label={fill(s.boardOf, { name: player.name })}
+        >
           {player.folds.map((fold, f) => (
-            <Fold key={fold.id} fold={fold} colorIndex={player.colorIndex} freshSlot={freshSlot} foldIndex={f} label={fill(s.row, { n: f + 1 })} />
+            <Fold
+              key={fold.id}
+              fold={fold}
+              colorIndex={player.colorIndex}
+              freshSlot={freshSlot}
+              foldIndex={f}
+              label={fill(s.row, { n: f + 1 })}
+            />
           ))}
         </div>
       </div>
@@ -90,12 +104,15 @@ function PlayerSummaryBase({
       >
         {player.name.charAt(0).toUpperCase()}
       </span>
-      <span className="max-w-full min-w-0 flex-1 truncate text-xs font-bold" style={
+      <span
+        className="max-w-full min-w-0 flex-1 truncate text-xs font-bold"
+        style={
           narrow
             ? // smaller letters rather than a name cut short
               { color: color.solid, fontSize: `clamp(7px, calc(100cqw / ${nameWidth(player.name, 0.66)}), 12px)` }
             : undefined
-        }>
+        }
+      >
         {player.name}
       </span>
       {player.finished && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent" />}

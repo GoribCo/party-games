@@ -1,0 +1,66 @@
+.sort-queue {
+  --piece: min(20cqh, 34cqw, 7rem);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(var(--piece) * 0.12);
+  height: 100%;
+  width: 100%;
+}
+.sort-piece {
+  display: block;
+  width: calc(var(--piece) * 0.72);
+  height: calc(var(--piece) * 0.72);
+  opacity: 0.75;
+  animation: sort-down 0.14s ease-out;
+}
+.sort-piece:first-child {
+  width: calc(var(--piece) * 1.35);
+  height: calc(var(--piece) * 1.35);
+  opacity: 1;
+}
+.sort-button {
+  display: grid;
+  place-items: center;
+  gap: 0.2rem;
+  flex: 1;
+  min-height: 5rem;
+  padding: 0.5rem;
+  border-radius: 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 800;
+  touch-action: manipulation;
+}
+.sort-button:active {
+  transform: scale(0.96);
+}
+.sort-button > svg {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.sort-changed {
+  background: #a8690a;
+  color: #fff;
+}
+@keyframes sort-down {
+  from {
+    translate: 0 -40%;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sort-button {
+    min-height: 3.6rem;
+    padding: 0.25rem;
+  }
+  .sort-button > svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sort-piece {
+    animation: none;
+  }
+}

@@ -1,5 +1,5 @@
-/** `kites`: everybody colors the same kites. `present`: two color one sheet from both ends. The others: everybody fills a sheet of their own. */
-export type Rule = 'kites' | 'caterpillars' | 'lines' | 'trees' | 'circles' | 'candies' | 'present';
+/** `kites`: everybody colors the same kites. `present`: two color one sheet from both ends. `box`: only dice that land in the box count. The others: everybody fills a sheet of their own. */
+export type Rule = 'kites' | 'caterpillars' | 'lines' | 'trees' | 'circles' | 'candies' | 'box' | 'present';
 
 export interface GameConfig {
   rule: Rule;

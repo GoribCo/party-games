@@ -1,4 +1,4 @@
-import type { PlayProps } from '../../shared/GameFlow';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import type { GameConfig } from '../logic/config';
 import { FillGame } from './FillGame';
 import { KitesGame } from './KitesGame';

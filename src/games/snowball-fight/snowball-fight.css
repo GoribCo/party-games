@@ -1,9 +1,46 @@
-.snowman { display: grid; place-items: center; width: 100%; height: 100%; padding: 6%; border-radius: 1rem; }
-.snowman svg { width: 100%; height: 100%; }
-.snowman:not(:disabled) { cursor: pointer; }
-.snowman:not(:disabled):active { transform: scale(0.92); }
-.snow-heap { opacity: 0.55; animation: snow-fall 0.35s ease-out; }
-@keyframes snow-fall { from { transform: translateY(-30%) scaleY(1.6); } }
-.snow-balls { display: flex; justify-content: center; gap: 0.7rem; }
-.snow-balls span { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 45%, #c9dcef); box-shadow: 0 2px 5px rgb(23 32 58 / 0.35), inset 0 0 0 1.5px #17203a; }
-@media (prefers-reduced-motion: reduce) { .snow-heap { animation: none; } }
+.snowman {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  border-radius: 1rem;
+}
+.snowman svg {
+  width: 100%;
+  height: 100%;
+}
+.snowman:not(:disabled) {
+  cursor: pointer;
+}
+.snowman:not(:disabled):active {
+  transform: scale(0.92);
+}
+.snow-heap {
+  opacity: 0.55;
+  animation: snow-fall 0.35s ease-out;
+}
+@keyframes snow-fall {
+  from {
+    transform: translateY(-30%) scaleY(1.6);
+  }
+}
+.snow-balls {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.snow-balls span {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 45%, #c9dcef);
+  box-shadow:
+    0 2px 5px rgb(23 32 58 / 0.35),
+    inset 0 0 0 1.5px var(--color-navy);
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow-heap {
+    animation: none;
+  }
+}

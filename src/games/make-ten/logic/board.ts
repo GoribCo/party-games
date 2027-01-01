@@ -43,12 +43,18 @@ export function newBoard(random: () => number = Math.random): Board {
 }
 
 /** Whether every square touches the others, straight or over a third one. */
-const joined = (squares: number[]) => squares.every((s) => squares.length === 1 || neighbours(s).some((n) => squares.includes(n)));
+const joined = (squares: number[]) =>
+  squares.every((s) => squares.length === 1 || neighbours(s).some((n) => squares.includes(n)));
 
 const sum = (board: Board, squares: number[]) => squares.reduce((n, s) => n + (board[s] ?? 0), 0);
 
 export const isTen = (board: Board, squares: number[]) =>
-  squares.length >= 2 && squares.length <= MOST && new Set(squares).size === squares.length && squares.every((s) => board[s] !== null) && joined(squares) && sum(board, squares) === 10;
+  squares.length >= 2 &&
+  squares.length <= MOST &&
+  new Set(squares).size === squares.length &&
+  squares.every((s) => board[s] !== null) &&
+  joined(squares) &&
+  sum(board, squares) === 10;
 
 /** A ten that can still be found, or null. The search can start at any square. */
 export function findTen(board: Board, from = 0): number[] | null {
@@ -63,7 +69,11 @@ export function findTen(board: Board, from = 0): number[] | null {
 }
 
 /** What a tap does to the chosen squares. */
-export function tap(board: Board, chosen: number[], square: number): { chosen: number[]; state: 'open' | 'ten' | 'wrong' } {
+export function tap(
+  board: Board,
+  chosen: number[],
+  square: number
+): { chosen: number[]; state: 'open' | 'ten' | 'wrong' } {
   if (board[square] === null) return { chosen, state: 'open' };
   if (chosen.includes(square)) {
     const rest = chosen.filter((s) => s !== square);
@@ -76,4 +86,5 @@ export function tap(board: Board, chosen: number[], square: number): { chosen: n
   return { chosen: next, state: next.length === MOST || sum(board, next) >= 10 ? 'wrong' : 'open' };
 }
 
-export const without = (board: Board, squares: number[]): Board => board.map((n, s) => (squares.includes(s) ? null : n));
+export const without = (board: Board, squares: number[]): Board =>
+  board.map((n, s) => (squares.includes(s) ? null : n));

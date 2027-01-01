@@ -1,17 +1,7 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import type { GameState, Vec } from '../logic/types';
-import {
-  BOARD_H,
-  BOARD_W,
-  CAP_R,
-  MAX_DRAG,
-  START_R,
-  START_Y,
-  TARGET,
-  TARGET_R,
-  playerColor,
-} from '../logic/constants';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_H, BOARD_W, CAP_R, MAX_DRAG, START_R, START_Y, TARGET, TARGET_R, playerColor } from '../logic/constants';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { startPos, targetX } from '../logic/engine';
 import { Cap } from './Cap';
@@ -98,13 +88,22 @@ export function Board({ state, onFlick }: BoardProps) {
   const teach = canFlick && !drag && players[active].flicks === 0;
 
   return (
-    <div className="mx-auto" style={{ width: sideways ? 'min(100%, calc((var(--screen) - 1rem) * 1.78))' : 'min(100%, calc((var(--screen) - 1.5rem) * 0.5618))' }}>
+    <div
+      className="mx-auto"
+      style={{
+        width: sideways
+          ? 'min(100%, calc((var(--screen) - 1rem) * 1.78))'
+          : 'min(100%, calc((var(--screen) - 1.5rem) * 0.5618))',
+      }}
+    >
       <svg
         viewBox={sideways ? `0 0 ${BOARD_H} ${BOARD_W}` : `0 0 ${BOARD_W} ${BOARD_H}`}
         className="block w-full rounded-2xl bg-table text-ink no-select"
         style={{ touchAction: 'none' }}
         role="img"
-        aria-label={fill(s.board, { list: players.map((p) => fill(s.score, { name: p.name, n: p.hits, total: targetScore })).join(', ') })}
+        aria-label={fill(s.board, {
+          list: players.map((p) => fill(s.score, { name: p.name, n: p.hits, total: targetScore })).join(', '),
+        })}
       >
         {/* on a phone held sideways the whole board lies on its side */}
         <g ref={boardRef} transform={sideways ? `translate(${BOARD_H} 0) rotate(90)` : undefined}>
@@ -114,7 +113,15 @@ export function Board({ state, onFlick }: BoardProps) {
             <path d={`M26 ${START_Y.top}H74M26 ${START_Y.bottom}H74`} />
             <circle cx={TARGET.x} cy={TARGET.y} r={TARGET_R + 13} strokeDasharray="1.2 2.4" />
           </g>
-          <circle cx={circleX} cy={TARGET.y} r={TARGET_R} fill="#fff" fillOpacity=".28" stroke="#fff" strokeWidth={1.4} />
+          <circle
+            cx={circleX}
+            cy={TARGET.y}
+            r={TARGET_R}
+            fill="#fff"
+            fillOpacity=".28"
+            stroke="#fff"
+            strokeWidth={1.4}
+          />
 
           {players.map((p, i) => {
             const color = playerColor(p.colorIndex).solid;
@@ -124,15 +131,37 @@ export function Board({ state, onFlick }: BoardProps) {
             const nameY = below ? start.y + START_R + 5.5 : start.y - START_R - 5.5;
             return (
               <g key={p.id}>
-                <circle cx={start.x} cy={start.y} r={START_R} fill={on ? '#fff' : 'none'} fillOpacity=".45" stroke={color} strokeWidth={on ? 1 : 0.5} opacity={on ? 1 : 0.6} />
+                <circle
+                  cx={start.x}
+                  cy={start.y}
+                  r={START_R}
+                  fill={on ? '#fff' : 'none'}
+                  fillOpacity=".45"
+                  stroke={color}
+                  strokeWidth={on ? 1 : 0.5}
+                  opacity={on ? 1 : 0.6}
+                />
                 {Array.from({ length: targetScore }, (_, j) => {
                   const [x, y] = [columnX(i), slotY(i, j, targetScore)];
                   return j < p.hits ? (
-                    <g key={j} className={j === p.hits - 1 ? 'animate-popIn' : undefined} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+                    <g
+                      key={j}
+                      className={j === p.hits - 1 ? 'animate-popIn' : undefined}
+                      style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+                    >
                       <Cap x={x} y={y} color={color} scale={0.63} />
                     </g>
                   ) : (
-                    <circle key={j} cx={x} cy={y} r={SLOT_R} fill="#17203a" fillOpacity=".06" stroke={color} strokeWidth={0.5} />
+                    <circle
+                      key={j}
+                      cx={x}
+                      cy={y}
+                      r={SLOT_R}
+                      fill="#17203a"
+                      fillOpacity=".06"
+                      stroke={color}
+                      strokeWidth={0.5}
+                    />
                   );
                 })}
                 {/* top-row players sit across the phone: put their name on their side, facing them */}
@@ -156,17 +185,35 @@ export function Board({ state, onFlick }: BoardProps) {
 
           {teach && (
             <g transform={facing}>
-              <text x={BOARD_W / 2} y={125} textAnchor="middle" fontSize={5} fontWeight={700} fill="currentColor" className="font-display">
+              <text
+                x={BOARD_W / 2}
+                y={125}
+                textAnchor="middle"
+                fontSize={5}
+                fontWeight={700}
+                fill="currentColor"
+                className="font-display"
+              >
                 {s.pull}
               </text>
             </g>
           )}
 
           {drag && dragLen > 0 && (
-            <g transform={`translate(${cap.pos.x} ${cap.pos.y}) rotate(${(Math.atan2(-drag.y, -drag.x) * 180) / Math.PI})`} stroke={activeColor} strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <g
+              transform={`translate(${cap.pos.x} ${cap.pos.y}) rotate(${(Math.atan2(-drag.y, -drag.x) * 180) / Math.PI})`}
+              stroke={activeColor}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            >
               {/* back to the finger, and forward to where it goes: longer and thicker with more power */}
               <path d={`M0 0H${-power * MAX_DRAG}`} strokeWidth=".6" opacity=".5" />
-              <path d={`M${CAP_R + 1.5} 0H${CAP_R + 1.5 + aimLen}`} strokeWidth={0.8 + power * 1.4} strokeDasharray="3 2.6" />
+              <path
+                d={`M${CAP_R + 1.5} 0H${CAP_R + 1.5 + aimLen}`}
+                strokeWidth={0.8 + power * 1.4}
+                strokeDasharray="3 2.6"
+              />
               <path d={`M${CAP_R + aimLen - 1} -2.6l3.4 2.6-3.4 2.6`} strokeWidth={0.8 + power * 1.4} />
             </g>
           )}

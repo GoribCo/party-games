@@ -20,5 +20,8 @@ export function chooseLine(game: Game, kind: Exclude<SeatKind, 'human'>, rng: Rn
   // otherwise leave every box as far from closing as possible
   const safety = (line: number) => Math.min(...boxesOfLine(game, line).map((b) => missing(b).length));
   const safest = Math.max(...open.map(safety));
-  return pick(open.filter((l) => safety(l) === safest), rng);
+  return pick(
+    open.filter((l) => safety(l) === safest),
+    rng
+  );
 }

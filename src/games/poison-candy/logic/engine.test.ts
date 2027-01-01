@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import * as e from './engine';
 
-const config = (players: number, rule: e.Rule = 'secret', candies = 12): e.GameConfig => ({ rule, candies, names: Array(players).fill('') });
+const config = (players: number, rule: e.Rule = 'secret', candies = 12): e.GameConfig => ({
+  rule,
+  candies,
+  names: Array(players).fill(''),
+});
 /** A game in which each player has chosen a poison. */
 const chosen = (...poisons: e.Candy[]) => poisons.reduce(e.choosePoison, e.newGame(config(poisons.length)));
 

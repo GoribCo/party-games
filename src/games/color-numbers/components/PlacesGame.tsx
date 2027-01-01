@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { NumberCard } from '../../shared/NumberCard';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { playSound, vibrate } from '../../shared/sound';
-import { SuitMark, SUITS } from '../../shared/suits';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { NumberCard } from '@/games/shared/cards/NumberCard';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { SuitMark, SUITS } from '@/games/shared/cards/suits';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/engine';
 import { colorOf, COLORS, doneCount, newPlaces, NUMBERS, numberOf, PLACES, tap } from '../logic/places';
 import { TEXTS } from '../texts';
@@ -14,7 +15,7 @@ import { TEXTS } from '../texts';
 /** Face-down cards: every card goes to its own place, and the card that lay there comes next. */
 export function PlacesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newPlaces(names.length, first));
+  const [game, setGame] = useKept(() => newPlaces(names.length, first), byWinners);
   // a wrong tap: the place shakes
   const [miss, setMiss] = useState<{ place: number; n: number } | null>(null);
   const { winners, held, hole } = game;
@@ -47,8 +48,17 @@ export function PlacesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<
       news={news}
       over={over}
       action={
-        <div className="flex items-center gap-3" role="status" aria-label={held === null ? undefined : `${s.suits[colorOf(held)]} ${num(numberOf(held))}`}>
-          <NumberCard value={held === null ? null : numberOf(held)} color={held === null ? undefined : SUITS[colorOf(held)].color} mark={held === null ? undefined : <SuitMark suit={colorOf(held)} />} className={`h-19 w-14 sideways:h-14 sideways:w-10 ${held === null ? 'opacity-0' : ''}`} />
+        <div
+          className="flex items-center gap-3"
+          role="status"
+          aria-label={held === null ? undefined : `${s.suits[colorOf(held)]} ${num(numberOf(held))}`}
+        >
+          <NumberCard
+            value={held === null ? null : numberOf(held)}
+            color={held === null ? undefined : SUITS[colorOf(held)].color}
+            mark={held === null ? undefined : <SuitMark suit={colorOf(held)} />}
+            className={`h-19 w-14 sideways:h-14 sideways:w-10 ${held === null ? 'opacity-0' : ''}`}
+          />
         </div>
       }
       onAgain={onAgain}
@@ -58,7 +68,10 @@ export function PlacesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<
       <OwnBoards players={names.length} active={active}>
         {(p) => (
           <div className="fit-room">
-            <ul className="fit-grid cn-places" style={{ '--columns': COLORS, '--rows': (NUMBERS + 0.6) * 1.3 } as React.CSSProperties}>
+            <ul
+              className="fit-grid cn-places"
+              style={{ '--columns': COLORS, '--rows': (NUMBERS + 0.6) * 1.3 } as React.CSSProperties}
+            >
               {SUITS.map((_, color) => (
                 <li key={`h${color}`} className="cn-head" aria-hidden="true">
                   <SuitMark suit={color} />
@@ -69,7 +82,13 @@ export function PlacesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<
                 const name = `${s.suits[colorOf(i)]} ${num(numberOf(i))}`;
                 return (
                   <li key={i} className={miss?.place === i && p === active ? 'shake-no' : ''}>
-                    <button disabled={done || over || waiting || p !== game.turn || (held === null && empty)} onClick={() => pick(i)} aria-label={done ? `${name}, ${s.isOut}` : name} className={`cn-place ${done ? 'cn-done' : empty ? 'cn-hole' : 'cn-back'}`} style={{ '--color': SUITS[colorOf(i)].color } as React.CSSProperties}>
+                    <button
+                      disabled={done || over || waiting || p !== game.turn || (held === null && empty)}
+                      onClick={() => pick(i)}
+                      aria-label={done ? `${name}, ${s.isOut}` : name}
+                      className={`cn-place ${done ? 'cn-done' : empty ? 'cn-hole' : 'cn-back'}`}
+                      style={{ '--color': SUITS[colorOf(i)].color } as React.CSSProperties}
+                    >
                       <span className="fit-number">{num(numberOf(i))}</span>
                     </button>
                   </li>

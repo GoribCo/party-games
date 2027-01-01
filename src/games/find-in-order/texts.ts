@@ -4,8 +4,14 @@ const en = {
   intro: 'Find the 1, then the 2, then the 3… One wrong card and your turn is over. Remember where you saw the others!',
   facts: ['1–6 players', '6–12 cards'],
   rulesOf: {
-    race: { title: 'Start again', text: 'After a mistake every card is turned back. Find them all in one turn to win.' },
-    keep: { title: 'Keep what you found', text: 'Found cards stay, and each is a point. Most points win. Good for children.' },
+    race: {
+      title: 'Start again',
+      text: 'After a mistake every card is turned back. Find them all in one turn to win.',
+    },
+    keep: {
+      title: 'Keep what you found',
+      text: 'Found cards stay, and each is a point. Most points win. Good for children.',
+    },
     together: { title: 'All together', text: 'One team looks together, with as few mistakes as possible.' },
   },
   cards: 'Cards',
@@ -17,8 +23,8 @@ const en = {
   wrongKeep: 'That is {n}, not {want}. The found cards stay.',
   backAll: 'Turn all back',
   backOne: 'Turn it back',
-    hide: 'Hide and pass on',
-    secret: 'Only you look now. Nobody else sees your cards.',
+  hide: 'Hide and pass on',
+  secret: 'Only you look now. Nobody else sees your cards.',
   tap: 'Tap a card to turn it over.',
   card: 'Card {n}',
   wrongCard: 'Card {n}, the wrong one',
@@ -36,7 +42,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['১–৬ জন', '৬–১২টা কার্ড'],
     rulesOf: {
       race: { title: 'আবার শুরু থেকে', text: 'ভুল হলে সব কার্ড উল্টে যায়। এক পালায় সব খুঁজে পেলে জয়।' },
-      keep: { title: 'যা পেলেন তা রইল', text: 'পাওয়া কার্ড খোলা থাকে, প্রতিটা এক পয়েন্ট। বেশি পয়েন্টে জয়। ছোটদের জন্য ভালো।' },
+      keep: {
+        title: 'যা পেলেন তা রইল',
+        text: 'পাওয়া কার্ড খোলা থাকে, প্রতিটা এক পয়েন্ট। বেশি পয়েন্টে জয়। ছোটদের জন্য ভালো।',
+      },
       together: { title: 'সবাই একসাথে', text: 'সবাই এক দলে, একসাথে দেখুন। যত কম ভুলে পারা যায়।' },
     },
     cards: 'কার্ড',
@@ -63,8 +72,14 @@ export const TEXTS: Record<Lang, typeof en> = {
     intro: 'Busca el 1, luego el 2, luego el 3… Un error y se acaba tu turno. ¡Recuerda dónde viste los demás!',
     facts: ['1–6 jugadores', '6–12 fichas'],
     rulesOf: {
-      race: { title: 'Desde el principio', text: 'Tras un error, todas se dan la vuelta. Encuéntralas todas en un turno para ganar.' },
-      keep: { title: 'Lo encontrado se queda', text: 'Las halladas siguen a la vista y valen un punto. Gana quien tenga más. Ideal para niños.' },
+      race: {
+        title: 'Desde el principio',
+        text: 'Tras un error, todas se dan la vuelta. Encuéntralas todas en un turno para ganar.',
+      },
+      keep: {
+        title: 'Lo encontrado se queda',
+        text: 'Las halladas siguen a la vista y valen un punto. Gana quien tenga más. Ideal para niños.',
+      },
       together: { title: 'Todos juntos', text: 'Un equipo que mira junto, con los menos errores posibles.' },
     },
     cards: 'Fichas',
@@ -92,7 +107,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['1–6 jogadores', '6–12 fichas'],
     rulesOf: {
       race: { title: 'Do começo', text: 'Depois de um erro, todas são viradas. Ache todas em uma só vez para vencer.' },
-      keep: { title: 'O que achou fica', text: 'As encontradas ficam à mostra e valem um ponto. Vence quem tiver mais. Bom para crianças.' },
+      keep: {
+        title: 'O que achou fica',
+        text: 'As encontradas ficam à mostra e valem um ponto. Vence quem tiver mais. Bom para crianças.',
+      },
       together: { title: 'Todos juntos', text: 'Uma equipe que olha junto, com o mínimo de erros.' },
     },
     cards: 'Fichas',
@@ -120,7 +138,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['1–6 खिलाड़ी', '6–12 कार्ड'],
     rulesOf: {
       race: { title: 'फिर शुरू से', text: 'ग़लती पर सारे कार्ड उलट जाते हैं। एक बारी में सब खोजें और जीतें।' },
-      keep: { title: 'जो मिला वह रहा', text: 'मिले कार्ड खुले रहते हैं, हर एक का एक अंक। ज़्यादा अंक वाला जीतता है। बच्चों के लिए अच्छा।' },
+      keep: {
+        title: 'जो मिला वह रहा',
+        text: 'मिले कार्ड खुले रहते हैं, हर एक का एक अंक। ज़्यादा अंक वाला जीतता है। बच्चों के लिए अच्छा।',
+      },
       together: { title: 'सब मिलकर', text: 'एक टीम, सब साथ में देखें। कम से कम ग़लतियों में।' },
     },
     cards: 'कार्ड',

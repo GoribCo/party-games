@@ -2,7 +2,10 @@ import type { Lang } from '@/i18n/strings';
 
 const en = {
   facts: ['1–6 players', '30 or 60 seconds'],
-  rulesOf: { classic: { title: 'Classic', text: 'Somebody spits, you slap. The faster, the more points.' }, trick: { title: 'Careful!', text: 'Some people only talk. Slap one of them and you lose {n} points.' } },
+  rulesOf: {
+    classic: { title: 'Classic', text: 'Somebody spits, you slap. The faster, the more points.' },
+    trick: { title: 'Careful!', text: 'Some people only talk. Slap one of them and you lose {n} points.' },
+  },
   length: 'Round length',
   oops: 'Innocent!',
   ready: 'Slap everyone who spits. You have {n} seconds.',
@@ -45,7 +48,10 @@ export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
     facts: ['১–৬ জন', '৩০ বা ৬০ সেকেন্ড'],
-    rulesOf: { classic: { title: 'সাধারণ', text: 'কেউ থুতু ফেললেই জুতাই। যত তাড়াতাড়ি, তত বেশি পয়েন্ট।' }, trick: { title: 'সাবধান!', text: 'কেউ কেউ শুধু কথা বলে। তাদের জুতাই দিলে {n} পয়েন্ট কাটা।' } },
+    rulesOf: {
+      classic: { title: 'সাধারণ', text: 'কেউ থুতু ফেললেই জুতাই। যত তাড়াতাড়ি, তত বেশি পয়েন্ট।' },
+      trick: { title: 'সাবধান!', text: 'কেউ কেউ শুধু কথা বলে। তাদের জুতাই দিলে {n} পয়েন্ট কাটা।' },
+    },
     length: 'কত সেকেন্ড',
     oops: 'নির্দোষ!',
     ready: 'যে থুতু ফেলে তাকেই জুতাই দিন। সময় {n} সেকেন্ড।',
@@ -85,7 +91,10 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   es: {
     facts: ['1–6 jugadores', '30 o 60 segundos'],
-    rulesOf: { classic: { title: 'Clásico', text: 'Alguien escupe y le das. Cuanto más rápido, más puntos.' }, trick: { title: '¡Cuidado!', text: 'Hay quien solo habla. Si le das, pierdes {n} puntos.' } },
+    rulesOf: {
+      classic: { title: 'Clásico', text: 'Alguien escupe y le das. Cuanto más rápido, más puntos.' },
+      trick: { title: '¡Cuidado!', text: 'Hay quien solo habla. Si le das, pierdes {n} puntos.' },
+    },
     length: 'Duración de la ronda',
     oops: '¡Inocente!',
     ready: 'Dale a quien escupa. Tienes {n} segundos.',
@@ -125,7 +134,10 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   pt: {
     facts: ['1–6 jogadores', '30 ou 60 segundos'],
-    rulesOf: { classic: { title: 'Clássico', text: 'Alguém cospe, você acerta. Quanto mais rápido, mais pontos.' }, trick: { title: 'Cuidado!', text: 'Alguns só estão conversando. Se acertar um deles, perde {n} pontos.' } },
+    rulesOf: {
+      classic: { title: 'Clássico', text: 'Alguém cospe, você acerta. Quanto mais rápido, mais pontos.' },
+      trick: { title: 'Cuidado!', text: 'Alguns só estão conversando. Se acertar um deles, perde {n} pontos.' },
+    },
     length: 'Duração da rodada',
     oops: 'Inocente!',
     ready: 'Acerte quem cuspir. Você tem {n} segundos.',
@@ -165,7 +177,10 @@ export const TEXTS: Record<Lang, typeof en> = {
   },
   hi: {
     facts: ['1–6 खिलाड़ी', '30 या 60 सेकंड'],
-    rulesOf: { classic: { title: 'साधारण', text: 'कोई थूके तो चप्पल लगाएँ। जितनी जल्दी, उतने ज़्यादा अंक।' }, trick: { title: 'सावधान!', text: 'कुछ लोग बस बात कर रहे हैं। उन्हें मारा तो {n} अंक कटेंगे।' } },
+    rulesOf: {
+      classic: { title: 'साधारण', text: 'कोई थूके तो चप्पल लगाएँ। जितनी जल्दी, उतने ज़्यादा अंक।' },
+      trick: { title: 'सावधान!', text: 'कुछ लोग बस बात कर रहे हैं। उन्हें मारा तो {n} अंक कटेंगे।' },
+    },
     length: 'राउंड का समय',
     oops: 'बेक़सूर!',
     ready: 'जो थूके उसे चप्पल लगाएँ। आपके पास {n} सेकंड हैं।',

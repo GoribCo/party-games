@@ -1,4 +1,4 @@
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TRIES, type Row } from '../logic/engine';
 import type { Mark } from '../logic/letters';
 import { TEXTS } from '../texts';
@@ -15,7 +15,13 @@ export function Rows({ rows, length }: { rows: Row[]; length: number }) {
               const mark = rows[r]?.marks[i];
               const letter = rows[r]?.letters[i];
               return (
-                <span key={i} className={`word-cell ${mark ? `word-${mark}` : ''}`} style={{ animationDelay: `${i * 90}ms` }} role="img" aria-label={mark ? `${letter}: ${s.marks[mark]}` : ''}>
+                <span
+                  key={i}
+                  className={`word-cell ${mark ? `word-${mark}` : ''}`}
+                  style={{ animationDelay: `${i * 90}ms` }}
+                  role="img"
+                  aria-label={mark ? `${letter}: ${s.marks[mark]}` : ''}
+                >
                   {letter}
                 </span>
               );

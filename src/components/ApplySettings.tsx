@@ -17,6 +17,3 @@ export function ApplySettings() {
   }, [theme, fontSize, lang]);
   return null;
 }
-
-/** The same before the page is painted, so a dark page never flashes white. */
-export const SETTINGS_SCRIPT = `try{var d=document.documentElement.dataset;d.theme=localStorage.getItem('theme')||'system';d.font=localStorage.getItem('fontSize')||'medium'}catch(e){}`;

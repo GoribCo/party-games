@@ -1,0 +1,39 @@
+.odd-board {
+  position: relative;
+}
+.odd-circle,
+.odd-star {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  left: calc(var(--x) * var(--cell));
+  top: calc(var(--y) * var(--cell));
+}
+.odd-circle > i {
+  display: grid;
+  place-items: center;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--player) 55%, #fff);
+  transition: background 0.25s;
+}
+.odd-circle > i.odd-on {
+  background: var(--player);
+}
+/* a dot inside, so that color is not the only sign */
+.odd-circle > i.odd-on::after {
+  content: '';
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: #fff;
+}
+.odd-star > svg {
+  width: 125%;
+  height: 125%;
+  overflow: visible;
+}

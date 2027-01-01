@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import { ArrowRight, Fish } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { HandCards } from '../../shared/HandCards';
-import { HandOver } from '../../shared/HandOver';
-import { NumberCard } from '../../shared/NumberCard';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { HandCards } from '@/games/shared/cards/HandCards';
+import { HandOver } from '@/games/shared/flow/HandOver';
+import { NumberCard } from '@/games/shared/cards/NumberCard';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { ask, endTurn, newGame, type Ask, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../go-fish.css';
 
 export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const [ready, setReady] = useState(false);
   const [number, setNumber] = useState<number | null>(null);
   const [from, setFrom] = useState<number | null>(null);
@@ -25,7 +26,12 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
   const over = winners.length > 0;
 
   const tell = (a: Ask) => {
-    const asked = fill(a.got > 0 ? s.gave : s.noneOf, { name: names[a.player], from: names[a.from], n: a.number, count: a.got });
+    const asked = fill(a.got > 0 ? s.gave : s.noneOf, {
+      name: names[a.player],
+      from: names[a.from],
+      n: a.number,
+      count: a.got,
+    });
     return a.set === null ? asked : `${asked} ${fill(s.setDone, { name: names[a.player], n: a.set })}`;
   };
   const heard = before.map((a, i) => (
@@ -33,7 +39,16 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
       {tell(a)}
     </span>
   ));
-  if (!ready && !over) return <HandOver name={names[turn]} player={turn} news={before.length > 0 && heard} onReady={() => setReady(true)} onQuit={onQuit} />;
+  if (!ready && !over)
+    return (
+      <HandOver
+        name={names[turn]}
+        player={turn}
+        news={before.length > 0 && heard}
+        onReady={() => setReady(true)}
+        onQuit={onQuit}
+      />
+    );
 
   const hand = game.hands[turn];
   const others = names.flatMap((_, p) => (p !== turn && game.hands[p].length > 0 ? [p] : []));
@@ -49,7 +64,17 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
     setNumber(null);
     setGame(next);
   };
-  const news = over ? s.allDown : done ? (latest!.got > 0 ? tell(latest!) : drawn === null ? fill(s.noneLeft, { from: names[latest!.from] }) : `${fill(s.fish, { from: names[latest!.from], n: drawn })} ${latest!.set === null ? '' : s.set}`) : latest ? `${tell(latest)} ${s.again}` : s.chooseNumber;
+  const news = over
+    ? s.allDown
+    : done
+      ? latest!.got > 0
+        ? tell(latest!)
+        : drawn === null
+          ? fill(s.noneLeft, { from: names[latest!.from] })
+          : `${fill(s.fish, { from: names[latest!.from], n: drawn })} ${latest!.set === null ? '' : s.set}`
+      : latest
+        ? `${tell(latest)} ${s.again}`
+        : s.chooseNumber;
 
   return (
     <BoardLayout
@@ -62,7 +87,7 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
       over={over}
       action={
         done ? (
-          <button
+          <Button
             onClick={() => {
               playSound('tap');
               setBefore(asks);
@@ -70,28 +95,36 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
               setReady(false);
               setGame(endTurn(game));
             }}
-            className={MAIN_BUTTON}
+            wide
           >
             {s.goOn} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
-          <button disabled={wanted === null || target === null} onClick={go} className={MAIN_BUTTON}>
-            <Fish className="h-5 w-5 shrink-0" aria-hidden="true" /> {wanted === null || target === null ? s.askBlank : fill(s.askFor, { from: names[target], n: wanted })}
-          </button>
+          <Button disabled={wanted === null || target === null} onClick={go} wide>
+            <Fish className="h-5 w-5 shrink-0" aria-hidden="true" />{' '}
+            {wanted === null || target === null ? s.askBlank : fill(s.askFor, { from: names[target], n: wanted })}
+          </Button>
         )
       }
       onAgain={onAgain}
       onHome={onHome}
       onQuit={onQuit}
     >
-      <div className="board-table card-table fish-table" style={{ '--player': PLAYER_COLORS[turn] } as React.CSSProperties}>
+      <div
+        className="board-table card-table fish-table"
+        style={{ '--player': PLAYER_COLORS[turn] } as React.CSSProperties}
+      >
         <ul className="fish-others">
           {names.map((name, p) => {
             if (p === turn && !over) return null;
             const cards = game.hands[p].length;
             return (
               <li key={p} style={{ '--player': PLAYER_COLORS[p] } as React.CSSProperties}>
-                <button disabled={over || done || others.length < 2 || cards === 0} aria-pressed={!over && !done && target === p} onClick={() => setFrom(p)}>
+                <button
+                  disabled={over || done || others.length < 2 || cards === 0}
+                  aria-pressed={!over && !done && target === p}
+                  onClick={() => setFrom(p)}
+                >
                   <span className="truncate">{name}</span>
                   <span className="text-sm opacity-75">{count(s.cards, cards)}</span>
                   <span className="fish-sets">

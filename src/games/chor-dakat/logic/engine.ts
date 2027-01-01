@@ -121,5 +121,8 @@ export function ranking(game: Game) {
 
 /** Computers know no more than anyone else at the table, so they take any chit and point at either suspect. */
 export const computerChit = (game: Game, random: Random = Math.random) =>
-  pickOne(game.chits.map((_, i) => i).filter((i) => !game.picks.includes(i)), random);
+  pickOne(
+    game.chits.map((_, i) => i).filter((i) => !game.picks.includes(i)),
+    random
+  );
 export const computerGuess = (game: Game, random: Random = Math.random) => pickOne(suspects(game), random);

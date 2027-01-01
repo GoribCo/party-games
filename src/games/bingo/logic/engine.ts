@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** `turns`: the players choose the numbers. `cards`: the numbers are drawn. */
 export type Rule = 'turns' | 'cards';
@@ -30,15 +30,27 @@ export const defaultConfig = (): GameConfig => ({ rule: 'turns', names: ['', '']
 
 const side = Array.from({ length: SIZE }, (_, i) => i);
 /** Every row, every column and both slanting lines, as squares. */
-export const LINES = [...side.map((r) => side.map((c) => r * SIZE + c)), ...side.map((c) => side.map((r) => r * SIZE + c)), side.map((i) => i * (SIZE + 1)), side.map((i) => (i + 1) * (SIZE - 1))];
+export const LINES = [
+  ...side.map((r) => side.map((c) => r * SIZE + c)),
+  ...side.map((c) => side.map((r) => r * SIZE + c)),
+  side.map((i) => i * (SIZE + 1)),
+  side.map((i) => (i + 1) * (SIZE - 1)),
+];
 
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
   const numbers = Array.from({ length: SIZE * SIZE }, (_, i) => i + 1);
-  return { boards: Array.from({ length: players }, () => shuffle(numbers, random)), called: [], pile: shuffle(numbers, random), turn: first, winners: [] };
+  return {
+    boards: Array.from({ length: players }, () => shuffle(numbers, random)),
+    called: [],
+    pile: shuffle(numbers, random),
+    turn: first,
+    winners: [],
+  };
 }
 
 /** The lines in which every number has been called. */
-export const fullLines = (board: number[], called: number[]) => LINES.filter((line) => line.every((square) => called.includes(board[square])));
+export const fullLines = (board: number[], called: number[]) =>
+  LINES.filter((line) => line.every((square) => called.includes(board[square])));
 
 /** The number is crossed out on every board, so two players can finish at the same time. */
 export function call(game: Game, number: number): Game {

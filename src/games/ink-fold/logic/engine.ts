@@ -58,7 +58,11 @@ function placeMen(count: number, random: () => number): Game['men'] {
     for (let tries = 0; tries < 400 && men[1].length < count; tries++) {
       const player = men[0].length <= men[1].length ? 0 : 1;
       const man = { along: EDGE + random() * (1 - 2 * EDGE), away: EDGE + random() * (DEPTH - 2 * EDGE), out: false };
-      if (men[player].every((m) => distance(m, man) > APART) && men[other(player)].every((m) => distance(m, man) > MIRROR_APART)) men[player].push(man);
+      if (
+        men[player].every((m) => distance(m, man) > APART) &&
+        men[other(player)].every((m) => distance(m, man) > MIRROR_APART)
+      )
+        men[player].push(man);
     }
     if (men[1].length === count) return men;
   }

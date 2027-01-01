@@ -1,0 +1,145 @@
+.odd-look {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  max-width: 36rem;
+  height: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.odd-look > .odd-card {
+  place-self: center;
+}
+.odd-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: min(16rem, 100%);
+  max-width: 100%;
+  border: 5px solid var(--player, var(--color-navy));
+  border-radius: 1.5rem;
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  color: var(--color-navy);
+  text-align: center;
+}
+.odd-card small {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4a5875;
+}
+.odd-card strong {
+  font:
+    700 clamp(1.75rem, 8vw, 3rem) / 1.2 var(--font-fredoka),
+    var(--font-hind),
+    var(--font-hindi),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.odd-card span {
+  font-weight: 700;
+}
+.odd-table {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+}
+.odd-kind {
+  border-radius: 2rem;
+  background: #fff;
+  padding: 0.35rem 1.1rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  text-align: center;
+}
+.odd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 30rem;
+}
+.odd-person {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 3rem;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.4rem 0.6rem;
+  color: var(--color-navy);
+  font-weight: 800;
+  text-align: start;
+}
+.odd-person b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--player);
+  color: #fff;
+}
+.odd-person span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.odd-tap {
+  min-height: 3.5rem;
+  border: 3px solid var(--player);
+  cursor: pointer;
+  transition: scale 0.1s;
+}
+.odd-word {
+  min-height: 4rem;
+  border-radius: 1rem;
+  background: #fff;
+  padding: 0.5rem;
+  color: var(--color-navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+  transition: scale 0.1s;
+}
+.odd-tap:active,
+.odd-word:active {
+  scale: 0.96;
+}
+.odd-shown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+/* seven or eight people on a small phone */
+.odd-many {
+  gap: 0.35rem 0.6rem;
+}
+.odd-many .odd-person {
+  min-height: 2.4rem;
+  padding-block: 0.1rem;
+}
+.odd-many .odd-tap {
+  min-height: 2.9rem;
+}
+.odd-table:has(.odd-many) {
+  gap: 0.4rem;
+  padding-block: 0.5rem;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .odd-look {
+    gap: 0.4rem;
+    padding: 0.5rem;
+  }
+  .odd-card {
+    padding: 0.6rem 1.25rem;
+  }
+  .odd-person,
+  .odd-many .odd-person {
+    min-height: 2.75rem;
+  }
+}

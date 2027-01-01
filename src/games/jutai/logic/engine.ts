@@ -12,12 +12,12 @@ export type Rule = 'classic' | 'trick';
 
 export interface GameConfig {
   /** One per player; empty for a player who typed none. */
-  playerNames: string[];
+  names: string[];
   rule: Rule;
   seconds: number;
 }
 
-export const defaultConfig = (): GameConfig => ({ playerNames: [''], rule: 'classic', seconds: 60 });
+export const defaultConfig = (): GameConfig => ({ names: [''], rule: 'classic', seconds: 60 });
 export const WINDOW_START_MS = 1200;
 export const WINDOW_END_MS = 600;
 

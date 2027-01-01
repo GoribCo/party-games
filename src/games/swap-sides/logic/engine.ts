@@ -31,7 +31,13 @@ export const MAX_MOVES = 120;
 
 export const defaultConfig = (): GameConfig => ({ board: 'line', names: ['', ''] });
 
-export const newGame = (board: BoardName, first: Player = 0): Game => ({ board, pieces: BOARDS[board].homes, turn: first, moves: 0, skipped: false });
+export const newGame = (board: BoardName, first: Player = 0): Game => ({
+  board,
+  pieces: BOARDS[board].homes,
+  turn: first,
+  moves: 0,
+  skipped: false,
+});
 
 /** How many pieces each player has on this board. */
 export const piecesOn = (board: BoardName) => BOARDS[board].homes[0].length;
@@ -54,7 +60,8 @@ export function movesOf({ board: name, pieces }: Game, player: Player): Move[] {
   const [toGoal, toHome] = [STEPS[name][player], STEPS[name][other(player)]];
   const isBack = (from: Place, to: Place) => {
     // along the edge of the board only outwards from the own side, and only deeper into the other one: sliding to and fro there would block for ever
-    if (board.homes.some((home) => home.includes(from) && home.includes(to))) return toGoal[to] >= toGoal[from] && toHome[to] <= toHome[from];
+    if (board.homes.some((home) => home.includes(from) && home.includes(to)))
+      return toGoal[to] >= toGoal[from] && toHome[to] <= toHome[from];
     const right = board.places[to][0] - board.places[from][0];
     return player === 0 ? right < 0 : right > 0;
   };
@@ -72,23 +79,32 @@ function stepsToGoal(board: Board, goal: readonly Place[]): number[] {
   let edge = goal;
   for (let n = 0; edge.length > 0; n++) {
     for (const place of edge) steps[place] = n;
-    edge = edge.flatMap((place) => waysFrom(board, place).flatMap((way) => way.slice(0, 1))).filter((place) => steps[place] === Infinity);
+    edge = edge
+      .flatMap((place) => waysFrom(board, place).flatMap((way) => way.slice(0, 1)))
+      .filter((place) => steps[place] === Infinity);
   }
   return steps;
 }
 
 const STEPS = Object.fromEntries(
-  Object.entries(BOARDS).map(([name, board]) => [name, [stepsToGoal(board, goalOf(board, 0)), stepsToGoal(board, goalOf(board, 1))]])
+  Object.entries(BOARDS).map(([name, board]) => [
+    name,
+    [stepsToGoal(board, goalOf(board, 0)), stepsToGoal(board, goalOf(board, 1))],
+  ])
 ) as Record<BoardName, [number[], number[]]>;
 
 /** How many steps all pieces of a player still are from the other side. */
-export const stepsLeft = ({ board, pieces }: Game, player: Player) => pieces[player].reduce((sum, place) => sum + STEPS[board][player][place], 0);
+export const stepsLeft = ({ board, pieces }: Game, player: Player) =>
+  pieces[player].reduce((sum, place) => sum + STEPS[board][player][place], 0);
 
-export const across = ({ board, pieces }: Game, player: Player) => pieces[player].filter((place) => goalOf(BOARDS[board], player).includes(place)).length;
+export const across = ({ board, pieces }: Game, player: Player) =>
+  pieces[player].filter((place) => goalOf(BOARDS[board], player).includes(place)).length;
 
 /** Over when somebody is across with every piece. Rarely, nobody can move any more. */
 export const isOver = (game: Game) =>
-  game.moves >= MAX_MOVES || ([0, 1] as const).some((player) => across(game, player) === piecesOn(game.board)) || ([0, 1] as const).every((player) => movesOf(game, player).length === 0);
+  game.moves >= MAX_MOVES ||
+  ([0, 1] as const).some((player) => across(game, player) === piecesOn(game.board)) ||
+  ([0, 1] as const).every((player) => movesOf(game, player).length === 0);
 
 /** More pieces across wins, then being closer. Null when that is equal too. */
 export function winnerOf(game: Game): Player | null {
@@ -101,6 +117,12 @@ export function play(game: Game, { piece, to }: Move): Game {
   const { turn, pieces } = game;
   if (isOver(game) || !movesOf(game, turn).some((move) => move.piece === piece && move.to === to)) return game;
   const mine = pieces[turn].map((place, i) => (i === piece ? to : place));
-  const after: Game = { ...game, pieces: turn === 0 ? [mine, pieces[1]] : [pieces[0], mine], turn: other(turn), moves: game.moves + 1, skipped: false };
+  const after: Game = {
+    ...game,
+    pieces: turn === 0 ? [mine, pieces[1]] : [pieces[0], mine],
+    turn: other(turn),
+    moves: game.moves + 1,
+    skipped: false,
+  };
   return isOver(after) || movesOf(after, after.turn).length > 0 ? after : { ...after, turn, skipped: true };
 }

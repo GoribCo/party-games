@@ -24,7 +24,10 @@ function worth(game: Game, player: Player, depth: number, low: number, high: num
 
 /** One of the best moves, by chance, so that games differ. */
 export function computerMove(game: Game, random: () => number = Math.random, depth = DEPTH): Move {
-  const moves = movesOf(game, game.turn).map((move) => ({ move, value: worth(play(game, move), game.turn, depth - 1, -Infinity, Infinity) }));
+  const moves = movesOf(game, game.turn).map((move) => ({
+    move,
+    value: worth(play(game, move), game.turn, depth - 1, -Infinity, Infinity),
+  }));
   const top = Math.max(...moves.map(({ value }) => value));
   const best = moves.filter(({ value }) => value === top);
   return best[Math.floor(random() * best.length)].move;

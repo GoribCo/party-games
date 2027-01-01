@@ -1,7 +1,7 @@
 import { Bot } from 'lucide-react';
 import type { Player, Seat } from '../logic/types';
 import { playerStyle } from '../logic/constants';
-import { nameWidth, useGameTexts } from '../../shared/texts';
+import { nameWidth, useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { CookieIcon } from './Cookie';
 import { MarkBadge } from './Mark';
@@ -26,10 +26,18 @@ export function ScoreBar({ seats, scores, active }: ScoreBarProps) {
             i === active ? 'border-accent bg-accent/10 name-glow' : 'border-line bg-tint'
           }`}
         >
-          <span className="flex w-full items-center justify-center gap-1 text-sm font-bold" style={{ color: playerStyle(i).name }}>
+          <span
+            className="flex w-full items-center justify-center gap-1 text-sm font-bold"
+            style={{ color: playerStyle(i).name }}
+          >
             {seat.kind !== 'human' && <Bot className="h-3 w-3 shrink-0" aria-label={s.computer} />}
             {/* smaller letters rather than a name cut short */}
-            <span className="truncate" style={{ fontSize: `clamp(8px, calc((100cqw - ${seat.kind === 'human' ? 0 : 16}px) / ${nameWidth(seat.name, 0.66)}), 14px)` }}>
+            <span
+              className="truncate"
+              style={{
+                fontSize: `clamp(8px, calc((100cqw - ${seat.kind === 'human' ? 0 : 16}px) / ${nameWidth(seat.name, 0.66)}), 14px)`,
+              }}
+            >
               {seat.name}
             </span>
           </span>

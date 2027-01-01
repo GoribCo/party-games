@@ -21,7 +21,11 @@ export const start = (game: Clock): Clock => (game.phase === 'ready' ? { ...game
 export function take(game: Clock, squares: number[], random: () => number = Math.random): Clock {
   if (game.phase !== 'play' || !isTen(game.board, squares)) return game;
   const board = without(game.board, squares);
-  return { ...game, board: findTen(board) ? board : newBoard(random), scores: game.scores.with(game.turn, game.scores[game.turn] + squares.length) };
+  return {
+    ...game,
+    board: findTen(board) ? board : newBoard(random),
+    scores: game.scores.with(game.turn, game.scores[game.turn] + squares.length),
+  };
 }
 
 export function timeUp(game: Clock, random: () => number = Math.random): Clock {

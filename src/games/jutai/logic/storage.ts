@@ -3,7 +3,8 @@ import type { GameConfig } from './engine';
 const KEY = 'jutai:v1';
 
 /** Every way to play has its own best score; the classic minute keeps the name it always had. */
-const slot = ({ rule, seconds }: GameConfig) => (rule === 'classic' && seconds === 60 ? 'bestScore' : `best-${rule}-${seconds}`);
+const slot = ({ rule, seconds }: GameConfig) =>
+  rule === 'classic' && seconds === 60 ? 'bestScore' : `best-${rule}-${seconds}`;
 
 function load(): Record<string, unknown> {
   try {

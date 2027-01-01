@@ -1,7 +1,11 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  rulesOf: { classic: { title: 'Classic', text: 'One die. Every roll goes on your cone.' }, two: { title: 'Two dice', text: 'Roll two at once for bigger numbers.' }, melt: { title: 'Melting', text: 'Roll a 1 and your top scoop melts away.' } },
+  rulesOf: {
+    classic: { title: 'Classic', text: 'One die. Every roll goes on your cone.' },
+    two: { title: 'Two dice', text: 'Roll two at once for bigger numbers.' },
+    melt: { title: 'Melting', text: 'Roll a 1 and your top scoop melts away.' },
+  },
   intro: 'Roll the dice, add it up, and stack your ice cream scoops. When every cone is full, the biggest total wins!',
   facts: ['2–6 players', '3–15 scoops'],
   scoops: 'Scoops per cone',
@@ -21,7 +25,11 @@ const en = {
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
-    rulesOf: { classic: { title: 'সাধারণ', text: 'একটা ছক্কা। যা উঠবে তা-ই কোনে জমবে।' }, two: { title: 'দুই ছক্কা', text: 'একসঙ্গে দুটো মারুন, সংখ্যা আরও বড়।' }, melt: { title: 'গলে যাওয়া', text: '১ উঠলে আপনার ওপরের স্কুপ গলে যাবে।' } },
+    rulesOf: {
+      classic: { title: 'সাধারণ', text: 'একটা ছক্কা। যা উঠবে তা-ই কোনে জমবে।' },
+      two: { title: 'দুই ছক্কা', text: 'একসঙ্গে দুটো মারুন, সংখ্যা আরও বড়।' },
+      melt: { title: 'গলে যাওয়া', text: '১ উঠলে আপনার ওপরের স্কুপ গলে যাবে।' },
+    },
     intro: 'ছক্কা মারুন, যোগ করুন, আইসক্রিমের স্কুপ সাজান। সব কোন ভরে গেলে যার যোগফল বড়, সে জেতে!',
     facts: ['২–৬ জন', '৩–১৫ স্কুপ'],
     scoops: 'এক কোনে স্কুপ',
@@ -38,8 +46,13 @@ export const TEXTS: Record<Lang, typeof en> = {
     places: ['১ম', '২য়', '৩য়', '৪র্থ', '৫ম', '৬ষ্ঠ'],
   },
   es: {
-    rulesOf: { classic: { title: 'Clásico', text: 'Un dado. Cada tirada va a tu cucurucho.' }, two: { title: 'Dos dados', text: 'Tira dos a la vez para sumar más.' }, melt: { title: 'Se derrite', text: 'Si sacas un 1, se derrite tu bola de arriba.' } },
-    intro: 'Tira el dado, suma y apila tus bolas de helado. Cuando todos los cucuruchos estén llenos, ¡gana el total más alto!',
+    rulesOf: {
+      classic: { title: 'Clásico', text: 'Un dado. Cada tirada va a tu cucurucho.' },
+      two: { title: 'Dos dados', text: 'Tira dos a la vez para sumar más.' },
+      melt: { title: 'Se derrite', text: 'Si sacas un 1, se derrite tu bola de arriba.' },
+    },
+    intro:
+      'Tira el dado, suma y apila tus bolas de helado. Cuando todos los cucuruchos estén llenos, ¡gana el total más alto!',
     facts: ['2–6 jugadores', '3–15 bolas'],
     scoops: 'Bolas por cucurucho',
     scoopsText: 'Cada persona tira {n} veces.',
@@ -55,8 +68,13 @@ export const TEXTS: Record<Lang, typeof en> = {
     places: ['1.º', '2.º', '3.º', '4.º', '5.º', '6.º'],
   },
   pt: {
-    rulesOf: { classic: { title: 'Clássico', text: 'Um dado. Cada jogada vai para a sua casquinha.' }, two: { title: 'Dois dados', text: 'Jogue dois de uma vez para somar mais.' }, melt: { title: 'Derretendo', text: 'Se tirar 1, a sua bola de cima derrete.' } },
-    intro: 'Jogue o dado, some e empilhe suas bolas de sorvete. Quando todas as casquinhas estiverem cheias, o maior total vence!',
+    rulesOf: {
+      classic: { title: 'Clássico', text: 'Um dado. Cada jogada vai para a sua casquinha.' },
+      two: { title: 'Dois dados', text: 'Jogue dois de uma vez para somar mais.' },
+      melt: { title: 'Derretendo', text: 'Se tirar 1, a sua bola de cima derrete.' },
+    },
+    intro:
+      'Jogue o dado, some e empilhe suas bolas de sorvete. Quando todas as casquinhas estiverem cheias, o maior total vence!',
     facts: ['2–6 jogadores', '3–15 bolas'],
     scoops: 'Bolas por casquinha',
     scoopsText: 'Cada pessoa joga {n} vezes.',
@@ -72,7 +90,11 @@ export const TEXTS: Record<Lang, typeof en> = {
     places: ['1º', '2º', '3º', '4º', '5º', '6º'],
   },
   hi: {
-    rulesOf: { classic: { title: 'साधारण', text: 'एक पासा। हर अंक आपके कोन पर जुड़ता है।' }, two: { title: 'दो पासे', text: 'एक साथ दो फेंकें, अंक और बड़े।' }, melt: { title: 'पिघलती', text: '1 आया तो ऊपर वाला स्कूप पिघल जाएगा।' } },
+    rulesOf: {
+      classic: { title: 'साधारण', text: 'एक पासा। हर अंक आपके कोन पर जुड़ता है।' },
+      two: { title: 'दो पासे', text: 'एक साथ दो फेंकें, अंक और बड़े।' },
+      melt: { title: 'पिघलती', text: '1 आया तो ऊपर वाला स्कूप पिघल जाएगा।' },
+    },
     intro: 'पासा फेंकें, जोड़ें और आइसक्रीम के स्कूप सजाएँ। सारे कोन भर जाने पर सबसे बड़ा जोड़ जीतता है!',
     facts: ['2–6 खिलाड़ी', '3–15 स्कूप'],
     scoops: 'हर कोन में स्कूप',

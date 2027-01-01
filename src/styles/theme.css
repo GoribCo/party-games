@@ -1,0 +1,99 @@
+/* Every color, font and shadow. Change one here, and it changes on the whole site. */
+
+/* languages whose words are longer than in English */
+@custom-variant in-lang-longer (&:is(:lang(es), :lang(pt)));
+/* a phone held sideways */
+@custom-variant sideways (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant in-lang-indic (&:is(:lang(bn), :lang(hi)));
+
+/* ---------- Site colors. The theme setting only switches color-scheme. ---------- */
+:root {
+  --font-text: var(--font-hind), var(--font-hindi), system-ui, sans-serif;
+  color-scheme: light dark;
+}
+:root[data-theme='light'] {
+  --scheme: light;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --scheme: dark;
+  color-scheme: dark;
+}
+:root,
+.site-theme {
+  --paper: light-dark(#ffffff, #0d1626);
+  --tint: light-dark(#eef4fa, #17233a);
+  --ink: light-dark(#17203a, #edf2f8);
+  --dim: light-dark(#53627c, #a3b2c8);
+  --line: light-dark(#dbe4ee, #28374f);
+  --accent: light-dark(#1f55b5, #93bdf0);
+  --warn: light-dark(#a83219, #ffc8bb);
+  /* the table in the games, as in the pictures: day in the light theme, dusk in the dark one */
+  --table: light-dark(#c3dbe9, #3b4d73);
+}
+/* the rules inside a game follow the setting, while the game stays dark */
+.site-theme {
+  color-scheme: var(--scheme, light dark);
+}
+
+/* font size setting; games fit the screen exactly, so they keep the normal size */
+:root[data-font='small'] {
+  font-size: 15px;
+}
+:root[data-font='large'] {
+  font-size: 18px;
+}
+:root:has(.game-page) {
+  font-size: 16px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+  --color-table: var(--table);
+  --font-site: var(--font-text);
+  --font-display: var(--font-fredoka), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
+  --font-sans: var(--font-nunito), var(--font-hind), var(--font-hindi), system-ui, sans-serif;
+  --font-hand: var(--font-patrick), var(--font-hind), var(--font-hindi), 'Comic Sans MS', cursive;
+}
+
+@theme {
+  --color-navy: #17203a;
+  --color-coral: #e5563a;
+
+  /* ---------- Shared by the games ---------- */
+  --color-leaf-100: #d8f3e3;
+  --color-leaf-300: #80d3a8;
+  --color-leaf-400: #48b885;
+  --color-leaf-500: #229c6a;
+  --color-leaf-600: #157d54;
+
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fff3c4;
+  --color-gold-200: #fce588;
+  --color-gold-300: #fadb5f;
+  --color-gold-400: #f7c948;
+  --color-gold-500: #efad1f;
+  --color-gold-600: #d98806;
+  --color-gold-700: #b66308;
+  --color-gold-800: #94480d;
+  --color-gold-900: #7a3a0f;
+
+  --color-lucky-50: #fff3f0;
+  --color-lucky-100: #ffe3dc;
+  --color-lucky-200: #ffc8bb;
+  --color-lucky-300: #ffa48f;
+  --color-lucky-400: #f97c62;
+  --color-lucky-500: #ee5f43;
+  --color-lucky-600: #d8472b;
+  --color-lucky-700: #b53820;
+  --color-lucky-800: #932f1c;
+  --color-lucky-900: #792b1b;
+
+  --shadow-pop: 0 6px 18px rgb(23 32 58 / 0.14);
+}

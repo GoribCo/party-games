@@ -76,7 +76,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     fewest: 'Se acabó el tiempo. Gana quien tiene menos cartas.',
   },
   pt: {
-    intro: 'Ponha suas cartas viradas para baixo e diga o que são. Será verdade? Livre-se de todas, com verdade ou sem!',
+    intro:
+      'Ponha suas cartas viradas para baixo e diga o que são. Será verdade? Livre-se de todas, com verdade ou sem!',
     facts: ['2–4 jogadores', 'Cartas secretas'],
     says: '{name} diz: {count} × o número {n}.',
     believeIt: 'Você acredita?',

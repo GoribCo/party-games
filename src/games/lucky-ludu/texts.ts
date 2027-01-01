@@ -1,7 +1,31 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  rulesOf: { classic: { title: 'Classic', text: 'Cover a number and roll again. If it is already covered, your turn ends.' }, six: { title: 'Lucky six', text: 'A 6 always lets you roll again.' }, knock: { title: 'Knock out', text: 'Roll a number you have already covered, and somebody ahead of you loses that pawn. The first full board ends the game.' }, draw: { title: 'Roll and draw', text: 'The die says how many number cards you draw. Cover 0 to 9 first.' }, chain: { title: 'Face-down cards', text: 'Under every number you cover lies your next card. Go on until one has no place.' }, own: { title: 'Your own number', text: 'Everybody gets a number of five digits. Roll, draw, and cover yours first.' }, same: { title: 'One number for all', text: 'Everybody has the same number of five digits. Roll, draw, and cover it first.' }, ten: { title: 'Friends of ten', text: 'Draw a card and cover the number that makes 10 with it: a 3 covers the 7. Go on while it fits.' } },
+  rulesOf: {
+    classic: { title: 'Classic', text: 'Cover a number and roll again. If it is already covered, your turn ends.' },
+    six: { title: 'Lucky six', text: 'A 6 always lets you roll again.' },
+    knock: {
+      title: 'Knock out',
+      text: 'Roll a number you have already covered, and somebody ahead of you loses that pawn. The first full board ends the game.',
+    },
+    draw: { title: 'Roll and draw', text: 'The die says how many number cards you draw. Cover 0 to 9 first.' },
+    chain: {
+      title: 'Face-down cards',
+      text: 'Under every number you cover lies your next card. Go on until one has no place.',
+    },
+    own: {
+      title: 'Your own number',
+      text: 'Everybody gets a number of five digits. Roll, draw, and cover yours first.',
+    },
+    same: {
+      title: 'One number for all',
+      text: 'Everybody has the same number of five digits. Roll, draw, and cover it first.',
+    },
+    ten: {
+      title: 'Friends of ten',
+      text: 'Draw a card and cover the number that makes 10 with it: a 3 covers the 7. Go on while it fits.',
+    },
+  },
   startChain: "{name}'s turn: draw a card!",
   drawOne: 'Draw 1 card',
   drawMany: 'Draw {n} cards',
@@ -42,7 +66,19 @@ const en = {
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
-    rulesOf: { classic: { title: 'সাধারণ', text: 'একটা সংখ্যা ঢাকলে আবার মারুন। আগেই ঢাকা থাকলে পালা শেষ।' }, six: { title: 'ছক্কা মানেই আবার', text: '৬ উঠলেই আরেকবার মারতে পারবেন।' }, knock: { title: 'গুটি খাওয়া', text: 'আপনার ঢাকা সংখ্যা আবার উঠলে, আপনার চেয়ে এগিয়ে থাকা একজনের সেই গুটি চলে যাবে। প্রথম বোর্ড ভরলেই খেলা শেষ।' }, draw: { title: 'ছক্কা মেরে কার্ড', text: 'ছক্কায় যত উঠবে, ততটা সংখ্যার কার্ড তুলুন। সবার আগে ০ থেকে ৯ ঢাকুন।' }, chain: { title: 'উল্টানো কার্ড', text: 'যে সংখ্যা ঢাকবেন, তার নিচেই পরের কার্ড। জায়গা না পাওয়া পর্যন্ত চলতে থাকুন।' }, own: { title: 'নিজের সংখ্যা', text: 'সবাই পাঁচ অঙ্কের একটা সংখ্যা পাবে। ছক্কা মেরে কার্ড তুলে নিজেরটা আগে ঢাকুন।' }, same: { title: 'সবার এক সংখ্যা', text: 'সবার কাছে একই পাঁচ অঙ্কের সংখ্যা। ছক্কা মেরে কার্ড তুলে আগে ঢাকুন।' }, ten: { title: 'দশের বন্ধু', text: 'কার্ড তুলুন, আর যে সংখ্যার সঙ্গে ১০ হয় সেটা ঢাকুন: ৩ ঢাকে ৭-কে। মিললে চলতে থাকুন।' } },
+    rulesOf: {
+      classic: { title: 'সাধারণ', text: 'একটা সংখ্যা ঢাকলে আবার মারুন। আগেই ঢাকা থাকলে পালা শেষ।' },
+      six: { title: 'ছক্কা মানেই আবার', text: '৬ উঠলেই আরেকবার মারতে পারবেন।' },
+      knock: {
+        title: 'গুটি খাওয়া',
+        text: 'আপনার ঢাকা সংখ্যা আবার উঠলে, আপনার চেয়ে এগিয়ে থাকা একজনের সেই গুটি চলে যাবে। প্রথম বোর্ড ভরলেই খেলা শেষ।',
+      },
+      draw: { title: 'ছক্কা মেরে কার্ড', text: 'ছক্কায় যত উঠবে, ততটা সংখ্যার কার্ড তুলুন। সবার আগে ০ থেকে ৯ ঢাকুন।' },
+      chain: { title: 'উল্টানো কার্ড', text: 'যে সংখ্যা ঢাকবেন, তার নিচেই পরের কার্ড। জায়গা না পাওয়া পর্যন্ত চলতে থাকুন।' },
+      own: { title: 'নিজের সংখ্যা', text: 'সবাই পাঁচ অঙ্কের একটা সংখ্যা পাবে। ছক্কা মেরে কার্ড তুলে নিজেরটা আগে ঢাকুন।' },
+      same: { title: 'সবার এক সংখ্যা', text: 'সবার কাছে একই পাঁচ অঙ্কের সংখ্যা। ছক্কা মেরে কার্ড তুলে আগে ঢাকুন।' },
+      ten: { title: 'দশের বন্ধু', text: 'কার্ড তুলুন, আর যে সংখ্যার সঙ্গে ১০ হয় সেটা ঢাকুন: ৩ ঢাকে ৭-কে। মিললে চলতে থাকুন।' },
+    },
     startChain: '{name}-এর পালা: কার্ড তুলুন!',
     drawOne: '১টা কার্ড তুলুন',
     drawMany: '{n}টা কার্ড তুলুন',
@@ -80,7 +116,34 @@ export const TEXTS: Record<Lang, typeof en> = {
     tenGone: '{a}-এর লাগে {n}, সেটা আগেই ঢাকা।',
   },
   es: {
-    rulesOf: { classic: { title: 'Clásico', text: 'Cubre un número y tira otra vez. Si ya estaba cubierto, termina tu turno.' }, six: { title: 'Seis de la suerte', text: 'Con un 6 siempre tiras otra vez.' }, knock: { title: 'Fuera ficha', text: 'Si sacas un número que ya cubriste, alguien que va por delante pierde esa ficha. El primer tablero lleno termina la partida.' }, draw: { title: 'Tira y roba', text: 'El dado dice cuántas cartas de número robas. Cubre del 0 al 9 antes que nadie.' }, chain: { title: 'Cartas boca abajo', text: 'Debajo de cada número que cubres está tu próxima carta. Sigue hasta que una no tenga sitio.' }, own: { title: 'Tu propio número', text: 'Cada persona recibe un número de cinco cifras. Tira, roba y cubre el tuyo primero.' }, same: { title: 'Un número para todos', text: 'Todos tienen el mismo número de cinco cifras. Tira, roba y cúbrelo primero.' }, ten: { title: 'Amigos del diez', text: 'Roba una carta y cubre el número que suma 10 con ella: el 3 cubre el 7. Sigue mientras encaje.' } },
+    rulesOf: {
+      classic: { title: 'Clásico', text: 'Cubre un número y tira otra vez. Si ya estaba cubierto, termina tu turno.' },
+      six: { title: 'Seis de la suerte', text: 'Con un 6 siempre tiras otra vez.' },
+      knock: {
+        title: 'Fuera ficha',
+        text: 'Si sacas un número que ya cubriste, alguien que va por delante pierde esa ficha. El primer tablero lleno termina la partida.',
+      },
+      draw: {
+        title: 'Tira y roba',
+        text: 'El dado dice cuántas cartas de número robas. Cubre del 0 al 9 antes que nadie.',
+      },
+      chain: {
+        title: 'Cartas boca abajo',
+        text: 'Debajo de cada número que cubres está tu próxima carta. Sigue hasta que una no tenga sitio.',
+      },
+      own: {
+        title: 'Tu propio número',
+        text: 'Cada persona recibe un número de cinco cifras. Tira, roba y cubre el tuyo primero.',
+      },
+      same: {
+        title: 'Un número para todos',
+        text: 'Todos tienen el mismo número de cinco cifras. Tira, roba y cúbrelo primero.',
+      },
+      ten: {
+        title: 'Amigos del diez',
+        text: 'Roba una carta y cubre el número que suma 10 con ella: el 3 cubre el 7. Sigue mientras encaje.',
+      },
+    },
     startChain: 'Turno de {name}: ¡roba una carta!',
     drawOne: 'Roba 1 carta',
     drawMany: 'Roba {n} cartas',
@@ -118,7 +181,34 @@ export const TEXTS: Record<Lang, typeof en> = {
     tenGone: 'El {a} necesita el {n}, y ya está cubierto.',
   },
   pt: {
-    rulesOf: { classic: { title: 'Clássico', text: 'Cubra um número e jogue de novo. Se já estava coberto, sua vez termina.' }, six: { title: 'Seis da sorte', text: 'Com um 6 você sempre joga de novo.' }, knock: { title: 'Fora, peão', text: 'Se tirar um número que já cobriu, alguém que está à sua frente perde esse peão. O primeiro tabuleiro cheio encerra o jogo.' }, draw: { title: 'Jogue e compre', text: 'O dado diz quantas cartas de número você compra. Cubra de 0 a 9 antes dos outros.' }, chain: { title: 'Cartas viradas', text: 'Embaixo de cada número que você cobre está a próxima carta. Continue até uma não ter lugar.' }, own: { title: 'Seu próprio número', text: 'Cada pessoa recebe um número de cinco algarismos. Jogue, compre e cubra o seu primeiro.' }, same: { title: 'Um número para todos', text: 'Todos têm o mesmo número de cinco algarismos. Jogue, compre e cubra-o primeiro.' }, ten: { title: 'Amigos do dez', text: 'Compre uma carta e cubra o número que dá 10 com ela: o 3 cobre o 7. Continue enquanto encaixar.' } },
+    rulesOf: {
+      classic: { title: 'Clássico', text: 'Cubra um número e jogue de novo. Se já estava coberto, sua vez termina.' },
+      six: { title: 'Seis da sorte', text: 'Com um 6 você sempre joga de novo.' },
+      knock: {
+        title: 'Fora, peão',
+        text: 'Se tirar um número que já cobriu, alguém que está à sua frente perde esse peão. O primeiro tabuleiro cheio encerra o jogo.',
+      },
+      draw: {
+        title: 'Jogue e compre',
+        text: 'O dado diz quantas cartas de número você compra. Cubra de 0 a 9 antes dos outros.',
+      },
+      chain: {
+        title: 'Cartas viradas',
+        text: 'Embaixo de cada número que você cobre está a próxima carta. Continue até uma não ter lugar.',
+      },
+      own: {
+        title: 'Seu próprio número',
+        text: 'Cada pessoa recebe um número de cinco algarismos. Jogue, compre e cubra o seu primeiro.',
+      },
+      same: {
+        title: 'Um número para todos',
+        text: 'Todos têm o mesmo número de cinco algarismos. Jogue, compre e cubra-o primeiro.',
+      },
+      ten: {
+        title: 'Amigos do dez',
+        text: 'Compre uma carta e cubra o número que dá 10 com ela: o 3 cobre o 7. Continue enquanto encaixar.',
+      },
+    },
     startChain: 'Vez de {name}: compre uma carta!',
     drawOne: 'Compre 1 carta',
     drawMany: 'Compre {n} cartas',
@@ -156,7 +246,19 @@ export const TEXTS: Record<Lang, typeof en> = {
     tenGone: 'O {a} precisa do {n}, que já está coberto.',
   },
   hi: {
-    rulesOf: { classic: { title: 'साधारण', text: 'अंक ढकें और फिर फेंकें। पहले से ढका था, तो बारी ख़त्म।' }, six: { title: 'लकी छक्का', text: '6 आने पर हमेशा एक बार और फेंकें।' }, knock: { title: 'गोटी काटना', text: 'पहले से ढका अंक फिर आए, तो आपसे आगे चल रहे किसी खिलाड़ी की वह गोटी हट जाती है। पहला पूरा बोर्ड खेल ख़त्म करता है।' }, draw: { title: 'पासा और कार्ड', text: 'पासे पर जितना आए, उतने अंक कार्ड निकालें। सबसे पहले 0 से 9 ढकें।' }, chain: { title: 'उलटे कार्ड', text: 'जो अंक ढकें, उसके नीचे आपका अगला कार्ड है। जब तक जगह मिले, चलते रहें।' }, own: { title: 'अपना अंक', text: 'हर किसी को पाँच अंकों की एक संख्या मिलती है। पासा फेंकें, कार्ड निकालें और अपनी पहले ढकें।' }, same: { title: 'सबका एक ही नंबर', text: 'सबके पास पाँच अंकों का एक ही नंबर। पासा फेंकें, कार्ड निकालें और सबसे पहले ढकें।' }, ten: { title: 'दस के दोस्त', text: 'कार्ड निकालें और वह अंक ढकें जिससे 10 बने: 3 ढकता है 7 को। जब तक मिले, चलते रहें।' } },
+    rulesOf: {
+      classic: { title: 'साधारण', text: 'अंक ढकें और फिर फेंकें। पहले से ढका था, तो बारी ख़त्म।' },
+      six: { title: 'लकी छक्का', text: '6 आने पर हमेशा एक बार और फेंकें।' },
+      knock: {
+        title: 'गोटी काटना',
+        text: 'पहले से ढका अंक फिर आए, तो आपसे आगे चल रहे किसी खिलाड़ी की वह गोटी हट जाती है। पहला पूरा बोर्ड खेल ख़त्म करता है।',
+      },
+      draw: { title: 'पासा और कार्ड', text: 'पासे पर जितना आए, उतने अंक कार्ड निकालें। सबसे पहले 0 से 9 ढकें।' },
+      chain: { title: 'उलटे कार्ड', text: 'जो अंक ढकें, उसके नीचे आपका अगला कार्ड है। जब तक जगह मिले, चलते रहें।' },
+      own: { title: 'अपना अंक', text: 'हर किसी को पाँच अंकों की एक संख्या मिलती है। पासा फेंकें, कार्ड निकालें और अपनी पहले ढकें।' },
+      same: { title: 'सबका एक ही नंबर', text: 'सबके पास पाँच अंकों का एक ही नंबर। पासा फेंकें, कार्ड निकालें और सबसे पहले ढकें।' },
+      ten: { title: 'दस के दोस्त', text: 'कार्ड निकालें और वह अंक ढकें जिससे 10 बने: 3 ढकता है 7 को। जब तक मिले, चलते रहें।' },
+    },
     startChain: '{name} की बारी: कार्ड निकालें!',
     drawOne: '1 कार्ड निकालें',
     drawMany: '{n} कार्ड निकालें',

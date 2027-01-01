@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Which number comes just before, and which just after? Draw a card, find its place, and fill your board first!',
+  intro:
+    'Which number comes just before, and which just after? Draw a card, find its place, and fill your board first!',
   facts: ['2–4 players', 'Good for learning numbers'],
   numbers: 'Numbers in the middle: 1 to …',
   start: 'Draw a card and put it one before or one after a number.',
@@ -36,7 +37,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     placeAfter: '{n}-এর পরের জায়গা',
   },
   es: {
-    intro: '¿Qué número va justo antes y cuál justo después? Roba una carta, busca su sitio y llena tu tablero antes que nadie.',
+    intro:
+      '¿Qué número va justo antes y cuál justo después? Roba una carta, busca su sitio y llena tu tablero antes que nadie.',
     facts: ['2–4 jugadores', 'Bueno para aprender los números'],
     numbers: 'Números del centro: del 1 al …',
     start: 'Roba una carta y ponla justo antes o justo después de un número.',
@@ -52,7 +54,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     placeAfter: 'Sitio después del {n}',
   },
   pt: {
-    intro: 'Que número vem logo antes e qual vem logo depois? Compre uma carta, ache o lugar dela e encha seu tabuleiro primeiro!',
+    intro:
+      'Que número vem logo antes e qual vem logo depois? Compre uma carta, ache o lugar dela e encha seu tabuleiro primeiro!',
     facts: ['2–4 jogadores', 'Bom para aprender os números'],
     numbers: 'Números do meio: de 1 a …',
     start: 'Compre uma carta e ponha logo antes ou logo depois de um número.',

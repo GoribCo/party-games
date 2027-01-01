@@ -29,10 +29,25 @@ export function Cap({ x, y, color, label, scale = 1, spin = 0, faded }: CapProps
         <path d={EDGE} fill="#17203a" opacity=".2" />
       </g>
       <circle r={CAP_R * 0.84} fill={color} />
-      <path d="M-3.06 -1.7 A3.5 3.5 0 0 1 0.4 -3.48" fill="none" stroke="#fff" strokeWidth=".5" strokeLinecap="round" opacity=".7" />
+      <path
+        d="M-3.06 -1.7 A3.5 3.5 0 0 1 0.4 -3.48"
+        fill="none"
+        stroke="#fff"
+        strokeWidth=".5"
+        strokeLinecap="round"
+        opacity=".7"
+      />
       <circle r={CAP_R * 0.56} fill="#f8fafc" />
       {label && (
-        <text transform={`rotate(${spin})`} textAnchor="middle" dominantBaseline="central" fontSize="3.8" fontWeight="800" fill="#17203a" className="font-display">
+        <text
+          transform={`rotate(${spin})`}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize="3.8"
+          fontWeight="800"
+          fill="#17203a"
+          className="font-display"
+        >
           {label}
         </text>
       )}

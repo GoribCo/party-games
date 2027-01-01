@@ -1,7 +1,18 @@
 import { expect, test } from 'vitest';
-import { applyRoll, computeRankings, countFilled, createCardBoard, createPlayers, drawNumber, knockOff, knockTarget, OWN_DIGITS, totalSlots } from './engine';
+import {
+  applyRoll,
+  computeRankings,
+  countFilled,
+  createCardBoard,
+  createPlayers,
+  drawNumber,
+  knockOff,
+  knockTarget,
+  OWN_DIGITS,
+  totalSlots,
+} from './engine';
 
-const players = (...names: string[]) => createPlayers({ rule: 'classic', playerCount: names.length, foldCount: 1, playerNames: names });
+const players = (...names: string[]) => createPlayers({ rule: 'classic', foldCount: 1, names });
 
 test('a new number is covered and rolls again, a covered one ends the turn', () => {
   const [p] = players('A', 'B');
@@ -57,7 +68,7 @@ test('card boards have the numbers 0 to 9, or five different digits', () => {
 });
 
 test('with the same number for everybody, each player still has a board of their own', () => {
-  const [a, b] = createPlayers({ rule: 'same', playerCount: 2, foldCount: 1, playerNames: [] });
+  const [a, b] = createPlayers({ rule: 'same', foldCount: 1, names: ['', ''] });
   expect(a.folds).toEqual(b.folds);
   expect(totalSlots(a)).toBe(OWN_DIGITS);
   applyRoll(a, a.folds[0].slots[0].value, 'same');
@@ -65,7 +76,7 @@ test('with the same number for everybody, each player still has a board of their
 });
 
 test('friends of ten: a card covers the number that makes ten with it', () => {
-  const [p] = createPlayers({ rule: 'ten', playerCount: 2, foldCount: 1, playerNames: [] });
+  const [p] = createPlayers({ rule: 'ten', foldCount: 1, names: ['', ''] });
   expect(applyRoll(p, 3, 'ten')).toMatchObject({ placed: true, slot: [2, 0] });
   expect(applyRoll(p, 3, 'ten').placed).toBe(false);
   for (const n of [1, 2, 4, 5, 6, 7, 8]) expect(applyRoll(p, n, 'ten').finished).toBe(false);
@@ -74,7 +85,7 @@ test('friends of ten: a card covers the number that makes ten with it', () => {
 });
 
 test.each(['draw', 'chain', 'own', 'same'] as const)('a %s board fills up, and only with its own numbers', (rule) => {
-  const [p] = createPlayers({ rule, playerCount: 2, foldCount: 3, playerNames: [] });
+  const [p] = createPlayers({ rule, foldCount: 3, names: ['', ''] });
   const wanted = p.folds.flatMap((f) => f.slots.map((s) => s.value));
   expect(totalSlots(p)).toBe(wanted.length);
   for (let n = 0; n <= 9; n++) expect(applyRoll(p, n, rule).placed).toBe(wanted.includes(n));

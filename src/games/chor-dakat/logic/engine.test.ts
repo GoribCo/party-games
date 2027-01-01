@@ -43,12 +43,28 @@ test('the Police can only point at a suspect, once, and after everyone has a chi
   const done = e.accuse(game, 3);
   expect(e.accuse(done, 2)).toBe(done);
   expect(e.nextRound(game)).toBe(game);
-  expect(e.nextRound(done)).toMatchObject({ round: 2, picks: [null, null, null, null], guess: null, history: done.history });
+  expect(e.nextRound(done)).toMatchObject({
+    round: 2,
+    picks: [null, null, null, null],
+    guess: null,
+    history: done.history,
+  });
 });
 
 test('equal totals share a place', () => {
-  const game = { ...dealt(), history: [[100, 80, 60, 0], [0, 20, 60, 40]] };
-  expect(e.ranking(game).map((r) => [r.player, r.total, r.place])).toEqual([[2, 120, 1], [0, 100, 2], [1, 100, 2], [3, 40, 4]]);
+  const game = {
+    ...dealt(),
+    history: [
+      [100, 80, 60, 0],
+      [0, 20, 60, 40],
+    ],
+  };
+  expect(e.ranking(game).map((r) => [r.player, r.total, r.place])).toEqual([
+    [2, 120, 1],
+    [0, 100, 2],
+    [1, 100, 2],
+    [3, 40, 4],
+  ]);
 });
 
 test('a saved game survives storage, and a damaged one is refused', () => {

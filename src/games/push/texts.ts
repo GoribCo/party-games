@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Two blocks in every row, one yours, one theirs. Roll the number and push! The first to clear enough rows off the table wins.',
+  intro:
+    'Two blocks in every row, one yours, one theirs. Roll the number and push! The first to clear enough rows off the table wins.',
   facts: ['2 players', '6 or 10 rows'],
   rulesOf: {
     dice: { title: 'Dice', text: '6 rows. Push 3 off the table to win. Quick.' },
@@ -26,7 +27,8 @@ const en = {
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
-    intro: 'প্রতি সারিতে দুটো ব্লক, একটা আপনার, একটা অন্যজনের। সংখ্যা উঠলেই ঠেলুন! যে আগে যথেষ্ট সারি টেবিল থেকে ফেলবে, সে জিতবে।',
+    intro:
+      'প্রতি সারিতে দুটো ব্লক, একটা আপনার, একটা অন্যজনের। সংখ্যা উঠলেই ঠেলুন! যে আগে যথেষ্ট সারি টেবিল থেকে ফেলবে, সে জিতবে।',
     facts: ['২ জন', '৬ বা ১০ সারি'],
     rulesOf: {
       dice: { title: 'ছক্কা', text: '৬ সারি। ৩টা টেবিল থেকে ফেললেই জয়। তাড়াতাড়ি শেষ হয়।' },
@@ -48,7 +50,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     offBy: '{name} টেবিল থেকে ফেলেছে',
   },
   es: {
-    intro: 'Dos bloques en cada fila: uno tuyo y otro del rival. ¡Saca el número y empuja! Gana quien saca antes suficientes filas de la mesa.',
+    intro:
+      'Dos bloques en cada fila: uno tuyo y otro del rival. ¡Saca el número y empuja! Gana quien saca antes suficientes filas de la mesa.',
     facts: ['2 jugadores', '6 o 10 filas'],
     rulesOf: {
       dice: { title: 'Dado', text: '6 filas. Tira 3 de la mesa para ganar. Rápido.' },
@@ -70,7 +73,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     offBy: 'tirado de la mesa por {name}',
   },
   pt: {
-    intro: 'Dois blocos em cada fileira: um seu e um do adversário. Tire o número e empurre! Vence quem tirar primeiro fileiras suficientes da mesa.',
+    intro:
+      'Dois blocos em cada fileira: um seu e um do adversário. Tire o número e empurre! Vence quem tirar primeiro fileiras suficientes da mesa.',
     facts: ['2 jogadores', '6 ou 10 fileiras'],
     rulesOf: {
       dice: { title: 'Dado', text: '6 fileiras. Derrube 3 da mesa para vencer. Rápido.' },

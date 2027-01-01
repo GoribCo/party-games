@@ -1,4 +1,4 @@
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { cardFor } from '../logic/engine';
 import { TEXTS } from '../texts';
 

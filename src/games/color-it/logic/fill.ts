@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 import type { Rule } from './config';
 
 export type FillRule = Exclude<Rule, 'kites'>;
@@ -22,7 +22,13 @@ export interface Fill {
   /** Rolls or cards left in this turn. */
   left: number;
   /** The dice or the card of the latest turn, and how many parts they filled. */
-  last: { player: number; shown: number[]; color: number; added: number } | null;
+  last: {
+    player: number;
+    shown: number[];
+    color: number;
+    added: number;
+    /** Only for the box: which of the dice landed in it. */ inside?: boolean[];
+  } | null;
   /** Everybody who has won; empty while the game goes on. */
   winners: number[];
 }
@@ -37,6 +43,9 @@ export const linesIn = (dots: number) => (dots * (dots - 1)) / 2;
 /** How many candies of each color. */
 export const CANDIES = [4, 4, 4, 3];
 export const PRESENT = { columns: 7, rows: 7 };
+/** The squares to cross out when dice are thrown into the box, and how often a die lands in it. */
+export const SQUARES = { columns: 5, rows: 10 };
+const HITS = 2 / 3;
 
 const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
 const PARTS: Record<FillRule, number> = {
@@ -45,12 +54,16 @@ const PARTS: Record<FillRule, number> = {
   trees: sum(TREE),
   circles: sum(CIRCLES.map(linesIn)),
   candies: sum(CANDIES),
+  box: SQUARES.columns * SQUARES.rows,
   present: PRESENT.columns * PRESENT.rows,
 };
 export const partsOf = (rule: FillRule) => PARTS[rule];
 
 const LINE_CARDS: Card[] = Array.from({ length: 20 }, (_, i) => ({ value: i % 10, color: 0 }));
-const CANDY_CARDS: Card[] = Array.from({ length: 24 }, (_, i) => ({ value: (i % 3) + 1, color: Math.floor(i / 3) % 4 }));
+const CANDY_CARDS: Card[] = Array.from({ length: 24 }, (_, i) => ({
+  value: (i % 3) + 1,
+  color: Math.floor(i / 3) % 4,
+}));
 const cardsOf = (rule: FillRule) => (rule === 'lines' ? LINE_CARDS : rule === 'candies' ? CANDY_CARDS : []);
 
 export const usesCards = (rule: FillRule) => rule === 'lines' || rule === 'candies';
@@ -78,6 +91,14 @@ export function rollPair(game: Fill, a: number, b: number): Fill {
   return add(game, [Math.max(a, b), Math.min(a, b)], Math.min(Math.abs(a - b), room(game)));
 }
 
+/** Two dice thrown at the box: only what lands in it counts. */
+export function throwPair(game: Fill, a: number, b: number, random: () => number = Math.random): Fill {
+  if (game.winners.length > 0) return game;
+  const inside = [random() < HITS, random() < HITS];
+  const next = add(game, [a, b], Math.min((inside[0] ? a : 0) + (inside[1] ? b : 0), room(game)));
+  return { ...next, last: { ...next.last!, inside } };
+}
+
 /** One die: that many parts are colored. More than there is room for is fine. */
 export function rollOne(game: Fill, value: number): Fill {
   return game.winners.length > 0 ? game : add(game, [value], Math.min(value, room(game)));
@@ -87,11 +108,19 @@ export function rollOne(game: Fill, value: number): Fill {
 export function drawCard(game: Fill, random: () => number = Math.random): Fill {
   if (game.winners.length > 0) return game;
   const [card, ...pile] = game.piles[game.turn];
-  const next = { ...game, piles: game.piles.with(game.turn, pile.length > 0 ? pile : shuffle(cardsOf(game.rule), random)) };
+  const next = {
+    ...game,
+    piles: game.piles.with(game.turn, pile.length > 0 ? pile : shuffle(cardsOf(game.rule), random)),
+  };
   if (game.rule === 'lines') return add(next, [card.value], card.value <= room(game) ? card.value : 0);
   const taken = game.taken[game.turn];
   const added = Math.min(card.value, CANDIES[card.color] - taken[card.color]);
-  return add({ ...next, taken: game.taken.with(game.turn, taken.with(card.color, taken[card.color] + added)) }, [card.value], added, card.color);
+  return add(
+    { ...next, taken: game.taken.with(game.turn, taken.with(card.color, taken[card.color] + added)) },
+    [card.value],
+    added,
+    card.color
+  );
 }
 
 function add(game: Fill, shown: number[], added: number, color = 0): Fill {
@@ -100,10 +129,15 @@ function add(game: Fill, shown: number[], added: number, color = 0): Fill {
   const next = { ...game, filled, last: { player, shown, color, added } };
   if (game.rule === 'present') {
     // the first player rolls once, then everybody rolls twice: that makes up for the start
-    const winners = sum(filled) === partsOf('present') ? filled.flatMap((n, p) => (n === Math.max(...filled) ? [p] : [])) : [];
+    const winners =
+      sum(filled) === partsOf('present') ? filled.flatMap((n, p) => (n === Math.max(...filled) ? [p] : [])) : [];
     return game.left > 1 ? { ...next, left: game.left - 1, winners } : { ...next, left: 2, turn: 1 - player, winners };
   }
   // the round is always finished, so that everybody has played equally often
   const turn = (player + 1) % filled.length;
-  return { ...next, turn, winners: turn === game.first ? filled.flatMap((n, p) => (n === partsOf(game.rule) ? [p] : [])) : [] };
+  return {
+    ...next,
+    turn,
+    winners: turn === game.first ? filled.flatMap((n, p) => (n === partsOf(game.rule) ? [p] : [])) : [],
+  };
 }

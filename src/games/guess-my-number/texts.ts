@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Hide a secret number, then find the other one first. Every guess tells you a little more. Think, or just be lucky!',
+  intro:
+    'Hide a secret number, then find the other one first. Every guess tells you a little more. Think, or just be lucky!',
   facts: ['1–2 players', '3 or 4 digits'],
   length: 'Secret number',
   digits: '{n} digits',
@@ -32,7 +33,8 @@ const en = {
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
-    intro: 'একটা গোপন সংখ্যা লুকান, তারপর অন্যেরটা আগে খুঁজুন। প্রতিটা আন্দাজে একটু একটু করে জানা যায়। ভাবুন, নয়তো ভাগ্যের ওপর ছাড়ুন!',
+    intro:
+      'একটা গোপন সংখ্যা লুকান, তারপর অন্যেরটা আগে খুঁজুন। প্রতিটা আন্দাজে একটু একটু করে জানা যায়। ভাবুন, নয়তো ভাগ্যের ওপর ছাড়ুন!',
     facts: ['১–২ জন', '৩ বা ৪ অঙ্ক'],
     length: 'গোপন সংখ্যা',
     digits: '{n} অঙ্ক',
@@ -60,7 +62,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     tries: { one: '{n}বার আন্দাজ।', many: '{n}বার আন্দাজ।' },
   },
   es: {
-    intro: 'Esconde un número secreto y encuentra antes el del otro. Cada intento te dice un poco más. ¡Piensa o confía en la suerte!',
+    intro:
+      'Esconde un número secreto y encuentra antes el del otro. Cada intento te dice un poco más. ¡Piensa o confía en la suerte!',
     facts: ['1–2 jugadores', '3 o 4 cifras'],
     length: 'Número secreto',
     digits: '{n} cifras',
@@ -88,7 +91,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     tries: { one: '{n} intento.', many: '{n} intentos.' },
   },
   pt: {
-    intro: 'Esconda um número secreto e ache primeiro o do outro. Cada tentativa diz um pouco mais. Pense ou conte com a sorte!',
+    intro:
+      'Esconda um número secreto e ache primeiro o do outro. Cada tentativa diz um pouco mais. Pense ou conte com a sorte!',
     facts: ['1–2 jogadores', '3 ou 4 algarismos'],
     length: 'Número secreto',
     digits: '{n} algarismos',

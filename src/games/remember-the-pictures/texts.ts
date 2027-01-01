@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Everybody looks at the same pictures for a few seconds. Then each player gets the phone and puts them back from memory.',
+  intro:
+    'Everybody looks at the same pictures for a few seconds. Then each player gets the phone and puts them back from memory.',
   facts: ['1–6 players', '6 or 9 pictures'],
   size: 'Pictures',
   seconds: 'Seconds to look',
@@ -66,7 +67,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     pictures: ['তারা', 'হৃদয়', 'পাতা', 'চাঁদ', 'সূর্য', 'ছাতা', 'মাছ', 'চাবি', 'ঘণ্টা', 'আপেল', 'বাড়ি', 'গাড়ি'],
   },
   es: {
-    intro: 'Todos miran los mismos dibujos unos segundos. Después, cada persona toma el teléfono y los coloca de memoria.',
+    intro:
+      'Todos miran los mismos dibujos unos segundos. Después, cada persona toma el teléfono y los coloca de memoria.',
     facts: ['1–6 jugadores', '6 o 9 dibujos'],
     size: 'Dibujos',
     seconds: 'Segundos para mirar',
@@ -94,10 +96,24 @@ export const TEXTS: Record<Lang, typeof en> = {
     result: 'Ver el resultado',
     most: 'Se podían lograr {n} puntos.',
     points: { one: '{n} punto', many: '{n} puntos' },
-    pictures: ['Estrella', 'Corazón', 'Hoja', 'Luna', 'Sol', 'Paraguas', 'Pez', 'Llave', 'Campana', 'Manzana', 'Casa', 'Coche'],
+    pictures: [
+      'Estrella',
+      'Corazón',
+      'Hoja',
+      'Luna',
+      'Sol',
+      'Paraguas',
+      'Pez',
+      'Llave',
+      'Campana',
+      'Manzana',
+      'Casa',
+      'Coche',
+    ],
   },
   pt: {
-    intro: 'Todos olham as mesmas figuras por alguns segundos. Depois, cada pessoa pega o telefone e as coloca no lugar de memória.',
+    intro:
+      'Todos olham as mesmas figuras por alguns segundos. Depois, cada pessoa pega o telefone e as coloca no lugar de memória.',
     facts: ['1–6 jogadores', '6 ou 9 figuras'],
     size: 'Figuras',
     seconds: 'Segundos para olhar',
@@ -125,7 +141,20 @@ export const TEXTS: Record<Lang, typeof en> = {
     result: 'Ver o resultado',
     most: 'Dava para fazer {n} pontos.',
     points: { one: '{n} ponto', many: '{n} pontos' },
-    pictures: ['Estrela', 'Coração', 'Folha', 'Lua', 'Sol', 'Guarda-chuva', 'Peixe', 'Chave', 'Sino', 'Maçã', 'Casa', 'Carro'],
+    pictures: [
+      'Estrela',
+      'Coração',
+      'Folha',
+      'Lua',
+      'Sol',
+      'Guarda-chuva',
+      'Peixe',
+      'Chave',
+      'Sino',
+      'Maçã',
+      'Casa',
+      'Carro',
+    ],
   },
   hi: {
     intro: 'सब कुछ सेकंड तक एक ही तस्वीरें देखते हैं। फिर हर कोई फ़ोन लेकर उन्हें याद से सही जगह रखता है।',

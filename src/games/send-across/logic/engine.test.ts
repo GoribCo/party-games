@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import type { DiceFace } from '../../shared/rollDice';
-import { seeded } from '../../shared/testRandom';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { canMove, choose, DISCS, MOST_ROLLS, newGame, roll, type Rule } from './engine';
 
 const sizes = (g: { sides: number[][] }) => g.sides.map((s) => s.length);

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import type { Point } from '../../shared/strokes';
-import { useGameTexts } from '../../shared/texts';
+import type { Point } from '@/games/shared/logic/strokes';
+import { useGameTexts } from '@/games/shared/texts';
 import type { Pairs } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { svgPoint } from './svgPoint';
@@ -79,13 +79,29 @@ export function PairsBoard({ rule, board, onJoin }: PairsBoardProps) {
       }}
     >
       {board.done.map((id) => (
-        <path key={id} d={`M${END.left} ${y({ side: 'left', id })}L${END.right} ${y({ side: 'right', id })}`} stroke={lineColor(rule, id)} className="match-line" />
+        <path
+          key={id}
+          d={`M${END.left} ${y({ side: 'left', id })}L${END.right} ${y({ side: 'right', id })}`}
+          stroke={lineColor(rule, id)}
+          className="match-line"
+        />
       ))}
-      {from && finger && <path d={`M${END[from.side]} ${y(from)}L${finger.x} ${finger.y}`} stroke={lineColor(rule, from.id)} className="match-line match-loose" />}
+      {from && finger && (
+        <path
+          d={`M${END[from.side]} ${y(from)}L${finger.x} ${finger.y}`}
+          stroke={lineColor(rule, from.id)}
+          className="match-line match-loose"
+        />
+      )}
       {things.map((spot) => {
         const { side, id } = spot;
         const done = board.done.includes(id);
-        const name = rule === 'color' ? `${s.colors[id - 1]}, ${side === 'left' ? s.paint : s.objects[id - 1]}` : side === 'left' ? num(id) : fill(s.dots, { n: id });
+        const name =
+          rule === 'color'
+            ? `${s.colors[id - 1]}, ${side === 'left' ? s.paint : s.objects[id - 1]}`
+            : side === 'left'
+              ? num(id)
+              : fill(s.dots, { n: id });
         return (
           <g
             key={`${side}-${id}`}
@@ -100,9 +116,25 @@ export function PairsBoard({ rule, board, onJoin }: PairsBoardProps) {
             }}
             className="match-thing"
           >
-            <g key={same(wrong?.spot ?? null, spot) ? wrong!.times : 0} className={`${same(wrong?.spot ?? null, spot) ? 'shake-no' : ''}`}>
-              <circle r="12.5" className={`match-halo ${same(from, spot) ? 'match-chosen' : done ? 'match-done' : ''}`} />
-              {rule === 'color' ? side === 'left' ? <Paint id={id} /> : <Painted id={id} /> : side === 'left' ? <DigitCard text={num(id)} /> : <DotCard n={id} />}
+            <g
+              key={same(wrong?.spot ?? null, spot) ? wrong!.times : 0}
+              className={`${same(wrong?.spot ?? null, spot) ? 'shake-no' : ''}`}
+            >
+              <circle
+                r="12.5"
+                className={`match-halo ${same(from, spot) ? 'match-chosen' : done ? 'match-done' : ''}`}
+              />
+              {rule === 'color' ? (
+                side === 'left' ? (
+                  <Paint id={id} />
+                ) : (
+                  <Painted id={id} />
+                )
+              ) : side === 'left' ? (
+                <DigitCard text={num(id)} />
+              ) : (
+                <DotCard n={id} />
+              )}
             </g>
             <circle cx={side === 'left' ? 11.5 : -11.5} r="1.7" className="match-end" />
           </g>

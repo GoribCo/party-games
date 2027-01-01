@@ -1,4 +1,4 @@
-export type GameStatus = 'home' | 'setup' | 'playing' | 'results';
+export type GameStatus = 'playing' | 'results';
 
 export interface Vec {
   x: number;
@@ -47,6 +47,6 @@ export interface GameState {
 export interface GameConfig {
   rule: Rule;
   /** One name per player; its length is the player count. */
-  playerNames: string[];
+  names: string[];
   targetScore: number;
 }

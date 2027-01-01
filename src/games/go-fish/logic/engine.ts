@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** One for each player; empty for a player without a name of their own. */
@@ -42,14 +42,31 @@ const sorted = (cards: number[]) => [...cards].sort((a, b) => a - b);
 const countOf = (hand: number[], number: number) => hand.filter((c) => c === number).length;
 
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
-  const cards = shuffle(Array.from({ length: NUMBERS[players] * 4 }, (_, i) => (i % NUMBERS[players]) + 1), random);
+  const cards = shuffle(
+    Array.from({ length: NUMBERS[players] * 4 }, (_, i) => (i % NUMBERS[players]) + 1),
+    random
+  );
   const hands = Array.from({ length: players }, (_, p) => sorted(cards.slice(p * HAND, (p + 1) * HAND)));
   // very rarely somebody is dealt a whole set: deal again
   if (hands.some((h) => h.some((c) => countOf(h, c) === SET))) return newGame(players, first, random);
-  return { hands, pile: cards.slice(players * HAND), sets: Array.from({ length: players }, () => []), turn: first, asks: [], drawn: null, done: false, winners: [] };
+  return {
+    hands,
+    pile: cards.slice(players * HAND),
+    sets: Array.from({ length: players }, () => []),
+    turn: first,
+    asks: [],
+    drawn: null,
+    done: false,
+    winners: [],
+  };
 }
 
-export const canAsk = (game: Game, from: number, number: number) => game.winners.length === 0 && !game.done && from !== game.turn && game.hands[from]?.length > 0 && game.hands[game.turn].includes(number);
+export const canAsk = (game: Game, from: number, number: number) =>
+  game.winners.length === 0 &&
+  !game.done &&
+  from !== game.turn &&
+  game.hands[from]?.length > 0 &&
+  game.hands[game.turn].includes(number);
 
 /** Asks somebody for a number of one's own. With cards from them the player goes on, otherwise draws one and the turn is over. */
 export function ask(game: Game, from: number, number: number): Game {
@@ -60,7 +77,12 @@ export function ask(game: Game, from: number, number: number): Game {
   const added = got > 0 ? Array<number>(got).fill(number) : drawn === null ? [] : [drawn];
   const hand = sorted([...game.hands[player], ...added]);
   const complete = added.length > 0 && countOf(hand, added[0]) === SET ? added[0] : null;
-  let hands = game.hands.with(from, game.hands[from].filter((c) => c !== number)).with(player, complete === null ? hand : hand.filter((c) => c !== complete));
+  let hands = game.hands
+    .with(
+      from,
+      game.hands[from].filter((c) => c !== number)
+    )
+    .with(player, complete === null ? hand : hand.filter((c) => c !== complete));
   let pile = drawn === null ? game.pile : game.pile.slice(1);
   // whoever has no cards left draws one, as long as there are any
   hands = hands.map((h) => {
@@ -70,7 +92,15 @@ export function ask(game: Game, from: number, number: number): Game {
     return [card];
   });
   const sets = complete === null ? game.sets : game.sets.with(player, [...game.sets[player], complete]);
-  const next: Game = { ...game, hands, pile, sets, asks: [...game.asks, { player, from, number, got, set: complete }], drawn, done: got === 0 || hands[player].length === 0 || hands.every((h, p) => p === player || h.length === 0) };
+  const next: Game = {
+    ...game,
+    hands,
+    pile,
+    sets,
+    asks: [...game.asks, { player, from, number, got, set: complete }],
+    drawn,
+    done: got === 0 || hands[player].length === 0 || hands.every((h, p) => p === player || h.length === 0),
+  };
   if (hands.some((h) => h.length > 0)) return next;
   const best = Math.max(...sets.map((s) => s.length));
   return { ...next, winners: sets.flatMap((s, p) => (s.length === best ? [p] : [])) };

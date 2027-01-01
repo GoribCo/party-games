@@ -1,8 +1,28 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { defaultConfig, finish, hide, newGame, nextRound, PICTURES, put, ranking, rightPlaces, show, SIZES, takePhone, winners, type Game } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  defaultConfig,
+  finish,
+  hide,
+  newGame,
+  nextRound,
+  PICTURES,
+  put,
+  ranking,
+  rightPlaces,
+  show,
+  SIZES,
+  takePhone,
+  winners,
+  type Game,
+} from './engine';
 
-const config = (players: number, size = 6, rounds = 3) => ({ ...defaultConfig(), size, rounds, names: Array(players).fill('') });
+const config = (players: number, size = 6, rounds = 3) => ({
+  ...defaultConfig(),
+  size,
+  rounds,
+  names: Array(players).fill(''),
+});
 const fill = (game: Game, pictures: number[]) => pictures.reduce((g, picture, place) => put(g, place, picture), game);
 
 test('every table has different pictures', () => {
@@ -61,7 +81,13 @@ test('games end after their rounds, and the points add up', () => {
       if (game.phase === 'ready') game = show(game);
       else if (game.phase === 'look') game = hide(game);
       else if (game.phase === 'pass') game = takePhone(game);
-      else if (game.phase === 'place') game = finish(fill(game, [...game.table].sort(() => random() - 0.5)));
+      else if (game.phase === 'place')
+        game = finish(
+          fill(
+            game,
+            [...game.table].sort(() => random() - 0.5)
+          )
+        );
       else {
         right.forEach((n, p) => (right[p] = n + rightPlaces(game, p)));
         game = nextRound(game, random);

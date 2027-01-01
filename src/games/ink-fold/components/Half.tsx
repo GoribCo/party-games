@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { DEPTH, INK, type Drop, type Game, type Place, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -47,7 +47,10 @@ export function Half({ game, player, sideways, wet, folding, onDrop }: HalfProps
     if (!dx && !dy) return;
     e.preventDefault();
     const [da, db] = sideways ? [dy, dx] : [dx, dy];
-    setAim({ along: Math.min(1, Math.max(0, now.along + da * 0.02)), away: Math.min(DEPTH, Math.max(0, now.away + (near ? db : -db) * 0.02)) });
+    setAim({
+      along: Math.min(1, Math.max(0, now.along + da * 0.02)),
+      away: Math.min(DEPTH, Math.max(0, now.away + (near ? db : -db) * 0.02)),
+    });
   };
 
   const blot = (d: Place, i: number | string, strong: boolean) => {
@@ -58,7 +61,9 @@ export function Half({ game, player, sideways, wet, folding, onDrop }: HalfProps
   const strong = (d: Drop) => d.player === player;
 
   return (
-    <div className={`ink-half ${near ? 'ink-near' : 'ink-far'} ${folding ? 'ink-folding' : ''} ${onDrop ? 'ink-active' : ''}`}>
+    <div
+      className={`ink-half ${near ? 'ink-near' : 'ink-far'} ${folding ? 'ink-folding' : ''} ${onDrop ? 'ink-active' : ''}`}
+    >
       <svg
         viewBox={sideways ? '0 0 60 100' : '0 0 100 60'}
         className="h-full w-full"
@@ -85,7 +90,17 @@ export function Half({ game, player, sideways, wet, folding, onDrop }: HalfProps
           return <Man key={i} x={x} y={y} out={m.out} color={PLAYER_COLORS[player]} />;
         })}
         {wet && blot(wet, 'wet', true)}
-        {aim && onDrop && <circle cx={at(aim).x} cy={at(aim).y} r={INK * 100} fill="none" stroke="#7a1f1f" strokeWidth="0.7" strokeDasharray="1.6 1.2" />}
+        {aim && onDrop && (
+          <circle
+            cx={at(aim).x}
+            cy={at(aim).y}
+            r={INK * 100}
+            fill="none"
+            stroke="#7a1f1f"
+            strokeWidth="0.7"
+            strokeDasharray="1.6 1.2"
+          />
+        )}
       </svg>
     </div>
   );
@@ -99,12 +114,29 @@ function Blot({ x, y, seed, opacity }: { x: number; y: number; seed: number; opa
     const size = r * (0.9 + 0.18 * Math.abs(Math.sin(seed * 1.7 + i * 2.3)));
     return `${(x + Math.cos(angle) * size).toFixed(2)},${(y + Math.sin(angle) * size).toFixed(2)}`;
   });
-  return <polygon points={points.join(' ')} fill="#b3262b" stroke="#b3262b" strokeWidth="1" strokeLinejoin="round" opacity={opacity} />;
+  return (
+    <polygon
+      points={points.join(' ')}
+      fill="#b3262b"
+      stroke="#b3262b"
+      strokeWidth="1"
+      strokeLinejoin="round"
+      opacity={opacity}
+    />
+  );
 }
 
 function Man({ x, y, out, color }: { x: number; y: number; out: boolean; color: string }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke={color} strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={out ? 0.6 : 1}>
+    <g
+      transform={`translate(${x} ${y})`}
+      stroke={color}
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+      opacity={out ? 0.6 : 1}
+    >
       <circle cy="-3.1" r="1.5" fill={color} />
       <path d="M0-1.6V1.2M-2.3-.6 0-.9 2.3-.6M-1.8 4.4 0 1.2 1.8 4.4" />
       {out && <path d="M-3.6-4.4 3.6 4.4M3.6-4.4-3.6 4.4" stroke="#17203a" strokeWidth="1.1" className="ink-cross" />}

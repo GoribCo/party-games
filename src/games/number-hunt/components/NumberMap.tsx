@@ -1,4 +1,4 @@
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import type { Spot } from '../logic/map';
 import { TEXTS } from '../texts';
 

@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Game, GameConfig, GameStatus, HighCard, Player } from './logic/types';
 import { boardOf, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
-import { defaultConfig, drawCard, drawHighCard, drawLine, newGame, passTurn, rematchStarter } from './logic/engine';
+import {
+  defaultConfig,
+  drawCard,
+  drawHighCard,
+  drawLine,
+  newGame,
+  passTurn,
+  rematchStarter,
+  winners,
+} from './logic/engine';
 import { chooseLine } from './logic/ai';
 import { loadConfig, loadGame, saveConfig, saveGame } from './logic/storage';
 import { HomeScreen } from './components/HomeScreen';
@@ -10,10 +19,13 @@ import { HighCardScreen } from './components/HighCardScreen';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './biskut-box.css';
-import { Confetti } from '../shared/Confetti';
-import { playSound, vibrate } from '../shared/sound';
-import { useGameTexts } from '../shared/texts';
-import { useDelay } from '../shared/useDelay';
+import { BarBack } from '@/games/shared/flow/BarBack';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { rememberGame } from '@/games/shared/scores';
+import { useGameTexts } from '@/games/shared/texts';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { later } from '@/games/shared/clock';
 import { TEXTS } from './texts';
 
 const ROLL_MS = 700;
@@ -76,8 +88,14 @@ export default function BiskutBox() {
       if (won) playSound('cookie');
       vibrate(won ? 40 : 10);
       setGame(next);
+      if (next.phase === 'over')
+        rememberGame(
+          'biskut-box',
+          config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
+          winners(next)
+        );
     },
-    []
+    [config]
   );
 
   // Computer players take their turn one step at a time, slowly enough to follow.
@@ -86,29 +104,26 @@ export default function BiskutBox() {
     const { kind } = config.seats[game.turn];
     if (kind === 'human') return;
     const drawing = game.phase === 'draw';
-    const t = window.setTimeout(
+    return later(
       () => (drawing ? takeCard(game) : putLine(game, chooseLine(game, kind))),
       drawing || game.turnLines.length === 0 ? COMPUTER_CARD_MS : COMPUTER_LINE_MS
     );
-    return () => window.clearTimeout(t);
   }, [status, game, config, takeCard, putLine]);
 
   // A card that is too big stays on show for a moment, then the next player tries.
   useEffect(() => {
     if (status !== 'playing' || game?.phase !== 'toobig') return;
-    const t = window.setTimeout(() => setGame(passTurn(game)), TOO_BIG_MS);
-    return () => window.clearTimeout(t);
+    return later(() => setGame(passTurn(game)), TOO_BIG_MS);
   }, [status, game]);
 
   // Leave the full board on screen for a moment before the results.
   const over = status === 'playing' && game?.phase === 'over';
   useEffect(() => {
     if (!over) return;
-    const t = window.setTimeout(() => {
+    return later(() => {
       playSound('win');
       setStatus('results');
     }, GAME_OVER_MS);
-    return () => window.clearTimeout(t);
   }, [over]);
 
   const goHome = () => {
@@ -121,22 +136,23 @@ export default function BiskutBox() {
   const quit = () => {
     cancel();
     setRolling(null);
-    saveGame(null);
-    toSetup();
+    goHome();
   };
 
   const { s, fill, playerName } = useGameTexts(TEXTS);
   // what the screens show: seats without a name of their own get one in the site's language
   const seats = useMemo(
-    () => config.seats.map((seat, i) => ({ ...seat, name: seat.name || (seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })) })),
+    () =>
+      config.seats.map((seat, i) => ({
+        ...seat,
+        name: seat.name || (seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })),
+      })),
     [config, s, fill, playerName]
   );
 
   return (
     <>
-      {status === 'home' && (
-        <HomeScreen onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />
-      )}
+      {status === 'home' && <HomeScreen onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />}
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={startSetup} />}
       {status === 'highcard' && highCard && (
         <HighCardScreen
@@ -160,7 +176,13 @@ export default function BiskutBox() {
       {status === 'results' && game && (
         <>
           <Confetti />
-          <GameResults game={game} seats={seats} onPlayAgain={() => startGame(config, rematchStarter(game))} onNewGame={goHome} />
+          <BarBack onBack={goHome} />
+          <GameResults
+            game={game}
+            seats={seats}
+            onPlayAgain={() => startGame(config, rematchStarter(game))}
+            onNewGame={goHome}
+          />
         </>
       )}
     </>

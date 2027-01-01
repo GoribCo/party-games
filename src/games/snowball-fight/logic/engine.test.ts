@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { canHit, costOf, hit, newGame, rolled, SIZES, standing } from './engine';
 
 test('small ones need one snowball, big ones two of the same turn', () => {
@@ -13,7 +13,10 @@ test('small ones need one snowball, big ones two of the same turn', () => {
 });
 
 test('with only big ones left, a single snowball ends the turn', () => {
-  const game = rolled({ ...newGame(9), yards: [Array(9).fill(true), Array.from({ length: 9 }, (_, i) => costOf(i) === 2)] }, 1);
+  const game = rolled(
+    { ...newGame(9), yards: [Array(9).fill(true), Array.from({ length: 9 }, (_, i) => costOf(i) === 2)] },
+    1
+  );
   expect([game.turn, game.balls]).toEqual([1, 0]);
 });
 
@@ -28,7 +31,9 @@ test.each([...SIZES])('with %i snowmen every game ends, and both win equally oft
         game = rolled(game, Math.floor(random() * 6) + 1);
         rolls++;
       } else {
-        const targets = game.yards[0].flatMap((_, k) => (canHit(game, k) ? [k] : [])).sort((a, b) => costOf(b) - costOf(a));
+        const targets = game.yards[0]
+          .flatMap((_, k) => (canHit(game, k) ? [k] : []))
+          .sort((a, b) => costOf(b) - costOf(a));
         game = hit(game, targets[0]);
       }
     }

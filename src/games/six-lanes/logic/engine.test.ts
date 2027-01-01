@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { isOver, newGame, openLanes, rolled, STEPS, starsOf, walk, winnerOf, type Game, type Rule } from './engine';
 
 test('the die gives a step, and the last step the star', () => {
@@ -48,7 +48,8 @@ test.each(['one', 'two'] as Rule[])('%s: every game ends, and the first player h
         const die = () => open[Math.floor(random() * open.length)];
         game = rolled(game, rule === 'one' ? [die()] : [die(), die()]);
         // further on in a lane is better
-        if (game.choice) game = walk(game, [...game.choice].sort((a, b) => game.made[game.turn][b] - game.made[game.turn][a])[0]);
+        if (game.choice)
+          game = walk(game, [...game.choice].sort((a, b) => game.made[game.turn][b] - game.made[game.turn][a])[0]);
         rolls++;
       }
       wins[winnerOf(game)!]++;

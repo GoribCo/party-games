@@ -33,13 +33,21 @@ export const defaultConfig = (): GameConfig => ({ rule: 'dice', names: ['', ''] 
 export const other = (player: Player): Player => (player === 0 ? 1 : 0);
 
 /** The very first turn has one push less, which makes the game fair for both. */
-export const newGame = (rule: Rule, first: Player = 0): Game => ({ rule, rows: Array(RULES[rule].rows).fill(0), turn: first, pushes: PUSHES - 1, last: null, winner: null });
+export const newGame = (rule: Rule, first: Player = 0): Game => ({
+  rule,
+  rows: Array(RULES[rule].rows).fill(0),
+  turn: first,
+  pushes: PUSHES - 1,
+  last: null,
+  winner: null,
+});
 
 const direction = (player: Player) => (player === 0 ? 1 : -1);
 
 export const isOff = (game: Game, row: number) => Math.abs(game.rows[row]) === REACH;
 /** Pairs this player has pushed off the table. */
-export const pairsOf = (game: Game, player: Player) => game.rows.filter((at) => at === direction(player) * REACH).length;
+export const pairsOf = (game: Game, player: Player) =>
+  game.rows.filter((at) => at === direction(player) * REACH).length;
 
 /** The next number, as a row counted from 0. The die can show a pair that is gone; cards of those pairs are out of the deck. */
 export function nextRow(game: Game, random: () => number = Math.random): number {

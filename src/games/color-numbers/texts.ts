@@ -4,9 +4,15 @@ const en = {
   intro: 'Every number has a color, and every card has a place. Cross out your colors, or bring all cards home!',
   facts: ['2 players, or up to 4', 'Four colors'],
   rulesOf: {
-    few: { title: 'Two colors, 2 to 6', text: 'Two players. Every card crosses out a number for whoever has its color.' },
+    few: {
+      title: 'Two colors, 2 to 6',
+      text: 'Two players. Every card crosses out a number for whoever has its color.',
+    },
     many: { title: 'Two colors, 1 to 9', text: 'The same with more numbers.' },
-    places: { title: 'Every card to its place', text: '2–4 players. Turn over a card, put it where it belongs, and go on with the card that lay there.' },
+    places: {
+      title: 'Every card to its place',
+      text: '2–4 players. Turn over a card, put it where it belongs, and go on with the card that lay there.',
+    },
   },
   whose: 'Whose color comes?',
   drawFirst: 'Draw the first card.',
@@ -28,7 +34,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       few: { title: 'দুই রং, ২ থেকে ৬', text: 'দুজনের খেলা। যার রঙের কার্ড ওঠে, তার সংখ্যা কাটা যায়।' },
       many: { title: 'দুই রং, ১ থেকে ৯', text: 'একই খেলা, সংখ্যা বেশি।' },
-      places: { title: 'প্রতিটা কার্ড নিজের ঘরে', text: '২–৪ জন। একটা কার্ড উল্টান, তার জায়গায় রাখুন, আর সেখানে যে কার্ড ছিল সেটা নিয়ে এগিয়ে যান।' },
+      places: {
+        title: 'প্রতিটা কার্ড নিজের ঘরে',
+        text: '২–৪ জন। একটা কার্ড উল্টান, তার জায়গায় রাখুন, আর সেখানে যে কার্ড ছিল সেটা নিয়ে এগিয়ে যান।',
+      },
     },
     whose: 'কার রং উঠবে?',
     drawFirst: 'প্রথম কার্ড তুলুন।',
@@ -45,9 +54,15 @@ export const TEXTS: Record<Lang, typeof en> = {
     intro: 'Cada número tiene un color y cada carta tiene un sitio. Tacha tus colores o lleva todas las cartas a casa.',
     facts: ['2 jugadores, o hasta 4', 'Cuatro colores'],
     rulesOf: {
-      few: { title: 'Dos colores, del 2 al 6', text: 'Dos jugadores. Cada carta tacha un número de quien tiene su color.' },
+      few: {
+        title: 'Dos colores, del 2 al 6',
+        text: 'Dos jugadores. Cada carta tacha un número de quien tiene su color.',
+      },
       many: { title: 'Dos colores, del 1 al 9', text: 'Lo mismo con más números.' },
-      places: { title: 'Cada carta a su sitio', text: 'De 2 a 4 jugadores. Da la vuelta a una carta, ponla en su sitio y sigue con la que estaba allí.' },
+      places: {
+        title: 'Cada carta a su sitio',
+        text: 'De 2 a 4 jugadores. Da la vuelta a una carta, ponla en su sitio y sigue con la que estaba allí.',
+      },
     },
     whose: '¿De quién será el color?',
     drawFirst: 'Roba la primera carta.',
@@ -64,9 +79,15 @@ export const TEXTS: Record<Lang, typeof en> = {
     intro: 'Cada número tem uma cor e cada carta tem um lugar. Risque as suas cores ou leve todas as cartas para casa!',
     facts: ['2 jogadores, ou até 4', 'Quatro cores'],
     rulesOf: {
-      few: { title: 'Duas cores, de 2 a 6', text: 'Dois jogadores. Cada carta risca um número de quem tem a cor dela.' },
+      few: {
+        title: 'Duas cores, de 2 a 6',
+        text: 'Dois jogadores. Cada carta risca um número de quem tem a cor dela.',
+      },
       many: { title: 'Duas cores, de 1 a 9', text: 'O mesmo com mais números.' },
-      places: { title: 'Cada carta no seu lugar', text: 'De 2 a 4 jogadores. Vire uma carta, ponha no lugar dela e continue com a que estava ali.' },
+      places: {
+        title: 'Cada carta no seu lugar',
+        text: 'De 2 a 4 jogadores. Vire uma carta, ponha no lugar dela e continue com a que estava ali.',
+      },
     },
     whose: 'De quem será a cor?',
     drawFirst: 'Compre a primeira carta.',
@@ -85,7 +106,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     rulesOf: {
       few: { title: 'दो रंग, 2 से 6', text: 'दो खिलाड़ी। जिसके रंग का कार्ड निकले, उसका अंक कट जाता है।' },
       many: { title: 'दो रंग, 1 से 9', text: 'वही खेल, ज़्यादा अंक।' },
-      places: { title: 'हर कार्ड अपनी जगह', text: '2–4 खिलाड़ी। एक कार्ड पलटें, उसे उसकी जगह रखें और वहाँ वाला कार्ड लेकर आगे बढ़ें।' },
+      places: {
+        title: 'हर कार्ड अपनी जगह',
+        text: '2–4 खिलाड़ी। एक कार्ड पलटें, उसे उसकी जगह रखें और वहाँ वाला कार्ड लेकर आगे बढ़ें।',
+      },
     },
     whose: 'किसका रंग आएगा?',
     drawFirst: 'पहला कार्ड निकालें।',

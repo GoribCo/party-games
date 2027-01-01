@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Share2 } from 'lucide-react';
 import { useText } from '@/i18n/settings';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { jutai } from '../info';
 import { accuracy, verdict, type Stats } from '../logic/engine';
 import { shareResult } from '../logic/shareCard';
-import { Confetti } from '../../shared/Confetti';
-import { ResultButtons } from '../../shared/ResultButtons';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
 
 interface ResultScreenProps {
   stats: Stats;
@@ -58,15 +58,24 @@ export function ResultScreen({ stats, best, isNew, onAgain, onHome }: ResultScre
           <Cell label={s.spits} value={num(stats.spits)} />
           <Cell label={s.accuracy} value={`${num(accuracy(stats))}%`} />
         </div>
-        {stats.bestReaction !== null && <p className="mt-3 text-sm font-semibold text-dim">{fill(s.fastest, { n: Math.round(stats.bestReaction) })}</p>}
+        {stats.bestReaction !== null && (
+          <p className="mt-3 text-sm font-semibold text-dim">
+            {fill(s.fastest, { n: Math.round(stats.bestReaction) })}
+          </p>
+        )}
       </div>
 
       <div className="space-y-3 sideways:col-start-1">
         <ResultButtons onAgain={onAgain} onHome={onHome} />
-        <button onClick={share} className="flex w-full items-center justify-center gap-2 py-2 font-bold text-accent underline underline-offset-4">
+        <button
+          onClick={share}
+          className="flex w-full items-center justify-center gap-2 py-2 font-bold text-accent underline underline-offset-4"
+        >
           <Share2 className="h-4 w-4" aria-hidden="true" /> {s.share}
         </button>
-        <p className="min-h-5 text-sm font-semibold sideways:min-h-0" aria-live="polite">{note && s[note]}</p>
+        <p className="min-h-5 text-sm font-semibold sideways:min-h-0" aria-live="polite">
+          {note && s[note]}
+        </p>
       </div>
     </div>
   );

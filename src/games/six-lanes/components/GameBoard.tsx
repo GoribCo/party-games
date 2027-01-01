@@ -1,17 +1,31 @@
-import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { RollButton } from '../../shared/RollButton';
-import type { DiceFace } from '../../shared/rollDice';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { isOver, newGame, openLanes, rolled, starsOf, walk, winnerOf, type Game, type GameConfig, type Player } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
+import {
+  isOver,
+  newGame,
+  openLanes,
+  rolled,
+  starsOf,
+  walk,
+  winnerOf,
+  type Game,
+  type GameConfig,
+  type Player,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Lanes } from './Lanes';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.steps, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config.steps, first as Player),
+    (g) => (isOver(g) ? oneOrNobody(winnerOf(g)) : null)
+  );
   const over = isOver(game);
   const winner = winnerOf(game);
   const { last, choice } = game;
@@ -43,7 +57,21 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       title={!over ? fill(s.turn, { name: names[game.turn] }) : fill(s.wins, { name: names[winner!] })}
       news={news}
       over={over}
-      action={<RollButton dice={config.rule === 'two' ? 2 : 1} disabled={choice !== null} roll={roll} onRolled={(values) => show(rolled(game, values.map((v) => v - 1)))} />}
+      action={
+        <RollButton
+          dice={config.rule === 'two' ? 2 : 1}
+          disabled={choice !== null}
+          roll={roll}
+          onRolled={(values) =>
+            show(
+              rolled(
+                game,
+                values.map((v) => v - 1)
+              )
+            )
+          }
+        />
+      }
       onAgain={onAgain}
       onHome={onHome}
       onQuit={onQuit}

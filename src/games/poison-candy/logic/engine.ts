@@ -42,7 +42,11 @@ function hide(count: number, candies: number, random: Random): Candy[] {
 }
 
 /** The hidden game has one poison fewer than players, so exactly one player is left. */
-export const newGame = ({ rule, candies, names }: GameConfig, first: Player = 0, random: Random = Math.random): Game => ({
+export const newGame = (
+  { rule, candies, names }: GameConfig,
+  first: Player = 0,
+  random: Random = Math.random
+): Game => ({
   rule,
   players: names.length,
   poisons: rule === 'hidden' ? hide(names.length - 1, candies, random) : [],
@@ -91,7 +95,8 @@ export function takeCandy(game: Game, candy: Candy): Game {
 }
 
 /** The poison that put this player out, null for a player who is still in. */
-export const poisonTakenBy = (game: Game, player: Player): Candy | null => game.poisons.find((c) => game.takenBy[c] === player) ?? null;
+export const poisonTakenBy = (game: Game, player: Player): Candy | null =>
+  game.poisons.find((c) => game.takenBy[c] === player) ?? null;
 
 /** Best first: those still in, then the last one out, and so on. */
 export const ranking = (game: Game): Player[] => [...playersLeft(game), ...[...game.out].reverse()];

@@ -1,0 +1,75 @@
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-hind), var(--font-hindi), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a,
+  button,
+  label {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  @media (pointer: coarse) {
+    a,
+    button,
+    label {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* a panel that comes up from the bottom of the phone */
+@utility sheet {
+  position: fixed;
+  inset: auto 0 0;
+  max-height: 85dvh;
+  overflow-y: auto;
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  animation: sheet-up 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+/* the page behind an open sheet stays where it is */
+:root:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet::backdrop {
+    animation: fadeIn 0.25s ease-out;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@utility site-wrap {
+  --site-edge: clamp(1.25rem, 4vw, 3rem);
+  width: min(82.5rem, 100% - 2 * var(--site-edge));
+  margin-inline: auto;
+}
+@utility no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(128 145 170 / 0.5) transparent;
+}

@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** Face-down cards of four colors with 1 to 5, each player with all twenty. A place has the number of the card that belongs there. */
 export const COLORS = 4;
@@ -22,7 +22,12 @@ export interface Places {
 }
 
 export const newPlaces = (players: number, first = 0, random: () => number = Math.random): Places => ({
-  boards: Array.from({ length: players }, () => shuffle(Array.from({ length: PLACES }, (_, i) => i), random)),
+  boards: Array.from({ length: players }, () =>
+    shuffle(
+      Array.from({ length: PLACES }, (_, i) => i),
+      random
+    )
+  ),
   done: Array.from({ length: players }, () => Array(PLACES).fill(false)),
   held: null,
   hole: null,
@@ -47,5 +52,12 @@ export function tap(game: Places, place: number): Places {
   if (place !== hole) return { ...game, done, held: card };
   const next = (turn + 1) % done.length;
   // the round is always finished, so that everybody has had equally many turns
-  return { ...game, done, held: null, hole: null, turn: next, winners: next === game.first ? done.flatMap((d, p) => (doneCount(d) === PLACES ? [p] : [])) : [] };
+  return {
+    ...game,
+    done,
+    held: null,
+    hole: null,
+    turn: next,
+    winners: next === game.first ? done.flatMap((d, p) => (doneCount(d) === PLACES ? [p] : [])) : [],
+  };
 }

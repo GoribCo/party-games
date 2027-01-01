@@ -1,9 +1,10 @@
-import { GameFlow } from '../shared/GameFlow';
+import { GameFlow } from '@/games/shared/flow/GameFlow';
 import { GameBoard } from './components/GameBoard';
 import { GameSetup } from './components/GameSetup';
-import { HomeScreen } from './components/HomeScreen';
+import { makeTen } from './info';
 import { defaultConfig } from './logic/config';
+import { TEXTS } from './texts';
 
 export default function MakeTen() {
-  return <GameFlow home={HomeScreen} setup={GameSetup} play={GameBoard} defaultConfig={defaultConfig} />;
+  return <GameFlow info={makeTen} texts={TEXTS} setup={GameSetup} play={GameBoard} defaultConfig={defaultConfig} />;
 }

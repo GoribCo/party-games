@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** How often the cards are turned. */
@@ -31,7 +31,11 @@ export const HIGHEST = 10;
 
 export const defaultConfig = (): GameConfig => ({ rounds: 7, names: ['', ''] });
 
-const newPile = (random: () => number) => shuffle(Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1), random);
+const newPile = (random: () => number) =>
+  shuffle(
+    Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1),
+    random
+  );
 const everybody = (players: number) => Array.from({ length: players }, (_, p) => p);
 
 export const newGame = (rounds: number, players: number, random: () => number = Math.random): Game => ({
@@ -59,5 +63,13 @@ export function turnCards(game: Game, random: () => number = Math.random): Game 
   const won = game.won.with(top[0], game.won[top[0]] + next.stake);
   const played = game.played + 1;
   const most = Math.max(...won);
-  return { ...next, stake: 0, playing: everybody(won.length), won, played, taker: top[0], winners: played === game.rounds ? won.flatMap((n, p) => (n === most ? [p] : [])) : [] };
+  return {
+    ...next,
+    stake: 0,
+    playing: everybody(won.length),
+    won,
+    played,
+    taker: top[0],
+    winners: played === game.rounds ? won.flatMap((n, p) => (n === most ? [p] : [])) : [],
+  };
 }

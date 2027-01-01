@@ -1,7 +1,7 @@
 import { Home, RotateCcw, Trophy, Crown, Medal } from 'lucide-react';
 import type { Player, PlayerRanking } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { PaperBoard } from './PlayerBoard';
 
@@ -27,7 +27,6 @@ export function GameResults({ rankings, players, stackSize, onPlayAgain, onNewGa
 
   return (
     <div className="relative min-h-(--screen) overflow-hidden bg-paper px-4 py-8">
-
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center gap-6">
         <div className="flex items-center gap-2 text-accent animate-bannerIn">
           <Trophy className="h-7 w-7" />

@@ -1,10 +1,14 @@
 import { appendFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { call, MAX_HAND, newGame, play, ranking, type Card, type Game, type Rule } from './engine';
 
-const hand = (...numbers: number[]): Card[] => numbers.map((number, i) => ({ id: 100 + i + number * 10, number, suit: 0 }));
-const game = (rule: Rule, ...hands: Card[][]): Game => ({ ...newGame({ rule, cards: 5, names: hands.map(() => '') }), hands });
+const hand = (...numbers: number[]): Card[] =>
+  numbers.map((number, i) => ({ id: 100 + i + number * 10, number, suit: 0 }));
+const game = (rule: Rule, ...hands: Card[][]): Game => ({
+  ...newGame({ rule, cards: 5, names: hands.map(() => '') }),
+  hands,
+});
 
 test('every card with the number goes, and the next player rolls', () => {
   const g = play(game('draw', hand(2, 3, 3, 5), hand(1)), 3);
@@ -48,7 +52,11 @@ test.each(['draw', 'plain'] as Rule[])('every "%s" game ends', (rule) => {
     lengths.push(rolls);
   }
   lengths.sort((a, b) => a - b);
-  if (process.env.MEASURE) appendFileSync(process.env.MEASURE, `hand ${rule} median ${lengths[500]} 95% ${lengths[950]} max ${lengths[999]}\n`);
+  if (process.env.MEASURE)
+    appendFileSync(
+      process.env.MEASURE,
+      `hand ${rule} median ${lengths[500]} 95% ${lengths[950]} max ${lengths[999]}\n`
+    );
 });
 
 test('a called card is for everybody, and several can be finished at once', () => {

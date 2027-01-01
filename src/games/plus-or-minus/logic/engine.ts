@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** Everybody crosses out the numbers from 1 up to this one. */
@@ -29,15 +29,30 @@ const COPIES = 4;
 export const defaultConfig = (): GameConfig => ({ numbers: 6, names: ['', ''] });
 
 /** Cards from 0 up to the largest number on the board. */
-const newPile = (numbers: number, random: () => number) => shuffle(Array.from({ length: (numbers + 1) * COPIES }, (_, i) => i % (numbers + 1)), random);
+const newPile = (numbers: number, random: () => number) =>
+  shuffle(
+    Array.from({ length: (numbers + 1) * COPIES }, (_, i) => i % (numbers + 1)),
+    random
+  );
 
 export function newGame(numbers: number, players: number, first = 0, random: () => number = Math.random): Game {
-  return { numbers, crossed: Array.from({ length: players }, () => []), pile: newPile(numbers, random), cards: null, first, turn: first, last: null, winners: [] };
+  return {
+    numbers,
+    crossed: Array.from({ length: players }, () => []),
+    pile: newPile(numbers, random),
+    cards: null,
+    first,
+    turn: first,
+    last: null,
+    winners: [],
+  };
 }
 
 /** What the player can still cross out: the sum, the difference, or both. */
 export function choices(game: Game, [a, b]: [number, number], player = game.turn): number[] {
-  return [...new Set([a + b, Math.abs(a - b)])].filter((n) => n >= 1 && n <= game.numbers && !game.crossed[player].includes(n));
+  return [...new Set([a + b, Math.abs(a - b)])].filter(
+    (n) => n >= 1 && n <= game.numbers && !game.crossed[player].includes(n)
+  );
 }
 
 /** Two cards. When neither the sum nor the difference is left, the turn is over. */
@@ -46,7 +61,9 @@ export function draw(game: Game, random: () => number = Math.random): Game {
   const pile = game.pile.length < 2 ? newPile(game.numbers, random) : game.pile;
   const cards: [number, number] = [Math.max(pile[0], pile[1]), Math.min(pile[0], pile[1])];
   const next = { ...game, pile: pile.slice(2) };
-  return choices(game, cards).length > 0 ? { ...next, cards } : endTurn({ ...next, last: { player: game.turn, cards, number: null } });
+  return choices(game, cards).length > 0
+    ? { ...next, cards }
+    : endTurn({ ...next, last: { player: game.turn, cards, number: null } });
 }
 
 export function cross(game: Game, number: number): Game {

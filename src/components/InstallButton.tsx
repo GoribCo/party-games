@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Download } from 'lucide-react';
 import { useText } from '@/i18n/settings';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -33,9 +34,11 @@ export function InstallButton() {
         void offer.prompt();
         setOffer(null);
       }}
-      className="min-h-10 rounded-md border border-current px-3 font-medium hover:bg-current/10"
+      className="grid min-h-10 shrink-0 place-items-center rounded-md border border-current px-3 font-medium hover:bg-current/10 max-sm:w-10 max-sm:border-0 max-sm:px-0"
+      title={t('install')}
     >
-      {t('install')}
+      <Download className="h-5 w-5 sm:hidden" aria-hidden="true" />
+      <span className="max-sm:sr-only">{t('install')}</span>
     </button>
   );
 }

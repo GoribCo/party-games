@@ -1,15 +1,29 @@
 import { useState } from 'react';
 import { ArrowRight, Dices, Lightbulb } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { canHint, choose, chooserOf, goodWords, guess, hint, newGame, next, TRIES, type Game, type GameConfig } from '../logic/engine';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import { highest, useKept } from '@/games/shared/flow/useKept';
+import {
+  canHint,
+  choose,
+  chooserOf,
+  goodWords,
+  guess,
+  hint,
+  newGame,
+  next,
+  TRIES,
+  type Game,
+  type GameConfig,
+} from '../logic/engine';
 import { hasSigns, MAX_LETTERS, minLetters, readWord, sameKey } from '../logic/letters';
 import { TEXTS } from '../texts';
 import { Legend, Rows } from './Rows';
@@ -17,7 +31,10 @@ import { WordField } from './WordField';
 
 export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, lang, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config, lang, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config, lang, names.length, first),
+    (g) => (g.phase === 'over' ? highest(g.scores) : null)
+  );
   // whoever has to choose or to guess has the phone
   const [here, setHere] = useState(names.length === 1);
   const [text, setText] = useState('');
@@ -41,12 +58,18 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
     const most = Math.max(...scores);
     const order = scores.map((_, p) => p).sort((a, b) => scores[b] - scores[a]);
     return (
-      <GameFrame over onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <ResultScreen
-          title={names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))}
+          title={
+            names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))
+          }
           note={s.pointsNote}
           names={names}
-          rows={order.map((player) => ({ player, won: scores[player] === most, text: count(s.pointsN, scores[player]) }))}
+          rows={order.map((player) => ({
+            player,
+            won: scores[player] === most,
+            text: count(s.pointsN, scores[player]),
+          }))}
           onAgain={onAgain}
           onHome={onHome}
         />
@@ -57,10 +80,19 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
   const holder = phase === 'choose' ? chooserOf(game) : turn;
   if (!here)
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="h-(--screen)">
-          <PassPhone key={`${phase}${turn}`} name={names[holder]} color={PLAYER_COLORS[holder]} onReady={() => setHere(true)}>
-            {phase === 'choose' ? fill(s.willChoose, { name: names[turn] }) : game.rule === 'friends' ? fill(s.chosen, { name: names[chooserOf(game)] }) : s.phoneChose}
+          <PassPhone
+            key={`${phase}${turn}`}
+            name={names[holder]}
+            color={PLAYER_COLORS[holder]}
+            onReady={() => setHere(true)}
+          >
+            {phase === 'choose'
+              ? fill(s.willChoose, { name: names[turn] })
+              : game.rule === 'friends'
+                ? fill(s.chosen, { name: names[chooserOf(game)] })
+                : s.phoneChose}
           </PassPhone>
         </div>
       </GameFrame>
@@ -80,15 +112,15 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
       type(words[Math.floor(Math.random() * words.length)]);
     };
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="mx-auto grid min-h-(--screen) max-w-md content-start gap-5 px-4 pt-8 sideways:gap-3 sideways:pt-3">
           <Message title={fill(s.chooseFor, { name: names[turn] })} warn={wrong}>
             {fill(wrong ? s.badWord : s.onlyYou, limits)}
           </Message>
           <WordField label={s.yourWord} button={s.ok} lang={game.lang} value={text} onChange={type} onSubmit={submit} />
-          <button onClick={suggest} className="flex items-center justify-center gap-2 justify-self-center rounded-full border border-ink/25 px-5 py-2.5 font-bold transition active:scale-95">
+          <Button onClick={suggest} tone="outline" size="small" className="justify-self-center">
             <Dices className="h-5 w-5" aria-hidden="true" /> {s.idea}
-          </button>
+          </Button>
         </div>
       </GameFrame>
     );
@@ -103,12 +135,21 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
   };
   const inWord = new Set(secret.map((l) => sameKey(l, game.lang)));
   // letters that are not in the word at all, to save people from trying them again
-  const gone = [...new Set(rows.flatMap((row) => row.letters.filter((_, i) => row.marks[i] === 'absent').map((l) => sameKey(l, game.lang))))].filter((l) => !inWord.has(l));
+  const gone = [
+    ...new Set(
+      rows.flatMap((row) => row.letters.filter((_, i) => row.marks[i] === 'absent').map((l) => sameKey(l, game.lang)))
+    ),
+  ].filter((l) => !inWord.has(l));
   const word = secret.join('');
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       <div className={BOARD_SCREEN}>
-        <PlayerList names={names} active={turn} value={(p) => num(scores[p])} valueLabel={(p) => count(s.pointsN, scores[p])} />
+        <PlayerList
+          names={names}
+          active={turn}
+          value={(p) => num(scores[p])}
+          valueLabel={(p) => count(s.pointsN, scores[p])}
+        />
         <div className="grid grid-cols-1 content-start gap-2">
           <Message title={shown ? word : fill(s.turn, { name: names[turn] })} warn={wrong}>
             {shown
@@ -119,28 +160,44 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
                 ? fill(s.needLetters, { n: secret.length })
                 : fill(s.tryOf, { n: rows.length + 1, all: TRIES, letters: secret.length })}
           </Message>
-          {!shown && <WordField label={s.yourGuess} button={s.ok} lang={game.lang} value={text} onChange={type} onSubmit={submit} />}
+          {!shown && (
+            <WordField
+              label={s.yourGuess}
+              button={s.ok}
+              lang={game.lang}
+              value={text}
+              onChange={type}
+              onSubmit={submit}
+            />
+          )}
         </div>
         <div className={BOARD_AREA}>
           <Rows rows={rows} length={secret.length} />
         </div>
         <div className="grid min-h-20 content-end justify-items-center gap-2 sideways:min-h-0">
           {shown ? (
-            <button
+            <Button
               onClick={() => {
                 const after = next(game);
                 if (after.phase === 'over') playSound('win');
                 setHere(false);
                 show(after);
               }}
-              className={MAIN_BUTTON}
+              wide
             >
-              {game.played + 1 === names.length ? s.seeResult : s.nextPlayer} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+              {game.played + 1 === names.length ? s.seeResult : s.nextPlayer}{' '}
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Button>
           ) : (
             <>
-              {gone.length > 0 && <p className="max-w-full truncate text-sm font-bold text-dim">{fill(s.goneLetters, { letters: gone.join(' ') })}</p>}
-              <Legend marks={hasSigns(game.lang) ? ['right', 'near', 'other', 'absent'] : ['right', 'other', 'absent']} />
+              {gone.length > 0 && (
+                <p className="max-w-full truncate text-sm font-bold text-dim">
+                  {fill(s.goneLetters, { letters: gone.join(' ') })}
+                </p>
+              )}
+              <Legend
+                marks={hasSigns(game.lang) ? ['right', 'near', 'other', 'absent'] : ['right', 'other', 'absent']}
+              />
               <button
                 onClick={() => {
                   playSound('paper');

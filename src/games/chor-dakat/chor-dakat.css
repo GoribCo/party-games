@@ -22,7 +22,9 @@
   rotate: var(--tilt);
   border-radius: 3px;
   background-color: #fdfcf7;
-  box-shadow: 0 1px 2px rgb(23 32 58 / 0.25), 0 8px 18px rgb(23 32 58 / 0.16);
+  box-shadow:
+    0 1px 2px rgb(23 32 58 / 0.25),
+    0 8px 18px rgb(23 32 58 / 0.16);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -41,7 +43,10 @@
   overflow: visible;
   color: #53627c;
   background-color: #f1f3f2;
-  background-image: repeating-linear-gradient(transparent 0 calc(16% - 1px), rgb(70 120 200 / 0.16) calc(16% - 1px) 16%);
+  background-image: repeating-linear-gradient(
+    transparent 0 calc(16% - 1px),
+    rgb(70 120 200 / 0.16) calc(16% - 1px) 16%
+  );
 }
 .chit-folded::before {
   content: '';
@@ -60,13 +65,16 @@
   border-radius: 3px 3px 1px 1px;
   background:
     linear-gradient(rgb(23 32 58 / 0.1), transparent 9%),
-    repeating-linear-gradient(transparent 0 calc(26% - 1px), rgb(70 120 200 / 0.12) calc(26% - 1px) 26%),
-    #fdfcf7;
+    repeating-linear-gradient(transparent 0 calc(26% - 1px), rgb(70 120 200 / 0.12) calc(26% - 1px) 26%), #fdfcf7;
   box-shadow: 0 3px 5px rgb(23 32 58 / 0.22);
   rotate: -0.8deg;
 }
-.chit-folded { isolation: isolate; }
-.chit-folded .chit-back { z-index: 1; }
+.chit-folded {
+  isolation: isolate;
+}
+.chit-folded .chit-back {
+  z-index: 1;
+}
 .chit-table {
   display: grid;
   min-height: 0;
@@ -74,16 +82,50 @@
   background: var(--table);
   padding: 0.9rem;
 }
-.chit-word { font-size: min(33cqmin, 88cqw / (var(--letters) * 0.62)); line-height: 1.35; }
-.chit-name { font-size: max(0.75rem, 10cqmin); line-height: 1.1; opacity: 0.75; }
-.chit-icon { width: 15cqmin; height: 15cqmin; min-width: 1rem; min-height: 1rem; }
-.chit-back { font-size: 30cqmin; line-height: 1; }
-.chit-big { width: min(100%, 22rem); height: min(100%, 17rem); margin: auto; }
+.chit-word {
+  font-size: min(33cqmin, 88cqw / (var(--letters) * 0.62));
+  line-height: 1.35;
+}
+.chit-name {
+  font-size: max(0.75rem, 10cqmin);
+  line-height: 1.1;
+  opacity: 0.75;
+}
+.chit-icon {
+  width: 15cqmin;
+  height: 15cqmin;
+  min-width: 1rem;
+  min-height: 1rem;
+}
+.chit-back {
+  font-size: 30cqmin;
+  line-height: 1;
+}
+.chit-big {
+  width: min(100%, 22rem);
+  height: min(100%, 17rem);
+  margin: auto;
+}
 
-button.chit-button { min-width: 0; min-height: 0; border-radius: 6px; transition: transform 0.15s, translate 0.15s; }
-button.chit-button:not(:disabled):active { transform: scale(0.95); }
-@media (hover: hover) { button.chit-button:not(:disabled):hover { translate: 0 -4px; } }
-.chit-taken { opacity: 0.35; }
+button.chit-button {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 6px;
+  transition:
+    transform 0.15s,
+    translate 0.15s;
+}
+button.chit-button:not(:disabled):active {
+  transform: scale(0.95);
+}
+@media (hover: hover) {
+  button.chit-button:not(:disabled):hover {
+    translate: 0 -4px;
+  }
+}
+.chit-taken {
+  opacity: 0.35;
+}
 
 .stamp {
   position: absolute;
@@ -99,12 +141,30 @@ button.chit-button:not(:disabled):active { transform: scale(0.95); }
   animation: stamp 0.3s 0.25s ease-in both;
 }
 
-@keyframes chit-unfold { from { transform: perspective(40rem) rotateY(-80deg); } }
-@keyframes stamp { from { opacity: 0; transform: scale(2.2); } }
+@keyframes chit-unfold {
+  from {
+    transform: perspective(40rem) rotateY(-80deg);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
 @media (orientation: landscape) and (max-height: 500px) {
-  .chits { grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); max-width: 46rem; }
+  .chits {
+    grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+    max-width: 46rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chit-open, .stamp { animation: none; }
+  .chit-open,
+  .stamp {
+    animation: none;
+  }
 }
-.chit-suspect .chit { outline: 3px solid var(--accent); outline-offset: 2px; }
+.chit-suspect .chit {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DrawButton } from '../../shared/DrawButton';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DrawButton } from '@/games/shared/cards/DrawButton';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { draw, filled, newGame, put, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Column } from './Column';
@@ -13,7 +14,7 @@ import '../before-and-after.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.numbers, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.numbers, names.length, first), byWinners);
   // a place that was tapped by mistake
   const [wrong, setWrong] = useState<{ place: number; times: number } | null>(null);
   const over = game.winners.length > 0;
@@ -49,7 +50,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         ? fill(s.wrong, { n: game.card })
         : fill(s.where, { n: game.card })
       : last
-        ? fill(last.place === null ? s.noPlace : last.place % 2 === 0 ? s.before : s.after, { n: last.card, m: last.place === null ? 0 : Math.floor(last.place / 2) + 1 })
+        ? fill(last.place === null ? s.noPlace : last.place % 2 === 0 ? s.before : s.after, {
+            n: last.card,
+            m: last.place === null ? 0 : Math.floor(last.place / 2) + 1,
+          })
         : s.start;
 
   return (
@@ -72,7 +76,14 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       onQuit={onQuit}
     >
       <OwnBoards players={names.length} active={active}>
-        {(p) => <Column board={game.boards[p]} last={last?.player === p ? last.place : null} wrong={p === active ? wrong : null} onPut={p === game.turn && game.card !== null ? choose : undefined} />}
+        {(p) => (
+          <Column
+            board={game.boards[p]}
+            last={last?.player === p ? last.place : null}
+            wrong={p === active ? wrong : null}
+            onPut={p === game.turn && game.card !== null ? choose : undefined}
+          />
+        )}
       </OwnBoards>
     </BoardLayout>
   );

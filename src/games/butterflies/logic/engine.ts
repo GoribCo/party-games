@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export type Pair = readonly [number, number];
 
@@ -36,7 +36,16 @@ const NINE = ALL.filter(([a, b]) => [1, 3, 5].includes(b - a));
 
 export function newGame(size: number, players: number, first = 0, random: () => number = Math.random): Game {
   const pairs = shuffle(size === ALL.length ? ALL : NINE, random);
-  return { players, pairs, owners: Array(pairs.length).fill(null), dice: null, first, played: 0, turn: first, last: null };
+  return {
+    players,
+    pairs,
+    owners: Array(pairs.length).fill(null),
+    dice: null,
+    first,
+    played: 0,
+    turn: first,
+    last: null,
+  };
 }
 
 export const isOver = (game: Game) => game.owners.every((owner) => owner !== null);
@@ -44,7 +53,9 @@ export const caughtBy = (game: Game, player: number) => game.owners.filter((owne
 
 /** What these dice can catch: the butterfly with both numbers, or with two equal dice any one. */
 export function catchable(game: Game, [a, b]: Pair): number[] {
-  return game.pairs.flatMap(([low, high], i) => (game.owners[i] === null && (a === b || (low === Math.min(a, b) && high === Math.max(a, b))) ? [i] : []));
+  return game.pairs.flatMap(([low, high], i) =>
+    game.owners[i] === null && (a === b || (low === Math.min(a, b) && high === Math.max(a, b))) ? [i] : []
+  );
 }
 
 /**

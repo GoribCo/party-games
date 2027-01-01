@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import type { Fold as FoldType } from '../logic/types';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { Pawn } from './Pawn';
 import { playerColor } from '../logic/constants';
@@ -27,7 +27,9 @@ function FoldBase({ fold, colorIndex, freshSlot, foldIndex, label }: FoldProps) 
             className={`relative fold-slot flex items-center justify-center rounded-[22%] font-display text-[length:calc(var(--slot)*0.42)] font-bold ${
               slot.filled ? 'bg-white/35' : 'bg-white/80 text-navy'
             }`}
-            style={{ boxShadow: `inset 0 0 0 max(1.5px, calc(var(--slot) * 0.04)) ${color.solid}${slot.filled ? '' : '80'}` }}
+            style={{
+              boxShadow: `inset 0 0 0 max(1.5px, calc(var(--slot) * 0.04)) ${color.solid}${slot.filled ? '' : '80'}`,
+            }}
           >
             {!slot.filled && <span>{num(slot.value)}</span>}
             {slot.filled && <Pawn label={`${num(slot.value)} ${s.coin}`} fresh={isFresh} color={color.solid} />}

@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export type Rule = 'arrows' | 'drops' | 'numbers' | 'table' | 'shapes';
 
@@ -67,7 +67,11 @@ function makeTask(rule: Rule, key: number[], random: () => number): Task {
   }
   if (rule === 'table') {
     const [color, number] = [between(4, random), between(TABLE_NUMBERS.length, random)];
-    return { ask: [color, TABLE_NUMBERS[number]], options: upTo(4 * TABLE_NUMBERS.length), right: [number * 4 + color] };
+    return {
+      ask: [color, TABLE_NUMBERS[number]],
+      options: upTo(4 * TABLE_NUMBERS.length),
+      right: [number * 4 + color],
+    };
   }
   // two or three strokes; the second figure has one or two of them
   const strokes = shuffle(STROKES, random).slice(0, 2 + between(2, random));
@@ -75,13 +79,29 @@ function makeTask(rule: Rule, key: number[], random: () => number): Task {
   const second = strokes.slice(0, strokes.length === 3 ? 1 + between(2, random) : 1).reduce((a, b) => a + b, 0);
   const plus = random() < 0.5;
   const right = plus ? all : all - second;
-  const others = shuffle([second, all - second, all, all ^ STROKES[between(6, random)], right ^ STROKES[between(6, random)], ...STROKES], random).filter((f) => f > 0 && f !== right);
-  return { ask: [plus ? all - second : all, plus ? 1 : -1, second], options: shuffle([right, ...new Set(others)].slice(0, 4), random), right: [right] };
+  const others = shuffle(
+    [second, all - second, all, all ^ STROKES[between(6, random)], right ^ STROKES[between(6, random)], ...STROKES],
+    random
+  ).filter((f) => f > 0 && f !== right);
+  return {
+    ask: [plus ? all - second : all, plus ? 1 : -1, second],
+    options: shuffle([right, ...new Set(others)].slice(0, 4), random),
+    right: [right],
+  };
 }
 
 export function newGame(rule: Rule, players: number, first = 0, random: () => number = Math.random): Game {
   const key = makeKey(rule, random);
-  return { rule, key, task: makeTask(rule, key, random), given: [], wrong: [], done: 0, turn: first % players, players };
+  return {
+    rule,
+    key,
+    task: makeTask(rule, key, random),
+    given: [],
+    wrong: [],
+    done: 0,
+    turn: first % players,
+    players,
+  };
 }
 
 /** A wrong answer costs nothing, it only fades. The next task asks something else. */

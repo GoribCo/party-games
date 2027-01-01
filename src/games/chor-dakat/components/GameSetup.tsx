@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { ArrowLeft, Bot, Play, Repeat, Search, Users } from 'lucide-react';
-import { SectionTitle, Stepper } from '../../shared/SetupControls';
-import { NAME_LENGTH, useNames } from '../../shared/names';
-import { RulePicker } from '../../shared/SetupScreen';
+import { Bot, Play, Repeat, Search, Users } from 'lucide-react';
+import { SectionTitle, Stepper } from '@/games/shared/setup/SetupControls';
+import { NAME_LENGTH, useNames } from '@/games/shared/players/names';
+import { RulePicker } from '@/games/shared/setup/SetupScreen';
 import { PLAYERS, POINTS, ROLES, ROUND_CHOICES, type GameConfig } from '../logic/engine';
 import { useText } from '@/i18n/settings';
+import { Button } from '@/games/shared/ui/Button';
 import { useTexts } from '../texts';
 import { PlayerBadge } from './Chit';
+import { BarBack } from '@/games/shared/flow/BarBack';
 
 interface GameSetupProps {
   initial: GameConfig;
@@ -24,7 +26,9 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
   const start = () => {
     onStart({
-      seats: names.slice(0, PLAYERS).map((name, i) => (i < people ? { kind: 'human', name: name.trim() } : { kind: 'computer', name: '' })),
+      seats: names
+        .slice(0, PLAYERS)
+        .map((name, i) => (i < people ? { kind: 'human', name: name.trim() } : { kind: 'computer', name: '' })),
       rounds,
       alwaysChor: who === 'chor',
     });
@@ -33,25 +37,27 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   return (
     <div className="min-h-(--screen) bg-paper px-4 pt-4 sm:pt-6">
       <div className="mx-auto flex max-w-lg flex-col gap-3 sm:gap-5">
-        <header className="flex items-center justify-between">
-          <button
-            onClick={onCancel}
-            className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
-          >
-            <ArrowLeft className="h-4 w-4" /> {s.back}
-          </button>
-          <h1 className="font-display text-2xl font-bold text-ink">{s.setup}</h1>
-          <span className="w-16" />
-        </header>
+        <BarBack onBack={onCancel} />
+        <h1 className="text-center font-display text-2xl font-bold text-ink">{s.setup}</h1>
 
         <section className="rounded-2xl border border-line bg-tint p-4">
           <SectionTitle icon={<Users className="h-4 w-4" />} title={t('people')}>
-            <Stepper value={people} min={1} max={PLAYERS} onDec={() => setPeople((n) => n - 1)} onInc={() => setPeople((n) => n + 1)} />
+            <Stepper
+              value={people}
+              min={1}
+              max={PLAYERS}
+              onDec={() => setPeople((n) => n - 1)}
+              onInc={() => setPeople((n) => n + 1)}
+            />
           </SectionTitle>
           <div className="mt-3 flex flex-col gap-2">
             {names.slice(0, PLAYERS).map((name, i) => (
               <div key={i} className="flex h-11 items-center gap-2">
-                <PlayerBadge player={i} name={(i < people && name.trim()) || defaultName(i, i < people ? 'human' : 'computer')} className="h-9 w-9" />
+                <PlayerBadge
+                  player={i}
+                  name={(i < people && name.trim()) || defaultName(i, i < people ? 'human' : 'computer')}
+                  className="h-9 w-9"
+                />
                 {i < people ? (
                   <input
                     type="text"
@@ -80,7 +86,13 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
                 key={n}
                 className="grid h-11 cursor-pointer place-items-center rounded-xl border border-line bg-paper text-lg font-extrabold text-ink tabular-nums transition has-checked:border-accent has-checked:bg-accent/15 has-focus-visible:ring-2 has-focus-visible:ring-accent"
               >
-                <input type="radio" name="rounds" checked={rounds === n} onChange={() => setRounds(n)} className="sr-only" />
+                <input
+                  type="radio"
+                  name="rounds"
+                  checked={rounds === n}
+                  onChange={() => setRounds(n)}
+                  className="sr-only"
+                />
                 {num(n)}
               </label>
             ))}
@@ -101,13 +113,10 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
 
         {/* stays in reach on small screens */}
         <div className="sticky bottom-0 bg-paper py-3 sm:pb-6">
-          <button
-            onClick={start}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-lg font-extrabold text-paper transition-all hover:scale-[1.02] active:scale-95"
-          >
+          <Button onClick={start} size="large" className="w-full hover:scale-[1.02]">
             <Play className="h-5 w-5" />
             {s.start}
-          </button>
+          </Button>
         </div>
       </div>
     </div>

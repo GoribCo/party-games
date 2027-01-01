@@ -1,6 +1,6 @@
 import { Home, RotateCcw, Trophy, Crown, Medal } from 'lucide-react';
 import type { PlayerRanking } from '../logic/types';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { playerColor } from '../logic/constants';
 
@@ -37,7 +37,6 @@ export function GameResults({ rankings, cards, onPlayAgain, onNewGame }: GameRes
 
   return (
     <div className="relative min-h-(--screen) overflow-hidden bg-paper px-4 py-8">
-
       <div className="relative z-10 mx-auto flex max-w-md flex-col items-center gap-6">
         <div className="flex items-center gap-2 text-accent animate-bannerIn">
           <Trophy className="h-7 w-7" />
@@ -60,9 +59,7 @@ export function GameResults({ rankings, cards, onPlayAgain, onNewGame }: GameRes
 
         {/* Full ranking */}
         <div className="flex w-full flex-col gap-2">
-          <h2 className="px-1 text-xs font-extrabold text-ink/70">
-            {s.ranking}
-          </h2>
+          <h2 className="px-1 text-xs font-extrabold text-ink/70">{s.ranking}</h2>
           {rankings.map((r) => {
             const color = playerColor(r.player.colorIndex);
             const medal = MEDAL[r.rank];
@@ -111,10 +108,7 @@ export function GameResults({ rankings, cards, onPlayAgain, onNewGame }: GameRes
             label={cards ? s.cardsDrawn : s.rolls}
             value={num(rankings.reduce((sum, r) => sum + r.player.rollsTaken, 0))}
           />
-          <StatCard
-            label={s.coins}
-            value={num(rankings.reduce((sum, r) => sum + r.player.coinsPlaced, 0))}
-          />
+          <StatCard label={s.coins} value={num(rankings.reduce((sum, r) => sum + r.player.coinsPlaced, 0))} />
         </div>
 
         {/* Actions */}

@@ -1,12 +1,24 @@
-import { soundIsOn } from '@/i18n/settings';
+import { soundIsOn, vibrationIsOn } from '@/i18n/settings';
 
 // Small synthesised sounds, so there are no audio files to download. Browsers keep audio silent until the first tap.
-type Sound =
-  | 'tap' | 'roll' | 'good' | 'bad' | 'win' // any game
-  | 'card' | 'line' | 'cookie' // Biskut Box
+export type Sound =
+  | 'press' // any button
+  | 'open' // a menu
+  | 'tap'
+  | 'roll'
+  | 'good'
+  | 'bad'
+  | 'win' // any game
+  | 'card'
+  | 'line'
+  | 'cookie' // Biskut Box
   | 'paper' // Chor Dakat
-  | 'flick' | 'bump' // Cap Flick
-  | 'spit' | 'slap'; // Jutai
+  | 'flick'
+  | 'bump' // Cap Flick
+  | 'tick'
+  | 'bang' // Hot Potato
+  | 'spit'
+  | 'slap'; // Jutai
 
 let ctx: AudioContext | null = null;
 
@@ -39,8 +51,11 @@ function noise(ac: AudioContext, at: number, length: number, freq: number, volum
 }
 
 const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void> = {
+  press: (ac, at) => tone(ac, at, 620, 0.045, 0.07, 480),
+  open: (ac, at) => tone(ac, at, 380, 0.13, 0.08, 720),
   tap: (ac, at) => tone(ac, at, 440, 0.08, 0.15),
-  roll: (ac, at) => [0, 0.09, 0.2, 0.33, 0.5, 0.72, 0.95].forEach((d, i) => noise(ac, at + d, 0.04, 1500 + (i % 3) * 500, 0.8)),
+  roll: (ac, at) =>
+    [0, 0.09, 0.2, 0.33, 0.5, 0.72, 0.95].forEach((d, i) => noise(ac, at + d, 0.04, 1500 + (i % 3) * 500, 0.8)),
   good: (ac, at) => [523, 784].forEach((f, i) => tone(ac, at + i * 0.12, f, 0.3)),
   bad: (ac, at) => [330, 220].forEach((f, i) => tone(ac, at + i * 0.18, f, 0.35)),
   win: (ac, at) => [523, 659, 784, 1047].forEach((f, i) => tone(ac, at + i * 0.13, f, 0.35)),
@@ -60,6 +75,12 @@ const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void>
     noise(ac, at + 0.02, 0.45, 900, 0.18); // sliding over the board
   },
   bump: (ac, at) => tone(ac, at, 1900, 0.06, 0.18, 1300),
+  tick: (ac, at, level) => tone(ac, at, 900 + level * 300, 0.04, 0.16),
+  bang: (ac, at) => {
+    noise(ac, at, 0.7, 320, 2);
+    noise(ac, at, 0.25, 1400, 1);
+    tone(ac, at, 160, 0.6, 0.5, 40);
+  },
   spit: (ac, at) => noise(ac, at, 0.12, 2200, 0.5),
   slap: (ac, at) => {
     noise(ac, at, 0.07, 1400, 1.4);
@@ -67,17 +88,25 @@ const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void>
   },
 };
 
+let lastSound = -Infinity;
+
 export function playSound(name: Sound, level = 1) {
   if (!soundIsOn()) return;
   try {
     ctx ??= new AudioContext();
     void ctx.resume();
     PLAY[name](ctx, ctx.currentTime, level);
+    lastSound = performance.now(); // after the start, which can be slow the first time
   } catch {
     // no audio on this device
   }
 }
 
+/** The click of a button; silent when the tap has just made another sound. */
+export function playTap() {
+  if (performance.now() - lastSound > 300) playSound('press');
+}
+
 export function vibrate(pattern: number | number[]) {
-  navigator.vibrate?.(pattern);
+  if (vibrationIsOn()) navigator.vibrate?.(pattern);
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useDelay } from '../../shared/useDelay';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useDelay } from '@/games/shared/hooks/useDelay';
 import { COLUMNS, ROWS, tap, type Board } from '../logic/board';
 import { TEXTS } from '../texts';
 
@@ -43,7 +43,10 @@ export function Numbers({ board, color, hint = [], disabled, onTen }: NumbersPro
   return (
     <div className="board-table">
       <div className="fit-room">
-        <div className="ten-grid" style={{ '--player': color, '--across': COLUMNS, '--down': ROWS } as React.CSSProperties}>
+        <div
+          className="ten-grid"
+          style={{ '--player': color, '--across': COLUMNS, '--down': ROWS } as React.CSSProperties}
+        >
           {board.map((n, square) =>
             n === null ? (
               <span key={square} className="ten-gone" />
@@ -57,7 +60,7 @@ export function Numbers({ board, color, hint = [], disabled, onTen }: NumbersPro
               >
                 {num(n)}
               </button>
-            ),
+            )
           )}
         </div>
       </div>

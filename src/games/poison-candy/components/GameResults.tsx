@@ -1,7 +1,7 @@
 import { Crown, Skull } from 'lucide-react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { useGameTexts } from '@/games/shared/texts';
 import { playersLeft, poisonersOf, poisonTakenBy, ranking, type Game, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -35,9 +35,19 @@ export function GameResults({ game, names, onAgain, onHome }: GameResultsProps) 
           {ranking(game).map((player) => {
             const won = winners.includes(player);
             return (
-              <li key={player} className={`flex items-center gap-3 rounded-2xl border p-3 ${won ? 'border-accent bg-accent/12' : 'border-line bg-tint'}`}>
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-white" style={{ background: PLAYER_COLORS[player] }}>
-                  {won ? <Crown className="h-5 w-5" aria-label={s.winner} /> : <Skull className="h-5 w-5" aria-label={s.out} />}
+              <li
+                key={player}
+                className={`flex items-center gap-3 rounded-2xl border p-3 ${won ? 'border-accent bg-accent/12' : 'border-line bg-tint'}`}
+              >
+                <span
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-white"
+                  style={{ background: PLAYER_COLORS[player] }}
+                >
+                  {won ? (
+                    <Crown className="h-5 w-5" aria-label={s.winner} />
+                  ) : (
+                    <Skull className="h-5 w-5" aria-label={s.out} />
+                  )}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-lg leading-tight font-extrabold">{names[player]}</span>

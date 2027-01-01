@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** One for each player; empty for a player without a name of their own. */
@@ -27,10 +27,17 @@ export const defaultConfig = (): GameConfig => ({ names: ['', ''] });
 export const withoutPairs = (hand: number[]) => hand.filter((card) => hand.filter((c) => c === card).length === 1);
 
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
-  const cards = shuffle([WITCH, ...Array.from({ length: PAIRS[players] * 2 }, (_, i) => Math.floor(i / 2) + 1)], random);
-  const hands = Array.from({ length: players }, (_, p) => withoutPairs(cards.filter((_, i) => (first + i) % players === p)));
+  const cards = shuffle(
+    [WITCH, ...Array.from({ length: PAIRS[players] * 2 }, (_, i) => Math.floor(i / 2) + 1)],
+    random
+  );
+  const hands = Array.from({ length: players }, (_, p) =>
+    withoutPairs(cards.filter((_, i) => (first + i) % players === p))
+  );
   // very rarely somebody has only pairs: deal again
-  return hands.some((h) => h.length < 2) ? newGame(players, first, random) : { hands, turn: first, drawn: null, last: null, loser: null };
+  return hands.some((h) => h.length < 2)
+    ? newGame(players, first, random)
+    : { hands, turn: first, drawn: null, last: null, loser: null };
 }
 
 /** The next player after this one who still has cards. */
@@ -57,7 +64,14 @@ export function drawFrom(game: Game, index: number, random: () => number = Math.
     // mixed, so that nobody can follow the witch
     .with(game.turn, pair ? own.filter((c) => c !== card) : shuffle([...own, card], random));
   const left = hands.flatMap((h, p) => (h.length > 0 ? [p] : []));
-  return { hands, turn: game.turn, drawn: card, last: { player: game.turn, from, pair: pair ? card : null }, loser: left.length === 1 ? left[0] : null };
+  return {
+    hands,
+    turn: game.turn,
+    drawn: card,
+    last: { player: game.turn, from, pair: pair ? card : null },
+    loser: left.length === 1 ? left[0] : null,
+  };
 }
 
-export const endTurn = (game: Game): Game => (game.drawn === null || game.loser !== null ? game : { ...game, drawn: null, turn: after(game, game.turn) });
+export const endTurn = (game: Game): Game =>
+  game.drawn === null || game.loser !== null ? game : { ...game, drawn: null, turn: after(game, game.turn) };

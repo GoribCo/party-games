@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { pathOf, pointOf, type Point } from '../../shared/strokes';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { pathOf, pointOf, type Point } from '@/games/shared/logic/strokes';
+import { useGameTexts } from '@/games/shared/texts';
 import { arrives, dotAt, LINE, RADIUS, SIZE, touches, type Dot, type Game } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -9,7 +9,10 @@ import { TEXTS } from '../texts';
 const GLASS = 26;
 
 /** Keeps a line on the paper, also when the finger leaves it. */
-const inside = ({ x, y }: Point): Point => ({ x: Math.min(SIZE - LINE, Math.max(LINE, x)), y: Math.min(SIZE - LINE, Math.max(LINE, y)) });
+const inside = ({ x, y }: Point): Point => ({
+  x: Math.min(SIZE - LINE, Math.max(LINE, x)),
+  y: Math.min(SIZE - LINE, Math.max(LINE, y)),
+});
 
 interface DrawBoardProps {
   game: Game;
@@ -75,7 +78,14 @@ export function DrawBoard({ game, failed, open, onJoin, onTouch }: DrawBoardProp
         return (
           <g key={i} transform={`translate(${dot.x.toFixed(2)} ${dot.y.toFixed(2)})`}>
             <circle r={RADIUS - 0.3} fill={fill} stroke={owner === undefined ? '#17203a' : fill} strokeWidth="0.6" />
-            <text textAnchor="middle" dy="0.35em" fontSize="4.6" fontWeight="800" fill={owner === undefined ? '#17203a' : '#fff'} stroke="none">
+            <text
+              textAnchor="middle"
+              dy="0.35em"
+              fontSize="4.6"
+              fontWeight="800"
+              fill={owner === undefined ? '#17203a' : '#fff'}
+              stroke="none"
+            >
               {num(dot.n)}
             </text>
           </g>
@@ -86,7 +96,10 @@ export function DrawBoard({ game, failed, open, onJoin, onTouch }: DrawBoardProp
   const lineStyle = { fill: 'none', strokeWidth: LINE, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
   return (
-    <div className="relative mx-auto aspect-square max-h-full max-w-full rounded-2xl shadow-lg" style={{ width: 'min(100cqw, 100cqh)' }}>
+    <div
+      className="relative mx-auto aspect-square max-h-full max-w-full rounded-2xl shadow-lg"
+      style={{ width: 'min(100cqw, 100cqh)' }}
+    >
       <svg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         role="img"

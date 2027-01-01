@@ -1,7 +1,7 @@
 import { Footprints, Users } from 'lucide-react';
-import type { SetupProps } from '../../shared/GameFlow';
-import { SimpleSetup } from '../../shared/SimpleSetup';
-import { useGameTexts } from '../../shared/texts';
+import type { SetupProps } from '@/games/shared/flow/GameFlow';
+import { SimpleSetup } from '@/games/shared/setup/SimpleSetup';
+import { useGameTexts } from '@/games/shared/texts';
 import { MAX_PLAYERS, MAX_RACERS, STEPS, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 

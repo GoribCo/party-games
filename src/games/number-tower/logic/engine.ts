@@ -27,10 +27,18 @@ export const MAX_PLAYERS = 4;
 
 export const defaultConfig = (): GameConfig => ({ rule: 'up', deal: 'dice', names: ['', ''] });
 
-export const newGame = (rule: Rule, players: number, first = 0): Game => ({ rule, towers: Array.from({ length: players }, () => []), turn: first, first, last: null, winners: [] });
+export const newGame = (rule: Rule, players: number, first = 0): Game => ({
+  rule,
+  towers: Array.from({ length: players }, () => []),
+  turn: first,
+  first,
+  last: null,
+  winners: [],
+});
 
 /** Whether the number is added or taken away on this floor. Going up, the first floor counts as plus, then plus and minus take turns. */
-export const signOf = (rule: Rule, floor: number): 1 | -1 => (rule === 'up' && (floor === 0 || floor % 2 === 1) ? 1 : -1);
+export const signOf = (rule: Rule, floor: number): 1 | -1 =>
+  rule === 'up' && (floor === 0 || floor % 2 === 1) ? 1 : -1;
 
 /** What a player has now. */
 export const topOf = (game: Game, player: number) => game.towers[player].at(-1) ?? (game.rule === 'down' ? START : 0);
@@ -42,7 +50,12 @@ export function build(game: Game, value: number): Game {
   const from = topOf(game, player);
   const sign = signOf(game.rule, game.towers[player].length);
   const to = from + sign * value;
-  const next: Game = { ...game, towers: game.towers.with(player, [...game.towers[player], to]), turn: (player + 1) % game.towers.length, last: { player, value, sign, from, to } };
+  const next: Game = {
+    ...game,
+    towers: game.towers.with(player, [...game.towers[player], to]),
+    turn: (player + 1) % game.towers.length,
+    last: { player, value, sign, from, to },
+  };
   if (next.towers.some((tower) => tower.length < FLOORS)) return next;
   const tops = next.towers.map((_, p) => topOf(next, p));
   const best = game.rule === 'down' ? Math.min(...tops) : Math.max(...tops);

@@ -108,7 +108,14 @@ export const TEXTS: Record<Lang, typeof en> = {
     progress: '{n} de {all} tareas resueltas',
     colorNames: ['azul', 'rojo', 'amarillo', 'verde', 'morado'],
     directions: ['arriba', 'derecha', 'abajo', 'izquierda'],
-    strokes: ['línea tumbada', 'línea de pie', 'línea inclinada hacia abajo', 'línea inclinada hacia arriba', 'círculo', 'cuadrado'],
+    strokes: [
+      'línea tumbada',
+      'línea de pie',
+      'línea inclinada hacia abajo',
+      'línea inclinada hacia arriba',
+      'círculo',
+      'cuadrado',
+    ],
     dropsN: 'Una nube con {n} gotas',
   },
   pt: {
@@ -144,7 +151,14 @@ export const TEXTS: Record<Lang, typeof en> = {
     progress: '{n} de {all} tarefas resolvidas',
     colorNames: ['azul', 'vermelho', 'amarelo', 'verde', 'roxo'],
     directions: ['para cima', 'para a direita', 'para baixo', 'para a esquerda'],
-    strokes: ['linha deitada', 'linha em pé', 'linha inclinada para baixo', 'linha inclinada para cima', 'círculo', 'quadrado'],
+    strokes: [
+      'linha deitada',
+      'linha em pé',
+      'linha inclinada para baixo',
+      'linha inclinada para cima',
+      'círculo',
+      'quadrado',
+    ],
     dropsN: 'Uma nuvem com {n} gotas',
   },
   hi: {

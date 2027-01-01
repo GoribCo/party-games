@@ -5,6 +5,8 @@ Videos 1–45 gave games 1–17. Videos 46–96 (without 94) gave 18–33: 12 ne
 play for 4 games that were already on the site. All of them are built.
 Videos 94 and 97–188 give 34–56: 15 new games, and new ways to play for 8 games. They were watched in the browser, not downloaded;
 what was seen is in [sample-games/reel-notes.csv](sample-games/reel-notes.csv).
+Videos 189–235 give 57–71: 12 new games, and new ways to play for 3 games.
+72–75 do not come from a video. They were added to have more games for larger groups, and a traditional board game.
 What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
 
 ## Rules for every game
@@ -96,6 +98,25 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 54 | Number Tic-Tac-Toe: nine boards | 141 | Luck, strategy | Nine boards, cards 1–9 | Small boards on a phone |
 | 55 | Empty Your Hand: called cards | 116 | Luck | One card is called for all | Several can finish at once |
 | 56 | Make Seven: fives | 132 | Cards, numbers | Ten 5s, plus and minus | Same rules with 5 as the target |
+| 57 | L-Game | 192 | Strategy | One | After 40 turns, more places to go wins |
+| 58 | Black Hole | 222 | Strategy | 5 or 6 rows | The start changes with every new game |
+| 59 | Triangles | 217 | Strategy, dice | With the die; One line | No dot may lie inside a triangle |
+| 60 | Circle the Dots | 223 | Dice, strategy | 6, 7 or 8 wide | The order turns round after every round |
+| 61 | Star Rows | 203 | Dice | One die; Two dice | Rows have different lengths |
+| 62 | Spider Web | 197 | Dice | One die; Two dice | Two or three players; with four it is not fair |
+| 63 | Maze Race | 196 | Dice | Small or large maze | Every maze has more than one way |
+| 64 | Secret Code | 202 | Cards, luck | 4, 5 or 6 digits | Everybody has the same code |
+| 65 | Countdown | 194 | Cards | One by one; Any lower card | At most 20 rounds |
+| 66 | Odd and Even | 215 | Cards, luck | 3 or 4 rows | One more card takes the star |
+| 67 | Matching Sides | 232 | Puzzle | Just turn; Turn and swap | Alone, or everybody the same puzzle |
+| 68 | Left or Right | 231 | Speed | Two sides; Switching sides | A mistake costs two seconds |
+| 69 | Sliding Numbers: two more ways | 199, 200, 216, 234 | Puzzle | Roofs; The red disc | New ways to play in the existing game |
+| 70 | Spiral Race: the star | 190 | Luck | Two roads of six numbers | Only for two |
+| 71 | Color It: into the box | 201 | Dice | 50 squares | Two of three dice land in the box |
+| 72 | Stop or Roll | – | Dice, courage | One die; Two dice; 30, 50 or 100 points | At most 30 rounds |
+| 73 | Hot Potato | – | Words, fun | Two hearts; Everybody stays | Up to eight players; 48 topics |
+| 74 | Odd One Out | – | Words, bluffing | Without a word; Another word | Three to eight players, secret looks |
+| 75 | Sholo Guti | – | Strategy | Sixteen each; Ten each | With a computer player |
 
 15, 16 and 17 were the hardest to make good on one phone. Each started with a small trial before the full game.
 
@@ -205,32 +226,79 @@ How they were built, where the videos or the lines above left a choice open:
 - **Number Tic-Tac-Toe**, nine boards: five boards win; a board with three in a row is closed.
 - **Empty Your Hand**, called cards: numbers 1 to 9, each is called once. **Make Seven**, fives: six of the ten fives win for two players.
 
+### How 57–71 are played
+
+Again only the pictures were read. Where they leave something open, the choice made here is written down.
+
+- **L-Game**: lay your L in a new place, then move one of the two coins if you like. Whoever cannot move the L loses. After 40 turns,
+  whoever has more places to go wins.
+- **Black Hole**: lay your numbers in order, lowest first. The last empty circle is the black hole; add up your numbers that touch it.
+  The smaller sum wins.
+- **Triangles**: 14 dots at random places. Lines never cross, and a triangle with a dot inside does not count. Either the die says how many
+  lines, or it is one line and another one after every triangle.
+- **Circle the Dots**: circle as many connected dots as the die says. Once a number finds no room, the round is finished and the game ends.
+  The order turns round after every round, otherwise whoever starts wins too often.
+- **Star Rows**: the die names the row, and whoever fills its last circle gets the star. Rows have four to six circles at random, otherwise the
+  second player would win most of them. The dice never show a full row.
+- **Spider Web**: 8 threads and 5 rings. Whoever draws the last piece of a ring catches its fly. The spider has drawn up to four pieces of
+  the outer ring already, so that nobody knows beforehand who is lucky.
+- **Maze Race**: walk up to as many steps as the die says. The flag needs no exact number, and the round is finished.
+- **Secret Code**: one code for all, and a pile of cards 0–9 for everybody. At most 10 rounds.
+- **Countdown**: from your start down to the end. "One by one" draws three cards from 1 to 9 in a turn; with one card most games never ended.
+  "Any lower card" draws one card from 1 to 20, and you lay it or put it away.
+- **Odd and Even**: an odd card gives the first player a circle, an even card the second, no matter who drew it.
+- **Matching Sides**: nine tiles; sides that touch need the same color and sign. Fewest moves wins.
+- **Left or Right**: 20, 30 or 40 pieces against the clock, one player after the other. In "Switching sides" left and right swap now and then.
+- **Sliding Numbers**: "Roofs" brings every sign into its column. "The red disc" brings one disc to the dashed circle.
+- **Spiral Race**, the star: cross out the number you roll on your own road. If it is gone already, nothing happens.
+- **Color It**, into the box: the phone decides whether a die lands in the box. Only the dice inside count.
+
+Left out: the two Swap Sides boards. The one in video 218 is "Ladders", which is there already. The one in video 212 was tried: with the rules used here pieces
+can slide between a corner and the corridor for ever, and whoever starts nearly always loses.
+
+### How 72–75 are played
+
+- **Stop or Roll**: a round is always finished, and everybody who reaches the goal in it wins. If only the highest total won, whoever goes last
+  would win too often, because they know what they need.
+- **Hot Potato**: the fuse burns for 15 to 45 seconds, and nobody knows how long. The ticking gets faster. People decide whether a word counts.
+- **Odd One Out**: the words come from the list all word games share, in 14 kinds. Voting is done by pointing, so that the phone does not go
+  round a second time. Hiding brings 2 points, and a found odd one can still get 1 for naming the word.
+- **Sholo Guti**: taking a piece is never a must. After 40 moves without a piece being taken, more pieces win. The small board has ten pieces each:
+  with twelve and a single free place, as some people play it, whoever starts nearly always loses.
+
+Up to eight people can play 73 and 74, so names are now kept for eight, and there are eight player colors.
+
+Ideas that were suggested and not built: Forehead Words, Who of Us?, Bagh Bondi, Mancala, Nine Men's Morris, Hidden Ships, Four in a Row, Fast Finger.
+
 ### Videos that need no new work
 
 | Already on the site as | Videos |
 |---|---|
-| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90, 100, 106, 122, 124, 131, 136, 138, 139, 140, 148, 150, 151, 155, 156, 157, 164, 178, 187 |
+| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90, 100, 106, 122, 124, 131, 136, 138, 139, 140, 148, 150, 151, 155, 156, 157, 164, 178, 187, 191, 210, 225 |
 | Find in Order | 63, 81, 121 |
-| Spiral Race | 61, 91, 123 |
+| Spiral Race | 61, 91, 123, 195, 214 |
 | Guess the Word | 55, 96 |
 | Poison Candy | 54 |
 | Draw and Remember | 53 |
 | Connect the Numbers | 56 |
-| Number Tic-Tac-Toe | 97, 125, 134, 176 |
-| Biskut Box | 102 |
+| Number Tic-Tac-Toe | 97, 125, 134, 176, 198, 213 |
+| Biskut Box | 102, 208, 228 |
 | Make Seven | 111, 119 |
 | Word Ladder | 112 |
-| Match the Dots | 117 |
-| Six Lanes | 128, 169 |
-| Swap Sides | 129, 162 |
-| Plus or Minus | 135 |
+| Match the Dots | 117, 204, 205, 206, 209, 230 |
+| Six Lanes | 128, 169, 226, 233 |
+| Swap Sides | 129, 162, 189, 218, 224 |
+| Plus or Minus | 135, 229 |
 | Before and After | 159 |
 | Number Hunt | 167, 170, 183 |
+| Color It | 193, 211, 219 |
+| Color Code | 207 |
 
 Video 70 plays with two dice and the numbers 2–12. That is left out: one player needs about 60 rolls for it.
 
-Not planned: 67 (crosses on a grid; the video stops before it shows how to win), 72 (a single riddle, not a game), 98 (an exercise with
-bottle caps for both hands), and 104, 143 and 172 (not games).
+Not planned: 212 (see above), 67 (crosses on a grid; the video stops before it shows how to win), 72 (a single riddle, not a game), 98 (an exercise with
+bottle caps for both hands), and 104, 143, 172, 220, 221, 227 and 235
+(not games).
 
 Videos 1–93, 95 and 96 are done and lie in `docs/sample-games/processed/`. A video in `docs/sample-games/reels/` moves there once it is
 sorted into this table, and its path in the CSV changes with it.

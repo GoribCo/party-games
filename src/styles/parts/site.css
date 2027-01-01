@@ -1,0 +1,24 @@
+/* ---------- Pictures on the homepage: day in the light theme, dusk in the dark one ---------- */
+.picture {
+  background: light-dark(#ffffff, #46587f);
+}
+.picture img {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- The page around a game ---------- */
+.game-page {
+  --bar: 3.25rem;
+  /* the height a game can fill: everything under the bar, without the notch and home bar */
+  --screen: calc(100dvh - var(--bar) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the menu or the rules are open */
+.game-page [data-paused] * {
+  animation-play-state: paused !important;
+}

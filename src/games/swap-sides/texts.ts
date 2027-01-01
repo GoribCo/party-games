@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Bring your pieces to the other side before the other player does. Move to the next empty place and jump over whatever is in the way!',
+  intro:
+    'Bring your pieces to the other side before the other player does. Move to the next empty place and jump over whatever is in the way!',
   facts: ['1–2 players', '10 boards'],
   board: 'Board',
   boards: {
@@ -64,7 +65,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     moveTo: 'ঘর {n}-এ যান',
   },
   es: {
-    intro: 'Lleva tus fichas al otro lado antes que tu rival. Muévete al siguiente lugar vacío y salta lo que haya en medio.',
+    intro:
+      'Lleva tus fichas al otro lado antes que tu rival. Muévete al siguiente lugar vacío y salta lo que haya en medio.',
     facts: ['1–2 jugadores', '10 tableros'],
     board: 'Tablero',
     boards: {
@@ -94,7 +96,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     moveTo: 'Mover al lugar {n}',
   },
   pt: {
-    intro: 'Leve suas peças para o outro lado antes do adversário. Vá até o próximo lugar vazio e pule o que estiver no caminho.',
+    intro:
+      'Leve suas peças para o outro lado antes do adversário. Vá até o próximo lugar vazio e pule o que estiver no caminho.',
     facts: ['1–2 jogadores', '10 tabuleiros'],
     board: 'Tabuleiro',
     boards: {

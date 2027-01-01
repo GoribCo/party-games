@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
-import type { DiceFace } from '../../shared/rollDice';
-import { seeded } from '../../shared/testRandom';
-import { BOARDS, maxPlayers, newGame, PARTS, roll, type Road } from './engine';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { seeded } from '@/games/shared/logic/testRandom';
+import { BOARDS, maxPlayers, newGame, PARTS, roll, type SpiralRoad } from './engine';
 import { fieldRadius, GOAL_RADIUS, KEY_RADIUS, spiral, twoSpirals } from './spiral';
 
-const ROADS = Object.keys(BOARDS) as Road[];
+const ROADS = Object.keys(BOARDS) as SpiralRoad[];
 /** The most rolls for each player in half of the games. */
-const ROLLS: Record<Road, number> = { short: 10, long: 18, numbers: 10, key: 12 };
+const ROLLS: Record<SpiralRoad, number> = { short: 10, long: 18, numbers: 10, key: 12 };
 
 test('a jump always ends on a plain field', () => {
   for (const { goal, jumps } of Object.values(BOARDS))
@@ -27,7 +27,10 @@ test('fields do not touch and stay on the drawing', () => {
       expect(Math.min(a.x, a.y) - r).toBeGreaterThan(0.5);
       expect(Math.max(a.x, a.y) + r).toBeLessThan(99.5);
       fields.forEach((b, j) => {
-        if (j > i) expect(Math.hypot(a.x - b.x, a.y - b.y), `${goal}: ${i} ${j}`).toBeGreaterThan(j === goal ? r + GOAL_RADIUS : 2 * r);
+        if (j > i)
+          expect(Math.hypot(a.x - b.x, a.y - b.y), `${goal}: ${i} ${j}`).toBeGreaterThan(
+            j === goal ? r + GOAL_RADIUS : 2 * r
+          );
       });
     });
   }
@@ -40,7 +43,9 @@ test('the two paths to the key do not touch each other or the key', () => {
   all.forEach((a, i) => {
     expect(Math.min(a.x, a.y) - KEY_RADIUS).toBeGreaterThan(0.5);
     expect(Math.hypot(a.x - 50, a.y - 50)).toBeGreaterThan(KEY_RADIUS + GOAL_RADIUS);
-    all.forEach((b, j) => j > i && expect(Math.hypot(a.x - b.x, a.y - b.y), `${i} ${j}`).toBeGreaterThan(2 * KEY_RADIUS));
+    all.forEach(
+      (b, j) => j > i && expect(Math.hypot(a.x - b.x, a.y - b.y), `${i} ${j}`).toBeGreaterThan(2 * KEY_RADIUS)
+    );
   });
 });
 

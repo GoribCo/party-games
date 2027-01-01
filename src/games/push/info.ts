@@ -10,7 +10,8 @@ export const push = {
   age: 4,
   text: {
     en: {
-      about: 'Two sides, two blocks with the same number in every row. Roll the number and push the other side off the table.',
+      about:
+        'Two sides, two blocks with the same number in every row. Roll the number and push the other side off the table.',
       rules: [
         'One player sits on the left, the other on the right. In every row there is a block of each, with the same number.',
         'Roll the die or draw a card. In the row with that number, both blocks move one step towards the other player.',
@@ -31,7 +32,8 @@ export const push = {
     },
     es: {
       name: 'Empuja',
-      about: 'Dos lados y, en cada fila, dos bloques con el mismo número. Saca el número y empuja al otro fuera de la mesa.',
+      about:
+        'Dos lados y, en cada fila, dos bloques con el mismo número. Saca el número y empuja al otro fuera de la mesa.',
       rules: [
         'Una persona está a la izquierda y la otra a la derecha. En cada fila hay un bloque de cada una con el mismo número.',
         'Tira el dado o roba una carta. En la fila de ese número, los dos bloques avanzan un paso hacia la otra persona.',
@@ -42,7 +44,8 @@ export const push = {
     },
     pt: {
       name: 'Empurra',
-      about: 'Dois lados e, em cada fileira, dois blocos com o mesmo número. Tire o número e empurre o outro para fora da mesa.',
+      about:
+        'Dois lados e, em cada fileira, dois blocos com o mesmo número. Tire o número e empurre o outro para fora da mesa.',
       rules: [
         'Uma pessoa fica à esquerda e a outra à direita. Em cada fileira há um bloco de cada uma, com o mesmo número.',
         'Jogue o dado ou compre uma carta. Na fileira desse número, os dois blocos andam um passo em direção à outra pessoa.',

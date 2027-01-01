@@ -1,11 +1,22 @@
-import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { RollButton } from '../../shared/RollButton';
-import { rollDice, type DiceFace } from '../../shared/rollDice';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { isOver, mark, newGame, openColumns, pointsOf, rolled, winnersOf, type Game, type GameConfig, type Sign } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { rollDice, type DiceFace } from '@/games/shared/dice/rollDice';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
+import {
+  isOver,
+  mark,
+  newGame,
+  openColumns,
+  pointsOf,
+  rolled,
+  winnersOf,
+  type Game,
+  type GameConfig,
+  type Sign,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Grid, SignShape } from './Grid';
 
@@ -13,7 +24,10 @@ const SIGNS: Sign[] = ['round', 'square'];
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, names.length, first),
+    (g) => (isOver(g) ? winnersOf(g) : null)
+  );
   const over = isOver(game);
   const winners = winnersOf(game);
   const { last } = game;
@@ -56,7 +70,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       active={over ? (winners.length === 1 ? winners[0] : null) : game.turn}
       value={(p) => num(pointsOf(game, p))}
       valueLabel={(p) => count(pointsText, pointsOf(game, p))}
-      title={!over ? fill(s.turn, { name: names[game.turn] }) : winners.length === names.length ? s.itsDraw : winTitle(winners.map((p) => names[p]))}
+      title={
+        !over
+          ? fill(s.turn, { name: names[game.turn] })
+          : winners.length === names.length
+            ? s.itsDraw
+            : winTitle(winners.map((p) => names[p]))
+      }
       news={news}
       over={over}
       action={
@@ -68,7 +88,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           {signs && (
             <div className="grid w-full max-w-md grid-cols-2 gap-3">
               {SIGNS.map((sign) => (
-                <button key={sign} onClick={() => show(mark(game, sign))} aria-label={s.signs[sign]} className="grid h-16 place-items-center rounded-2xl border-2 border-line bg-tint transition active:scale-95 sideways:h-12">
+                <button
+                  key={sign}
+                  onClick={() => show(mark(game, sign))}
+                  aria-label={s.signs[sign]}
+                  className="grid h-16 place-items-center rounded-2xl border-2 border-line bg-tint transition active:scale-95 sideways:h-12"
+                >
                   <svg viewBox="-5 -5 10 10" className="h-12 sideways:h-9" aria-hidden="true">
                     <SignShape sign={sign} player={game.turn} />
                   </svg>

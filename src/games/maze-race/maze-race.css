@@ -1,0 +1,53 @@
+.maze-board {
+  position: relative;
+  background: #fff;
+}
+.maze-board > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.maze-can {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  left: calc(var(--x) * var(--cell));
+  top: calc(var(--y) * var(--cell));
+}
+.maze-can > i {
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--player) 30%, #fff);
+  box-shadow: inset 0 0 0 2px var(--player);
+}
+.maze-piece {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(var(--cell) * 0.5);
+  height: calc(var(--cell) * 0.5);
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--player);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(23 32 58 / 0.5);
+  font: 800 calc(var(--cell) * 0.28) / 1 var(--font-display);
+  transform: translate(
+    calc((var(--x) + var(--dx)) * var(--cell) - 50%),
+    calc((var(--y) + var(--dy)) * var(--cell) - 50%)
+  );
+  transition: transform 0.16s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maze-piece {
+    transition: none;
+  }
+}
