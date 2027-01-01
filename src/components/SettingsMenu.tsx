@@ -7,10 +7,17 @@ import { useLang, useSetting, useText } from '@/i18n/settings';
 
 const never = () => () => {};
 /** An iPhone or iPad where the site is not installed yet; Safari never offers it by itself. */
-const onIphone = () => /iPhone|iPad/.test(navigator.userAgent) && !window.matchMedia('(display-mode: standalone)').matches;
+const onIphone = () =>
+  /iPhone|iPad/.test(navigator.userAgent) && !window.matchMedia('(display-mode: standalone)').matches;
 
 /** Theme, font size and language, like the button on gorib.tech. Games keep one font size, because they fit the screen exactly. */
-export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean; /** Drawn as a tab of the bar at the bottom. */ tab?: boolean }) {
+export function SettingsMenu({
+  inGame = false,
+  tab = false,
+}: {
+  inGame?: boolean;
+  /** Drawn as a tab of the bar at the bottom. */ tab?: boolean;
+}) {
   const canInstall = useSyncExternalStore(never, onIphone, () => false);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -50,7 +57,9 @@ export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean
         aria-haspopup="dialog"
         aria-label={t('settings')}
         title={t('settings')}
-        className={tab ? TAB : 'grid h-10 w-10 place-items-center rounded-md hover:bg-current/10 aria-expanded:bg-current/10'}
+        className={
+          tab ? TAB : 'grid h-10 w-10 place-items-center rounded-md hover:bg-current/10 aria-expanded:bg-current/10'
+        }
       >
         <Palette className={tab ? 'h-6 w-6' : 'h-5 w-5'} aria-hidden="true" />
         {tab && t('settings')}
@@ -63,7 +72,12 @@ export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean
           className="z-50 space-y-5 border-line bg-paper p-5 font-site text-base text-ink shadow-2xl max-lg:sheet lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:w-80 lg:rounded-lg lg:border"
         >
           {inGame && (
-            <Choice label={t('sound')} value={sound ?? 'on'} options={{ on: t('on'), off: t('off') }} onChange={(v) => setSound(v === 'on' ? null : v)} />
+            <Choice
+              label={t('sound')}
+              value={sound ?? 'on'}
+              options={{ on: t('on'), off: t('off') }}
+              onChange={(v) => setSound(v === 'on' ? null : v)}
+            />
           )}
           <Choice
             label={t('theme')}
@@ -88,7 +102,8 @@ export function SettingsMenu({ inGame = false, tab = false }: { inGame?: boolean
 }
 
 /** One button of the bar at the bottom of the phone site. */
-export const TAB = 'flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium text-dim active:text-ink aria-[current]:text-ink aria-expanded:text-ink';
+export const TAB =
+  'flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium text-dim active:text-ink aria-[current]:text-ink aria-expanded:text-ink';
 
 interface ChoiceProps {
   label: string;
@@ -110,7 +125,13 @@ function Choice({ label, value, options, onChange, ownLanguage }: ChoiceProps) {
             lang={ownLanguage ? key : undefined}
             className="grid min-h-10 cursor-pointer place-items-center rounded-md border border-line px-1 text-center text-[0.9375rem] leading-tight font-medium hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2"
           >
-            <input type="radio" name={label} className="sr-only" checked={value === key} onChange={() => onChange(key)} />
+            <input
+              type="radio"
+              name={label}
+              className="sr-only"
+              checked={value === key}
+              onChange={() => onChange(key)}
+            />
             {name}
           </label>
         ))}

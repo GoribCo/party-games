@@ -1,8 +1,16 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { canJoin, DOTS, join, newGame, partners, pointsOf, rolled, type Game, type Rule } from './engine';
 
-const square = (rule: Rule): Game => ({ ...newGame(rule, 2, 0, seeded(1)), dots: [{ x: 10, y: 10 }, { x: 90, y: 10 }, { x: 90, y: 90 }, { x: 10, y: 90 }] });
+const square = (rule: Rule): Game => ({
+  ...newGame(rule, 2, 0, seeded(1)),
+  dots: [
+    { x: 10, y: 10 },
+    { x: 90, y: 10 },
+    { x: 90, y: 90 },
+    { x: 10, y: 90 },
+  ],
+});
 
 test('lines do not cross, and the third line takes the triangle', () => {
   let game = square('one');
@@ -17,7 +25,13 @@ test('lines do not cross, and the third line takes the triangle', () => {
 });
 
 test('a dot inside keeps a triangle from counting, and lines do not run over dots', () => {
-  const dots = [{ x: 10, y: 90 }, { x: 90, y: 90 }, { x: 50, y: 10 }, { x: 50, y: 60 }, { x: 50, y: 90 }];
+  const dots = [
+    { x: 10, y: 90 },
+    { x: 90, y: 90 },
+    { x: 50, y: 10 },
+    { x: 50, y: 60 },
+    { x: 50, y: 90 },
+  ];
   let game: Game = { ...square('one'), dots };
   expect(canJoin(game, 0, 1)).toBe(false);
   game = { ...game, dots: dots.slice(0, 4) };
@@ -36,7 +50,7 @@ test('the die says how many lines', () => {
 
 test.each(['die', 'one'] as const)('%s: every game ends, and the start gives no great advantage', (rule) => {
   const random = seeded(7);
-  const pick = <T,>(list: T[]) => list[Math.floor(random() * list.length)];
+  const pick = <T>(list: T[]) => list[Math.floor(random() * list.length)];
   const wins = [0, 0];
   let total = 0;
   for (let i = 0; i < 150; i++) {
@@ -44,9 +58,17 @@ test.each(['die', 'one'] as const)('%s: every game ends, and the start gives no 
     expect(game.dots).toHaveLength(DOTS);
     while (game.winners.length === 0) {
       if (game.left === 0) game = rolled(game, Math.floor(random() * 6) + 1);
-      const all = game.dots.flatMap((_, a) => partners(game, a).filter((b) => b > a).map((b) => [a, b]));
+      const all = game.dots.flatMap((_, a) =>
+        partners(game, a)
+          .filter((b) => b > a)
+          .map((b) => [a, b])
+      );
       // closes a triangle when it sees one
-      const closing = all.find(([a, b]) => game.dots.some((_, c) => [a, b].every((d) => game.lines.some((l) => l.ends.includes(c) && l.ends.includes(d) && c !== d))));
+      const closing = all.find(([a, b]) =>
+        game.dots.some((_, c) =>
+          [a, b].every((d) => game.lines.some((l) => l.ends.includes(c) && l.ends.includes(d) && c !== d))
+        )
+      );
       const [a, b] = closing ?? pick(all);
       const next = join(game, a, b);
       if (next === game) throw new Error('no move');

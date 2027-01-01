@@ -1,6 +1,6 @@
-import { shuffle } from '../../shared/shuffle';
-import type { Point } from '../../shared/strokes';
-import { WORD_COUNT } from '../../shared/words';
+import { shuffle } from '@/games/shared/logic/shuffle';
+import type { Point } from '@/games/shared/logic/strokes';
+import { WORD_COUNT } from '@/games/shared/logic/words';
 
 /** `own`: everybody remembers their own drawings. `pass`: everybody guesses the drawings of the player before them. */
 export type Rule = 'own' | 'pass';
@@ -41,7 +41,12 @@ export const SECONDS = [3, 5, 8] as const;
 export const defaultConfig = (): GameConfig => ({ rule: 'own', words: 8, seconds: 5, names: ['', ''] });
 
 /** Nobody gets a word that somebody else has. */
-export function newGame({ rule, words }: Pick<GameConfig, 'rule' | 'words'>, players: number, first = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { rule, words }: Pick<GameConfig, 'rule' | 'words'>,
+  players: number,
+  first = 0,
+  random: () => number = Math.random
+): Game {
   const upTo = (n: number) => Array.from({ length: n }, (_, i) => i);
   const all = shuffle(upTo(WORD_COUNT), random);
   const each = <T>(make: (p: number) => T) => Array.from({ length: players }, (_, p) => make(p));
@@ -77,7 +82,8 @@ export function draw(game: Game, drawing: Drawing): Game {
 }
 
 /** Who made the drawings that the player whose turn it is has to name. */
-export const artistOf = (game: Game) => (game.rule === 'own' ? game.turn : (game.turn + game.words.length - 1) % game.words.length);
+export const artistOf = (game: Game) =>
+  game.rule === 'own' ? game.turn : (game.turn + game.words.length - 1) % game.words.length;
 
 export function toName(game: Game): { word: number; drawing: Drawing } {
   const artist = artistOf(game);

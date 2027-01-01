@@ -30,14 +30,14 @@ export function clamp(n: number, min: number, max: number): number {
 }
 
 export function defaultConfig(): GameConfig {
-  return { rule: 'classic', playerNames: ['', ''], targetScore: DEFAULT_TARGET };
+  return { rule: 'classic', names: ['', ''], targetScore: DEFAULT_TARGET };
 }
 
 export function createPlayers(cfg: GameConfig): Player[] {
-  const count = clamp(cfg.playerNames.length, MIN_PLAYERS, MAX_PLAYERS);
+  const count = clamp(cfg.names.length, MIN_PLAYERS, MAX_PLAYERS);
   return Array.from({ length: count }, (_, i) => ({
     id: uid('p'),
-    name: cfg.playerNames[i]?.trim() ?? '',
+    name: cfg.names[i]?.trim() ?? '',
     colorIndex: i,
     hits: 0,
     flicks: 0,
@@ -114,7 +114,9 @@ export function advance(state: GameState, steps: number): GameState {
 export function applyResult(state: GameState, hit: boolean): GameState {
   const { rule, active, targetScore } = state;
   const bump = rule === 'bump';
-  let players = state.players.map((p, i) => (i === active ? { ...p, hits: p.hits + (hit && !bump ? 1 : 0), flicks: p.flicks + 1 } : p));
+  let players = state.players.map((p, i) =>
+    i === active ? { ...p, hits: p.hits + (hit && !bump ? 1 : 0), flicks: p.flicks + 1 } : p
+  );
   if (players[active].hits >= targetScore) {
     return { ...state, players, lastResult: null, status: 'results' };
   }

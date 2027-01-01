@@ -53,7 +53,10 @@ export function newPieces(rule: Rule, size: number, random: () => number = Math.
     const four = pieces.slice(-4);
     const shape: Shape = random() * (left.circle + left.square) < left.circle ? 'circle' : 'square';
     const other: Shape = shape === 'circle' ? 'square' : 'circle';
-    const take = left[shape] === 0 || (left[other] > 0 && four.length === 4 && four.every((p) => p.shape === shape)) ? other : shape;
+    const take =
+      left[shape] === 0 || (left[other] > 0 && four.length === 4 && four.every((p) => p.shape === shape))
+        ? other
+        : shape;
     left[take]--;
     pieces.push({ shape: take, color: Math.floor(random() * 4), changed });
   }
@@ -68,7 +71,12 @@ export const isOver = (game: Game) => game.at >= game.pieces.length;
 export function sort(game: Game, side: Side): Game {
   if (isOver(game)) return game;
   const good = sideOf(game.pieces[game.at]) === side;
-  return { ...game, at: good ? game.at + 1 : game.at, mistakes: good ? game.mistakes : game.mistakes + 1, last: { side, good } };
+  return {
+    ...game,
+    at: good ? game.at + 1 : game.at,
+    mistakes: good ? game.mistakes : game.mistakes + 1,
+    last: { side, good },
+  };
 }
 
 /** Tenths of a second, mistakes included. */

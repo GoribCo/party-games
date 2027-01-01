@@ -1,7 +1,23 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { TEXTS } from '../texts';
-import { bang, fuse, goOn, HEARTS, isOut, light, LONGEST, newGame, otherTopic, pass, roundOf, ROUNDS, SHORTEST, winnersOf, type Rule } from './engine';
+import {
+  bang,
+  fuse,
+  goOn,
+  HEARTS,
+  isOut,
+  light,
+  LONGEST,
+  newGame,
+  otherTopic,
+  pass,
+  roundOf,
+  ROUNDS,
+  SHORTEST,
+  winnersOf,
+  type Rule,
+} from './engine';
 
 test('the phone goes round while the fuse burns, and skips who is out', () => {
   const ready = newGame('out', 3, 10);
@@ -22,7 +38,12 @@ test('a bang costs a heart; the next potato has a new topic and starts with some
   expect(otherTopic(out).topic).toBe(3);
 });
 
-test.each([['out', 2], ['out', 8], ['stay', 3], ['stay', 8]] as [Rule, number][])('%s with %i players always ends with a winner', (rule, players) => {
+test.each([
+  ['out', 2],
+  ['out', 8],
+  ['stay', 3],
+  ['stay', 8],
+] as [Rule, number][])('%s with %i players always ends with a winner', (rule, players) => {
   const random = seeded(3);
   for (let i = 0; i < 300; i++) {
     let game = newGame(rule, players, 10, i % players, random);
@@ -40,5 +61,6 @@ test.each([['out', 2], ['out', 8], ['stay', 3], ['stay', 8]] as [Rule, number][]
 
 test('the fuse is never too short or too long, and every language has the same number of topics, none twice', () => {
   expect([fuse(() => 0), fuse(() => 1)]).toEqual([SHORTEST, LONGEST]);
-  for (const { topics } of Object.values(TEXTS)) expect([topics.length, new Set(topics).size]).toEqual([TEXTS.en.topics.length, TEXTS.en.topics.length]);
+  for (const { topics } of Object.values(TEXTS))
+    expect([topics.length, new Set(topics).size]).toEqual([TEXTS.en.topics.length, TEXTS.en.topics.length]);
 });

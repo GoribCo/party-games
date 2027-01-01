@@ -1,5 +1,5 @@
-import type { DiceFace } from '../../shared/rollDice';
-import { shuffle } from '../../shared/shuffle';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /**
  * `short` and `long`: move as many fields as the die says.
@@ -30,7 +30,10 @@ export const PARTS = [1, 2, 1, 3, 2, 4, 1, 2, 3, 2, 4, 1, 3, 2, 4, 1];
 
 export const BOARDS: Record<SpiralRoad, Board> = {
   short: { goal: 24, jumps: { 4: 3, 8: -3, 11: 2, 14: -4, 17: 3, 21: 'start' } },
-  long: { goal: 40, jumps: { 5: 4, 8: -4, 12: 5, 16: -5, 20: 3, 24: 'start', 27: -5, 30: 4, 33: -5, 36: 2, 37: 'start' } },
+  long: {
+    goal: 40,
+    jumps: { 5: 4, 8: -4, 12: 5, 16: -5, 20: 3, 24: 'start', 27: -5, 30: 4, 33: -5, 36: 2, 37: 'start' },
+  },
   numbers: { goal: 34, jumps: {} },
   key: { goal: PARTS.reduce((sum, parts) => sum + parts, 0), jumps: {} },
 };

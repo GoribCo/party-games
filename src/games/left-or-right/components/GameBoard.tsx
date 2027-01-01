@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
 import { newPieces, winnersOf, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { SortRun } from './SortRun';
@@ -23,10 +23,23 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
 
   if (over) {
     const best = winnersOf(results.map((r) => r.time)).map((i) => results[i].player);
-    const rows = results.toSorted((a, b) => a.time - b.time).map((r) => ({ player: r.player, won: best.includes(r.player), text: `${seconds(r.time)} · ${count(s.mistakes, r.mistakes)}` }));
+    const rows = results
+      .toSorted((a, b) => a.time - b.time)
+      .map((r) => ({
+        player: r.player,
+        won: best.includes(r.player),
+        text: `${seconds(r.time)} · ${count(s.mistakes, r.mistakes)}`,
+      }));
     return (
       <GameFrame over onQuit={onQuit}>
-        <ResultScreen title={names.length === 1 ? s.finished : winTitle(best.map((p) => names[p]))} note={names.length === 1 ? fill(s.yourTime, { n: num(results[0].time / 10) }) : s.fastest} rows={rows} names={names} onAgain={onAgain} onHome={onHome} />
+        <ResultScreen
+          title={names.length === 1 ? s.finished : winTitle(best.map((p) => names[p]))}
+          note={names.length === 1 ? fill(s.yourTime, { n: num(results[0].time / 10) }) : s.fastest}
+          rows={rows}
+          names={names}
+          onAgain={onAgain}
+          onHome={onHome}
+        />
       </GameFrame>
     );
   }

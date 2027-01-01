@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { circlesIn, draw, newGame, ROWS } from './engine';
 
 test('odd cards color on one side, even cards on the other', () => {

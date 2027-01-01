@@ -1,6 +1,6 @@
 import type { GameState, Vec } from '../logic/types';
-import { GameActions, QuitButton } from '../../shared/GameActions';
-import { useGameTexts } from '../../shared/texts';
+import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { Board } from './Board';
 

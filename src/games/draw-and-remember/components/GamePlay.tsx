@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { wordAt } from '../../shared/words';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { wordAt } from '@/games/shared/logic/words';
 import { artistOf, draw, judge, newGame, toName, wordToDraw, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { DrawTurn } from './DrawTurn';
@@ -33,10 +33,16 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
     return (
       <GameFrame over onQuit={onQuit}>
         <ResultScreen
-          title={names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))}
+          title={
+            names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))
+          }
           note={rule === 'own' ? fill(s.outOf, { n: all }) : s.bothPoints}
           names={names}
-          rows={order.map((player) => ({ player, won: scores[player] === most, text: count(s.pointsN, scores[player]) }))}
+          rows={order.map((player) => ({
+            player,
+            won: scores[player] === most,
+            text: count(s.pointsN, scores[player]),
+          }))}
           onAgain={onAgain}
           onHome={onHome}
         />
@@ -47,7 +53,12 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
     return (
       <GameFrame over={false} onQuit={onQuit}>
         <div className="h-(--screen)">
-          <PassPhone key={`${phase}${turn}`} name={names[turn]} color={PLAYER_COLORS[turn]} onReady={() => setHere(true)}>
+          <PassPhone
+            key={`${phase}${turn}`}
+            name={names[turn]}
+            color={PLAYER_COLORS[turn]}
+            onReady={() => setHere(true)}
+          >
             {phase === 'draw'
               ? `${fill(s.howDraw, { n: all, seconds: config.seconds })} ${rule === 'pass' ? s.secret : ''}`
               : rule === 'own'

@@ -1,18 +1,29 @@
 import { useState } from 'react';
 import { Dices } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { Confetti } from '../../shared/Confetti';
-import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PlayerList } from '../../shared/PlayerList';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { rollDice, type DiceFace } from '../../shared/rollDice';
-import { playSound, vibrate } from '../../shared/sound';
-import { useDelay } from '../../shared/useDelay';
-import { useGameTexts } from '../../shared/texts';
-import { canMove, choose, diceCount, MOST_ROLLS, newGame, roll, type Game, type GameConfig, type Player } from '../logic/engine';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { rollDice, type DiceFace } from '@/games/shared/dice/rollDice';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  canMove,
+  choose,
+  diceCount,
+  MOST_ROLLS,
+  newGame,
+  roll,
+  type Game,
+  type GameConfig,
+  type Player,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 
 const ROLL_MS = 750;
@@ -62,7 +73,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     <GameFrame over={over} onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
-        <PlayerList names={names} active={over ? winner : turn} value={(p) => num(game.sides[p].length)} valueLabel={(p) => count(s.discsN, game.sides[p].length)} />
+        <PlayerList
+          names={names}
+          active={over ? winner : turn}
+          value={(p) => num(game.sides[p].length)}
+          valueLabel={(p) => count(s.discsN, game.sides[p].length)}
+        />
         <Message title={over ? winTitle([names[winner]]) : fill(s.turn, { name: names[turn] })}>{news}</Message>
         <div className={`${BOARD_AREA} side-room`}>
           <div className="side-board">
@@ -91,7 +107,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
                   <span key={i}>
                     <DiceRollAnimation rolling={busy === 'roll'} value={value} size={46} />
                   </span>
-                ),
+                )
               )}
             </div>
             {game.sides.flatMap((side, p) =>
@@ -100,9 +116,16 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
                   key={disc}
                   aria-hidden="true"
                   className={`side-disc ${p === 0 ? 'side-near' : ''}`}
-                  style={{ '--col': i % 6, '--row': Math.floor(i / 6), '--player': PLAYER_COLORS[p], transitionDelay: `${(i % 6) * 40}ms` } as React.CSSProperties}
+                  style={
+                    {
+                      '--col': i % 6,
+                      '--row': Math.floor(i / 6),
+                      '--player': PLAYER_COLORS[p],
+                      transitionDelay: `${(i % 6) * 40}ms`,
+                    } as React.CSSProperties
+                  }
                 />
-              )),
+              ))
             )}
           </div>
         </div>
@@ -112,10 +135,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
               <ResultButtons onAgain={onAgain} onHome={onHome} />
             </div>
           ) : (
-            <button onClick={throwDice} disabled={busy !== null || game.dice !== null} className={MAIN_BUTTON}>
+            <Button onClick={throwDice} disabled={busy !== null || game.dice !== null} wide>
               <Dices className="h-5 w-5" aria-hidden="true" /> {s.roll}
               <span className="text-sm font-bold opacity-75">{count(s.rollsLeft, left)}</span>
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -1,10 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { BOARD_NAMES, BOARDS } from './boards';
 import { computerMove } from './computer';
 import * as e from './engine';
 
-const targets = (game: e.Game, player: e.Player, piece: number) => e.movesOf(game, player).filter((m) => m.piece === piece).map((m) => m.to);
+const targets = (game: e.Game, player: e.Player, piece: number) =>
+  e
+    .movesOf(game, player)
+    .filter((m) => m.piece === piece)
+    .map((m) => m.to);
 
 test.each(BOARD_NAMES)('board %s is the same for both players', (name) => {
   const { places, lines, homes } = BOARDS[name];
@@ -12,7 +16,10 @@ test.each(BOARD_NAMES)('board %s is the same for both players', (name) => {
   const height = Math.max(...places.map(([, y]) => y));
   const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
   // the corridor is the same after turning it round, the others in a mirror
-  const mirror = (p: number) => places.findIndex(([x, y]) => near(x, width - places[p][0]) && near(y, name === 'corridor' ? height - places[p][1] : places[p][1]));
+  const mirror = (p: number) =>
+    places.findIndex(
+      ([x, y]) => near(x, width - places[p][0]) && near(y, name === 'corridor' ? height - places[p][1] : places[p][1])
+    );
   expect(homes.map((home) => home.length)).toEqual([e.piecesOn(name), e.piecesOn(name)]);
   expect([...homes[0]].map(mirror).sort()).toEqual([...homes[1]].sort());
   const same = (line: readonly number[]) => [line.join(), [...line].reverse().join()].sort()[0];
@@ -22,24 +29,66 @@ test.each(BOARD_NAMES)('board %s is the same for both players', (name) => {
 test('a piece goes to the next empty place, over any number of pieces, and never back', () => {
   const game = e.newGame('line');
   expect([0, 1, 2].map((piece) => targets(game, 0, piece))).toEqual([[3], [3], [3]]);
-  const later = { ...game, pieces: [[0, 1, 3], [2, 5, 6]] as const };
+  const later = {
+    ...game,
+    pieces: [
+      [0, 1, 3],
+      [2, 5, 6],
+    ] as const,
+  };
   expect(targets(later, 0, 2)).toEqual([4]); // not back to an empty place
   expect(targets(later, 1, 0)).toEqual([]); // both places behind are taken
   expect(targets(later, 1, 1)).toEqual([4]);
 });
 
 test('on the rows board pieces can also slide up and down in the middle, but not at the edges', () => {
-  const game = { ...e.newGame('rows'), pieces: [[5, 4, 8], [3, 7, 11]] as const };
+  const game = {
+    ...e.newGame('rows'),
+    pieces: [
+      [5, 4, 8],
+      [3, 7, 11],
+    ] as const,
+  };
   expect(targets(game, 0, 0).sort()).toEqual([1, 6, 9]);
   expect(targets(game, 0, 1)).toEqual([6]);
 });
 
 test('at the sides, pieces only move out of their own side and deeper into the other one', () => {
-  const game = { ...e.newGame('circle'), pieces: [[0, 9, 5], [2, 7, 8]] as const };
+  const game = {
+    ...e.newGame('circle'),
+    pieces: [
+      [0, 9, 5],
+      [2, 7, 8],
+    ] as const,
+  };
   expect(targets(game, 0, 0)).toEqual([1]);
   expect(targets(game, 0, 1)).toEqual([10]);
-  expect(targets({ ...game, pieces: [[1, 10, 5], [2, 7, 8]] }, 0, 0)).toEqual([3]);
-  expect(targets({ ...game, pieces: [[1, 10, 5], [2, 7, 8]] }, 0, 1)).toEqual([]);
+  expect(
+    targets(
+      {
+        ...game,
+        pieces: [
+          [1, 10, 5],
+          [2, 7, 8],
+        ],
+      },
+      0,
+      0
+    )
+  ).toEqual([3]);
+  expect(
+    targets(
+      {
+        ...game,
+        pieces: [
+          [1, 10, 5],
+          [2, 7, 8],
+        ],
+      },
+      0,
+      1
+    )
+  ).toEqual([]);
 });
 
 test('an illegal move changes nothing', () => {
@@ -50,7 +99,14 @@ test('an illegal move changes nothing', () => {
 });
 
 test('a player who cannot move is passed over', () => {
-  const game: e.Game = { ...e.newGame('line'), pieces: [[2, 4, 6], [0, 1, 3]], turn: 0 };
+  const game: e.Game = {
+    ...e.newGame('line'),
+    pieces: [
+      [2, 4, 6],
+      [0, 1, 3],
+    ],
+    turn: 0,
+  };
   const next = e.play(game, { piece: 1, to: 5 });
   expect(e.movesOf(next, 1)).toEqual([]);
   expect(next).toMatchObject({ turn: 0, skipped: true });
@@ -58,25 +114,54 @@ test('a player who cannot move is passed over', () => {
 });
 
 test('the first one across with every piece wins', () => {
-  const game: e.Game = { ...e.newGame('line'), pieces: [[3, 5, 6], [0, 1, 2]], turn: 0 };
+  const game: e.Game = {
+    ...e.newGame('line'),
+    pieces: [
+      [3, 5, 6],
+      [0, 1, 2],
+    ],
+    turn: 0,
+  };
   expect(e.isOver(game)).toBe(true);
   expect(e.winnerOf(game)).toBe(1);
-  const before: e.Game = { ...game, pieces: [[3, 5, 6], [0, 1, 4]], turn: 1 };
+  const before: e.Game = {
+    ...game,
+    pieces: [
+      [3, 5, 6],
+      [0, 1, 4],
+    ],
+    turn: 1,
+  };
   const after = e.play(before, { piece: 2, to: 2 });
   expect(e.winnerOf(after)).toBe(1);
   expect(e.play(after, { piece: 0, to: 4 })).toBe(after);
 });
 
 test('when the moves run out, more pieces across wins, then being closer', () => {
-  const end = (left: number[], right: number[]) => e.winnerOf({ ...e.newGame('line'), pieces: [left, right], moves: e.MAX_MOVES } as e.Game);
+  const end = (left: number[], right: number[]) =>
+    e.winnerOf({ ...e.newGame('line'), pieces: [left, right], moves: e.MAX_MOVES } as e.Game);
   expect(end([0, 1, 6], [3, 4, 5])).toBe(0);
   expect(end([0, 1, 2], [3, 5, 6])).toBe(1);
   expect(end([0, 1, 2], [4, 5, 6])).toBeNull();
 });
 
 test('the computer takes a win', () => {
-  const game: e.Game = { ...e.newGame('line'), pieces: [[3, 5, 6], [0, 1, 2]], turn: 0 };
-  const ready: e.Game = { ...game, pieces: [[3, 5, 6], [0, 1, 4]], turn: 1 };
+  const game: e.Game = {
+    ...e.newGame('line'),
+    pieces: [
+      [3, 5, 6],
+      [0, 1, 2],
+    ],
+    turn: 0,
+  };
+  const ready: e.Game = {
+    ...game,
+    pieces: [
+      [3, 5, 6],
+      [0, 1, 4],
+    ],
+    turn: 1,
+  };
   expect(computerMove(ready)).toEqual({ piece: 2, to: 2 });
 });
 

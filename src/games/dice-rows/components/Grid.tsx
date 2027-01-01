@@ -1,21 +1,50 @@
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { COLUMNS, openSquares, rowsOf, type Game, type Sign } from '../logic/engine';
 import { TEXTS } from '../texts';
 
 const PIPS: [number, number][][] = [
   [[0, 0]],
-  [[-1, -1], [1, 1]],
-  [[-1, -1], [0, 0], [1, 1]],
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]],
-  [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
-  [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]],
+  [
+    [-1, -1],
+    [1, 1],
+  ],
+  [
+    [-1, -1],
+    [0, 0],
+    [1, 1],
+  ],
+  [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ],
+  [
+    [-1, -1],
+    [1, -1],
+    [0, 0],
+    [-1, 1],
+    [1, 1],
+  ],
+  [
+    [-1, -1],
+    [1, -1],
+    [-1, 0],
+    [1, 0],
+    [-1, 1],
+    [1, 1],
+  ],
 ];
 
 /** A ring or a square in the player's colour. */
 export function SignShape({ sign, player }: { sign: Sign; player: number }) {
   const look = { fill: 'none', stroke: PLAYER_COLORS[player], strokeWidth: 1.3, strokeLinejoin: 'round' as const };
-  return sign === 'round' ? <circle r="2.9" {...look} /> : <rect x="-2.8" y="-2.8" width="5.6" height="5.6" rx="0.5" {...look} />;
+  return sign === 'round' ? (
+    <circle r="2.9" {...look} />
+  ) : (
+    <rect x="-2.8" y="-2.8" width="5.6" height="5.6" rx="0.5" {...look} />
+  );
 }
 
 /** The six columns under the six faces of the die, as one board or as two of three columns. */
@@ -43,11 +72,25 @@ export function Grid({ game, onPick }: { game: Game; onPick: (square: number) =>
     },
   });
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="h-full w-full select-none" role="group" aria-label={fill(s.board, { n: game.marks.filter(Boolean).length, all: COLUMNS * rows })}>
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="h-full w-full select-none"
+      role="group"
+      aria-label={fill(s.board, { n: game.marks.filter(Boolean).length, all: COLUMNS * rows })}
+    >
       <rect width={width} height={height} rx="4" fill="var(--table)" />
       {PIPS.map((pips, c) => (
         <g key={c} transform={`translate(${across(c)} 6)`}>
-          <rect x="-3.6" y="-3.6" width="7.2" height="7.2" rx="1.6" fill="#fff" stroke={game.column === c ? '#17203a' : 'none'} strokeWidth="0.8" />
+          <rect
+            x="-3.6"
+            y="-3.6"
+            width="7.2"
+            height="7.2"
+            rx="1.6"
+            fill="#fff"
+            stroke={game.column === c ? '#17203a' : 'none'}
+            strokeWidth="0.8"
+          />
           {pips.map(([x, y], i) => (
             <circle key={i} cx={x * 1.9} cy={y * 1.9} r="0.75" fill="#17203a" />
           ))}
@@ -74,7 +117,19 @@ export function Grid({ game, onPick }: { game: Game; onPick: (square: number) =>
       })}
       {game.lines.map(({ player, squares }, i) => {
         const [[x1, y1], , [x2, y2]] = squares.map(middle);
-        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={PLAYER_COLORS[player]} strokeWidth="1" strokeLinecap="round" opacity="0.75" />;
+        return (
+          <line
+            key={i}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke={PLAYER_COLORS[player]}
+            strokeWidth="1"
+            strokeLinecap="round"
+            opacity="0.75"
+          />
+        );
       })}
     </svg>
   );

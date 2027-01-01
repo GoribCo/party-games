@@ -13,7 +13,12 @@ const BODY = 'M22 90C12 88 10 78 17 71c9-7 14-17 15-29h16c1 12 6 22 15 29 7 7 5 
 function PawnBase({ label, fresh = false, color }: PawnProps) {
   const id = useId();
   return (
-    <svg viewBox="0 0 80 100" role="img" aria-label={label} className={`h-[92%] w-[92%] no-select ${fresh ? 'animate-popIn' : ''}`}>
+    <svg
+      viewBox="0 0 80 100"
+      role="img"
+      aria-label={label}
+      className={`h-[92%] w-[92%] no-select ${fresh ? 'animate-popIn' : ''}`}
+    >
       <linearGradient id={id}>
         <stop offset="0" stopColor="#fff" stopOpacity=".22" />
         <stop offset=".45" stopColor="#fff" stopOpacity="0" />

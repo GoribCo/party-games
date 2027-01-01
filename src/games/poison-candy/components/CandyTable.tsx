@@ -1,6 +1,6 @@
 import { Skull } from 'lucide-react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { isPoison, type Candy, type Game } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { CandyPicture } from './CandyPicture';
@@ -27,9 +27,17 @@ export function CandyTable({ game, names, marked = null, open = false, onTap }: 
             const n = candy + 1;
             if (player !== null || open) {
               const poison = isPoison(game, candy);
-              const label = player === null ? fill(poison ? s.poisonN : s.candyN, { n }) : fill(poison ? s.poisonedN : s.takenN, { n, name: names[player] });
+              const label =
+                player === null
+                  ? fill(poison ? s.poisonN : s.candyN, { n })
+                  : fill(poison ? s.poisonedN : s.takenN, { n, name: names[player] });
               return (
-                <li key={candy} role="img" aria-label={label} className={`candy ${poison ? 'candy-poison' : player === null ? '' : 'candy-taken'}`}>
+                <li
+                  key={candy}
+                  role="img"
+                  aria-label={label}
+                  className={`candy ${poison ? 'candy-poison' : player === null ? '' : 'candy-taken'}`}
+                >
                   <CandyPicture index={candy} />
                   {poison && (
                     <span className="candy-skull">

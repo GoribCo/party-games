@@ -1,11 +1,16 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { draw, MAX_PLAYERS, needed, newGame, PLACES, put, ROUNDS, type Game } from './engine';
 
 test('one after the other: only the next number fits', () => {
   const start: Game = { ...newGame('next', 2), starts: [7, 9], pile: [6, 2, 7, 3, 8, 7, 5, 5, 4] };
   const one = draw(start);
-  expect([one.rows, one.turn, needed(one, 0), one.last]).toEqual([[[7, 6], []], 1, 5, { player: 0, cards: [6, 2, 7], laid: 2 }]);
+  expect([one.rows, one.turn, needed(one, 0), one.last]).toEqual([
+    [[7, 6], []],
+    1,
+    5,
+    { player: 0, cards: [6, 2, 7], laid: 2 },
+  ]);
   const two = draw(one);
   expect([two.last, two.rounds]).toEqual([{ player: 1, cards: [3, 8, 7], laid: 0 }, 1]);
   const done = draw({ ...two, rows: [[7, 6, 5, 4], [9]], pile: [3, 2, 1, 8, 8, 1] });

@@ -1,37 +1,126 @@
-.ladder { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 0.75rem; }
-.ladder-way { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem 0.35rem; font-weight: 700; color: var(--dim, inherit); }
-.ladder-way > span:not(:last-child)::after { content: '›'; margin-left: 0.35rem; opacity: 0.6; }
-.ladder-words { display: grid; justify-items: center; gap: 0.5rem; }
-.ladder-word { display: flex; gap: 0.4rem; }
-.ladder-letter, .ladder-option {
+.ladder {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.ladder-way {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 0.35rem;
+  font-weight: 700;
+  color: var(--dim, inherit);
+}
+.ladder-way > span:not(:last-child)::after {
+  content: '›';
+  margin-left: 0.35rem;
+  opacity: 0.6;
+}
+.ladder-words {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.ladder-word {
+  display: flex;
+  gap: 0.4rem;
+}
+.ladder-letter,
+.ladder-option {
   display: grid;
   place-items: center;
   border-radius: 0.9rem;
   background: #fff;
-  color: #17203a;
+  color: var(--color-navy);
   box-shadow: 0 1px 3px rgb(23 32 58 / 0.22);
   text-transform: uppercase;
-  font: 700 1.9rem/1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+  font:
+    700 1.9rem/1 var(--font-fredoka),
+    var(--font-hind),
+    var(--font-hindi),
+    sans-serif;
   transition: transform 0.15s;
 }
 /* the signs of Bangla and Hindi need more room above and below */
-.ladder-letter { min-width: 3.5rem; height: 4rem; padding: 0 0.4rem; }
-.ladder-letter:not(:disabled):active, .ladder-option:active { transform: scale(0.95); }
-.ladder-goal .ladder-letter { min-width: 2.4rem; height: 2.6rem; font-size: 1.25rem; border-radius: 0.7rem; background: transparent; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 45%, transparent); color: var(--ink); }
-.ladder-arrow { width: 1.4rem; height: 1.4rem; rotate: 90deg; opacity: 0.7; }
-/* already as in the goal: green, with a line under it, so that colour is not the only sign */
-.ladder-right { background: #dcefe6; color: #14584a; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.ladder-chosen { outline: 3px solid var(--ink); outline-offset: 2px; }
-.ladder-hint { animation: ladder-hint 0.7s ease-in-out infinite alternate; outline: 3px solid #e0ad2f; outline-offset: 2px; }
-@keyframes ladder-hint { to { transform: translateY(-4px); } }
-.ladder-options { display: grid; grid-template-columns: repeat(auto-fit, 2.9rem); grid-auto-rows: minmax(0, 2.9rem); place-content: center; gap: 0.4rem; min-height: 0; }
-.ladder-option { font-size: 1.4rem; border-radius: 0.8rem; }
-@media (orientation: landscape) and (max-height: 500px) {
-  .ladder { grid-template: auto minmax(0, 1fr) / 1fr minmax(0, 1fr); gap: 0.5rem 1.25rem; }
-  .ladder-way { grid-column: 1 / -1; }
-  .ladder-words { align-content: center; }
-  /* nothing left to choose at the end */
-  .ladder-words:has(+ .ladder-options:empty) { grid-column: 1 / -1; }
-  .ladder-options:empty { display: none; }
+.ladder-letter {
+  min-width: 3.5rem;
+  height: 4rem;
+  padding: 0 0.4rem;
 }
-@media (prefers-reduced-motion: reduce) { .ladder-hint { animation: none; } }
+.ladder-letter:not(:disabled):active,
+.ladder-option:active {
+  transform: scale(0.95);
+}
+.ladder-goal .ladder-letter {
+  min-width: 2.4rem;
+  height: 2.6rem;
+  font-size: 1.25rem;
+  border-radius: 0.7rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 45%, transparent);
+  color: var(--ink);
+}
+.ladder-arrow {
+  width: 1.4rem;
+  height: 1.4rem;
+  rotate: 90deg;
+  opacity: 0.7;
+}
+/* already as in the goal: green, with a line under it, so that colour is not the only sign */
+.ladder-right {
+  background: #dcefe6;
+  color: #14584a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.ladder-chosen {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.ladder-hint {
+  animation: ladder-hint 0.7s ease-in-out infinite alternate;
+  outline: 3px solid #e0ad2f;
+  outline-offset: 2px;
+}
+@keyframes ladder-hint {
+  to {
+    transform: translateY(-4px);
+  }
+}
+.ladder-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 2.9rem);
+  grid-auto-rows: minmax(0, 2.9rem);
+  place-content: center;
+  gap: 0.4rem;
+  min-height: 0;
+}
+.ladder-option {
+  font-size: 1.4rem;
+  border-radius: 0.8rem;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ladder {
+    grid-template: auto minmax(0, 1fr) / 1fr minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+  }
+  .ladder-way {
+    grid-column: 1 / -1;
+  }
+  .ladder-words {
+    align-content: center;
+  }
+  /* nothing left to choose at the end */
+  .ladder-words:has(+ .ladder-options:empty) {
+    grid-column: 1 / -1;
+  }
+  .ladder-options:empty {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ladder-hint {
+    animation: none;
+  }
+}

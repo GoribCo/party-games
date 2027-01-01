@@ -10,10 +10,10 @@ import { HighCardScreen } from './components/HighCardScreen';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './biskut-box.css';
-import { Confetti } from '../shared/Confetti';
-import { playSound, vibrate } from '../shared/sound';
-import { useGameTexts } from '../shared/texts';
-import { useDelay } from '../shared/useDelay';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useDelay } from '@/games/shared/hooks/useDelay';
 import { TEXTS } from './texts';
 
 const ROLL_MS = 700;
@@ -67,18 +67,15 @@ export default function BiskutBox() {
     },
     [run]
   );
-  const putLine = useCallback(
-    (g: Game, line: number) => {
-      const next = drawLine(g, line);
-      if (next === g) return;
-      const won = next.boxes.some((owner, box) => owner !== g.boxes[box]);
-      playSound('line', next.turnLines.length);
-      if (won) playSound('cookie');
-      vibrate(won ? 40 : 10);
-      setGame(next);
-    },
-    []
-  );
+  const putLine = useCallback((g: Game, line: number) => {
+    const next = drawLine(g, line);
+    if (next === g) return;
+    const won = next.boxes.some((owner, box) => owner !== g.boxes[box]);
+    playSound('line', next.turnLines.length);
+    if (won) playSound('cookie');
+    vibrate(won ? 40 : 10);
+    setGame(next);
+  }, []);
 
   // Computer players take their turn one step at a time, slowly enough to follow.
   useEffect(() => {
@@ -128,15 +125,17 @@ export default function BiskutBox() {
   const { s, fill, playerName } = useGameTexts(TEXTS);
   // what the screens show: seats without a name of their own get one in the site's language
   const seats = useMemo(
-    () => config.seats.map((seat, i) => ({ ...seat, name: seat.name || (seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })) })),
+    () =>
+      config.seats.map((seat, i) => ({
+        ...seat,
+        name: seat.name || (seat.kind === 'human' ? playerName('', i) : fill(s.bot, { n: i + 1 })),
+      })),
     [config, s, fill, playerName]
   );
 
   return (
     <>
-      {status === 'home' && (
-        <HomeScreen onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />
-      )}
+      {status === 'home' && <HomeScreen onNewGame={toSetup} onContinue={saved ? continueGame : undefined} />}
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={startSetup} />}
       {status === 'highcard' && highCard && (
         <HighCardScreen
@@ -160,7 +159,12 @@ export default function BiskutBox() {
       {status === 'results' && game && (
         <>
           <Confetti />
-          <GameResults game={game} seats={seats} onPlayAgain={() => startGame(config, rematchStarter(game))} onNewGame={goHome} />
+          <GameResults
+            game={game}
+            seats={seats}
+            onPlayAgain={() => startGame(config, rematchStarter(game))}
+            onNewGame={goHome}
+          />
         </>
       )}
     </>

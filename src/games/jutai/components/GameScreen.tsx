@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SWING_MS, startRound, tap, tick, type GameConfig, type Round, type Stats } from '../logic/engine';
-import { Confetti } from '../../shared/Confetti';
-import { GameActions, isBarKey, QuitButton } from '../../shared/GameActions';
-import { playSound, vibrate } from '../../shared/sound';
-import { useDelay } from '../../shared/useDelay';
-import { useGameTexts } from '../../shared/texts';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { GameActions, isBarKey, QuitButton } from '@/games/shared/flow/GameActions';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { Sandal } from './Character';
 import { Scene } from './Scene';
@@ -20,7 +20,9 @@ interface GameScreenProps {
 
 export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenProps) {
   const { s, fill, num } = useGameTexts(TEXTS);
-  const [round, setRound] = useState<Round>(() => startRound(performance.now(), Math.random, config.rule, config.seconds * 1000));
+  const [round, setRound] = useState<Round>(() =>
+    startRound(performance.now(), Math.random, config.rule, config.seconds * 1000)
+  );
   const roundRef = useRef(round);
   const [shaking, setShaking] = useState(false);
   const { run: later } = useDelay();
@@ -35,7 +37,9 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
         roundRef.current = next;
         setRound(next);
       }
-      setSecondsLeft(Math.min(next.lengthMs / 1000, Math.max(0, Math.ceil((next.lengthMs - (now - next.startedAt)) / 1000))));
+      setSecondsLeft(
+        Math.min(next.lengthMs / 1000, Math.max(0, Math.ceil((next.lengthMs - (now - next.startedAt)) / 1000)))
+      );
       if (!next.over) raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -90,7 +94,9 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
 
   const { stats, event } = round;
   // the words that fly up over the auto
-  const word = event && { hit: s.shout, oops: s.oops, escaped: s.escaped, spit: null, talk: null, talked: null, early: null }[event.type];
+  const word =
+    event &&
+    { hit: s.shout, oops: s.oops, escaped: s.escaped, spit: null, talk: null, talked: null, early: null }[event.type];
   return (
     <div className="grid h-(--screen) grid-rows-[auto_minmax(0,1fr)_auto] sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[1fr_auto]">
       <GameActions unsaved>
@@ -106,8 +112,15 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
         </div>
       </div>
 
-      <div className={`relative min-h-0 overflow-hidden sideways:row-span-2 sideways:row-start-1 ${shaking ? 'hit-shake' : ''}`}>
-        <Scene spitter={round.spit?.spitter ?? null} innocent={round.spit?.innocent ?? false} event={event} onSpitterTap={onTap} />
+      <div
+        className={`relative min-h-0 overflow-hidden sideways:row-span-2 sideways:row-start-1 ${shaking ? 'hit-shake' : ''}`}
+      >
+        <Scene
+          spitter={round.spit?.spitter ?? null}
+          innocent={round.spit?.innocent ?? false}
+          event={event}
+          onSpitterTap={onTap}
+        />
         {word && (
           <div key={event.id} className="float-text pointer-events-none absolute inset-x-0 top-[12%] text-center">
             <span
@@ -128,7 +141,11 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
           aria-label={fill(s.shoe, { shout: s.shout })}
           className="mx-auto flex h-24 w-full max-w-lg touch-none items-center justify-center gap-3 rounded-3xl bg-[#1f55b5] font-display text-4xl font-bold text-white active:scale-95 active:bg-[#17428f] sideways:h-20 sideways:text-3xl"
         >
-          <span key={event?.type === 'early' ? event.id : 0} className={`flex items-center gap-3 ${event?.type === 'early' ? 'swing-back' : ''}`} style={{ animationDuration: `${SWING_MS}ms` }}>
+          <span
+            key={event?.type === 'early' ? event.id : 0}
+            className={`flex items-center gap-3 ${event?.type === 'early' ? 'swing-back' : ''}`}
+            style={{ animationDuration: `${SWING_MS}ms` }}
+          >
             <svg viewBox="-30 -56 60 112" className="h-16 rotate-[25deg]" aria-hidden="true">
               <Sandal />
             </svg>

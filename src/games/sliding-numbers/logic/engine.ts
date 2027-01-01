@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /**
  * `numbers`: into order. `columns`: every tile under the roof with its color and sign.
@@ -45,7 +45,13 @@ export const solved = (tiles: Tiles) => tiles.every((n, i) => n === (i + 1) % ti
 export const columnOf = (tile: number, size: number) => (tile - 1) % size;
 
 /** Whether the puzzle of the player whose turn it is has its solution. The numbers in order are one for `columns` too, so every puzzle has a solution. */
-export function isSolved({ rule, size, tiles, goals, turn }: Pick<Game, 'rule' | 'size' | 'tiles' | 'goals' | 'turn'>): boolean {
+export function isSolved({
+  rule,
+  size,
+  tiles,
+  goals,
+  turn,
+}: Pick<Game, 'rule' | 'size' | 'tiles' | 'goals' | 'turn'>): boolean {
   if (rule === 'numbers') return solved(tiles);
   if (rule === 'disc') return tiles[goals[turn]] === DISC;
   return tiles.every((tile, place) => tile === 0 || columnOf(tile, size) === place % size);
@@ -71,7 +77,10 @@ export function canBeSolved(tiles: Tiles, size: number): boolean {
 /** Few numbers may be right already, or it would be too easy. */
 export function newPuzzle(size: number, random: () => number = Math.random): Tiles {
   for (;;) {
-    const tiles = shuffle(Array.from({ length: size * size }, (_, i) => i), random);
+    const tiles = shuffle(
+      Array.from({ length: size * size }, (_, i) => i),
+      random
+    );
     if (canBeSolved(tiles, size) && tiles.filter((n, i) => n === i + 1).length <= 2) return tiles;
   }
 }
@@ -80,7 +89,11 @@ export function newPuzzle(size: number, random: () => number = Math.random): Til
 function newTiles(rule: Rule, size: number, random: () => number): Tiles {
   for (;;) {
     const tiles = newPuzzle(size, random);
-    if (rule !== 'columns' || tiles.filter((tile, place) => tile > 0 && columnOf(tile, size) === place % size).length <= tiles.length / 2) return tiles;
+    if (
+      rule !== 'columns' ||
+      tiles.filter((tile, place) => tile > 0 && columnOf(tile, size) === place % size).length <= tiles.length / 2
+    )
+      return tiles;
   }
 }
 
@@ -88,14 +101,20 @@ export function newGame(rule: Rule, size: number, players: number, random: () =>
   const puzzle = newTiles(rule, size, random);
   const at = puzzle.indexOf(DISC);
   // the goal is always some steps away
-  const far = puzzle.flatMap((_, i) => (Math.abs((i % size) - (at % size)) + Math.abs(Math.floor(i / size) - Math.floor(at / size)) >= size - 1 ? [i] : []));
+  const far = puzzle.flatMap((_, i) =>
+    Math.abs((i % size) - (at % size)) + Math.abs(Math.floor(i / size) - Math.floor(at / size)) >= size - 1 ? [i] : []
+  );
   const goal = far[Math.floor(random() * far.length)];
   // just as hard, but it looks different: with the numbers along the diagonal, the other two without new names, and `columns` upside down, as the roofs stay
-  const second = rule === 'numbers' ? mirrored(puzzle, size) : rule === 'disc' ? puzzle.map((_, i) => puzzle[flipped(i, size)]) : puzzle.map((_, i) => puzzle[size * (size - 1 - Math.floor(i / size)) + (i % size)]);
+  const second =
+    rule === 'numbers'
+      ? mirrored(puzzle, size)
+      : rule === 'disc'
+        ? puzzle.map((_, i) => puzzle[flipped(i, size)])
+        : puzzle.map((_, i) => puzzle[size * (size - 1 - Math.floor(i / size)) + (i % size)]);
   const puzzles = [puzzle, second].slice(0, players);
   return { rule, size, puzzles, goals: [goal, flipped(goal, size)], tiles: puzzles[0], turn: 0, moves: 0, results: [] };
 }
-
 
 /** Slides the number, and all between it and the gap, one place on. Each counts as a move. */
 export function slide(game: Game, place: number): Game {
@@ -111,12 +130,21 @@ export function slide(game: Game, place: number): Game {
     moves++;
   }
   next[place] = 0;
-  return { ...game, tiles: next, moves, results: isSolved({ ...game, tiles: next }) ? [...game.results, moves] : game.results };
+  return {
+    ...game,
+    tiles: next,
+    moves,
+    results: isSolved({ ...game, tiles: next }) ? [...game.results, moves] : game.results,
+  };
 }
 
-export const giveUp = (game: Game): Game => (game.results.length > game.turn ? game : { ...game, results: [...game.results, null] });
+export const giveUp = (game: Game): Game =>
+  game.results.length > game.turn ? game : { ...game, results: [...game.results, null] };
 export const isOver = (game: Game) => game.results.length === game.puzzles.length;
-export const nextPlayer = (game: Game): Game => (game.results.length <= game.turn || isOver(game) ? game : { ...game, turn: game.turn + 1, tiles: game.puzzles[game.turn + 1], moves: 0 });
+export const nextPlayer = (game: Game): Game =>
+  game.results.length <= game.turn || isOver(game)
+    ? game
+    : { ...game, turn: game.turn + 1, tiles: game.puzzles[game.turn + 1], moves: 0 };
 
 /** Fewest moves; nobody if everybody gave up. */
 export function winners(game: Game): number[] {

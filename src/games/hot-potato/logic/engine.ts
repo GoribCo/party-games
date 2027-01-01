@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** `out`: everybody has a few hearts, and the last one left wins. `stay`: nobody is out; fewest bangs win. */
 export type Rule = 'out' | 'stay';
@@ -31,7 +31,13 @@ export interface Game {
 }
 
 export const defaultConfig = (): GameConfig => ({ rule: 'out', names: ['', '', ''] });
-export const newGame = (rule: Rule, players: number, topics: number, first = 0, random: () => number = Math.random): Game => ({
+export const newGame = (
+  rule: Rule,
+  players: number,
+  topics: number,
+  first = 0,
+  random: () => number = Math.random
+): Game => ({
   rule,
   bangs: Array(players).fill(0),
   holder: first,
@@ -42,7 +48,8 @@ export const newGame = (rule: Rule, players: number, topics: number, first = 0, 
 
 export const fuse = (random: () => number = Math.random) => SHORTEST + random() * (LONGEST - SHORTEST);
 export const isOut = (game: Game, player: number) => game.rule === 'out' && game.bangs[player] >= HEARTS;
-export const roundOf = (game: Game) => game.bangs.reduce((sum, n) => sum + n, 0) + (game.phase === 'ready' || game.phase === 'running' ? 1 : 0);
+export const roundOf = (game: Game) =>
+  game.bangs.reduce((sum, n) => sum + n, 0) + (game.phase === 'ready' || game.phase === 'running' ? 1 : 0);
 
 /** Who gets the phone next: the next one who is still in. */
 export function nextHolder(game: Game): number {
@@ -61,14 +68,27 @@ export const pass = (game: Game): Game => (game.phase === 'running' ? { ...game,
 export function bang(game: Game): Game {
   if (game.phase !== 'running') return game;
   const next = { ...game, bangs: game.bangs.with(game.holder, game.bangs[game.holder] + 1) };
-  const over = game.rule === 'out' ? next.bangs.filter((_, p) => !isOut(next, p)).length === 1 : roundOf({ ...next, phase: 'bang' }) >= ROUNDS;
+  const over =
+    game.rule === 'out'
+      ? next.bangs.filter((_, p) => !isOut(next, p)).length === 1
+      : roundOf({ ...next, phase: 'bang' }) >= ROUNDS;
   return { ...next, phase: over ? 'over' : 'bang' };
 }
 
 /** A new potato. It starts with whoever had the last one, or with the next player if they are out. */
-export const goOn = (game: Game): Game => (game.phase === 'bang' ? { ...game, phase: 'ready', topic: nextTopic(game), holder: isOut(game, game.holder) ? nextHolder(game) : game.holder } : game);
+export const goOn = (game: Game): Game =>
+  game.phase === 'bang'
+    ? {
+        ...game,
+        phase: 'ready',
+        topic: nextTopic(game),
+        holder: isOut(game, game.holder) ? nextHolder(game) : game.holder,
+      }
+    : game;
 
 export const winnersOf = (game: Game): number[] => {
   const fewest = Math.min(...game.bangs);
-  return game.phase !== 'over' ? [] : game.bangs.flatMap((n, p) => (game.rule === 'out' ? !isOut(game, p) : n === fewest) ? [p] : []);
+  return game.phase !== 'over'
+    ? []
+    : game.bangs.flatMap((n, p) => ((game.rule === 'out' ? !isOut(game, p) : n === fewest) ? [p] : []));
 };

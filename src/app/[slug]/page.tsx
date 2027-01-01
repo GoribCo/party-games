@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: game.name,
     description: `${game.text.en.about} Free, in the browser.`,
     alternates: { canonical: url },
-    openGraph: { title: game.name, description: game.text.en.about, url, images: [`${BASE_PATH}/games/${game.slug}.jpg`] },
+    openGraph: {
+      title: game.name,
+      description: game.text.en.about,
+      url,
+      images: [`${BASE_PATH}/games/${game.slug}.jpg`],
+    },
   };
 }
 

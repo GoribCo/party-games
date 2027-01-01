@@ -1,5 +1,5 @@
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { SUITS } from '../../shared/suits';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { SUITS } from '@/games/shared/cards/suits';
 import { CANDIES, CATERPILLARS, CIRCLES, linesIn, partsOf, PRESENT, SQUARES, TREE } from '../logic/fill';
 
 const GREEN = '#7fbf6a';
@@ -12,7 +12,16 @@ export function Caterpillars({ filled }: { filled: number }) {
       {CATERPILLARS.map((parts, i) => (
         <g key={i} transform={`translate(${9 + (i % 2) * 2} ${8 + i * 12.2})`}>
           {Array.from({ length: parts }, (_, k) => parts - 1 - k).map((k) => (
-            <circle key={k} cx={(k + 1) * 9.4} cy={k % 2 === 0 ? 0.9 : -0.9} r="5" fill={before[i] + k < filled ? 'var(--player)' : '#fff'} stroke="#17203a" strokeWidth="0.8" className="transition-[fill] duration-300" />
+            <circle
+              key={k}
+              cx={(k + 1) * 9.4}
+              cy={k % 2 === 0 ? 0.9 : -0.9}
+              r="5"
+              fill={before[i] + k < filled ? 'var(--player)' : '#fff'}
+              stroke="#17203a"
+              strokeWidth="0.8"
+              className="transition-[fill] duration-300"
+            />
           ))}
           <path d="M-2-4.5-3.6-7.4M2-4.5 3.6-7.4" stroke="#17203a" strokeWidth="0.8" strokeLinecap="round" />
           <circle r="5.2" fill={GREEN} stroke="#17203a" strokeWidth="0.8" />
@@ -55,8 +64,29 @@ export function Tree({ filled }: { filled: number }) {
           const on = TREE.slice(0, row).reduce((n, b) => n + b, i) < filled;
           const [x, y] = [40 + (i - (balls - 1) / 2) * 11, 81 - row * 11.6];
           if (row === TREE.length - 1)
-            return <path key={`${row}-${i}`} d="m40 1 3 6.2 6.8 1-4.9 4.8 1.1 6.8L40 16.6l-6 3.2 1.1-6.8-4.9-4.8 6.8-1z" fill={on ? '#ffc83d' : '#fff'} stroke={INK} strokeWidth="0.9" strokeLinejoin="round" className="transition-[fill] duration-300" />;
-          return <circle key={`${row}-${i}`} cx={x} cy={y} r="4.5" fill={on ? 'var(--player)' : '#fff'} stroke={INK} strokeWidth="0.8" className="transition-[fill] duration-300" />;
+            return (
+              <path
+                key={`${row}-${i}`}
+                d="m40 1 3 6.2 6.8 1-4.9 4.8 1.1 6.8L40 16.6l-6 3.2 1.1-6.8-4.9-4.8 6.8-1z"
+                fill={on ? '#ffc83d' : '#fff'}
+                stroke={INK}
+                strokeWidth="0.9"
+                strokeLinejoin="round"
+                className="transition-[fill] duration-300"
+              />
+            );
+          return (
+            <circle
+              key={`${row}-${i}`}
+              cx={x}
+              cy={y}
+              r="4.5"
+              fill={on ? 'var(--player)' : '#fff'}
+              stroke={INK}
+              strokeWidth="0.8"
+              className="transition-[fill] duration-300"
+            />
+          );
         })
       )}
     </svg>
@@ -73,11 +103,24 @@ export function Circles({ filled }: { filled: number }) {
           const angle = (i / dots) * 2 * Math.PI - Math.PI / 2;
           return [Math.cos(angle) * 12, Math.sin(angle) * 12].map((v) => Number(v.toFixed(2)));
         };
-        const lines = Array.from({ length: dots }, (_, a) => Array.from({ length: dots - a - 1 }, (_, b) => [a, a + b + 1])).flat();
+        const lines = Array.from({ length: dots }, (_, a) =>
+          Array.from({ length: dots - a - 1 }, (_, b) => [a, a + b + 1])
+        ).flat();
         return (
           <g key={c} transform={`translate(${16 + (c % 2) * 32} ${16 + Math.floor(c / 2) * 32})`}>
             <circle r="12" fill="#fff" stroke="#8791a5" strokeWidth="1" />
-            {lines.map(([a, b], i) => i + before < filled && <path key={i} d={`M${at(a)}L${at(b)}`} stroke="var(--player)" strokeWidth="1.8" strokeLinecap="round" />)}
+            {lines.map(
+              ([a, b], i) =>
+                i + before < filled && (
+                  <path
+                    key={i}
+                    d={`M${at(a)}L${at(b)}`}
+                    stroke="var(--player)"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                )
+            )}
             {Array.from({ length: dots }, (_, i) => (
               <circle key={i} cx={at(i)[0]} cy={at(i)[1]} r="1.9" fill={INK} />
             ))}
@@ -89,7 +132,9 @@ export function Circles({ filled }: { filled: number }) {
 }
 
 /** The candies in a triangle, mixed so that the colors do not lie in rows; `order` counts the candies of one color. */
-const TRIANGLE = Array.from({ length: 5 }, (_, row) => Array.from({ length: row + 1 }, (_, col) => ({ x: 40 + (col - row / 2) * 15, y: 9 + row * 14 })))
+const TRIANGLE = Array.from({ length: 5 }, (_, row) =>
+  Array.from({ length: row + 1 }, (_, col) => ({ x: 40 + (col - row / 2) * 15, y: 9 + row * 14 }))
+)
   .flat()
   .map((place, i) => ({ ...place, color: i % CANDIES.length, order: Math.floor(i / CANDIES.length) }));
 
@@ -101,7 +146,14 @@ export function Candies({ taken }: { taken: number[] }) {
         const gone = order < taken[color];
         return (
           <g key={i} transform={`translate(${x} ${y})`}>
-            <circle r="6.5" fill="none" stroke="var(--ink)" strokeOpacity="0.35" strokeWidth="0.7" strokeDasharray="1.6 1.6" />
+            <circle
+              r="6.5"
+              fill="none"
+              stroke="var(--ink)"
+              strokeOpacity="0.35"
+              strokeWidth="0.7"
+              strokeDasharray="1.6 1.6"
+            />
             <g className="candy" data-gone={gone || undefined}>
               <circle r="6.5" fill={SUITS[color].color} stroke={INK} strokeWidth="0.8" />
               <g transform="translate(-3.6 -3.6) scale(0.3)" fill="#fff">
@@ -121,7 +173,13 @@ export function Present({ filled }: { filled: number[] }) {
   const all = columns * rows;
   return (
     <svg viewBox="0 0 88 104" className="h-full w-full" aria-hidden="true">
-      <path d="M44 17C30 17 20 12 24 5s17 0 20 12c3-12 16-19 20-12s-6 12-20 12z" fill="#c0392b" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
+      <path
+        d="M44 17C30 17 20 12 24 5s17 0 20 12c3-12 16-19 20-12s-6 12-20 12z"
+        fill="#c0392b"
+        stroke={INK}
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
       <rect x="2" y="17" width="84" height="85" rx="3" fill="#fff" stroke={INK} strokeWidth="1.4" />
       {Array.from({ length: all }, (_, i) => {
         // column by column, so that the two meet in the middle
@@ -129,8 +187,18 @@ export function Present({ filled }: { filled: number[] }) {
         const owner = i < filled[0] ? 0 : i >= all - filled[1] ? 1 : null;
         return (
           <g key={i}>
-            <rect x={x} y={y} width="10.7" height="10.8" rx="1.5" fill={owner === null ? '#eef1f7' : PLAYER_COLORS[owner]} className="transition-[fill] duration-300" />
-            {owner === 0 && <path d={`M${x + 3.35} ${y + 3.4}l4 4m0-4-4 4`} stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />}
+            <rect
+              x={x}
+              y={y}
+              width="10.7"
+              height="10.8"
+              rx="1.5"
+              fill={owner === null ? '#eef1f7' : PLAYER_COLORS[owner]}
+              className="transition-[fill] duration-300"
+            />
+            {owner === 0 && (
+              <path d={`M${x + 3.35} ${y + 3.4}l4 4m0-4-4 4`} stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
+            )}
             {owner === 1 && <circle cx={x + 5.35} cy={y + 5.4} r="2.3" fill="none" stroke="#fff" strokeWidth="1.3" />}
           </g>
         );
@@ -140,11 +208,25 @@ export function Present({ filled }: { filled: number[] }) {
 }
 
 /** Where the two dice come to rest: in the box, or beside it. */
-const INSIDE = [{ x: 20, y: 11, turn: -8 }, { x: 32, y: 12, turn: 12 }];
-const BESIDE = [{ x: 4.5, y: 14, turn: 24 }, { x: 47.5, y: 15, turn: -20 }];
+const INSIDE = [
+  { x: 20, y: 11, turn: -8 },
+  { x: 32, y: 12, turn: 12 },
+];
+const BESIDE = [
+  { x: 4.5, y: 14, turn: 24 },
+  { x: 47.5, y: 15, turn: -20 },
+];
 
 /** One player's squares, and above them the box with the dice of the last throw. */
-export function Box({ filled, thrown, num }: { filled: number; thrown: { dice: number[]; inside: boolean[] } | null; num: (n: number) => string }) {
+export function Box({
+  filled,
+  thrown,
+  num,
+}: {
+  filled: number;
+  thrown: { dice: number[]; inside: boolean[] } | null;
+  num: (n: number) => string;
+}) {
   return (
     <svg viewBox="0 0 52 110" className="h-full w-full" aria-hidden="true">
       <rect x="11" y="2" width="30" height="18" rx="2.5" fill="#8a5a33" stroke={INK} strokeWidth="0.9" />
@@ -165,7 +247,9 @@ export function Box({ filled, thrown, num }: { filled: number; thrown: { dice: n
         return (
           <g key={i} transform={`translate(${x} ${y})`}>
             <rect width="7.6" height="7.6" rx="1.2" fill="#fff" stroke={INK} strokeWidth="0.6" />
-            {i < filled && <path d="M1.6 1.6 6 6M6 1.6 1.6 6" stroke="var(--player)" strokeWidth="1.7" strokeLinecap="round" />}
+            {i < filled && (
+              <path d="M1.6 1.6 6 6M6 1.6 1.6 6" stroke="var(--player)" strokeWidth="1.7" strokeLinecap="round" />
+            )}
           </g>
         );
       })}

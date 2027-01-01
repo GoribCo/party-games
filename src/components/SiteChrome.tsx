@@ -29,7 +29,10 @@ export function SiteHeader() {
   return (
     <header className="z-30 bg-paper pt-[env(safe-area-inset-top)] max-lg:sticky max-lg:top-0">
       <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-3 sm:gap-5">
-        <Link href="/" className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap">
+        <Link
+          href="/"
+          className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
+        >
           <BrandMark className="h-8 w-8" />
           {SITE_NAME}
         </Link>

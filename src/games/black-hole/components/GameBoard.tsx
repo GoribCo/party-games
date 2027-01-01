@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
 import { around, lost, newGame, nextNumber, numbersIn, placeOf, write, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../black-hole.css';
@@ -33,7 +33,11 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       value={(p) => (sums ? `−${label(p)}` : `✎ ${label(p)}`)}
       valueLabel={(p) => fill(sums ? s.lost : s.next, { n: label(p) })}
       title={over ? winTitle(winners.map((p) => names[p])) : fill(s.turn, { name: names[turn] })}
-      news={sums ? fill(s.sums, { a: sums[0], b: sums[1], nameA: names[0], nameB: names[1] }) : fill(s.place, { n: nextNumber(game) })}
+      news={
+        sums
+          ? fill(s.sums, { a: sums[0], b: sums[1], nameA: names[0], nameB: names[1] })
+          : fill(s.place, { n: nextNumber(game) })
+      }
       over={over}
       action={<span />}
       onAgain={onAgain}
@@ -42,12 +46,42 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     >
       <div className="board-table">
         <div className="fit-room">
-          <div className="fit-grid hole-board" style={{ '--columns': rows, '--rows': rows * 0.9 + 0.1, '--largest': '5.5rem', gridTemplateRows: `calc(var(--cell) * ${rows * 0.9 + 0.1})` } as React.CSSProperties}>
+          <div
+            className="fit-grid hole-board"
+            style={
+              {
+                '--columns': rows,
+                '--rows': rows * 0.9 + 0.1,
+                '--largest': '5.5rem',
+                gridTemplateRows: `calc(var(--cell) * ${rows * 0.9 + 0.1})`,
+              } as React.CSSProperties
+            }
+          >
             {circles.map((circle, i) => {
               const { row, column } = placeOf(i);
-              const style = { '--x': (rows - 1 - row) / 2 + column, '--y': row, '--player': circle ? PLAYER_COLORS[circle.player] : undefined } as React.CSSProperties;
-              if (i === hole) return <span key={i} role="img" aria-label={s.hole} className="hole-circle hole-black" style={style}><span /></span>;
-              if (!circle) return <button key={i} onClick={() => tap(i)} aria-label={fill(s.free, { n: i + 1 })} className="hole-circle hole-free" style={style}><span /></button>;
+              const style = {
+                '--x': (rows - 1 - row) / 2 + column,
+                '--y': row,
+                '--player': circle ? PLAYER_COLORS[circle.player] : undefined,
+              } as React.CSSProperties;
+              if (i === hole)
+                return (
+                  <span key={i} role="img" aria-label={s.hole} className="hole-circle hole-black" style={style}>
+                    <span />
+                  </span>
+                );
+              if (!circle)
+                return (
+                  <button
+                    key={i}
+                    onClick={() => tap(i)}
+                    aria-label={fill(s.free, { n: i + 1 })}
+                    className="hole-circle hole-free"
+                    style={style}
+                  >
+                    <span />
+                  </button>
+                );
               return (
                 <span
                   key={i}

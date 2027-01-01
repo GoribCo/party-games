@@ -1,4 +1,18 @@
-import { Apple, Bell, Car, Fish, Heart, House, Key, Leaf, Moon, Star, Sun, Umbrella, type LucideIcon } from 'lucide-react';
+import {
+  Apple,
+  Bell,
+  Car,
+  Fish,
+  Heart,
+  House,
+  Key,
+  Leaf,
+  Moon,
+  Star,
+  Sun,
+  Umbrella,
+  type LucideIcon,
+} from 'lucide-react';
 import type { Picture } from '../logic/engine';
 
 /** In the order of their names in the texts. Every picture has its own shape, so the colour is only a help. */
@@ -19,7 +33,8 @@ const PICTURES: [LucideIcon, string][] = [
 
 /** A picture on a white tile, the blue back of a tile, or an empty place. */
 export function PictureTile({ picture, back = false }: { picture: Picture | null; back?: boolean }) {
-  if (back || picture === null) return <span className={back ? 'picture-tile picture-back' : 'picture-tile picture-empty'} />;
+  if (back || picture === null)
+    return <span className={back ? 'picture-tile picture-back' : 'picture-tile picture-empty'} />;
   const [Icon, color] = PICTURES[picture];
   return (
     <span className="picture-tile" style={{ color }}>

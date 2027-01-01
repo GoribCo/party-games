@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Confetti } from '../shared/Confetti';
-import { playSound, vibrate } from '../shared/sound';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { playSound, vibrate } from '@/games/shared/sound';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { GameSetup } from './components/GameSetup';
@@ -57,22 +57,16 @@ export default function ChorDakat() {
     if (status === 'playing' && game) saveGame({ config, game });
   }, [status, game, config]);
 
-  const take = useCallback(
-    (g: Game, player: Player, chit: number) => {
-      playSound('paper');
-      setGame(takeChit(g, player, chit));
-    },
-    []
-  );
-  const point = useCallback(
-    (g: Game, suspect: Player) => {
-      const next = accuse(g, suspect);
-      playSound(isCorrect(next) ? 'good' : 'bad');
-      vibrate(isCorrect(next) ? 40 : [30, 60, 30]);
-      setGame(next);
-    },
-    []
-  );
+  const take = useCallback((g: Game, player: Player, chit: number) => {
+    playSound('paper');
+    setGame(takeChit(g, player, chit));
+  }, []);
+  const point = useCallback((g: Game, suspect: Player) => {
+    const next = accuse(g, suspect);
+    playSound(isCorrect(next) ? 'good' : 'bad');
+    vibrate(isCorrect(next) ? 40 : [30, 60, 30]);
+    setGame(next);
+  }, []);
 
   // Computers take what is left once every person has a chit, and point at someone when they are the Police.
   useEffect(() => {
@@ -104,11 +98,16 @@ export default function ChorDakat() {
   };
 
   // seats without a name of their own get one in the site's language
-  const named = { ...config, seats: config.seats.map((seat, i) => ({ ...seat, name: seat.name || defaultName(i, seat.kind) })) };
+  const named = {
+    ...config,
+    seats: config.seats.map((seat, i) => ({ ...seat, name: seat.name || defaultName(i, seat.kind) })),
+  };
 
   return (
     <>
-      {status === 'home' && <HomeScreen onNewGame={() => setStatus('setup')} onContinue={saved ? continueGame : undefined} />}
+      {status === 'home' && (
+        <HomeScreen onNewGame={() => setStatus('setup')} onContinue={saved ? continueGame : undefined} />
+      )}
       {status === 'setup' && <GameSetup initial={config} onCancel={goHome} onStart={start} />}
       {status === 'playing' && game && (
         <GameBoard

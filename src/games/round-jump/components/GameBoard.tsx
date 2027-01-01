@@ -1,10 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
 import { computerMove } from '../logic/computer';
-import { isOver, isStuck, left, MAX_MOVES, newGame, play, winnerOf, type Game, type GameConfig, type Move, type Player } from '../logic/engine';
+import {
+  isOver,
+  isStuck,
+  left,
+  MAX_MOVES,
+  newGame,
+  play,
+  winnerOf,
+  type Game,
+  type GameConfig,
+  type Move,
+  type Player,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Circle } from './Circle';
 import '../round-jump.css';
@@ -52,7 +64,13 @@ export function GameBoard({ names: people, first, onAgain, onHome, onQuit }: Pla
       active={over ? winner : game.turn}
       value={(p) => num(left(game, p as Player))}
       valueLabel={(p) => count(s.piecesN, left(game, p as Player))}
-      title={!over ? fill(s.turn, { name: names[game.turn] }) : winner === null ? s.itsDraw : fill(s.wins, { name: names[winner] })}
+      title={
+        !over
+          ? fill(s.turn, { name: names[game.turn] })
+          : winner === null
+            ? s.itsDraw
+            : fill(s.wins, { name: names[winner] })
+      }
       news={news}
       over={over}
       joy={winner === null || winner !== computer}

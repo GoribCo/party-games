@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
 import { newGame, pull, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../tug-of-war.css';
@@ -54,14 +54,26 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       onQuit={onQuit}
     >
       <div className="board-table">
-        <svg viewBox="0 0 100 112" className="h-full w-full" role="img" aria-label={fill(s.road, { a: names[0], n: steps(0), b: names[1], m: steps(1) })}>
+        <svg
+          viewBox="0 0 100 112"
+          className="h-full w-full"
+          role="img"
+          aria-label={fill(s.road, { a: names[0], n: steps(0), b: names[1], m: steps(1) })}
+        >
           {fields.map((f) => {
             const [cx, cy] = place(f / road);
             const end = Math.abs(f) === road;
             const color = PLAYER_COLORS[f < 0 ? 0 : 1];
             return (
               <g key={f}>
-                <circle cx={cx} cy={cy} r={end ? 9.5 : size} fill={end ? color : f === 0 ? '#ffe39a' : '#fff'} stroke={f === 0 || end ? INK : color} strokeWidth={end ? 1.2 : 1} />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={end ? 9.5 : size}
+                  fill={end ? color : f === 0 ? '#ffe39a' : '#fff'}
+                  stroke={f === 0 || end ? INK : color}
+                  strokeWidth={end ? 1.2 : 1}
+                />
                 {end && (
                   <text x={cx} y={cy} dy="0.36em" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff">
                     {num(f < 0 ? 1 : 2)}
@@ -71,9 +83,21 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
             );
           })}
           <g className="tug-candy" style={{ transform: `translate(${x}px, ${y}px)` }}>
-            <path d="M-4.5 0-9-3.5v7zM4.5 0 9-3.5v7z" fill="#ffc83d" stroke={INK} strokeWidth="0.9" strokeLinejoin="round" />
+            <path
+              d="M-4.5 0-9-3.5v7zM4.5 0 9-3.5v7z"
+              fill="#ffc83d"
+              stroke={INK}
+              strokeWidth="0.9"
+              strokeLinejoin="round"
+            />
             <circle r="5.3" fill="#c0392b" stroke={INK} strokeWidth="1" />
-            <path d="M-2.5-3Q1 0-1 4.5M1.5-4.2Q4-1 2.8 3.5" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" />
+            <path
+              d="M-2.5-3Q1 0-1 4.5M1.5-4.2Q4-1 2.8 3.5"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
           </g>
         </svg>
       </div>

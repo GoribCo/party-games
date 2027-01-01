@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { LANGUAGES, type Lang } from '@/i18n/strings';
-import { seeded } from '../../shared/testRandom';
-import { lettersOf } from '../../shared/words';
+import { seeded } from '@/games/shared/logic/testRandom';
+import { lettersOf } from '@/games/shared/logic/words';
 import { canHint, choose, chooserOf, goodWords, guess, hint, MAX_PLAYERS, newGame, next, TRIES } from './engine';
 import { compare, readWord } from './letters';
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { BOARDS, sizeOf, type Place } from '../logic/boards';
 import { goalOf, isOver, movesOf, type Game, type Move, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
@@ -22,9 +22,15 @@ export function Board({ game, names, onMove }: BoardProps) {
   const [picked, setPicked] = useState<{ move: number; piece: number } | null>(null);
   // a choice counts only for the move it was made in; with one piece able to move there is nothing to choose
   const movable = [...new Set(moves.map((m) => m.piece))];
-  const piece = picked?.move === game.moves && movable.includes(picked.piece) ? picked.piece : movable.length === 1 ? movable[0] : null;
+  const piece =
+    picked?.move === game.moves && movable.includes(picked.piece)
+      ? picked.piece
+      : movable.length === 1
+        ? movable[0]
+        : null;
   const targets = moves.filter((m) => m.piece === piece);
-  const at = (place: Place) => ({ '--x': board.places[place][0] + 0.5, '--y': board.places[place][1] + 0.5 }) as React.CSSProperties;
+  const at = (place: Place) =>
+    ({ '--x': board.places[place][0] + 0.5, '--y': board.places[place][1] + 0.5 }) as React.CSSProperties;
 
   return (
     <div className="swap-table">
@@ -36,9 +42,18 @@ export function Board({ game, names, onMove }: BoardProps) {
             // the outer places have the colour of the player who has to get there
             const goal = ([0, 1] as Player[]).find((p) => goalOf(board, p).includes(place));
             const move = targets.find((m) => m.to === place);
-            const style = { ...at(place), ...(goal !== undefined && { '--goal': PLAYER_COLORS[goal] }) } as React.CSSProperties;
+            const style = {
+              ...at(place),
+              ...(goal !== undefined && { '--goal': PLAYER_COLORS[goal] }),
+            } as React.CSSProperties;
             return move ? (
-              <button key={place} className="swap-place swap-target" style={style} aria-label={fill(s.moveTo, { n: place + 1 })} onClick={() => onMove?.(move)} />
+              <button
+                key={place}
+                className="swap-place swap-target"
+                style={style}
+                aria-label={fill(s.moveTo, { n: place + 1 })}
+                onClick={() => onMove?.(move)}
+              />
             ) : (
               <span key={place} className="swap-place" style={style} />
             );

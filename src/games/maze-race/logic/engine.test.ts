@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import type { DiceFace } from '../../shared/rollDice';
-import { seeded } from '../../shared/testRandom';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { finishOf, MAX_PLAYERS, newGame, newMaze, rolled, routes, SIZES, stepsToFinish, walk } from './engine';
 
 test('every square of a maze can be reached, and there are walls', () => {
@@ -35,7 +35,10 @@ test('every square within reach of the die can be tapped', () => {
   expect(routes(start).size).toBe(0);
   expect([...routes(rolled(start, 1))]).toEqual([[1, [1]]]);
   // not through the finish
-  expect([...routes(rolled(start, 6))]).toEqual([[1, [1]], [3, [1, 3]]]);
+  expect([...routes(rolled(start, 6))]).toEqual([
+    [1, [1]],
+    [3, [1, 3]],
+  ]);
 });
 
 test('games end, not too long, and the starter does not win more often', () => {
@@ -50,7 +53,11 @@ test('games end, not too long, and the starter does not win more often', () => {
         while (game.winners.length === 0) {
           game = rolled(game, (Math.floor(random() * 6) + 1) as DiceFace);
           rolls++;
-          while (game.steps > 0) game = walk(game, game.maze.ways[game.places[game.turn]].reduce((best, to) => (left[to] < left[best] ? to : best)));
+          while (game.steps > 0)
+            game = walk(
+              game,
+              game.maze.ways[game.places[game.turn]].reduce((best, to) => (left[to] < left[best] ? to : best))
+            );
         }
         game.winners.forEach((p) => {
           expect(game.places[p]).toBe(finishOf(game.maze));

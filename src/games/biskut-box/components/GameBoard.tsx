@@ -4,11 +4,11 @@ import type { Game, Seat } from '../logic/types';
 import { extent } from '../logic/board';
 import { openLines, scores } from '../logic/engine';
 import { MAX_CARD, playerStyle } from '../logic/constants';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
-import { GameActions, QuitButton } from '../../shared/GameActions';
-import type { DiceFace } from '../../shared/rollDice';
-import { useGameTexts } from '../../shared/texts';
+import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
+import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { TEXTS } from '../texts';
 import { Board } from './Board';
 import { FlipCard } from './Card';
@@ -65,12 +65,14 @@ export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: Game
       ? fill(open === 1 ? s.tooBig.one : s.tooBig.many, { card: game.card!, n: open })
       : drawing
         ? !human
-          ? game.die ? s.rolling : s.drawing
+          ? game.die
+            ? s.rolling
+            : s.drawing
           : game.die
             ? s.startDie
-          : open < MAX_CARD
-            ? count(s.only, open)
-            : s.flip
+            : open < MAX_CARD
+              ? count(s.only, open)
+              : s.flip
         : game.cards || !again
           ? count(s.draw, game.linesLeft)
           : s.goAgain;
@@ -84,8 +86,13 @@ export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: Game
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-3 py-3">
         <ScoreBar seats={seats} scores={scores(game)} active={over ? null : game.turn} />
 
-        <div className={`play-area ${!game.cards ? 'without-cards' : game.die ? 'with-die' : ''} flex flex-1 flex-col items-center justify-evenly gap-3`}>
-          <div className="board-box" style={{ '--ratio': (width * 20 + 14) / (height * 20 + 14) } as React.CSSProperties}>
+        <div
+          className={`play-area ${!game.cards ? 'without-cards' : game.die ? 'with-die' : ''} flex flex-1 flex-col items-center justify-evenly gap-3`}
+        >
+          <div
+            className="board-box"
+            style={{ '--ratio': (width * 20 + 14) / (height * 20 + 14) } as React.CSSProperties}
+          >
             <Board game={game} canPlay={human && game.phase === 'lines'} onLine={onLine} />
           </div>
 
@@ -102,28 +109,37 @@ export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: Game
             {/* the turn changes with every card, so each turn starts with a fresh one on the deck */}
             {game.die && !over && (
               <div className="flex w-full max-w-xs items-center gap-3">
-                <DiceRollAnimation rolling={rolling !== null} value={(rolling ?? game.card ?? 6) as DiceFace} size={48} />
-                <button onClick={onCard} disabled={!drawing || !human || rolling !== null} className={MAIN_BUTTON}>
+                <DiceRollAnimation
+                  rolling={rolling !== null}
+                  value={(rolling ?? game.card ?? 6) as DiceFace}
+                  size={48}
+                />
+                <Button onClick={onCard} disabled={!drawing || !human || rolling !== null} wide>
                   <Dices className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.roll}
-                </button>
+                </Button>
               </div>
             )}
-            {game.cards && !game.die && <FlipCard
-              key={game.turn}
-              value={game.card}
-              canFlip={drawing && human}
-              onFlip={onCard}
-              label={game.card === null ? s.flip : fill(s.card, { n: game.card })}
-              stack
-              className={`w-(--card) ${drawing && human ? 'card-ready' : ''} ${tooBig ? 'card-refused' : ''}`}
-            />}
+            {game.cards && !game.die && (
+              <FlipCard
+                key={game.turn}
+                value={game.card}
+                canFlip={drawing && human}
+                onFlip={onCard}
+                label={game.card === null ? s.flip : fill(s.card, { n: game.card })}
+                stack
+                className={`w-(--card) ${drawing && human ? 'card-ready' : ''} ${tooBig ? 'card-refused' : ''}`}
+              />
+            )}
             <span className="mt-2 flex h-3 gap-1.5" aria-hidden="true">
-              {Array.from({ length: over || drawing || !game.cards ? 0 : game.turnLines.length + game.linesLeft }, (_, i) => (
-                <span
-                  key={i}
-                  className={`h-3 w-3 rounded-full border-2 border-accent ${i < game.turnLines.length ? 'bg-accent' : ''}`}
-                />
-              ))}
+              {Array.from(
+                { length: over || drawing || !game.cards ? 0 : game.turnLines.length + game.linesLeft },
+                (_, i) => (
+                  <span
+                    key={i}
+                    className={`h-3 w-3 rounded-full border-2 border-accent ${i < game.turnLines.length ? 'bg-accent' : ''}`}
+                  />
+                )
+              )}
             </span>
           </div>
         </div>

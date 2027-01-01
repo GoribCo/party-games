@@ -1,17 +1,35 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { draw, foundOf, LENGTHS, MAX_PLAYERS, newGame } from './engine';
 
 test('a card of the code goes to its place, any other one goes away', () => {
-  const start = { ...newGame(4, 2), code: [7, 3, 9, 1], piles: [[9, 2, 7, 3, 1], [5, 0, 1, 7, 3]] };
+  const start = {
+    ...newGame(4, 2),
+    code: [7, 3, 9, 1],
+    piles: [
+      [9, 2, 7, 3, 1],
+      [5, 0, 1, 7, 3],
+    ],
+  };
   const one = draw(start);
-  expect([one.found[0], one.last, one.turn]).toEqual([[false, false, true, false], { player: 0, card: 9, place: 2 }, 1]);
+  expect([one.found[0], one.last, one.turn]).toEqual([
+    [false, false, true, false],
+    { player: 0, card: 9, place: 2 },
+    1,
+  ]);
   const two = draw(one);
   expect([foundOf(two, 1), two.last?.place, two.piles[1]]).toEqual([0, null, [0, 1, 7, 3]]);
 });
 
 test('the round is finished, and then the full code wins', () => {
-  const start = { ...newGame(4, 2), code: [7, 3, 9, 1], found: [[true, true, true, false], [false, true, true, true]] };
+  const start = {
+    ...newGame(4, 2),
+    code: [7, 3, 9, 1],
+    found: [
+      [true, true, true, false],
+      [false, true, true, true],
+    ],
+  };
   const one = draw({ ...start, piles: [[1], [7]] });
   expect(one.winners).toEqual([]);
   expect(draw(one).winners).toEqual([0, 1]);

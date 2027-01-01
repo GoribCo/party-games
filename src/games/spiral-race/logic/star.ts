@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** Two roads of six numbers to one star. */
 export interface StarGame {

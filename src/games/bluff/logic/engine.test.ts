@@ -1,11 +1,18 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { believe, doubt, newGame, put, TURNS_EACH, type Game } from './engine';
 
 const start = (hands: number[][]): Game => ({ ...newGame(hands.length), hands });
 
 test('a lie that is found out: the liar takes the pile', () => {
-  let game = put(start([[1, 2, 3], [4, 5]]), [0, 1], 5);
+  let game = put(
+    start([
+      [1, 2, 3],
+      [4, 5],
+    ]),
+    [0, 1],
+    5
+  );
   expect([game.hands[0], game.number, game.turn]).toEqual([[3], 5, 1]);
   expect(put(game, [0], 5)).toBe(game);
   game = doubt(game);
@@ -13,7 +20,17 @@ test('a lie that is found out: the liar takes the pile', () => {
 });
 
 test('a wrong doubt: the doubter takes the pile', () => {
-  let game = believe(put(start([[5, 5, 1], [4, 6], [2, 2]]), [0, 1], 5));
+  let game = believe(
+    put(
+      start([
+        [5, 5, 1],
+        [4, 6],
+        [2, 2],
+      ]),
+      [0, 1],
+      5
+    )
+  );
   game = doubt(put(game, [0], 1));
   expect([game.hands[1], game.turn]).toEqual([[4, 5, 5, 6], 2]);
   game = doubt(put(start([[3, 5], [4], [2]]), [0], 3));
@@ -35,7 +52,8 @@ test('every game ends, no card is lost, and mostly somebody gets rid of all card
       let game = newGame(players, 0, random);
       const all = game.hands.flat().length;
       while (game.winners.length === 0) {
-        if (game.claim) game = game.hands[game.claim.player].length === 0 || random() < 0.35 ? doubt(game) : believe(game);
+        if (game.claim)
+          game = game.hands[game.claim.player].length === 0 || random() < 0.35 ? doubt(game) : believe(game);
         if (game.winners.length > 0) break;
         const hand = game.hands[game.turn];
         const number = game.number ?? hand[Math.floor(random() * hand.length)];

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { isOver, newGame, newPieces, sideOf, SIZES, sort, timeOf, winnersOf } from './engine';
 
 test('as many circles as squares, in a good mix', () => {
@@ -11,7 +11,8 @@ test('as many circles as squares, in a good mix', () => {
         expect(pieces.filter((p) => p.shape === 'circle')).toHaveLength(size / 2);
         expect(pieces.some((p) => p.changed)).toBe(rule === 'switch');
         const early = pieces.slice(0, size / 2);
-        for (let k = 4; k < early.length; k++) expect(new Set(early.slice(k - 4, k + 1).map((p) => p.shape)).size).toBe(2);
+        for (let k = 4; k < early.length; k++)
+          expect(new Set(early.slice(k - 4, k + 1).map((p) => p.shape)).size).toBe(2);
       }
 });
 

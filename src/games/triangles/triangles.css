@@ -1,11 +1,52 @@
-.tri-board { position: relative; border-radius: 4%; background: #fff; }
-.tri-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tri-board {
+  position: relative;
+  border-radius: 4%;
+  background: #fff;
+}
+.tri-board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 /* larger than it looks, for fingers; no two dots are closer than this */
-.tri-dot { position: absolute; display: grid; place-items: center; width: 14%; height: 14%; translate: -50% -50%; border-radius: 50%; }
-.tri-dot > i { width: 42%; height: 42%; border-radius: 50%; background: #17203a; transition: scale 0.15s; }
-.tri-dot:disabled > i { opacity: 0.45; }
-.tri-from > i { scale: 1.5; background: var(--player); }
-.tri-to > i { opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--player) 45%, transparent); }
-.tri-new { animation: tri-in 0.35s ease-out; }
-@keyframes tri-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .tri-new { animation: none; } }
+.tri-dot {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 14%;
+  height: 14%;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.tri-dot > i {
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: var(--color-navy);
+  transition: scale 0.15s;
+}
+.tri-dot:disabled > i {
+  opacity: 0.45;
+}
+.tri-from > i {
+  scale: 1.5;
+  background: var(--player);
+}
+.tri-to > i {
+  opacity: 1;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--player) 45%, transparent);
+}
+.tri-new {
+  animation: tri-in 0.35s ease-out;
+}
+@keyframes tri-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tri-new {
+    animation: none;
+  }
+}

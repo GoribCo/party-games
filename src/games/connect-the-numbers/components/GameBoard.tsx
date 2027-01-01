@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { BOARD_AREA, BOARD_SCREEN, Message } from '../../shared/BoardParts';
-import { Confetti } from '../../shared/Confetti';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { playSound, vibrate } from '../../shared/sound';
-import type { Point } from '../../shared/strokes';
-import { useDelay } from '../../shared/useDelay';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { playSound, vibrate } from '@/games/shared/sound';
+import type { Point } from '@/games/shared/logic/strokes';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useGameTexts } from '@/games/shared/texts';
 import { join, miss, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { DrawBoard } from './DrawBoard';
@@ -43,7 +43,18 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       ? s.allJoined
       : over && !knockout
         ? s.nobody
-        : fill(last.did === 'joined' ? s.joined : last.did === 'touched' ? (knockout ? s.touchedOut : s.touched) : knockout ? s.gaveUp : s.skipped, { name: names[last.player] });
+        : fill(
+            last.did === 'joined'
+              ? s.joined
+              : last.did === 'touched'
+                ? knockout
+                  ? s.touchedOut
+                  : s.touched
+                : knockout
+                  ? s.gaveUp
+                  : s.skipped,
+            { name: names[last.player] }
+          );
 
   return (
     <GameFrame over={over} onQuit={onQuit}>
@@ -55,11 +66,20 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           value={(p) => (out[p] ? '✕' : num(scores[p]))}
           valueLabel={(p) => (out[p] ? s.out : count(s.pairsN, scores[p]))}
         />
-        <Message title={over ? winTitle(winners.map((p) => names[p])) : fill(s.turn, { name: names[turn] })} warn={!over && last?.did === 'touched'}>
+        <Message
+          title={over ? winTitle(winners.map((p) => names[p])) : fill(s.turn, { name: names[turn] })}
+          warn={!over && last?.did === 'touched'}
+        >
           {news}
         </Message>
         <div className={`${BOARD_AREA} grid place-items-center`} style={{ containerType: 'size' }}>
-          <DrawBoard game={game} failed={failed} open={!over} onJoin={(from, points) => show(join(game, from, points), 'good')} onTouch={touched} />
+          <DrawBoard
+            game={game}
+            failed={failed}
+            open={!over}
+            onJoin={(from, points) => show(join(game, from, points), 'good')}
+            onTouch={touched}
+          />
         </div>
         <div className="grid min-h-14 w-full place-items-center">
           {over ? (
@@ -67,7 +87,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
               <ResultButtons onAgain={onAgain} onHome={onHome} />
             </div>
           ) : (
-            <button onClick={() => show(miss(game, 'skipped'), 'flick')} className="rounded-full border border-ink/25 px-6 py-2.5 font-bold transition active:scale-95">
+            <button
+              onClick={() => show(miss(game, 'skipped'), 'flick')}
+              className="rounded-full border border-ink/25 px-6 py-2.5 font-bold transition active:scale-95"
+            >
               {knockout ? s.giveUp : s.skip}
             </button>
           )}

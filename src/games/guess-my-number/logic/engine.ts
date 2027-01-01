@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export type Player = 0 | 1;
 
@@ -37,7 +37,13 @@ export function newGame({ digits, names }: GameConfig, first: Player = 0, random
   const alone = names.length === 1;
   return {
     digits,
-    targets: alone ? [shuffle([...'0123456789'], random).slice(0, digits).join('')] : [null, null],
+    targets: alone
+      ? [
+          shuffle([...'0123456789'], random)
+            .slice(0, digits)
+            .join(''),
+        ]
+      : [null, null],
     guesses: names.map(() => []),
     first: alone ? 0 : first,
     turn: alone ? 0 : first,
@@ -46,7 +52,8 @@ export function newGame({ digits, names }: GameConfig, first: Player = 0, random
 }
 
 /** The right length, only digits, and every digit once. */
-export const isAllowed = (number: string, digits: number) => new RegExp(`^\\d{${digits}}$`).test(number) && new Set(number).size === digits;
+export const isAllowed = (number: string, digits: number) =>
+  new RegExp(`^\\d{${digits}}$`).test(number) && new Set(number).size === digits;
 
 /** Who has to choose a secret number now, or null when all have. */
 export const nextChooser = (game: Game): Player | null => {
@@ -71,7 +78,10 @@ export function compare(secret: string, number: string): Pick<Guess, 'places' | 
 export function guess(game: Game, number: string): Game {
   const target = game.targets[game.turn];
   if (game.winners.length > 0 || nextChooser(game) !== null || !target || !isAllowed(number, game.digits)) return game;
-  const next: Game = { ...game, guesses: game.guesses.with(game.turn, [...game.guesses[game.turn], { number, ...compare(target, number) }]) };
+  const next: Game = {
+    ...game,
+    guesses: game.guesses.with(game.turn, [...game.guesses[game.turn], { number, ...compare(target, number) }]),
+  };
   if (next.targets.length === 1) return { ...next, winners: hasFound(next, 0) ? [0] : [] };
   next.turn = other(game.turn);
   // a round is over when both have guessed

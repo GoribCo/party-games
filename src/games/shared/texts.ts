@@ -38,7 +38,10 @@ const en = {
   drawCards: 'Draw two cards',
   secretHand: 'Only you may look at your cards.',
   handsTitle: 'Cards in the hand',
-  handsOf: { open: { title: 'Open', text: 'Everybody may see them.' }, secret: { title: 'Secret', text: 'You hand over the phone after each turn.' } },
+  handsOf: {
+    open: { title: 'Open', text: 'Everybody may see them.' },
+    secret: { title: 'Secret', text: 'You hand over the phone after each turn.' },
+  },
   suits: ['blue circle', 'green triangle', 'yellow square', 'red diamond'],
   goOn: 'Go on',
 };
@@ -82,7 +85,10 @@ export const COMMON: Record<Lang, typeof en> = {
     drawCards: 'দুটো কার্ড তুলুন',
     secretHand: 'নিজের কার্ড শুধু আপনি দেখবেন।',
     handsTitle: 'হাতের কার্ড',
-    handsOf: { open: { title: 'খোলা', text: 'সবাই দেখতে পারে।' }, secret: { title: 'গোপন', text: 'প্রতি পালার পর ফোন হাতবদল হয়।' } },
+    handsOf: {
+      open: { title: 'খোলা', text: 'সবাই দেখতে পারে।' },
+      secret: { title: 'গোপন', text: 'প্রতি পালার পর ফোন হাতবদল হয়।' },
+    },
     suits: ['নীল গোল', 'সবুজ ত্রিভুজ', 'হলুদ চারকোনা', 'লাল রুইতন'],
     goOn: 'এগিয়ে যান',
   },
@@ -122,7 +128,10 @@ export const COMMON: Record<Lang, typeof en> = {
     drawCards: 'Robar dos cartas',
     secretHand: 'Solo tú puedes mirar tus cartas.',
     handsTitle: 'Cartas en la mano',
-    handsOf: { open: { title: 'A la vista', text: 'Todos pueden verlas.' }, secret: { title: 'Secretas', text: 'El teléfono se pasa después de cada turno.' } },
+    handsOf: {
+      open: { title: 'A la vista', text: 'Todos pueden verlas.' },
+      secret: { title: 'Secretas', text: 'El teléfono se pasa después de cada turno.' },
+    },
     suits: ['círculo azul', 'triángulo verde', 'cuadrado amarillo', 'rombo rojo'],
     goOn: 'Seguir',
   },
@@ -162,7 +171,10 @@ export const COMMON: Record<Lang, typeof en> = {
     drawCards: 'Comprar duas cartas',
     secretHand: 'Só você pode olhar as suas cartas.',
     handsTitle: 'Cartas na mão',
-    handsOf: { open: { title: 'Abertas', text: 'Todos podem ver.' }, secret: { title: 'Secretas', text: 'O celular passa de mão depois de cada vez.' } },
+    handsOf: {
+      open: { title: 'Abertas', text: 'Todos podem ver.' },
+      secret: { title: 'Secretas', text: 'O celular passa de mão depois de cada vez.' },
+    },
     suits: ['círculo azul', 'triângulo verde', 'quadrado amarelo', 'losango vermelho'],
     goOn: 'Continuar',
   },
@@ -202,14 +214,18 @@ export const COMMON: Record<Lang, typeof en> = {
     drawCards: 'दो कार्ड निकालें',
     secretHand: 'अपने कार्ड सिर्फ़ आप देखें।',
     handsTitle: 'हाथ के कार्ड',
-    handsOf: { open: { title: 'खुले', text: 'सब देख सकते हैं।' }, secret: { title: 'छिपे हुए', text: 'हर बारी के बाद फ़ोन अगले को दें।' } },
+    handsOf: {
+      open: { title: 'खुले', text: 'सब देख सकते हैं।' },
+      secret: { title: 'छिपे हुए', text: 'हर बारी के बाद फ़ोन अगले को दें।' },
+    },
     suits: ['नीला गोला', 'हरा तिकोना', 'पीला चौकोर', 'लाल ईंट'],
     goOn: 'आगे बढ़ें',
   },
 };
 
 /** About how wide a name is, in ems. Bangla and Hindi are wider than the Latin letters of the font. */
-export const nameWidth = (name: string, latin: number) => [...name].reduce((w, c) => w + (c < '\u0900' ? latin : 0.6), 0);
+export const nameWidth = (name: string, latin: number) =>
+  [...name].reduce((w, c) => w + (c < '\u0900' ? latin : 0.6), 0);
 
 /** One thing and several things, such as "{n} cookie" and "{n} cookies". */
 export interface Count {
@@ -225,7 +241,8 @@ export function useGameTexts<T extends object>(texts: Record<Lang, T>) {
     /** Puts values in the {places} of a text, with numbers in the language's own digits. */
     const fill = (text: string, vars: Record<string, string | number>) =>
       text.replace(/\{(\w+)\}/g, (_, key: string) => (typeof vars[key] === 'number' ? num(vars[key]) : vars[key]));
-    const count = (c: Count, n: number, vars: Record<string, string | number> = {}) => fill(n === 1 ? c.one : c.many, { ...vars, n });
+    const count = (c: Count, n: number, vars: Record<string, string | number> = {}) =>
+      fill(n === 1 ? c.one : c.many, { ...vars, n });
     /** Players who typed no name are "Player 1" and so on, in whatever language is chosen now. */
     const playerName = (name: string, i: number) => name || fill(s.player, { n: i + 1 });
     /** Who has won, one or several. */
@@ -233,3 +250,8 @@ export function useGameTexts<T extends object>(texts: Record<Lang, T>) {
     return { s, lang, num, fill, count, playerName, winTitle };
   }, [lang, num, texts]);
 }
+
+const NO_OWN_TEXTS: Record<Lang, object> = { en: {}, bn: {}, es: {}, pt: {}, hi: {} };
+
+/** Only the texts all games share, for the parts in this folder. */
+export const useCommonTexts = () => useGameTexts(NO_OWN_TEXTS);

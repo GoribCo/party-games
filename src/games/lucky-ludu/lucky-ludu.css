@@ -1,0 +1,26 @@
+/* Lucky Ludu: rows of six slots, as large as both the width and the number of folds allow */
+.fold-area {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+.folds {
+  --gap: clamp(3px, 1.6cqmin, 10px);
+  --tall: 1; /* height of a slot for a width of 1 */
+  --slot: min(
+    (100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols),
+    (100cqh - (var(--folds) - 1) * var(--gap)) / var(--folds) / var(--tall),
+    6.5rem
+  );
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--slot));
+  gap: var(--gap);
+  place-content: center;
+}
+.folds-cards {
+  --tall: 1.4;
+}
+.fold-slot {
+  height: calc(var(--slot) * var(--tall));
+}

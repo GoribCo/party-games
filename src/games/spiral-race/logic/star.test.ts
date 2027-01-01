@@ -1,9 +1,15 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { newStar, openFields, rollStar } from './star';
 
 test('a number is crossed out once, and the round is finished', () => {
-  const start = { ...newStar(), roads: [[3, 1, 2, 4, 5, 6], [6, 5, 4, 3, 2, 1]] };
+  const start = {
+    ...newStar(),
+    roads: [
+      [3, 1, 2, 4, 5, 6],
+      [6, 5, 4, 3, 2, 1],
+    ],
+  };
   const one = rollStar(start, 1);
   expect([one.crossed[0].indexOf(true), one.last, one.turn]).toEqual([1, { player: 0, value: 1, field: 1 }, 1]);
   const again = rollStar(rollStar(one, 6), 1);

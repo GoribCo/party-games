@@ -1,13 +1,13 @@
 import { Dices, Layers2 } from 'lucide-react';
 import type { DiceFace, GameState, Message } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { GameActions, QuitButton } from '../../shared/GameActions';
-import { useGameTexts } from '../../shared/texts';
+import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { TurnIndicator } from './TurnIndicator';
 import { PlayerBoard, PlayerSummary } from './PlayerBoard';
-import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
-import { NumberCard } from '../../shared/NumberCard';
+import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
+import { NumberCard } from '@/games/shared/cards/NumberCard';
 import { coveredBy, goesOn, usesCards } from '../logic/engine';
 
 interface GameBoardProps {
@@ -37,23 +37,27 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
         ? fill(s.filled, { n: message.roll })
         : message.kind === 'again'
           ? s.again
-        : message.kind === 'draws'
-          ? fill(message.n === 1 ? s.drawOne : s.drawMany, { n: message.n })
-        : message.kind === 'under'
-          ? fill(s.under, { n: message.roll })
-        : message.kind === 'tens'
-          ? fill(s.makesTen, { a: message.roll, n: coveredBy('ten', message.roll) })
-        : message.kind === 'cardEnd' && state.rule === 'ten'
-          ? `${fill(s.tenGone, { a: message.roll, n: coveredBy('ten', message.roll) })} ${fill(s.turn, { name: players[message.next].name })}`
-        : message.kind === 'more'
-          ? `${fill(message.placed ? s.covered : s.noPlace, { n: message.roll })} ${fill(s.left, { n: message.left })}`
-        : message.kind === 'cardEnd'
-          ? `${fill(message.placed ? s.covered : s.noPlace, { n: message.roll })} ${fill(s.turn, { name: players[message.next].name })}`
-        : message.kind === 'knocked'
-          ? fill(s.knocked, { n: message.roll, victim: players[message.victim].name, name: players[message.next].name })
-        : message.kind === 'taken'
-          ? fill(s.taken, { n: message.roll, name: players[message.next].name })
-          : `${fill(s.complete, { name: players[message.player].name })} ${fill(start, { name: players[message.next].name })}`;
+          : message.kind === 'draws'
+            ? fill(message.n === 1 ? s.drawOne : s.drawMany, { n: message.n })
+            : message.kind === 'under'
+              ? fill(s.under, { n: message.roll })
+              : message.kind === 'tens'
+                ? fill(s.makesTen, { a: message.roll, n: coveredBy('ten', message.roll) })
+                : message.kind === 'cardEnd' && state.rule === 'ten'
+                  ? `${fill(s.tenGone, { a: message.roll, n: coveredBy('ten', message.roll) })} ${fill(s.turn, { name: players[message.next].name })}`
+                  : message.kind === 'more'
+                    ? `${fill(message.placed ? s.covered : s.noPlace, { n: message.roll })} ${fill(s.left, { n: message.left })}`
+                    : message.kind === 'cardEnd'
+                      ? `${fill(message.placed ? s.covered : s.noPlace, { n: message.roll })} ${fill(s.turn, { name: players[message.next].name })}`
+                      : message.kind === 'knocked'
+                        ? fill(s.knocked, {
+                            n: message.roll,
+                            victim: players[message.victim].name,
+                            name: players[message.next].name,
+                          })
+                        : message.kind === 'taken'
+                          ? fill(s.taken, { n: message.roll, name: players[message.next].name })
+                          : `${fill(s.complete, { name: players[message.player].name })} ${fill(start, { name: players[message.next].name })}`;
 
   const canRoll = !state.rolling && !active.finished;
   const canPass = !cards && !state.rolling && !state.lastRoll && !active.finished;
@@ -74,21 +78,47 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
           aria-label={fill(s.finishedCount, { n: finishedCount, total: state.players.length })}
         >
           {state.players.map((p, i) => (
-            <PlayerSummary key={p.id} player={p} active={i === state.activePlayerIndex} narrow={state.players.length > 2} />
+            <PlayerSummary
+              key={p.id}
+              player={p}
+              active={i === state.activePlayerIndex}
+              narrow={state.players.length > 2}
+            />
           ))}
         </div>
 
-        <PlayerBoard player={active} active cards={cards} freshSlot={freshSlot} className="sideways:col-start-1 sideways:row-span-3 sideways:row-start-1" />
+        <PlayerBoard
+          player={active}
+          active
+          cards={cards}
+          freshSlot={freshSlot}
+          className="sideways:col-start-1 sideways:row-span-3 sideways:row-start-1"
+        />
 
         <div className="flex flex-col gap-2.5 rounded-2xl border border-line bg-tint p-3 sm:p-4 sideways:col-start-2 sideways:justify-between sideways:gap-1.5 sideways:p-2">
           <div className="flex items-center gap-4 sideways:gap-3">
             {drawing || state.isCard ? (
               <NumberCard value={state.isCard && !state.rolling ? state.lastRoll : null} />
             ) : (
-              <DiceRollAnimation rolling={state.rolling} value={(state.isCard ? 1 : (state.lastRoll ?? 1)) as DiceFace} size={64} />
+              <DiceRollAnimation
+                rolling={state.rolling}
+                value={(state.isCard ? 1 : (state.lastRoll ?? 1)) as DiceFace}
+                size={64}
+              />
             )}
             <div aria-live="polite" className="min-w-0 flex-1">
-              <MessageBanner kind={!message ? 'idle' : (message.kind === 'more' || message.kind === 'cardEnd') ? (message.placed ? 'good' : 'bad') : KIND[message.kind]} text={text} />
+              <MessageBanner
+                kind={
+                  !message
+                    ? 'idle'
+                    : message.kind === 'more' || message.kind === 'cardEnd'
+                      ? message.placed
+                        ? 'good'
+                        : 'bad'
+                      : KIND[message.kind]
+                }
+                text={text}
+              />
             </div>
           </div>
           <div className="flex gap-2.5">
@@ -111,7 +141,13 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
               }`}
             >
               {drawing ? <Layers2 className="h-6 w-6" /> : <Dices className="h-6 w-6" />}
-              {drawing ? (message?.kind === 'under' ? s.takeUnder : s.drawCard) : state.rolling && !state.isCard ? s.rolling : s.roll}
+              {drawing
+                ? message?.kind === 'under'
+                  ? s.takeUnder
+                  : s.drawCard
+                : state.rolling && !state.isCard
+                  ? s.rolling
+                  : s.roll}
             </button>
           </div>
         </div>
@@ -136,7 +172,17 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
 type MessageKind = 'idle' | 'good' | 'bad' | 'win';
 
-const KIND: Record<Exclude<Message['kind'], 'more' | 'cardEnd'>, MessageKind> = { turn: 'idle', filled: 'good', again: 'good', draws: 'idle', under: 'good', tens: 'good', knocked: 'bad', taken: 'bad', complete: 'win' };
+const KIND: Record<Exclude<Message['kind'], 'more' | 'cardEnd'>, MessageKind> = {
+  turn: 'idle',
+  filled: 'good',
+  again: 'good',
+  draws: 'idle',
+  under: 'good',
+  tens: 'good',
+  knocked: 'bad',
+  taken: 'bad',
+  complete: 'win',
+};
 
 function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
   if (!text) return <div className="min-h-[2.5rem]" />;
@@ -155,4 +201,3 @@ function MessageBanner({ kind, text }: { kind: MessageKind; text: string }) {
     </div>
   );
 }
-

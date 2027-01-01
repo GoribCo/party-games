@@ -1,21 +1,83 @@
-.match-line { fill: none; stroke-width: 2.6; stroke-linecap: round; }
-.match-loose { opacity: 0.6; }
-.match-thing { cursor: pointer; outline: none; }
-.match-thing[aria-disabled='true'] { cursor: default; }
-.match-halo { fill: #fff; fill-opacity: 0.45; }
-.match-chosen, .match-thing:focus-visible .match-halo { fill-opacity: 1; stroke: var(--ink); stroke-width: 1.2; }
-.match-done { fill-opacity: 0; }
-.match-end { fill: var(--ink); }
-/* the figure above the empty grid, or beside it where the board is wide */
-.board-table:has(.copy-pair) { container-type: size; }
-.copy-pair { display: grid; grid-template-rows: 2fr 3fr; gap: 0.5rem; justify-items: center; width: 100%; height: 100%; }
-.copy-pair > svg { height: 100%; min-height: 0; max-width: 100%; aspect-ratio: 1; border-radius: 1.25rem; }
-.copy-model { background: rgb(255 255 255 / 0.3); }
-.copy-own { background: #fff; --ink: #17203a; touch-action: none; }
-@container (min-aspect-ratio: 1) {
-  .copy-pair { grid-template-rows: minmax(0, 1fr); grid-template-columns: 1fr 1fr; align-items: center; }
-  .copy-pair > svg { width: min(100%, 100cqh); height: auto; }
+.match-line {
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }
-.copy-line { fill: none; stroke-width: 5; stroke-linecap: round; }
-.copy-dot { fill: transparent; cursor: pointer; outline: none; }
-.copy-chosen, .copy-dot:focus-visible { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+.match-loose {
+  opacity: 0.6;
+}
+.match-thing {
+  cursor: pointer;
+  outline: none;
+}
+.match-thing[aria-disabled='true'] {
+  cursor: default;
+}
+.match-halo {
+  fill: #fff;
+  fill-opacity: 0.45;
+}
+.match-chosen,
+.match-thing:focus-visible .match-halo {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.match-done {
+  fill-opacity: 0;
+}
+.match-end {
+  fill: var(--ink);
+}
+/* the figure above the empty grid, or beside it where the board is wide */
+.board-table:has(.copy-pair) {
+  container-type: size;
+}
+.copy-pair {
+  display: grid;
+  grid-template-rows: 2fr 3fr;
+  gap: 0.5rem;
+  justify-items: center;
+  width: 100%;
+  height: 100%;
+}
+.copy-pair > svg {
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1.25rem;
+}
+.copy-model {
+  background: rgb(255 255 255 / 0.3);
+}
+.copy-own {
+  background: #fff;
+  --ink: var(--color-navy);
+  touch-action: none;
+}
+@container (min-aspect-ratio: 1) {
+  .copy-pair {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .copy-pair > svg {
+    width: min(100%, 100cqh);
+    height: auto;
+  }
+}
+.copy-line {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.copy-dot {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.copy-chosen,
+.copy-dot:focus-visible {
+  fill: color-mix(in srgb, var(--ink) 14%, transparent);
+}

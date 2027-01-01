@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { flyOf, PIECES, RINGS, SPIDER, THREADS, type Game } from '../logic/engine';
 
 const MIDDLE = 50;
@@ -38,7 +38,16 @@ export const Web = memo(function Web({ game, label, num }: { game: Game; label: 
       {Array.from({ length: PIECES }, (_, i) => {
         const player = game.drawn[i];
         const drawn = player !== undefined;
-        return <path key={i} d={pieceAt(i)} stroke={!drawn ? '#b9c4d4' : player === SPIDER ? '#17203a' : PLAYER_COLORS[player]} strokeWidth={drawn ? 1.9 : 0.6} strokeDasharray={drawn ? undefined : '1.2 1.6'} strokeLinecap="round" />;
+        return (
+          <path
+            key={i}
+            d={pieceAt(i)}
+            stroke={!drawn ? '#b9c4d4' : player === SPIDER ? '#17203a' : PLAYER_COLORS[player]}
+            strokeWidth={drawn ? 1.9 : 0.6}
+            strokeDasharray={drawn ? undefined : '1.2 1.6'}
+            strokeLinecap="round"
+          />
+        );
       })}
       {Array.from({ length: RINGS }, (_, ring) => {
         // in the last piece of each ring, a little further in

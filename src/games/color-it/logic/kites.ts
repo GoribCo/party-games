@@ -12,7 +12,13 @@ export interface Kites {
 export const KITES = 12;
 export const PARTS = 4;
 
-export const newKites = (players: number, first = 0): Kites => ({ players, kites: Array.from({ length: KITES }, () => []), left: 0, turn: first, last: null });
+export const newKites = (players: number, first = 0): Kites => ({
+  players,
+  kites: Array.from({ length: KITES }, () => []),
+  left: 0,
+  turn: first,
+  last: null,
+});
 
 const isFull = (kite: number[]) => kite.length === PARTS;
 export const isOver = (game: Kites) => game.kites.every(isFull);
@@ -23,7 +29,13 @@ export const kitesOf = (game: Kites, player: number) => game.kites.filter((kite)
 /** The die says how many parts to color; at the end no more than there are. */
 export function rolled(game: Kites, value: number): Kites {
   if (game.left > 0 || isOver(game)) return game;
-  return { ...game, left: Math.min(value, game.kites.reduce((n, kite) => n + PARTS - kite.length, 0)) };
+  return {
+    ...game,
+    left: Math.min(
+      value,
+      game.kites.reduce((n, kite) => n + PARTS - kite.length, 0)
+    ),
+  };
 }
 
 /** Colors the next part of a kite. */
@@ -31,7 +43,13 @@ export function color(game: Kites, kite: number): Kites {
   if (game.left === 0 || isFull(game.kites[kite])) return game;
   const parts = [...game.kites[kite], game.turn];
   const left = game.left - 1;
-  return { ...game, kites: game.kites.with(kite, parts), left, turn: left === 0 ? (game.turn + 1) % game.players : game.turn, last: { player: game.turn, kite, full: isFull(parts) } };
+  return {
+    ...game,
+    kites: game.kites.with(kite, parts),
+    left,
+    turn: left === 0 ? (game.turn + 1) % game.players : game.turn,
+    last: { player: game.turn, kite, full: isFull(parts) },
+  };
 }
 
 /** Everybody with the most kites; empty while the game goes on. */

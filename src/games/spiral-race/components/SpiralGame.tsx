@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Dices } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { Confetti } from '../../shared/Confetti';
-import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { rollDice, type DiceFace } from '../../shared/rollDice';
-import { playSound, vibrate } from '../../shared/sound';
-import { useDelay } from '../../shared/useDelay';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { rollDice, type DiceFace } from '@/games/shared/dice/rollDice';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { BOARDS, newGame, roll, type GameConfig, type Move, type SpiralRoad } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { KeyBoard } from './KeyBoard';
@@ -22,9 +23,19 @@ const STEP_MS = 190;
 const JUMP_MS = 550;
 
 /** The fields a piece shows itself on, one after the other. */
-const wayOf = ({ from, landed, to }: Move) => [...Array.from({ length: landed - from }, (_, i) => from + 1 + i), ...(to === landed ? [] : [to])];
+const wayOf = ({ from, landed, to }: Move) => [
+  ...Array.from({ length: landed - from }, (_, i) => from + 1 + i),
+  ...(to === landed ? [] : [to]),
+];
 
-export function SpiralGame({ road, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig> & { road: SpiralRoad }) {
+export function SpiralGame({
+  road,
+  names,
+  first,
+  onAgain,
+  onHome,
+  onQuit,
+}: PlayProps<GameConfig> & { road: SpiralRoad }) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
   const [game, setGame] = useState(() => newGame(road, names.length, first));
   const [die, setDie] = useState<DiceFace>(6);
@@ -53,7 +64,7 @@ export function SpiralGame({ road, names, first, onAgain, onHome, onQuit }: Play
         if (game.winners.length > 0) playSound('win');
         setStep(null);
       },
-      jumpNext ? JUMP_MS : STEP_MS,
+      jumpNext ? JUMP_MS : STEP_MS
     );
     return () => window.clearTimeout(id);
     // `way` and `jumps` belong to the same game as `step`
@@ -89,10 +100,10 @@ export function SpiralGame({ road, names, first, onAgain, onHome, onQuit }: Play
           : countDown
             ? `${name}: ${count(toGo, goal - last.to)}`
             : !jumps
-            ? fill(s.nowOn, { name, n: last.to })
-            : last.to === 0
-              ? fill(s.toStart, { name })
-              : count(last.to > last.landed ? s.forward : s.back, Math.abs(last.to - last.landed), { name });
+              ? fill(s.nowOn, { name, n: last.to })
+              : last.to === 0
+                ? fill(s.toStart, { name })
+                : count(last.to > last.landed ? s.forward : s.back, Math.abs(last.to - last.landed), { name });
 
   return (
     <GameFrame over={over} onQuit={onQuit}>
@@ -102,11 +113,19 @@ export function SpiralGame({ road, names, first, onAgain, onHome, onQuit }: Play
           names={names}
           active={over ? (game.winners.length === 1 ? game.winners[0] : null) : active}
           value={(p) => (shown[p] === goal ? '★' : num(countDown ? goal - shown[p] : shown[p]))}
-          valueLabel={(p) => (shown[p] === goal ? s.reached : countDown ? count(toGo, goal - shown[p]) : fill(s.field, { n: shown[p] }))}
+          valueLabel={(p) =>
+            shown[p] === goal ? s.reached : countDown ? count(toGo, goal - shown[p]) : fill(s.field, { n: shown[p] })
+          }
         />
-        <Message title={over ? winTitle(game.winners.map((p) => names[p])) : fill(s.turn, { name: names[active] })}>{news}</Message>
+        <Message title={over ? winTitle(game.winners.map((p) => names[p])) : fill(s.turn, { name: names[active] })}>
+          {news}
+        </Message>
         <div className={BOARD_AREA}>
-          {road === 'key' ? <KeyBoard done={shown} active={over ? null : active} /> : <SpiralBoard road={road} numbers={game.numbers} places={shown} active={over ? null : active} />}
+          {road === 'key' ? (
+            <KeyBoard done={shown} active={over ? null : active} />
+          ) : (
+            <SpiralBoard road={road} numbers={game.numbers} places={shown} active={over ? null : active} />
+          )}
         </div>
         <div className="grid min-h-14 w-full place-items-center">
           {over ? (
@@ -116,9 +135,9 @@ export function SpiralGame({ road, names, first, onAgain, onHome, onQuit }: Play
           ) : (
             <div className="flex w-full max-w-md items-center gap-3">
               <DiceRollAnimation rolling={rolling} value={die} size={48} />
-              <button onClick={throwDie} disabled={rolling || moving} className={MAIN_BUTTON}>
+              <Button onClick={throwDie} disabled={rolling || moving} wide>
                 <Dices className="h-5 w-5" aria-hidden="true" /> {s.roll}
-              </button>
+              </Button>
             </div>
           )}
         </div>

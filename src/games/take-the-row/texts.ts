@@ -30,7 +30,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     missing: 'নেই',
   },
   es: {
-    intro: 'Cuatro colores, y cada uno necesita 1, 2, 3 y 4. Juega con astucia: ¡solo la última carta se lleva la fila!',
+    intro:
+      'Cuatro colores, y cada uno necesita 1, 2, 3 y 4. Juega con astucia: ¡solo la última carta se lleva la fila!',
     facts: ['2–4 jugadores', 'Ocho filas por ganar'],
     put: '{name} pone: {card}.',
     took: '¡{name} se lleva la fila con: {card}!',

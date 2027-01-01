@@ -1,6 +1,6 @@
-import { NumberCard } from '../../shared/NumberCard';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { SUITS, SuitMark } from '../../shared/suits';
+import { NumberCard } from '@/games/shared/cards/NumberCard';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { SUITS, SuitMark } from '@/games/shared/cards/suits';
 import type { Card } from '../logic/engine';
 
 interface HandProps {
@@ -19,7 +19,12 @@ export function Hand({ cards, thrown, drawn, label }: HandProps) {
         <ul className="hand-cards" data-many={cards.length > 6 || undefined} aria-label={label}>
           {cards.map((card) => (
             <li key={card.id} className={thrown.includes(card) ? 'hand-thrown' : card === drawn ? 'hand-drawn' : ''}>
-              <NumberCard value={card.number} color={SUITS[card.suit].color} mark={<SuitMark suit={card.suit} />} className="h-full w-full" />
+              <NumberCard
+                value={card.number}
+                color={SUITS[card.suit].color}
+                mark={<SuitMark suit={card.suit} />}
+                className="h-full w-full"
+              />
             </li>
           ))}
         </ul>
@@ -36,14 +41,25 @@ export function AllHands({ hands, names, thrown }: { hands: Card[][]; names: str
   return (
     <div className="hand-table">
       <div className="hand-room">
-        <ul className="all-hands" style={{ '--rows': hands.length, '--cols': inLine, '--lines': Math.ceil(most / inLine) } as React.CSSProperties}>
+        <ul
+          className="all-hands"
+          style={
+            { '--rows': hands.length, '--cols': inLine, '--lines': Math.ceil(most / inLine) } as React.CSSProperties
+          }
+        >
           {hands.map((hand, p) => (
             <li key={p} aria-label={`${names[p]}: ${hand.map((card) => card.number).join(', ')}`}>
               <span className="all-hands-player" style={{ background: PLAYER_COLORS[p] }} aria-hidden="true" />
               <span className="all-hands-cards">
-              {hand.map((card) => (
-                <NumberCard key={card.id} value={card.number} color={SUITS[card.suit].color} mark={<SuitMark suit={card.suit} />} className={`all-hands-card ${thrown.includes(card) ? 'hand-thrown' : ''}`} />
-              ))}
+                {hand.map((card) => (
+                  <NumberCard
+                    key={card.id}
+                    value={card.number}
+                    color={SUITS[card.suit].color}
+                    mark={<SuitMark suit={card.suit} />}
+                    className={`all-hands-card ${thrown.includes(card) ? 'hand-thrown' : ''}`}
+                  />
+                ))}
               </span>
             </li>
           ))}

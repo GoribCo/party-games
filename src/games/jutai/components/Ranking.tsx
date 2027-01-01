@@ -1,7 +1,7 @@
 import { Crown } from 'lucide-react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { useGameTexts } from '@/games/shared/texts';
 import type { Result } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -28,13 +28,20 @@ export function Ranking({ results, names, trick, onAgain, onHome }: RankingProps
             key={player}
             className={`flex items-center gap-3 rounded-2xl border p-3 ${place === 1 ? 'border-accent bg-accent/12' : 'border-line bg-tint'}`}
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-extrabold text-white" style={{ background: PLAYER_COLORS[player] }}>
+            <span
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-extrabold text-white"
+              style={{ background: PLAYER_COLORS[player] }}
+            >
               {place === 1 ? <Crown className="h-5 w-5" aria-label={s.winner} /> : num(place)}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-lg leading-tight font-extrabold">{names[player]}</span>
               <span className="block text-sm font-semibold text-dim">
-                {fill(trick ? s.resultLine : `{hits}/{spits} ${s.spits}`, { hits: stats.hits, spits: stats.spits, oops: stats.oops })}
+                {fill(trick ? s.resultLine : `{hits}/{spits} ${s.spits}`, {
+                  hits: stats.hits,
+                  spits: stats.spits,
+                  oops: stats.oops,
+                })}
               </span>
             </span>
             <span className="font-display text-3xl font-bold tabular-nums">{num(stats.score)}</span>

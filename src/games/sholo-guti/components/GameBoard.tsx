@@ -1,12 +1,22 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Hand } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { computerMove } from '../logic/computer';
-import { MAX_QUIET, movesOf, newGame, piecesOf, play, stop, type Game, type GameConfig, type Player } from '../logic/engine';
+import {
+  MAX_QUIET,
+  movesOf,
+  newGame,
+  piecesOf,
+  play,
+  stop,
+  type Game,
+  type GameConfig,
+  type Player,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Board } from './Board';
 import '../sholo-guti.css';
@@ -61,15 +71,21 @@ export function GameBoard({ config, names: people, first, onAgain, onHome, onQui
       active={end ? end.winner : turn}
       value={(p) => num(piecesOf(game, p as Player))}
       valueLabel={(p) => count(s.pieces, piecesOf(game, p as Player))}
-      title={!end ? fill(s.turn, { name: names[turn] }) : end.winner === null ? s.itsDraw : fill(s.wins, { name: names[end.winner] })}
+      title={
+        !end
+          ? fill(s.turn, { name: names[turn] })
+          : end.winner === null
+            ? s.itsDraw
+            : fill(s.wins, { name: names[end.winner] })
+      }
       news={news}
       over={end !== null}
       joy={end !== null && end.winner !== null && end.winner !== computer}
       action={
         jumping !== null && !thinking ? (
-          <button onClick={() => show(stop(game))} className={MAIN_BUTTON}>
+          <Button onClick={() => show(stop(game))} wide>
             <Hand className="h-5 w-5" aria-hidden="true" /> {s.stop}
-          </button>
+          </Button>
         ) : null
       }
       onAgain={onAgain}

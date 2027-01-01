@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { draw, isOut, left, newDraws, ownerOf, RANGE } from './engine';
 import { doneCount, newPlaces, PLACES, tap } from './places';
 

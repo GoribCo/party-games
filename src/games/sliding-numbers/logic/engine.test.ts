@@ -1,6 +1,22 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { canBeSolved, columnOf, DISC, giveUp, isOver, isSolved, mirrored, newGame, newPuzzle, nextPlayer, SIZES, slide, solved, winners, type Game } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  canBeSolved,
+  columnOf,
+  DISC,
+  giveUp,
+  isOver,
+  isSolved,
+  mirrored,
+  newGame,
+  newPuzzle,
+  nextPlayer,
+  SIZES,
+  slide,
+  solved,
+  winners,
+  type Game,
+} from './engine';
 
 /** The fewest moves for every order of the small puzzle that can be solved. */
 function distances(): Map<string, number> {
@@ -44,7 +60,12 @@ test.each([...SIZES])('size %i: moves never lead to an order that cannot be solv
     expect(canBeSolved(game.tiles, size)).toBe(true);
     expect(canBeSolved(mirrored(game.tiles, size), size)).toBe(true);
   }
-  expect(canBeSolved(game.tiles.map((n) => (n === 1 ? 2 : n === 2 ? 1 : n)), size)).toBe(false);
+  expect(
+    canBeSolved(
+      game.tiles.map((n) => (n === 1 ? 2 : n === 2 ? 1 : n)),
+      size
+    )
+  ).toBe(false);
 });
 
 test('sliding a row counts every number, and fewest moves wins', () => {
@@ -62,7 +83,10 @@ test('sliding a row counts every number, and fewest moves wins', () => {
 
 /** The fewest slides until the puzzle is solved, counting every tile, for tiles that look alike. */
 function fewest(game: Game): number {
-  const look = (tiles: number[]) => tiles.map((n) => (n === 0 ? '-' : game.rule === 'disc' ? (n === DISC ? 'x' : 'o') : columnOf(n, game.size))).join('');
+  const look = (tiles: number[]) =>
+    tiles
+      .map((n) => (n === 0 ? '-' : game.rule === 'disc' ? (n === DISC ? 'x' : 'o') : columnOf(n, game.size)))
+      .join('');
   const seen = new Set([look(game.tiles)]);
   let edge = [game.tiles];
   for (let d = 0; edge.length > 0; d++) {
@@ -83,17 +107,20 @@ function fewest(game: Game): number {
   return Infinity;
 }
 
-test.each(['columns', 'disc'] as const)('%s: every puzzle can be solved, and both players need equally many moves', (rule) => {
-  const random = seeded(3);
-  for (let i = 0; i < 60; i++) {
-    const game = newGame(rule, 3, 2, random);
-    expect(isSolved(game)).toBe(false);
-    const moves = fewest(game);
-    expect(moves).toBeGreaterThan(rule === 'disc' ? 1 : 3);
-    expect(moves).toBeLessThan(40);
-    expect(fewest({ ...game, turn: 1, tiles: game.puzzles[1] })).toBe(moves);
+test.each(['columns', 'disc'] as const)(
+  '%s: every puzzle can be solved, and both players need equally many moves',
+  (rule) => {
+    const random = seeded(3);
+    for (let i = 0; i < 60; i++) {
+      const game = newGame(rule, 3, 2, random);
+      expect(isSolved(game)).toBe(false);
+      const moves = fewest(game);
+      expect(moves).toBeGreaterThan(rule === 'disc' ? 1 : 3);
+      expect(moves).toBeLessThan(40);
+      expect(fewest({ ...game, turn: 1, tiles: game.puzzles[1] })).toBe(moves);
+    }
   }
-});
+);
 
 test('columns and disc are solved without the numbers in order', () => {
   const game = { ...newGame('columns', 3, 1), tiles: [4, 2, 6, 1, 8, 3, 7, 0, 5] };

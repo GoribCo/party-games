@@ -1,20 +1,53 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { ask, endTurn, newGame, type Game } from './engine';
 
 const base = (hands: number[][], pile: number[]): Game => ({ ...newGame(hands.length), hands, pile });
 
 test('all cards of the number are given, and the player goes on', () => {
-  let game = base([[2, 2, 5], [2, 3, 5]], [1, 3]);
+  let game = base(
+    [
+      [2, 2, 5],
+      [2, 3, 5],
+    ],
+    [1, 3]
+  );
   expect(ask(game, 1, 3)).toBe(game);
   game = ask(game, 1, 2);
-  expect([game.hands, game.done, game.asks.length]).toEqual([[[2, 2, 2, 5], [3, 5]], false, 1]);
-  game = ask({ ...game, hands: [[2, 2, 2, 5], [2, 3]] }, 1, 2);
+  expect([game.hands, game.done, game.asks.length]).toEqual([
+    [
+      [2, 2, 2, 5],
+      [3, 5],
+    ],
+    false,
+    1,
+  ]);
+  game = ask(
+    {
+      ...game,
+      hands: [
+        [2, 2, 2, 5],
+        [2, 3],
+      ],
+    },
+    1,
+    2
+  );
   expect([game.sets[0], game.hands[0]]).toEqual([[2], [5]]);
 });
 
 test('without a card from the other one, the player draws and the turn is over', () => {
-  let game = ask(base([[2, 5], [3, 4]], [1, 3]), 1, 5);
+  let game = ask(
+    base(
+      [
+        [2, 5],
+        [3, 4],
+      ],
+      [1, 3]
+    ),
+    1,
+    5
+  );
   expect([game.hands[0], game.drawn, game.done]).toEqual([[1, 2, 5], 1, true]);
   game = endTurn(game);
   expect([game.turn, game.drawn, game.asks]).toEqual([1, null, []]);

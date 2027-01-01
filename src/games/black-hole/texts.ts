@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Write your numbers into the triangle, one after the other. The circle that stays empty swallows what touches it. Lose as little as you can!',
+  intro:
+    'Write your numbers into the triangle, one after the other. The circle that stays empty swallows what touches it. Lose as little as you can!',
   facts: ['2 players', 'A few minutes'],
   size: 'Rows of the triangle',
   place: 'Where does your {n} go?',
@@ -28,7 +29,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     hole: 'ব্ল্যাক হোল',
   },
   es: {
-    intro: 'Escribe tus números en el triángulo, uno tras otro. El círculo que queda vacío se traga lo que toca. ¡Pierde lo menos posible!',
+    intro:
+      'Escribe tus números en el triángulo, uno tras otro. El círculo que queda vacío se traga lo que toca. ¡Pierde lo menos posible!',
     facts: ['2 jugadores', 'Unos minutos'],
     size: 'Filas del triángulo',
     place: '¿Dónde va tu {n}?',
@@ -40,7 +42,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     hole: 'El agujero negro',
   },
   pt: {
-    intro: 'Escreva os seus números no triângulo, um após o outro. O círculo que fica vazio engole o que encosta nele. Perca o mínimo possível!',
+    intro:
+      'Escreva os seus números no triângulo, um após o outro. O círculo que fica vazio engole o que encosta nele. Perca o mínimo possível!',
     facts: ['2 jogadores', 'Alguns minutos'],
     size: 'Fileiras do triângulo',
     place: 'Onde vai o seu {n}?',

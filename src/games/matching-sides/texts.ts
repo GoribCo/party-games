@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Blue to blue, red to red: turn the nine tiles until all their sides match. Alone, or who needs the fewest moves?',
+  intro:
+    'Blue to blue, red to red: turn the nine tiles until all their sides match. Alone, or who needs the fewest moves?',
   facts: ['1–4 players', 'Always solvable'],
   rulesOf: {
     turn: { title: 'Just turn', text: 'Every tile lies in its place. Good to begin with.' },
@@ -25,7 +26,8 @@ const en = {
 export const TEXTS: Record<Lang, typeof en> = {
   en,
   bn: {
-    intro: 'নীলের সঙ্গে নীল, লালের সঙ্গে লাল: নয়টা টালি ঘোরান, যতক্ষণ না সব পাশ মেলে। একা খেলুন, বা দেখুন কার চাল সবচেয়ে কম!',
+    intro:
+      'নীলের সঙ্গে নীল, লালের সঙ্গে লাল: নয়টা টালি ঘোরান, যতক্ষণ না সব পাশ মেলে। একা খেলুন, বা দেখুন কার চাল সবচেয়ে কম!',
     facts: ['১–৪ জন', 'সবসময় সমাধান আছে'],
     rulesOf: {
       turn: { title: 'শুধু ঘোরানো', text: 'সব টালি নিজের জায়গায়। শুরুর জন্য ভালো।' },
@@ -46,7 +48,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     tile: 'টালি {n}: ওপরে {a}, ডানে {b}, নিচে {c}, বাঁয়ে {d}',
   },
   es: {
-    intro: 'Azul con azul, rojo con rojo: gira las nueve fichas hasta que todos los lados encajen. A solas, ¿o quién necesita menos movimientos?',
+    intro:
+      'Azul con azul, rojo con rojo: gira las nueve fichas hasta que todos los lados encajen. A solas, ¿o quién necesita menos movimientos?',
     facts: ['1–4 jugadores', 'Siempre tiene solución'],
     rulesOf: {
       turn: { title: 'Solo girar', text: 'Cada ficha está en su sitio. Bueno para empezar.' },
@@ -67,7 +70,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     tile: 'Ficha {n}: arriba {a}, derecha {b}, abajo {c}, izquierda {d}',
   },
   pt: {
-    intro: 'Azul com azul, vermelho com vermelho: gire as nove peças até todos os lados combinarem. Sozinho, ou quem precisa de menos movimentos?',
+    intro:
+      'Azul com azul, vermelho com vermelho: gire as nove peças até todos os lados combinarem. Sozinho, ou quem precisa de menos movimentos?',
     facts: ['1–4 jogadores', 'Sempre tem solução'],
     rulesOf: {
       turn: { title: 'Só girar', text: 'Cada peça está no lugar. Bom para começar.' },

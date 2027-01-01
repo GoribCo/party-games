@@ -144,7 +144,8 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     install: 'Instalar la app',
     surprise: 'Sorpréndeme',
     fullScreen: 'Pantalla completa',
-    iosInstall: 'Para usarla como una app a pantalla completa: toca Compartir en Safari y luego «Añadir a pantalla de inicio».',
+    iosInstall:
+      'Para usarla como una app a pantalla completa: toca Compartir en Safari y luego «Añadir a pantalla de inicio».',
     footer: 'Gratis, sin cuenta y sin anuncios.',
     notFound: 'Aquí no hay ningún juego',
     notFoundText: 'Puede que el enlace sea antiguo o que la dirección tenga un error.',
@@ -196,7 +197,8 @@ export const STRINGS: Record<Lang, Record<StringKey, string>> = {
     install: 'Instalar o app',
     surprise: 'Surpresa',
     fullScreen: 'Tela cheia',
-    iosInstall: 'Para usar como um app em tela cheia: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”.',
+    iosInstall:
+      'Para usar como um app em tela cheia: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”.',
     footer: 'Grátis, sem conta e sem anúncios.',
     notFound: 'Não há nenhum jogo aqui',
     notFoundText: 'O link pode ser antigo ou o endereço pode ter um erro.',

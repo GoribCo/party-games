@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /**
  * `race`: against each other, and whoever turns over every card in order wins.
@@ -36,11 +36,18 @@ export const CARD_CHOICES = [6, 8, 10, 12] as const;
 
 export const defaultConfig = (): GameConfig => ({ rule: 'race', cards: 8, names: ['', ''] });
 
-export function newGame({ rule, cards, names }: Pick<GameConfig, 'rule' | 'cards' | 'names'>, first: Player = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { rule, cards, names }: Pick<GameConfig, 'rule' | 'cards' | 'names'>,
+  first: Player = 0,
+  random: () => number = Math.random
+): Game {
   return {
     rule,
     players: names.length,
-    cards: shuffle(Array.from({ length: cards }, (_, i) => i + 1), random),
+    cards: shuffle(
+      Array.from({ length: cards }, (_, i) => i + 1),
+      random
+    ),
     found: 0,
     turn: first,
     scores: names.map(() => 0),

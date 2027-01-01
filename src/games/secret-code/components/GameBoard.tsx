@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Lock, LockOpen } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DrawButton } from '../../shared/DrawButton';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DrawButton } from '@/games/shared/cards/DrawButton';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
 import { draw, foundOf, newGame, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../secret-code.css';
@@ -33,7 +33,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       value={(p) => `${num(foundOf(game, p))}/${num(code.length)}`}
       valueLabel={(p) => fill(s.has, { n: foundOf(game, p), all: code.length })}
       title={over ? winTitle(winners.map((p) => names[p])) : fill(s.turn, { name: names[active] })}
-      news={over ? s.open : last ? fill(last.place === null ? s.away : s.fits, { n: last.card, name: names[last.player] }) : s.drawFirst}
+      news={
+        over
+          ? s.open
+          : last
+            ? fill(last.place === null ? s.away : s.fits, { n: last.card, name: names[last.player] })
+            : s.drawFirst
+      }
       over={over}
       action={<DrawButton cards={[last ? last.card : null]} disabled={shown !== game.turn} onDraw={drawOne} />}
       onAgain={onAgain}
@@ -50,9 +56,18 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         <OwnBoards players={names.length} active={active}>
           {(p) => (
             <div className="fit-room">
-              <ol className="fit-grid" style={{ '--columns': 2, '--rows': Math.ceil(code.length / 2), '--largest': '7rem' } as React.CSSProperties}>
+              <ol
+                className="fit-grid"
+                style={
+                  { '--columns': 2, '--rows': Math.ceil(code.length / 2), '--largest': '7rem' } as React.CSSProperties
+                }
+              >
                 {code.map((digit, i) => (
-                  <li key={digit} aria-label={fill(found[p][i] ? s.laid : s.missing, { n: digit })} className={`code-slot ${found[p][i] ? 'code-laid' : ''}`}>
+                  <li
+                    key={digit}
+                    aria-label={fill(found[p][i] ? s.laid : s.missing, { n: digit })}
+                    className={`code-slot ${found[p][i] ? 'code-laid' : ''}`}
+                  >
                     <span className="fit-number">{num(digit)}</span>
                   </li>
                 ))}

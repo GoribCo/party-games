@@ -29,7 +29,9 @@ const gamesFor = (moments: readonly Moment[]) => GAMES.filter((g) => moments.eve
 
 /** Turns one moment on or off. */
 const toggle = (moments: readonly Moment[], moment: Moment) =>
-  moments.includes(moment) ? moments.filter((m) => m !== moment) : [...moments.filter((m) => !(PEOPLE.includes(moment) && PEOPLE.includes(m))), moment];
+  moments.includes(moment)
+    ? moments.filter((m) => m !== moment)
+    : [...moments.filter((m) => !(PEOPLE.includes(moment) && PEOPLE.includes(m))), moment];
 
 /** Kept while the site is open, so that the list looks the same after a game. */
 let lastChoice: readonly Moment[] = [];
@@ -99,7 +101,11 @@ export function Catalogue() {
                   }`}
                 >
                   <span className={`block lg:hidden ${wide ? 'aspect-[5/2]' : 'aspect-[4/3]'}`}>
-                    <img src={`${BASE_PATH}/games/${game.slug}.webp`} alt="" className="h-full w-full object-cover object-[50%_38%]" />
+                    <img
+                      src={`${BASE_PATH}/games/${game.slug}.webp`}
+                      alt=""
+                      className="h-full w-full object-cover object-[50%_38%]"
+                    />
                   </span>
                   <span
                     className={`text-xl leading-tight font-semibold tracking-[-0.02em] max-lg:block max-lg:px-3.5 max-lg:pt-2.5 lg:text-[clamp(2rem,3vw,2.75rem)] lg:leading-[1.12] lg:font-normal lg:tracking-[-0.035em] in-lang-indic:tracking-normal lg:in-lang-indic:text-[clamp(1.75rem,2.6vw,2.4rem)] lg:in-lang-indic:leading-[1.35] ${
@@ -108,7 +114,10 @@ export function Catalogue() {
                   >
                     {name}
                     {lang !== 'bn' && (
-                      <span lang="bn" className={`ml-[0.35em] text-[0.8em] font-normal tracking-normal max-lg:text-dim lg:text-[0.5em] ${wide ? 'inline-block' : 'hidden'} lg:hidden xl:inline-block`}>
+                      <span
+                        lang="bn"
+                        className={`ml-[0.35em] text-[0.8em] font-normal tracking-normal max-lg:text-dim lg:text-[0.5em] ${wide ? 'inline-block' : 'hidden'} lg:hidden xl:inline-block`}
+                      >
                         {game.bangla}
                       </span>
                     )}

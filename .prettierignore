@@ -1,0 +1,12 @@
+# made by tools, or not code
+.next
+out
+next-env.d.ts
+pnpm-lock.yaml
+public
+docs
+art/scene.html
+*.md
+*.csv
+.claude
+.github

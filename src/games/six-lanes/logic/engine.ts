@@ -34,7 +34,15 @@ const ROLLS = 2;
 export const defaultConfig = (): GameConfig => ({ rule: 'one', steps: 4, names: ['', ''] });
 
 export function newGame(steps: number, first: Player = 0): Game {
-  return { steps, made: [Array(LANES).fill(0), Array(LANES).fill(0)], stars: Array(LANES).fill(null), choice: null, turn: first, rolls: 1, last: null };
+  return {
+    steps,
+    made: [Array(LANES).fill(0), Array(LANES).fill(0)],
+    stars: Array(LANES).fill(null),
+    choice: null,
+    turn: first,
+    rolls: 1,
+    last: null,
+  };
 }
 
 export const starsOf = (game: Game, player: Player) => game.stars.filter((owner) => owner === player).length;
@@ -42,7 +50,8 @@ export const starsOf = (game: Game, player: Player) => game.stars.filter((owner)
 export const openLanes = (game: Game) => game.stars.flatMap((owner, lane) => (owner === null ? [lane] : []));
 
 /** The first with three stars; null while the game goes on. */
-export const winnerOf = (game: Game): Player | null => ([0, 1] as const).find((p) => starsOf(game, p) >= ENOUGH) ?? null;
+export const winnerOf = (game: Game): Player | null =>
+  ([0, 1] as const).find((p) => starsOf(game, p) >= ENOUGH) ?? null;
 export const isOver = (game: Game) => winnerOf(game) !== null;
 
 /** One lane is walked at once; between two the player still has to choose. */

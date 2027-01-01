@@ -4,8 +4,14 @@ const en = {
   intro: 'Find the number among all the others! Your friend fills squares until you do, then you swap.',
   facts: ['1–6 players', 'Fast'],
   rulesOf: {
-    duel: { title: 'Fill the squares', text: 'Two at the same time. One looks for a number, the other fills squares until it is found.' },
-    cards: { title: 'Turn the cards', text: 'Two at the same time. One turns cards until the right number comes, the other fills squares.' },
+    duel: {
+      title: 'Fill the squares',
+      text: 'Two at the same time. One looks for a number, the other fills squares until it is found.',
+    },
+    cards: {
+      title: 'Turn the cards',
+      text: 'Two at the same time. One turns cards until the right number comes, the other fills squares.',
+    },
     clock: { title: 'Against the clock', text: 'One after the other. Who finds the most numbers?' },
   },
   seconds: 'Seconds for each player',
@@ -77,8 +83,14 @@ export const TEXTS: Record<Lang, typeof en> = {
     intro: '¡Encuentra el número entre todos los demás! Mientras tanto la otra persona llena casillas. Luego cambiáis.',
     facts: ['1–6 jugadores', 'Rápido'],
     rulesOf: {
-      duel: { title: 'Llena las casillas', text: 'Dos a la vez. Uno busca un número y el otro llena casillas hasta que aparece.' },
-      cards: { title: 'Gira las cartas', text: 'Dos a la vez. Uno gira cartas hasta que sale el número y el otro llena casillas.' },
+      duel: {
+        title: 'Llena las casillas',
+        text: 'Dos a la vez. Uno busca un número y el otro llena casillas hasta que aparece.',
+      },
+      cards: {
+        title: 'Gira las cartas',
+        text: 'Dos a la vez. Uno gira cartas hasta que sale el número y el otro llena casillas.',
+      },
       clock: { title: 'Contra el reloj', text: 'Uno tras otro. ¿Quién encuentra más números?' },
     },
     seconds: 'Segundos por persona',
@@ -109,11 +121,18 @@ export const TEXTS: Record<Lang, typeof en> = {
     clockHow: 'Tienes {n} segundos. Un número equivocado cuesta {less} segundos.',
   },
   pt: {
-    intro: 'Ache o número no meio de todos os outros! Enquanto isso, a outra pessoa enche quadrados. Depois vocês trocam.',
+    intro:
+      'Ache o número no meio de todos os outros! Enquanto isso, a outra pessoa enche quadrados. Depois vocês trocam.',
     facts: ['1–6 jogadores', 'Rápido'],
     rulesOf: {
-      duel: { title: 'Encha os quadrados', text: 'Dois ao mesmo tempo. Um procura um número e o outro enche quadrados até ele aparecer.' },
-      cards: { title: 'Vire as cartas', text: 'Dois ao mesmo tempo. Um vira cartas até sair o número certo, e o outro enche quadrados.' },
+      duel: {
+        title: 'Encha os quadrados',
+        text: 'Dois ao mesmo tempo. Um procura um número e o outro enche quadrados até ele aparecer.',
+      },
+      cards: {
+        title: 'Vire as cartas',
+        text: 'Dois ao mesmo tempo. Um vira cartas até sair o número certo, e o outro enche quadrados.',
+      },
       clock: { title: 'Contra o relógio', text: 'Um depois do outro. Quem acha mais números?' },
     },
     seconds: 'Segundos por pessoa',

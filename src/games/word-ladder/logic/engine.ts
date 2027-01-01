@@ -50,9 +50,23 @@ function newLadder(lang: Lang, steps: number, used: number[], random: () => numb
   return far.length > 0 ? { goal, way: [pick(far)] } : newLadder(lang, steps, used, random);
 }
 
-export function newGame({ rule, steps }: Pick<GameConfig, 'rule' | 'steps'>, players: number, lang: Lang, first = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { rule, steps }: Pick<GameConfig, 'rule' | 'steps'>,
+  players: number,
+  lang: Lang,
+  first = 0,
+  random: () => number = Math.random
+): Game {
   const ladders: Ladder[] = [];
-  while (ladders.length < (rule === 'race' ? players : 1)) ladders.push(newLadder(lang, steps, ladders.flatMap(({ goal, way }) => [goal, way[0]]), random));
+  while (ladders.length < (rule === 'race' ? players : 1))
+    ladders.push(
+      newLadder(
+        lang,
+        steps,
+        ladders.flatMap(({ goal, way }) => [goal, way[0]]),
+        random
+      )
+    );
   return { rule, lang, steps, players, first, turn: first, ladders, turns: 0, winners: [], over: false };
 }
 

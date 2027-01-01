@@ -1,15 +1,28 @@
 import { useState } from 'react';
 import { Layers2 } from 'lucide-react';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { GameFrame } from '../../shared/GameFrame';
-import { NumberCard } from '../../shared/NumberCard';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { draw, keep, makesSeven, mustPutAway, newGame, putAway, sevensLeft, stackOf, take, targetOf, type Game, type GameConfig } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import { NumberCard } from '@/games/shared/cards/NumberCard';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  draw,
+  keep,
+  makesSeven,
+  mustPutAway,
+  newGame,
+  putAway,
+  sevensLeft,
+  stackOf,
+  take,
+  targetOf,
+  type Game,
+  type GameConfig,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../make-seven.css';
 
@@ -30,8 +43,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   const t = targetOf(game.rule);
   const countN = game.rule === 'fives' ? s.fivesN : s.sevensN;
 
-  const equation = (numbers: number[]) => `${numbers.map((n, i) => `${i === 0 ? '' : n < 0 ? ' − ' : ' + '}${num(Math.abs(n))}`).join('')} = ${num(t)}`;
-  const whatHappened = last && (last.terms ? fill(s.took, { t, name: names[last.player], how: equation(last.terms) }) : fill(s.kept, { t, name: names[last.player] }));
+  const equation = (numbers: number[]) =>
+    `${numbers.map((n, i) => `${i === 0 ? '' : n < 0 ? ' − ' : ' + '}${num(Math.abs(n))}`).join('')} = ${num(t)}`;
+  const whatHappened =
+    last &&
+    (last.terms
+      ? fill(s.took, { t, name: names[last.player], how: equation(last.terms) })
+      : fill(s.kept, { t, name: names[last.player] }));
 
   if (!ready && !over)
     return (
@@ -64,7 +82,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     setChosen(chosen.includes(i) ? chosen.filter((c) => c !== i) : [...chosen, i]);
   };
 
-  const news = over ? whatHappened : game.drawn === null ? s.start : terms ? equation(terms) : fill(full ? s.full : s.choose, { t });
+  const news = over
+    ? whatHappened
+    : game.drawn === null
+      ? s.start
+      : terms
+        ? equation(terms)
+        : fill(full ? s.full : s.choose, { t });
   return (
     <BoardLayout
       names={names}
@@ -77,19 +101,23 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       action={
         game.drawn === null ? (
           <div className="flex w-full max-w-md">
-            <button
+            <Button
               onClick={() => {
                 playSound('paper');
                 setGame(draw(game));
               }}
-              className={MAIN_BUTTON}
+              wide
             >
               <Layers2 className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.drawCard}
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex w-full max-w-md gap-2">
-            <button onClick={() => end(take(game, chosen))} disabled={!terms} className="min-w-0 flex-1 rounded-full bg-ink px-3 py-3 leading-tight font-extrabold text-paper transition active:scale-95 disabled:opacity-40">
+            <button
+              onClick={() => end(take(game, chosen))}
+              disabled={!terms}
+              className="min-w-0 flex-1 rounded-full bg-ink px-3 py-3 leading-tight font-extrabold text-paper transition active:scale-95 disabled:opacity-40"
+            >
               {fill(s.take, { t })}
             </button>
             <button
@@ -107,7 +135,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       onQuit={onQuit}
     >
       <div className="board-table seven-table">
-        <div className="seven-row" style={{ '--n': stackOf(game.rule) } as React.CSSProperties} role="img" aria-label={count(countN, sevensLeft(game))}>
+        <div
+          className="seven-row"
+          style={{ '--n': stackOf(game.rule) } as React.CSSProperties}
+          role="img"
+          aria-label={count(countN, sevensLeft(game))}
+        >
           {Array.from({ length: stackOf(game.rule) }, (_, i) => (
             <span key={i} className={i < sevensLeft(game) ? '' : 'seven-gone'}>
               <NumberCard value={t} color={SEVEN_COLOR} className="seven-card" />
@@ -119,7 +152,8 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
             {/* everybody's sevens */}
             {game.sevens.map((n, p) => (
               <p key={p} className="flex min-w-0 items-center gap-2 font-bold">
-                <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: PLAYER_COLORS[p] }} /> {count(countN, n)}
+                <span className="h-4 w-4 shrink-0 rounded-full" style={{ background: PLAYER_COLORS[p] }} />{' '}
+                {count(countN, n)}
               </p>
             ))}
           </div>

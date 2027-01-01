@@ -1,6 +1,19 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { areNext, boardsFor, draw, finishedBoards, isDone, isOver, join, newBoard, newGame, next, type Game, type Rule } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  areNext,
+  boardsFor,
+  draw,
+  finishedBoards,
+  isDone,
+  isOver,
+  join,
+  newBoard,
+  newGame,
+  next,
+  type Game,
+  type Rule,
+} from './engine';
 
 test('only equal things can be joined, and only once', () => {
   const game: Game = { ...newGame('color', 1), board: { kind: 'pairs', left: [1, 2, 3], right: [3, 1, 2], done: [] } };
@@ -13,7 +26,17 @@ test('only equal things can be joined, and only once', () => {
 });
 
 test('only lines of the figure can be drawn, in any order and direction', () => {
-  const game: Game = { ...newGame('copy', 1), board: { kind: 'figure', figure: [[0, 1], [1, 4]], done: [] } };
+  const game: Game = {
+    ...newGame('copy', 1),
+    board: {
+      kind: 'figure',
+      figure: [
+        [0, 1],
+        [1, 4],
+      ],
+      done: [],
+    },
+  };
   expect(draw(game, 0, 4)).toBe(game);
   const one = draw(game, 4, 1);
   expect(draw(one, 1, 4)).toBe(one);
@@ -21,7 +44,13 @@ test('only lines of the figure can be drawn, in any order and direction', () => 
 });
 
 test('dots next to each other', () => {
-  expect([areNext(0, 1), areNext(0, 4), areNext(2, 3), areNext(0, 2), areNext(4, 4)]).toEqual([true, true, false, false, false]);
+  expect([areNext(0, 1), areNext(0, 4), areNext(2, 3), areNext(0, 2), areNext(4, 4)]).toEqual([
+    true,
+    true,
+    false,
+    false,
+    false,
+  ]);
 });
 
 test('new boards: the same things on both sides in another order, or a figure of single steps', () => {

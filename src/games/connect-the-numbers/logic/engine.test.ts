@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { between, toSegment, type Point } from '../../shared/strokes';
-import { seeded } from '../../shared/testRandom';
+import { between, toSegment, type Point } from '@/games/shared/logic/strokes';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { join, miss, newGame, PAIRS, SIZE, touches, type Game, type Rule } from './engine';
 
 const p = (x: number, y: number): Point => ({ x, y });
@@ -15,7 +15,14 @@ test('distances between lines', () => {
 /** A small board: 1 at the left and right, 2 at the top and bottom, and a 3 in each lower corner. */
 const small = (rule: Rule, players = 2): Game => ({
   ...newGame({ rule, pairs: 6 }, players, 0, seeded(1)),
-  dots: [{ n: 1, x: 10, y: 50 }, { n: 1, x: 90, y: 50 }, { n: 2, x: 50, y: 10 }, { n: 2, x: 50, y: 80 }, { n: 3, x: 10, y: 95 }, { n: 3, x: 90, y: 95 }],
+  dots: [
+    { n: 1, x: 10, y: 50 },
+    { n: 1, x: 90, y: 50 },
+    { n: 2, x: 50, y: 10 },
+    { n: 2, x: 50, y: 80 },
+    { n: 3, x: 10, y: 95 },
+    { n: 3, x: 90, y: 95 },
+  ],
 });
 
 test('a free line joins two numbers; one that crosses or touches is a mistake', () => {
@@ -38,7 +45,12 @@ test('points: the game ends when nobody finds a way or everything is joined', ()
   const end = miss(miss(one, 'touched'), 'skipped');
   expect(end.winners).toEqual([0]);
   expect(miss(end, 'skipped')).toBe(end);
-  const all = join(join(one, one.dots[4], [p(10, 95), p(90, 95)]), one.dots[2], [p(50, 10), p(3, 40), p(3, 60), p(50, 80)]);
+  const all = join(join(one, one.dots[4], [p(10, 95), p(90, 95)]), one.dots[2], [
+    p(50, 10),
+    p(3, 40),
+    p(3, 60),
+    p(50, 80),
+  ]);
   expect([all.scores, all.winners]).toEqual([[2, 1], [0]]);
 });
 
@@ -61,7 +73,7 @@ function findWay(game: Game, n: number): Point[] | null {
   const near = (d: Point) => Math.round(d.y / STEP) * (N + 1) + Math.round(d.x / STEP);
   const [start, end] = [near(from), near(to)];
   const before = new Map([[start, -1]]);
-  for (const queue = [start]; queue.length; ) {
+  for (const queue = [start]; queue.length;) {
     const i = queue.shift()!;
     if (i === end) {
       const way: Point[] = [];
@@ -84,10 +96,17 @@ test('there is nearly always a way for careful players, in any order', () => {
     for (let seed = 1; seed <= 3; seed++) {
       let game = newGame({ rule: 'points', pairs }, 2, 0, seeded(seed));
       expect(game.dots).toHaveLength(2 * pairs);
-      for (const a of game.dots) for (const b of game.dots) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(9);
+      for (const a of game.dots)
+        for (const b of game.dots) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(9);
       for (let n = 1; n <= pairs && game.winners.length === 0; n++) {
         const way = findWay(game, n);
-        game = way ? join(game, game.dots.find((d) => d.n === n)!, way) : miss(game, 'skipped');
+        game = way
+          ? join(
+              game,
+              game.dots.find((d) => d.n === n)!,
+              way
+            )
+          : miss(game, 'skipped');
         if (way) joined++;
       }
     }

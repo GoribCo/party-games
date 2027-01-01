@@ -57,7 +57,15 @@ export function cross(game: Game, choice: Choice): Game {
   const board = game.boards[game.turn];
   const numbers = numbersFor(board, game.dice, choice);
   if (numbers.length === 0) return game;
-  return endTurn({ ...game, boards: game.boards.with(game.turn, board.map((on, i) => on || numbers.includes(i + 1))), dice: null, last: { player: game.turn, dice: game.dice, numbers } });
+  return endTurn({
+    ...game,
+    boards: game.boards.with(
+      game.turn,
+      board.map((on, i) => on || numbers.includes(i + 1))
+    ),
+    dice: null,
+    last: { player: game.turn, dice: game.dice, numbers },
+  });
 }
 
 /** The round is always finished. The game ends with a full board or after the last round; most numbers wins. */
@@ -67,5 +75,10 @@ function endTurn(game: Game): Game {
   const rounds = game.rounds + 1;
   const counts = game.boards.map(crossed);
   const best = Math.max(...counts);
-  return { ...game, turn, rounds, winners: best === NUMBERS || rounds === ROUNDS ? counts.flatMap((n, p) => (n === best ? [p] : [])) : [] };
+  return {
+    ...game,
+    turn,
+    rounds,
+    winners: best === NUMBERS || rounds === ROUNDS ? counts.flatMap((n, p) => (n === best ? [p] : [])) : [],
+  };
 }

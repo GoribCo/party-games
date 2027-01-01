@@ -8,7 +8,9 @@
     "lint": "eslint src scripts art",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm test"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -23,6 +25,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
     "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",

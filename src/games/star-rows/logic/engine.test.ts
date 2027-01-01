@@ -1,11 +1,16 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { color, MAX_PLAYERS, newGame, openFaces, rolled, starsOf, type Game } from './engine';
 
 test('the last circle takes the star', () => {
   let game = { ...newGame('one', 2), lengths: [5, 5, 5, 5, 5, 5] };
   for (let i = 0; i < 5; i++) game = rolled(game, [3]);
-  expect([game.rows[2], starsOf(game, 0), starsOf(game, 1), game.last]).toEqual([[0, 1, 0, 1, 0], 1, 0, { player: 0, row: 2, star: true }]);
+  expect([game.rows[2], starsOf(game, 0), starsOf(game, 1), game.last]).toEqual([
+    [0, 1, 0, 1, 0],
+    1,
+    0,
+    { player: 0, row: 2, star: true },
+  ]);
   expect(openFaces(game)).toEqual([1, 2, 4, 5, 6]);
   expect(rolled(game, [3])).toBe(game);
 });

@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export type Player = 0 | 1;
 /**
@@ -44,13 +44,24 @@ export const isMany = (board: Board) => BOARDS[board].boards > 1;
 export const defaultConfig = (): GameConfig => ({ board: 'numbers', choice: 1, names: ['', ''] });
 export const other = (player: Player): Player => (player === 0 ? 1 : 0);
 
-export function newGame({ board, choice }: Pick<GameConfig, 'board' | 'choice'>, first: Player = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { board, choice }: Pick<GameConfig, 'board' | 'choice'>,
+  first: Player = 0,
+  random: () => number = Math.random
+): Game {
   const { columns, rows, boards } = BOARDS[board];
   const squares = Array.from({ length: columns * rows * boards }, (_, i) => i);
   return {
     board,
     choice,
-    numbers: board === 'numbers' ? shuffle(squares, random).map((n) => n + 1) : board === 'colors' ? squares.map((i) => Math.floor(i / columns) + 1) : board === 'nine' ? squares.map((i) => boardOf(board, i) + 1) : squares.map((i) => boardOf(board, i) * columns + (i % columns) + 1),
+    numbers:
+      board === 'numbers'
+        ? shuffle(squares, random).map((n) => n + 1)
+        : board === 'colors'
+          ? squares.map((i) => Math.floor(i / columns) + 1)
+          : board === 'nine'
+            ? squares.map((i) => boardOf(board, i) + 1)
+            : squares.map((i) => boardOf(board, i) * columns + (i % columns) + 1),
     owners: squares.map(() => null),
     deck: shuffle(squares, random),
     drawn: [],
@@ -61,15 +72,20 @@ export function newGame({ board, choice }: Pick<GameConfig, 'board' | 'choice'>,
 }
 
 /** Which of the boards a square is on. */
-export const boardOf = (board: Board, square: number) => Math.floor(square / (BOARDS[board].columns * BOARDS[board].rows));
+export const boardOf = (board: Board, square: number) =>
+  Math.floor(square / (BOARDS[board].columns * BOARDS[board].rows));
 /** Boards this player has won. */
-export const boardsWon = (game: Game, player: Player) => game.lines.filter(([square]) => game.owners[square] === player).length;
+export const boardsWon = (game: Game, player: Player) =>
+  game.lines.filter(([square]) => game.owners[square] === player).length;
 /** Whether somebody has three in a row on the board of this square, so that nobody can go there any more. */
-export const isClosed = (game: Game, square: number) => game.lines.some((line) => boardOf(game.board, line[0]) === boardOf(game.board, square));
+export const isClosed = (game: Game, square: number) =>
+  game.lines.some((line) => boardOf(game.board, line[0]) === boardOf(game.board, square));
 
 /** One of one board, two of three, or five of nine. */
 const enough = (board: Board) => Math.ceil(BOARDS[board].boards / 2);
-export const isOver = (game: Game) => ([0, 1] as const).some((player) => boardsWon(game, player) >= enough(game.board)) || game.deck.length + game.drawn.length === 0;
+export const isOver = (game: Game) =>
+  ([0, 1] as const).some((player) => boardsWon(game, player) >= enough(game.board)) ||
+  game.deck.length + game.drawn.length === 0;
 /** Null for a draw, and while the game goes on. */
 export function winnerOf(game: Game): Player | null {
   const lead = boardsWon(game, 0) - boardsWon(game, 1);
@@ -79,24 +95,53 @@ export function winnerOf(game: Game): Player | null {
 /** Takes the cards for this turn from the deck. Two cards are never the same. */
 export function draw(game: Game): Game {
   if (isOver(game) || game.drawn.length > 0) return game;
-  const drawn = game.deck.filter((card, i) => (isMany(game.board) ? game.deck.findIndex((c) => game.numbers[c] === game.numbers[card]) === i : true)).slice(0, game.choice);
+  const drawn = game.deck
+    .filter((card, i) =>
+      isMany(game.board) ? game.deck.findIndex((c) => game.numbers[c] === game.numbers[card]) === i : true
+    )
+    .slice(0, game.choice);
   return { ...game, drawn, deck: game.deck.filter((card) => !drawn.includes(card)) };
 }
 
 /** The squares the player may take now: those of the drawn cards, and with several boards any free one in their column or board. */
 export const openSquares = (game: Game): number[] =>
-  !isMany(game.board) ? game.drawn : game.owners.flatMap((owner, square) => (owner === null && !isClosed(game, square) && game.drawn.some((card) => game.numbers[card] === game.numbers[square]) ? [square] : []));
+  !isMany(game.board)
+    ? game.drawn
+    : game.owners.flatMap((owner, square) =>
+        owner === null &&
+        !isClosed(game, square) &&
+        game.drawn.some((card) => game.numbers[card] === game.numbers[square])
+          ? [square]
+          : []
+      );
 
 /** Plays one of the drawn cards. The other card goes back into the deck. */
 export function claim(game: Game, square: number, random: () => number = Math.random): Game {
   if (isOver(game) || !openSquares(game).includes(square)) return game;
   const owners = game.owners.with(square, game.turn);
   const line = findLine(game.board, owners, square);
-  const after: Game = { ...game, owners, drawn: [], turn: other(game.turn), last: { player: game.turn, square }, lines: line ? [...game.lines, line] : game.lines };
-  const played = game.drawn.find((card) => game.numbers[card] === game.numbers[square] && (isMany(game.board) || card === square));
+  const after: Game = {
+    ...game,
+    owners,
+    drawn: [],
+    turn: other(game.turn),
+    last: { player: game.turn, square },
+    lines: line ? [...game.lines, line] : game.lines,
+  };
+  const played = game.drawn.find(
+    (card) => game.numbers[card] === game.numbers[square] && (isMany(game.board) || card === square)
+  );
   // the deck keeps as many cards of a number as there are free squares for it
-  const spare = [...game.deck, ...game.drawn.filter((card) => card !== played)].map((card) => (card === square ? played! : card));
-  return { ...after, deck: shuffle(spare.filter((card) => !isClosed(after, card)), random) };
+  const spare = [...game.deck, ...game.drawn.filter((card) => card !== played)].map((card) =>
+    card === square ? played! : card
+  );
+  return {
+    ...after,
+    deck: shuffle(
+      spare.filter((card) => !isClosed(after, card)),
+      random
+    ),
+  };
 }
 
 /** Three squares of one player in a row through this square: across, down or slanting. */
@@ -109,7 +154,12 @@ function findLine(board: Board, owners: Game['owners'], square: number): number[
     const [cx, cy] = [x + step * dx, y + step * dy];
     return cx >= 0 && cx < columns && cy >= 0 && cy < rows ? start + cy * columns + cx : null;
   };
-  for (const [dx, dy] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
+  for (const [dx, dy] of [
+    [1, 0],
+    [0, 1],
+    [1, 1],
+    [1, -1],
+  ]) {
     for (let from = 1 - IN_A_ROW; from <= 0; from++) {
       const line = Array.from({ length: IN_A_ROW }, (_, i) => at(from + i, dx, dy));
       if (line.every((s): s is number => s !== null && owners[s] === owners[square])) return line;

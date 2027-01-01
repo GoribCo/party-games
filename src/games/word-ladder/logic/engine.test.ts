@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Lang } from '@/i18n/strings';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { climb, hintFor, ladderOf, MAX_ROUNDS, newGame, STEPS, stepsLeft, wordNow, type Game } from './engine';
 import { choicesAt, MOST_OPTIONS, netOf, optionsAt, stepsFrom } from './net';
 
@@ -28,7 +28,10 @@ test.each(LANGS)('%s: ladders are as long as asked for', (lang) => {
 });
 
 test('from cold to warm: only one letter at a time, and only words', () => {
-  let game: Game = { ...newGame({ rule: 'together', steps: 4 }, 2, 'en'), ladders: [{ goal: at('en', 'warm'), way: [at('en', 'cold')] }] };
+  let game: Game = {
+    ...newGame({ rule: 'together', steps: 4 }, 2, 'en'),
+    ladders: [{ goal: at('en', 'warm'), way: [at('en', 'cold')] }],
+  };
   expect(climb(game, at('en', 'warm'))).toBe(game);
   expect(climb(game, at('en', 'cold'))).toBe(game);
   for (const word of ['cord', 'word', 'ward', 'warm']) {
@@ -57,7 +60,8 @@ test('of many letters only some are shown, and always one that leads closer', ()
         const some = choicesAt(net, word, place, goal, 'bn');
         expect(some.length).toBe(Math.min(MOST_OPTIONS, all.length));
         if (all.length > some.length) cut++;
-        if (all.some((o) => steps[o.word] < steps[word])) expect(some.some((o) => steps[o.word] < steps[word])).toBe(true);
+        if (all.some((o) => steps[o.word] < steps[word]))
+          expect(some.some((o) => steps[o.word] < steps[word])).toBe(true);
       })
     );
   }
@@ -72,7 +76,9 @@ test('a hint always leads closer', () => {
       const ladder = ladderOf(game, 0);
       expect(stepsLeft(game, ladder)).toBe(i);
       const steps = stepsFrom(netOf(lang), ladder.goal);
-      const best = optionsAt(netOf(lang), wordNow(ladder), hintFor(game), lang).sort((a, b) => steps[a.word] - steps[b.word])[0];
+      const best = optionsAt(netOf(lang), wordNow(ladder), hintFor(game), lang).sort(
+        (a, b) => steps[a.word] - steps[b.word]
+      )[0];
       game = climb(game, best.word);
     }
     expect(game.over).toBe(true);
@@ -89,7 +95,12 @@ test('a race: the round is finished, ends at the latest after the last one, and 
       const steps = stepsFrom(netOf(game.lang), ladder.goal);
       const next = netOf(game.lang).next[wordNow(ladder)];
       // a good step half of the time
-      game = climb(game, random() < 0.5 ? next.find((to) => steps[to] < steps[wordNow(ladder)])! : next[Math.floor(random() * next.length)]);
+      game = climb(
+        game,
+        random() < 0.5
+          ? next.find((to) => steps[to] < steps[wordNow(ladder)])!
+          : next[Math.floor(random() * next.length)]
+      );
     }
     expect(game.turns % 3).toBe(0);
     expect(game.turns).toBeLessThanOrEqual(MAX_ROUNDS * 3);

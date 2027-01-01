@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { newGame, pull, ROADS } from './engine';
 
 test('each player pulls the candy toward the own end', () => {

@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { countFilled, totalSlots } from '../logic/engine';
 
@@ -28,18 +28,11 @@ function TurnIndicatorBase({ player, turnNumber, rolling }: TurnIndicatorProps) 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="truncate text-base font-extrabold sm:text-lg">{player.name}</span>
-          {rolling && (
-            <span className="hidden text-xs font-bold text-white sm:inline">
-              {s.rolling}
-            </span>
-          )}
+          {rolling && <span className="hidden text-xs font-bold text-white sm:inline">{s.rolling}</span>}
         </div>
         <div className="mt-1 flex items-center gap-2">
           <div className="h-1.5 w-full max-w-[160px] overflow-hidden rounded-full bg-white/25">
-            <div
-              className="h-full rounded-full bg-white transition-all duration-500"
-              style={{ width: `${pct}%` }}
-            />
+            <div className="h-full rounded-full bg-white transition-all duration-500" style={{ width: `${pct}%` }} />
           </div>
           <span className="shrink-0 text-[11px] font-bold tabular-nums text-white">
             {num(filled)}/{num(total)}

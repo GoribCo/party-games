@@ -27,7 +27,11 @@ const subscribe = (update: () => void) => {
 
 /** A saved choice, or null for the default. */
 export function useSetting(key: Setting) {
-  const value = useSyncExternalStore(subscribe, () => read(key), () => null);
+  const value = useSyncExternalStore(
+    subscribe,
+    () => read(key),
+    () => null
+  );
   const save = useCallback(
     (next: string | null) => {
       try {
@@ -57,7 +61,9 @@ export function useText() {
   return useMemo(() => {
     const num = (n: number) => n.toLocaleString(lang);
     const t = (key: StringKey, vars: Record<string, string | number> = {}) =>
-      STRINGS[lang][key].replace(/\{(\w+)\}/g, (_, name: string) => (typeof vars[name] === 'number' ? num(vars[name]) : vars[name]));
+      STRINGS[lang][key].replace(/\{(\w+)\}/g, (_, name: string) =>
+        typeof vars[name] === 'number' ? num(vars[name]) : vars[name]
+      );
 
     const players = (min: number, max: number) =>
       max === 1 ? t('onePlayer') : min === max ? t('exactPlayers', { n: max }) : t('players', { min, max });

@@ -31,14 +31,31 @@ export interface Game {
 }
 
 export const defaultConfig = (): GameConfig => ({ size: 7, names: ['', ''] });
-export const newGame = (size: number, players: number, first = 0): Game => ({ size, players, groups: [], first, turns: 0, turn: first, die: 0, ending: false, last: null, winners: [] });
+export const newGame = (size: number, players: number, first = 0): Game => ({
+  size,
+  players,
+  groups: [],
+  first,
+  turns: 0,
+  turn: first,
+  die: 0,
+  ending: false,
+  last: null,
+  winners: [],
+});
 
-export const pointsOf = (game: Game, player: number) => game.groups.reduce((sum, g) => sum + (g.player === player ? g.dots.length : 0), 0);
+export const pointsOf = (game: Game, player: number) =>
+  game.groups.reduce((sum, g) => sum + (g.player === player ? g.dots.length : 0), 0);
 
 /** The dots beside, above and below. */
 export function besides(dot: number, size: number): number[] {
   const column = dot % size;
-  return [...(dot >= size ? [dot - size] : []), ...(column > 0 ? [dot - 1] : []), ...(column < size - 1 ? [dot + 1] : []), ...(dot < size * (size - 1) ? [dot + size] : [])];
+  return [
+    ...(dot >= size ? [dot - size] : []),
+    ...(column > 0 ? [dot - 1] : []),
+    ...(column < size - 1 ? [dot + 1] : []),
+    ...(dot < size * (size - 1) ? [dot + size] : []),
+  ];
 }
 
 const freeDots = (game: Game) => {
@@ -63,7 +80,10 @@ export function roomOf(game: Game): number[] {
 /** The dots that can come next: in a place with enough room, and then always beside one already chosen. */
 export function nextDots(game: Game, chosen: number[]): number[] {
   const room = roomOf(game);
-  const open = chosen.length === 0 ? room.map((_, i) => i) : [...new Set(chosen.flatMap((dot) => besides(dot, game.size)))].filter((dot) => !chosen.includes(dot));
+  const open =
+    chosen.length === 0
+      ? room.map((_, i) => i)
+      : [...new Set(chosen.flatMap((dot) => besides(dot, game.size)))].filter((dot) => !chosen.includes(dot));
   return game.die > chosen.length ? open.filter((dot) => room[dot] >= game.die) : [];
 }
 
@@ -77,7 +97,12 @@ export function rolled(game: Game, value: number): Game {
 export function circle(game: Game, dots: number[]): Game {
   if (game.die === 0 || dots.length !== game.die || new Set(dots).size !== dots.length) return game;
   for (let i = 0; i < dots.length; i++) if (!nextDots(game, dots.slice(0, i)).includes(dots[i])) return game;
-  return next({ ...game, groups: [...game.groups, { player: game.turn, dots }], die: 0, last: { player: game.turn, value: game.die, dots: dots.length } });
+  return next({
+    ...game,
+    groups: [...game.groups, { player: game.turn, dots }],
+    die: 0,
+    last: { player: game.turn, value: game.die, dots: dots.length },
+  });
 }
 
 /** Every second round goes the other way round. Otherwise the last player would always find the least room. */
@@ -89,7 +114,8 @@ function playerAt(turns: number, players: number, first: number): number {
 function next(game: Game): Game {
   const full = game.groups.reduce((sum, g) => sum + g.dots.length, 0) === game.size * game.size;
   const turns = game.turns + 1;
-  if (!full && !(game.ending && turns % game.players === 0)) return { ...game, turns, turn: playerAt(turns, game.players, game.first) };
+  if (!full && !(game.ending && turns % game.players === 0))
+    return { ...game, turns, turn: playerAt(turns, game.players, game.first) };
   const points = Array.from({ length: game.players }, (_, p) => pointsOf(game, p));
   return { ...game, winners: points.flatMap((n, p) => (n === Math.max(...points) ? [p] : [])) };
 }

@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export type Player = number;
 /** One of the pictures, from 0. */
@@ -49,10 +49,19 @@ export const PICTURES = 12;
 
 export const defaultConfig = (): GameConfig => ({ size: 6, seconds: 10, rounds: 3, names: ['', ''] });
 
-const deal = (size: number, random: () => number) => shuffle(Array.from({ length: PICTURES }, (_, i) => i), random).slice(0, size);
-const empty = (players: number, size: number): Game['answers'] => Array.from({ length: players }, () => Array(size).fill(null));
+const deal = (size: number, random: () => number) =>
+  shuffle(
+    Array.from({ length: PICTURES }, (_, i) => i),
+    random
+  ).slice(0, size);
+const empty = (players: number, size: number): Game['answers'] =>
+  Array.from({ length: players }, () => Array(size).fill(null));
 
-export function newGame({ size, rounds, names }: Pick<GameConfig, 'size' | 'rounds' | 'names'>, first: Player = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { size, rounds, names }: Pick<GameConfig, 'size' | 'rounds' | 'names'>,
+  first: Player = 0,
+  random: () => number = Math.random
+): Game {
   return {
     players: names.length,
     rounds,
@@ -67,10 +76,12 @@ export function newGame({ size, rounds, names }: Pick<GameConfig, 'size' | 'roun
 }
 
 /** How many pictures a player put in the right place in this round. */
-export const rightPlaces = (game: Game, player: Player) => game.table.filter((picture, place) => game.answers[player][place] === picture).length;
+export const rightPlaces = (game: Game, player: Player) =>
+  game.table.filter((picture, place) => game.answers[player][place] === picture).length;
 
 export const show = (game: Game): Game => (game.phase === 'ready' ? { ...game, phase: 'look' } : game);
-export const hide = (game: Game): Game => (game.phase === 'look' ? { ...game, phase: game.players === 1 ? 'place' : 'pass' } : game);
+export const hide = (game: Game): Game =>
+  game.phase === 'look' ? { ...game, phase: game.players === 1 ? 'place' : 'pass' } : game;
 export const takePhone = (game: Game): Game => (game.phase === 'pass' ? { ...game, phase: 'place' } : game);
 
 /** Puts a picture on a place, or with null takes it away. A picture that lies somewhere else moves. */
@@ -108,7 +119,9 @@ export function nextRound(game: Game, random: () => number = Math.random): Game 
 }
 
 /** Players from most points to fewest. */
-export const ranking = (game: Game): Player[] => game.scores.map((_, p) => p).sort((a, b) => game.scores[b] - game.scores[a]);
+export const ranking = (game: Game): Player[] =>
+  game.scores.map((_, p) => p).sort((a, b) => game.scores[b] - game.scores[a]);
 
 /** Who has won, more than one with the same points. */
-export const winners = (game: Game): Player[] => (game.phase === 'over' ? ranking(game).filter((p) => game.scores[p] === Math.max(...game.scores)) : []);
+export const winners = (game: Game): Player[] =>
+  game.phase === 'over' ? ranking(game).filter((p) => game.scores[p] === Math.max(...game.scores)) : [];

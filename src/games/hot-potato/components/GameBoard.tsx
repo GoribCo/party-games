@@ -1,13 +1,28 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { ArrowRight, Flame, Shuffle } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
-import { bang, fuse, goOn, HEARTS, isOut, light, newGame, nextHolder, otherTopic, pass, roundOf, ROUNDS, winnersOf, type GameConfig } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  bang,
+  fuse,
+  goOn,
+  HEARTS,
+  isOut,
+  light,
+  newGame,
+  nextHolder,
+  otherTopic,
+  pass,
+  roundOf,
+  ROUNDS,
+  winnersOf,
+  type GameConfig,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Potato } from './Potato';
 import '../hot-potato.css';
@@ -90,24 +105,40 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       names={names}
       active={over ? (winners.length === 1 ? winners[0] : null) : holder}
       value={(p) => (rule === 'stay' ? num(bangs[p]) : hearts(p) > 0 ? '♥'.repeat(hearts(p)) : '–')}
-      valueLabel={(p) => (rule === 'stay' ? count(s.bangs, bangs[p]) : isOut(game, p) ? fill(s.isOut, { name: names[p] }) : count(s.heartsLeft, hearts(p)))}
-      title={over ? winTitle(winners.map((p) => names[p])) : phase === 'bang' ? fill(s.bang, { name: names[holder] }) : running ? fill(s.turn, { name: names[holder] }) : fill(s.starts, { name: names[holder] })}
+      valueLabel={(p) =>
+        rule === 'stay'
+          ? count(s.bangs, bangs[p])
+          : isOut(game, p)
+            ? fill(s.isOut, { name: names[p] })
+            : count(s.heartsLeft, hearts(p))
+      }
+      title={
+        over
+          ? winTitle(winners.map((p) => names[p]))
+          : phase === 'bang'
+            ? fill(s.bang, { name: names[holder] })
+            : running
+              ? fill(s.turn, { name: names[holder] })
+              : fill(s.starts, { name: names[holder] })
+      }
       news={news}
       warn={phase === 'bang'}
       over={over}
       action={
         running ? (
-          <p className="max-w-md text-center text-lg leading-tight font-bold sideways:text-base">{fill(s.tapPass, { name: names[nextHolder(game)] })}</p>
+          <p className="max-w-md text-center text-lg leading-tight font-bold sideways:text-base">
+            {fill(s.tapPass, { name: names[nextHolder(game)] })}
+          </p>
         ) : phase === 'bang' ? (
-          <button
+          <Button
             onClick={() => {
               playSound('tap');
               setGame(goOn(game));
             }}
-            className={MAIN_BUTTON}
+            wide
           >
             {s.next} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
           <div className="grid w-full max-w-md grid-cols-2 gap-3 *:flex *:min-w-0 *:items-center *:justify-center *:gap-2 *:rounded-full *:px-2 *:py-3.5 *:leading-tight *:font-extrabold *:transition *:active:scale-95 sideways:*:py-2">
             <button onClick={() => setGame(otherTopic(game))} className="border border-ink/25">
@@ -124,7 +155,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       onQuit={onQuit}
     >
       {running ? (
-        <button onClick={give} disabled={!settled} className="potato-table potato-hand" style={colors} aria-label={`${topic}. ${fill(s.tapPass, { name: names[nextHolder(game)] })}`}>
+        <button
+          onClick={give}
+          disabled={!settled}
+          className="potato-table potato-hand"
+          style={colors}
+          aria-label={`${topic}. ${fill(s.tapPass, { name: names[nextHolder(game)] })}`}
+        >
           {card}
         </button>
       ) : (

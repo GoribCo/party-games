@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import { DrawButton } from '../../shared/DrawButton';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DrawButton } from '@/games/shared/cards/DrawButton';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import { Button } from '@/games/shared/ui/Button';
 import { draw, DRAWN, newGame, PLACES, put, ROUNDS, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../countdown.css';
@@ -50,20 +50,24 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       news={over || card !== null ? news : `${news} ${fill(s.roundOf, { n: game.rounds + 1, all: ROUNDS })}`}
       over={over}
       action={
-        <DrawButton cards={card !== null ? [card] : (last?.cards ?? Array(DRAWN[config.rule]).fill(null))} disabled={shown !== game.turn} onDraw={() => show(draw(game))}>
+        <DrawButton
+          cards={card !== null ? [card] : (last?.cards ?? Array(DRAWN[config.rule]).fill(null))}
+          disabled={shown !== game.turn}
+          onDraw={() => show(draw(game))}
+        >
           {card !== null ? (
             <>
-              <button onClick={() => show(put(game, true))} className={`${MAIN_BUTTON} px-2!`}>
+              <Button onClick={() => show(put(game, true))} wide className="px-2!">
                 {s.lay}
-              </button>
-              <button onClick={() => show(put(game, false))} className={`${MAIN_BUTTON} bg-ink/15! px-2! text-ink!`}>
+              </Button>
+              <Button onClick={() => show(put(game, false))} wide className="bg-ink/15! px-2! text-ink!">
                 {s.putAway}
-              </button>
+              </Button>
             </>
           ) : config.rule === 'next' ? (
-            <button onClick={() => show(draw(game))} disabled={shown !== game.turn} className={`${MAIN_BUTTON} px-2! text-base!`}>
+            <Button onClick={() => show(draw(game))} disabled={shown !== game.turn} wide className="px-2! text-base!">
               {s.drawThree}
-            </button>
+            </Button>
           ) : null}
         </DrawButton>
       }
@@ -74,7 +78,10 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       <OwnBoards players={names.length} active={active}>
         {(p) => (
           <div className="fit-room">
-            <ol className="fit-grid" style={{ '--columns': 3, '--rows': PLACES, '--largest': '5.5rem' } as React.CSSProperties}>
+            <ol
+              className="fit-grid"
+              style={{ '--columns': 3, '--rows': PLACES, '--largest': '5.5rem' } as React.CSSProperties}
+            >
               {Array.from({ length: PLACES }, (_, i) => {
                 const laid = rows[p][i];
                 const wanted = config.rule === 'next' ? num(starts[p] - i) : '';
@@ -83,7 +90,9 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
                     key={i}
                     className={`down-step ${laid !== undefined ? 'down-laid' : i === rows[p].length ? 'down-next' : ''}`}
                     style={{ gridColumn: '1 / 2', '--step': i } as React.CSSProperties}
-                    aria-label={laid === undefined ? fill(s.stepFree, { n: i + 1 }) : fill(s.stepOf, { n: i + 1, card: laid })}
+                    aria-label={
+                      laid === undefined ? fill(s.stepFree, { n: i + 1 }) : fill(s.stepOf, { n: i + 1, card: laid })
+                    }
                   >
                     <span className="fit-number">{laid !== undefined ? num(laid) : wanted}</span>
                   </li>

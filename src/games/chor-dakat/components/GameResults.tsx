@@ -1,6 +1,6 @@
 import { Home, RotateCcw, Trophy } from 'lucide-react';
 import { ranking, type Game, type Seat } from '../logic/engine';
-import { nameWidth } from '../../shared/texts';
+import { nameWidth } from '@/games/shared/texts';
 import { useTexts } from '../texts';
 import { PlayerBadge } from './Chit';
 
@@ -24,7 +24,9 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
         <div className="text-center animate-bannerIn">
           <Trophy className="mx-auto h-9 w-9 text-accent" aria-hidden="true" />
           <h1 className="mt-1 font-display text-3xl leading-tight font-bold wrap-break-word">
-            {fill(winners.length > 1 ? s.winTogether : s.wins, { name: winners.map((w) => seats[w.player].name).join(' & ') })}
+            {fill(winners.length > 1 ? s.winTogether : s.wins, {
+              name: winners.map((w) => seats[w.player].name).join(' & '),
+            })}
           </h1>
           <p className="font-semibold text-dim">{fill(s.points, { n: winners[0].total })}</p>
         </div>
@@ -41,7 +43,10 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
                   <PlayerBadge player={p} name={seat.name} className="mx-auto mb-1 h-7 w-7 text-sm" />
                   <span className="@container block">
                     {/* smaller letters rather than a name cut short */}
-                    <span className="block truncate" style={{ fontSize: `clamp(8px, calc(100cqw / ${nameWidth(seat.name, 0.6)}), 12px)` }}>
+                    <span
+                      className="block truncate"
+                      style={{ fontSize: `clamp(8px, calc(100cqw / ${nameWidth(seat.name, 0.6)}), 12px)` }}
+                    >
                       {seat.name}
                     </span>
                   </span>
@@ -56,7 +61,10 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
                   {num(i + 1)}
                 </th>
                 {points.map((n, p) => (
-                  <td key={p} className={`py-0.5 font-hand in-lang-indic:font-display text-xl ${n ? '' : 'text-[#b3261e]'}`}>
+                  <td
+                    key={p}
+                    className={`py-0.5 font-hand in-lang-indic:font-display text-xl ${n ? '' : 'text-[#b3261e]'}`}
+                  >
                     {num(n)}
                   </td>
                 ))}

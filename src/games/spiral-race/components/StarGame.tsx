@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
 import type { GameConfig } from '../logic/engine';
 import { newStar, openFields, rollStar } from '../logic/star';
 import { TEXTS } from '../texts';
@@ -30,7 +30,11 @@ export function StarGame({ names, first, onAgain, onHome, onQuit }: PlayProps<Ga
     vibrate(25);
     setGame(next);
   };
-  const news = over ? s.reached : last ? fill(last.field === null ? s.numberGone : s.numberOut, { name: names[last.player], n: last.value }) : s.starts.star;
+  const news = over
+    ? s.reached
+    : last
+      ? fill(last.field === null ? s.numberGone : s.numberOut, { name: names[last.player], n: last.value })
+      : s.starts.star;
 
   return (
     <BoardLayout
@@ -50,13 +54,28 @@ export function StarGame({ names, first, onAgain, onHome, onQuit }: PlayProps<Ga
         <rect width="100" height="100" rx="5" fill="var(--table)" />
         {roads.map((road, p) => (
           <g key={p}>
-            <polyline points={[...road.map((_, i) => at(p, i)), { x: 50, y: 50 }].map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ')} fill="none" stroke="#fff" strokeWidth="3.2" strokeLinejoin="round" opacity="0.65" />
+            <polyline
+              points={[...road.map((_, i) => at(p, i)), { x: 50, y: 50 }]
+                .map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`)
+                .join(' ')}
+              fill="none"
+              stroke="#fff"
+              strokeWidth="3.2"
+              strokeLinejoin="round"
+              opacity="0.65"
+            />
             {road.map((n, i) => {
               const { x, y } = at(p, i);
               const on = crossed[p][i];
               return (
                 <g key={n} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}>
-                  <circle r={RADIUS} fill={on ? PLAYER_COLORS[p] : '#fff'} stroke={PLAYER_COLORS[p]} strokeWidth="1.2" className="transition-[fill] duration-300" />
+                  <circle
+                    r={RADIUS}
+                    fill={on ? PLAYER_COLORS[p] : '#fff'}
+                    stroke={PLAYER_COLORS[p]}
+                    strokeWidth="1.2"
+                    className="transition-[fill] duration-300"
+                  />
                   <text textAnchor="middle" dy="0.35em" fontSize="9" fontWeight="800" fill={on ? '#fff' : '#17203a'}>
                     {num(n)}
                   </text>
@@ -75,7 +94,14 @@ export function StarGame({ names, first, onAgain, onHome, onQuit }: PlayProps<Ga
             </text>
           </g>
         ))}
-        <path transform="translate(33.2 33.2) scale(1.4)" d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1 7 14.1 1.8 9.2l7.1-.9z" fill="#e9b949" stroke="#fff" strokeWidth="1" strokeLinejoin="round" />
+        <path
+          transform="translate(33.2 33.2) scale(1.4)"
+          d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1 7 14.1 1.8 9.2l7.1-.9z"
+          fill="#e9b949"
+          stroke="#fff"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
       </svg>
     </BoardLayout>
   );

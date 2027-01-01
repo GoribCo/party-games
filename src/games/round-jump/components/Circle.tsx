@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { MIDDLE, movesOf, RING, type Game, type Move, type Place, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -30,7 +30,12 @@ export function Circle({ game, names, onMove }: CircleProps) {
   const [picked, setPicked] = useState<{ move: number; piece: number } | null>(null);
   const movable = [...new Set(moves.map((m) => m.piece))];
   // a choice counts only for the move it was made in; with one piece able to move there is nothing to choose
-  const piece = picked?.move === game.moves && movable.includes(picked.piece) ? picked.piece : movable.length === 1 ? movable[0] : null;
+  const piece =
+    picked?.move === game.moves && movable.includes(picked.piece)
+      ? picked.piece
+      : movable.length === 1
+        ? movable[0]
+        : null;
 
   return (
     <div className="board-table">
@@ -62,7 +67,11 @@ export function Circle({ game, names, onMove }: CircleProps) {
               >
                 <circle r="9" fill={PLAYER_COLORS[player]} />
                 {/* a ring for one player and a dot for the other, so colour is not the only sign */}
-                {player === 0 ? <circle r="4.2" fill="none" stroke="#fff" strokeWidth="1.8" /> : <circle r="2.8" fill="#fff" />}
+                {player === 0 ? (
+                  <circle r="4.2" fill="none" stroke="#fff" strokeWidth="1.8" />
+                ) : (
+                  <circle r="2.8" fill="#fff" />
+                )}
               </g>
             );
           })
@@ -70,7 +79,17 @@ export function Circle({ game, names, onMove }: CircleProps) {
         {moves
           .filter((m) => m.piece === piece)
           .map((m) => (
-            <circle key={m.to} cx={at(m.to)[0]} cy={at(m.to)[1]} r="8" className="jump-target" role="button" tabIndex={0} aria-label={fill(s.moveTo, { n: m.to + 1 })} {...press(() => onMove?.(m))} />
+            <circle
+              key={m.to}
+              cx={at(m.to)[0]}
+              cy={at(m.to)[1]}
+              r="8"
+              className="jump-target"
+              role="button"
+              tabIndex={0}
+              aria-label={fill(s.moveTo, { n: m.to + 1 })}
+              {...press(() => onMove?.(m))}
+            />
           ))}
       </svg>
     </div>

@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Poison one candy in secret, then take turns taking candies. Take a poisoned one and you are out. The last player left wins!',
+  intro:
+    'Poison one candy in secret, then take turns taking candies. Take a poisoned one and you are out. The last player left wins!',
   facts: ['2–6 players', '12–24 candies'],
   rulesOf: {
     secret: { title: 'Secret poison', text: 'Each player poisons one candy. You know yours, but not the others.' },
@@ -64,10 +65,14 @@ export const TEXTS: Record<Lang, typeof en> = {
     poisonedN: 'লজেন্স {n}, বিষ দেওয়া, নিয়েছে {name}',
   },
   es: {
-    intro: 'Envenena un caramelo en secreto y luego tomad caramelos por turnos. Si tomas uno envenenado, quedas fuera. ¡Gana quien quede al final!',
+    intro:
+      'Envenena un caramelo en secreto y luego tomad caramelos por turnos. Si tomas uno envenenado, quedas fuera. ¡Gana quien quede al final!',
     facts: ['2–6 jugadores', '12–24 caramelos'],
     rulesOf: {
-      secret: { title: 'Veneno secreto', text: 'Cada persona envenena un caramelo. Conoces el tuyo, pero no los demás.' },
+      secret: {
+        title: 'Veneno secreto',
+        text: 'Cada persona envenena un caramelo. Conoces el tuyo, pero no los demás.',
+      },
       hidden: { title: 'Nadie lo sabe', text: 'El teléfono esconde los venenos. Sin secretos: solo suerte y nervios.' },
     },
     candies: 'Caramelos en la mesa',
@@ -94,7 +99,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     poisonedN: 'Caramelo {n}, envenenado, lo tomó {name}',
   },
   pt: {
-    intro: 'Envenene um doce em segredo e depois peguem doces, um de cada vez. Quem pegar um envenenado está fora. Vence quem sobrar!',
+    intro:
+      'Envenene um doce em segredo e depois peguem doces, um de cada vez. Quem pegar um envenenado está fora. Vence quem sobrar!',
     facts: ['2–6 jogadores', '12–24 doces'],
     rulesOf: {
       secret: { title: 'Veneno secreto', text: 'Cada pessoa envenena um doce. Você conhece o seu, mas não os outros.' },

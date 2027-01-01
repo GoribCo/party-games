@@ -1,6 +1,16 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { chooseSecret, compare, DIGIT_CHOICES, guess, hasFound, isAllowed, newGame, nextChooser, type Game } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  chooseSecret,
+  compare,
+  DIGIT_CHOICES,
+  guess,
+  hasFound,
+  isAllowed,
+  newGame,
+  nextChooser,
+  type Game,
+} from './engine';
 
 const ready = (): Game => chooseSecret(chooseSecret(newGame({ digits: 4, names: ['', ''] }), 0, '1234'), 1, '5678');
 
@@ -41,7 +51,9 @@ test('alone, the phone chooses the number', () => {
 });
 
 test.each(DIGIT_CHOICES)('%s digits are found in a few guesses by somebody who thinks', (digits) => {
-  const all = Array.from({ length: 10 ** digits }, (_, n) => String(n).padStart(digits, '0')).filter((n) => isAllowed(n, digits));
+  const all = Array.from({ length: 10 ** digits }, (_, n) => String(n).padStart(digits, '0')).filter((n) =>
+    isAllowed(n, digits)
+  );
   for (let seed = 1; seed <= 25; seed++) {
     const random = seeded(seed);
     let g = newGame({ digits, names: [''] }, 0, random);
@@ -49,7 +61,12 @@ test.each(DIGIT_CHOICES)('%s digits are found in a few guesses by somebody who t
     while (g.winners.length === 0) {
       g = guess(g, left[Math.floor(random() * left.length)]);
       const last = g.guesses[0].at(-1)!;
-      left = left.filter((n) => n !== last.number && compare(n, last.number).places === last.places && compare(n, last.number).others === last.others);
+      left = left.filter(
+        (n) =>
+          n !== last.number &&
+          compare(n, last.number).places === last.places &&
+          compare(n, last.number).others === last.others
+      );
     }
     expect(g.guesses[0].length).toBeLessThanOrEqual(10);
   }

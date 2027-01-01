@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { find, newClock, startHunt, timeUp } from './clock';
 import { fillSquare, HEAD_START, newDuel, other, seek, SQUARES, turnCard, type Duel } from './duel';
 import { scatter } from './map';

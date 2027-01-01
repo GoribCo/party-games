@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { catchable, caughtBy, isOver, newGame, rolled, SIZES, take, winnersOf } from './engine';
 
 test('every number is on equally many butterflies', () => {

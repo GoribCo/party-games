@@ -2,12 +2,31 @@ import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import type { Game, Rng, SeatKind } from './types';
 import { BOARD_SIZES, SIZES_OF } from './constants';
-import { boxCentre, boxCount, boxesOfLine, horizontal, lineAt, lineCount, lineEnds, linesOfBox, vertical } from './board';
+import {
+  boxCentre,
+  boxCount,
+  boxesOfLine,
+  horizontal,
+  lineAt,
+  lineCount,
+  lineEnds,
+  linesOfBox,
+  vertical,
+} from './board';
 import { shuffledDeck, takeCard } from './deck';
 import {
-  defaultConfig, drawCard, drawHighCard, drawLine, newGame, openLines, passTurn, rematchStarter, scores, winners,
+  defaultConfig,
+  drawCard,
+  drawHighCard,
+  drawLine,
+  newGame,
+  openLines,
+  passTurn,
+  rematchStarter,
+  scores,
+  winners,
 } from './engine';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { chooseLine } from './ai';
 import { validConfig, validSave } from './storage';
 
@@ -28,7 +47,14 @@ test('rules', () => {
   const play = (game: Game, lines: number[]) => lines.reduce(drawLine, game);
 
   // board: documented counts, and lines and boxes agree in both directions
-  assert.deepEqual(Object.values(BOARD_SIZES).map((s) => [boxCount(s), lineCount(s)]), [[12, 31], [20, 49], [30, 71]]);
+  assert.deepEqual(
+    Object.values(BOARD_SIZES).map((s) => [boxCount(s), lineCount(s)]),
+    [
+      [12, 31],
+      [20, 49],
+      [30, 71],
+    ]
+  );
   for (const s of Object.values(BOARD_SIZES)) {
     const touching = Array.from({ length: lineCount(s) }, (): number[] => []);
     for (let b = 0; b < boxCount(s); b++) for (const l of linesOfBox(s, b)) touching[l].push(b);
@@ -49,7 +75,10 @@ test('rules', () => {
 
   // deck: four each of 1 to 6, shuffled, refilled when empty
   const deck = shuffledDeck(seeded(1));
-  assert.deepEqual([...deck].sort(), [1, 2, 3, 4, 5, 6].flatMap((n) => [n, n, n, n]));
+  assert.deepEqual(
+    [...deck].sort(),
+    [1, 2, 3, 4, 5, 6].flatMap((n) => [n, n, n, n])
+  );
   assert.notDeepEqual(shuffledDeck(seeded(2)), deck);
   assert.deepEqual(takeCard([3, 5], seeded(1)), { card: 3, deck: [5] });
   assert.equal(takeCard([], seeded(1)).deck.length, 23);
@@ -151,7 +180,10 @@ test('rules', () => {
   for (let seed = 0; seed < 300; seed++) {
     const count = 2 + (seed % 3);
     const { rounds, starter } = drawHighCard(count, seeded(seed));
-    assert.deepEqual(rounds[0].map((d) => d.player), [...Array(count).keys()]);
+    assert.deepEqual(
+      rounds[0].map((d) => d.player),
+      [...Array(count).keys()]
+    );
     rounds.forEach((round, i) => {
       const highest = Math.max(...round.map((d) => d.card));
       const top = round.filter((d) => d.card === highest).map((d) => d.player);
@@ -174,7 +206,10 @@ test('rules', () => {
       if (game.turn !== before) assert.equal(game.turn, (before + 1) % kinds.length);
     }
     assert.equal(openLines(game).length, 0);
-    assert.equal(scores(game).reduce((a, b) => a + b), boxCount(board));
+    assert.equal(
+      scores(game).reduce((a, b) => a + b),
+      boxCount(board)
+    );
     return game;
   }
   for (const board of Object.values(BOARD_SIZES)) {
@@ -198,7 +233,15 @@ test('rules', () => {
   const config = defaultConfig();
   const roundTrip = (x: unknown) => JSON.parse(JSON.stringify(x));
   assert.deepEqual(validSave(roundTrip({ config, game: drawn })), { config, game: drawn });
-  for (const bad of [null, 5, {}, { config }, { config, game: {} }, { config, game: { ...drawn, lines: [] } }, { config, game: finished([10, 10]) }]) {
+  for (const bad of [
+    null,
+    5,
+    {},
+    { config },
+    { config, game: {} },
+    { config, game: { ...drawn, lines: [] } },
+    { config, game: finished([10, 10]) },
+  ]) {
     assert.equal(validSave(roundTrip(bad)), null);
   }
   assert.equal(validConfig({ seats: [{ name: 'A', kind: 'human' }], size: 'medium' }), null);
@@ -207,7 +250,14 @@ test('rules', () => {
 });
 
 test('triangles: lines and boxes agree, and every line is one long', () => {
-  assert.deepEqual(Object.values(SIZES_OF.triangles).map((s) => [boxCount(s), lineCount(s)]), [[12, 23], [18, 33], [30, 53]]);
+  assert.deepEqual(
+    Object.values(SIZES_OF.triangles).map((s) => [boxCount(s), lineCount(s)]),
+    [
+      [12, 23],
+      [18, 33],
+      [30, 53],
+    ]
+  );
   for (const s of Object.values(SIZES_OF.triangles)) {
     const touching = Array.from({ length: lineCount(s) }, (): number[] => []);
     for (let b = 0; b < boxCount(s); b++) {
@@ -257,15 +307,24 @@ test('every board ends, with and without cards', () => {
           let g = newGame(2 + (round % 3), board, 0, Math.random, cards);
           let steps = 0;
           while (g.phase !== 'over') {
-            g = g.phase === 'draw' ? drawCard(g) : g.phase === 'toobig' ? passTurn(g) : drawLine(g, chooseLine(g, round % 2 ? 'normal' : 'easy'));
+            g =
+              g.phase === 'draw'
+                ? drawCard(g)
+                : g.phase === 'toobig'
+                  ? passTurn(g)
+                  : drawLine(g, chooseLine(g, round % 2 ? 'normal' : 'easy'));
             assert.ok(++steps < 10 * lineCount(board), 'game does not end');
           }
-          assert.equal(scores(g).reduce((x, y) => x + y), boxCount(board));
+          assert.equal(
+            scores(g).reduce((x, y) => x + y),
+            boxCount(board)
+          );
         }
 });
 
 test('a game saved before the new boards still loads', () => {
-  const without = <T extends object>(value: T, ...keys: string[]) => Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
+  const without = <T extends object>(value: T, ...keys: string[]) =>
+    Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)));
   const config = without(defaultConfig(), 'shape', 'cards');
   const game = without(newGame(), 'cards');
   assert.deepEqual(validSave({ config, game }), { config: defaultConfig(), game: { ...game, cards: true } });
@@ -282,7 +341,11 @@ test('small triangles: every line belongs to one box, and a tap on its middle me
         const [[ax, ay], [bx, by]] = lineEnds(s, l);
         assert.equal(lineAt(s, empty, (ax + bx) / 2, (ay + by) / 2), l);
         // inside its own box
-        for (const [x, y] of [[ax, ay], [bx, by]]) assert.equal(Math.floor(y) * s.cols + Math.floor(x), b);
+        for (const [x, y] of [
+          [ax, ay],
+          [bx, by],
+        ])
+          assert.equal(Math.floor(y) * s.cols + Math.floor(x), b);
       }
   }
 });
@@ -299,7 +362,8 @@ test('a die says how many lines, and is never too big', () => {
     for (let seed = 0; seed < 200; seed++) {
       const random = seeded(seed);
       let game = newGame(2, board, 0, random, true, true);
-      while (game.phase !== 'over') game = game.phase === 'draw' ? drawCard(game, random) : drawLine(game, chooseLine(game, 'normal', random));
+      while (game.phase !== 'over')
+        game = game.phase === 'draw' ? drawCard(game, random) : drawLine(game, chooseLine(game, 'normal', random));
       const [a, b] = scores(game);
       first += a > b ? 1 : a === b ? 0.5 : 0;
     }

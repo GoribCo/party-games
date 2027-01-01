@@ -1,10 +1,11 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { BOARDS, type BoardName } from './boards';
 import { computerMove } from './computer';
 import { MAX_QUIET, movesOf, newGame, piecesOf, play, stop, type Game } from './engine';
 
-const place = (board: BoardName, x: number, y: number) => BOARDS[board].places.findIndex(([a, b]) => a === x && b === y);
+const place = (board: BoardName, x: number, y: number) =>
+  BOARDS[board].places.findIndex(([a, b]) => a === x && b === y);
 const withPieces = (own: [number, number][], others: [number, number][]): Game => {
   const game = newGame('sixteen');
   const places: Game['places'] = game.places.map(() => null);
@@ -32,7 +33,14 @@ test('the boards: 37 and 25 places, every line in both directions, the same for 
 });
 
 test('a jump takes the piece, and may go on or stop', () => {
-  const game = withPieces([[2, 6]], [[2, 5], [2, 3], [0, 2]]);
+  const game = withPieces(
+    [[2, 6]],
+    [
+      [2, 5],
+      [2, 3],
+      [0, 2],
+    ]
+  );
   const one = play(game, { from: place('sixteen', 2, 6), to: place('sixteen', 2, 4) });
   expect([piecesOf(one, 1), one.turn, one.jumping]).toEqual([2, 0, place('sixteen', 2, 4)]);
   expect(movesOf(one).every((m) => m.over !== null)).toBe(true);
@@ -47,27 +55,55 @@ test('the end: all taken, no move left, or nobody takes any more', () => {
   const all = play(withPieces([[2, 6]], [[2, 5]]), { from: place('sixteen', 2, 6), to: place('sixteen', 2, 4) });
   expect(all.end).toEqual({ winner: 0, why: 'all' });
   // the corner of the triangle has three ways out: two steps, and no place to jump to
-  const stuck = play(withPieces([[1, 1], [2, 2], [2, 0], [4, 0], [3, 3]], [[0, 0]]), { from: place('sixteen', 3, 3), to: place('sixteen', 3, 4) });
+  const stuck = play(
+    withPieces(
+      [
+        [1, 1],
+        [2, 2],
+        [2, 0],
+        [4, 0],
+        [3, 3],
+      ],
+      [[0, 0]]
+    ),
+    { from: place('sixteen', 3, 3), to: place('sixteen', 3, 4) }
+  );
   expect(stuck.end).toEqual({ winner: 0, why: 'stuck' });
-  const quiet = play({ ...withPieces([[0, 6], [1, 6]], [[4, 2]]), quiet: MAX_QUIET - 1 }, { from: place('sixteen', 0, 6), to: place('sixteen', 0, 5) });
+  const quiet = play(
+    {
+      ...withPieces(
+        [
+          [0, 6],
+          [1, 6],
+        ],
+        [[4, 2]]
+      ),
+      quiet: MAX_QUIET - 1,
+    },
+    { from: place('sixteen', 0, 6), to: place('sixteen', 0, 5) }
+  );
   expect(quiet.end).toEqual({ winner: 0, why: 'quiet' });
 });
 
-test.each(['sixteen', 'ten'] as BoardName[])('%s: games end, and neither the starter nor the other wins nearly always', (board) => {
-  const random = seeded(9);
-  const wins = { 0: 0, 1: 0, draw: 0 };
-  for (let i = 0; i < 120; i++) {
-    let game = newGame(board);
-    let n = 0;
-    while (!game.end && n++ < 600) {
-      const move = computerMove(game, random, 2);
-      game = move ? play(game, move) : stop(game);
+test.each(['sixteen', 'ten'] as BoardName[])(
+  '%s: games end, and neither the starter nor the other wins nearly always',
+  (board) => {
+    const random = seeded(9);
+    const wins = { 0: 0, 1: 0, draw: 0 };
+    for (let i = 0; i < 120; i++) {
+      let game = newGame(board);
+      let n = 0;
+      while (!game.end && n++ < 600) {
+        const move = computerMove(game, random, 2);
+        game = move ? play(game, move) : stop(game);
+      }
+      expect(game.end).not.toBeNull();
+      wins[game.end!.winner ?? 'draw']++;
     }
-    expect(game.end).not.toBeNull();
-    wins[game.end!.winner ?? 'draw']++;
-  }
-  expect(Math.min(wins[0], wins[1])).toBeGreaterThan(20);
-}, 30_000);
+    expect(Math.min(wins[0], wins[1])).toBeGreaterThan(20);
+  },
+  30_000
+);
 
 test('the computer takes a free piece and beats a player who moves by chance', () => {
   const random = seeded(5);

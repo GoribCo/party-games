@@ -32,7 +32,7 @@ test('rules', () => {
   assert.ok(isHit(toTarget.pos), `60% drag ended at ${JSON.stringify(toTarget.pos)}`);
 
   // turns rotate on hit and miss; reaching targetScore ends the game
-  let s = newGame({ rule: 'classic', playerNames: ['A', 'B', 'C'], targetScore: 6 });
+  let s = newGame({ rule: 'classic', names: ['A', 'B', 'C'], targetScore: 6 });
   assert.equal(s.active, 0);
   s = applyResult(s, true);
   assert.equal(s.active, 1);
@@ -52,8 +52,8 @@ test('rules', () => {
   assert.equal(s.players[1].flicks, 5);
 
   // targetScore and player count are clamped to the allowed ranges
-  assert.equal(newGame({ rule: 'classic', playerNames: ['A', 'B'], targetScore: 99 }).targetScore, 12);
-  assert.equal(newGame({ rule: 'classic', playerNames: Array(9).fill('x'), targetScore: 6 }).players.length, 6);
+  assert.equal(newGame({ rule: 'classic', names: ['A', 'B'], targetScore: 99 }).targetScore, 12);
+  assert.equal(newGame({ rule: 'classic', names: Array(9).fill('x'), targetScore: 6 }).players.length, 6);
 });
 
 /** Flicks the active player's cap and waits until everything lies still. */
@@ -65,7 +65,7 @@ function flick(s: ReturnType<typeof newGame>, x: number, y: number) {
 }
 
 test('in the moving game the circle is judged where it is when the cap stops', () => {
-  let s = newGame({ rule: 'moving', playerNames: ['A', 'B'], targetScore: 6 });
+  let s = newGame({ rule: 'moving', names: ['A', 'B'], targetScore: 6 });
   s = advance(s, 150); // a quarter of the way round: far to the right
   assert.ok(targetX(s) > 65);
   const after = flick(s, 0, 17);
@@ -75,7 +75,7 @@ test('in the moving game the circle is judged where it is when the cap stops', (
 });
 
 test('in the bump game a cap scores a turn later, unless it is knocked away', () => {
-  const start = newGame({ rule: 'bump', playerNames: ['A', 'B'], targetScore: 6 });
+  const start = newGame({ rule: 'bump', names: ['A', 'B'], targetScore: 6 });
   const inside = flick(start, 0, 17);
   assert.equal(inside.lastResult, 'stays');
   const second = applyResult(inside, false);
@@ -91,7 +91,11 @@ test('in the bump game a cap scores a turn later, unless it is knocked away', ()
   // B shoots straight at it: knocked out, no point
   const shot = flick(second, 0, -30);
   assert.ok(shot.bumps > 0);
-  assert.ok(shot.caps.every((c) => c.pos.x >= CAP_R && c.pos.x <= BOARD_W - CAP_R && c.pos.y >= CAP_R && c.pos.y <= BOARD_H - CAP_R));
+  assert.ok(
+    shot.caps.every(
+      (c) => c.pos.x >= CAP_R && c.pos.x <= BOARD_W - CAP_R && c.pos.y >= CAP_R && c.pos.y <= BOARD_H - CAP_R
+    )
+  );
   assert.ok(!isHit(shot.caps[0].pos));
   assert.equal(applyResult(shot, false).players[0].hits, 0);
 });

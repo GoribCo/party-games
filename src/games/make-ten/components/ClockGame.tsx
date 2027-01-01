@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { GameFrame } from '../../shared/GameFrame';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useCountdown } from '../../shared/useCountdown';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useCountdown } from '@/games/shared/hooks/useCountdown';
+import { Button } from '@/games/shared/ui/Button';
 import { newClock, start, take, timeUp, type Clock } from '../logic/clock';
 import { SECONDS, type GameConfig } from '../logic/config';
 import { best } from '../logic/turns';
@@ -35,7 +36,11 @@ export function ClockGame({ names, first, onAgain, onHome, onQuit }: PlayProps<G
           title={names.length === 1 ? s.finished : winTitle(winners.map((p) => names[p]))}
           note={fill(s.inSeconds, { n: SECONDS })}
           names={names}
-          rows={order.map((player) => ({ player, won: winners.includes(player), text: count(s.pointsN, scores[player]) }))}
+          rows={order.map((player) => ({
+            player,
+            won: winners.includes(player),
+            text: count(s.pointsN, scores[player]),
+          }))}
           onAgain={onAgain}
           onHome={onHome}
         />
@@ -46,11 +51,16 @@ export function ClockGame({ names, first, onAgain, onHome, onQuit }: PlayProps<G
     <GameFrame over={false} onQuit={onQuit}>
       {phase === 'ready' ? (
         <div className="mx-auto grid h-(--screen) max-w-md content-center gap-6 p-4 sideways:gap-3">
-          <PlayerList names={names} active={turn} value={(p) => num(scores[p])} valueLabel={(p) => count(s.pointsN, scores[p])} />
+          <PlayerList
+            names={names}
+            active={turn}
+            value={(p) => num(scores[p])}
+            valueLabel={(p) => count(s.pointsN, scores[p])}
+          />
           <Message title={fill(s.turn, { name: names[turn] })}>{fill(s.clockHow, { n: SECONDS })}</Message>
-          <button onClick={() => change(start(now.current))} className={MAIN_BUTTON}>
+          <Button onClick={() => change(start(now.current))} wide>
             <Play className="h-5 w-5" aria-hidden="true" /> {s.go}
-          </button>
+          </Button>
         </div>
       ) : (
         <Minute
@@ -74,7 +84,17 @@ export function ClockGame({ names, first, onAgain, onHome, onQuit }: PlayProps<G
   );
 }
 
-function Minute({ game, name, onTen, onTimeUp }: { game: Clock; name: string; onTen: (squares: number[]) => void; onTimeUp: () => void }) {
+function Minute({
+  game,
+  name,
+  onTen,
+  onTimeUp,
+}: {
+  game: Clock;
+  name: string;
+  onTen: (squares: number[]) => void;
+  onTimeUp: () => void;
+}) {
   const { s, fill, count } = useGameTexts(TEXTS);
   const { left } = useCountdown(SECONDS, onTimeUp);
   return (
@@ -86,7 +106,10 @@ function Minute({ game, name, onTen, onTimeUp }: { game: Clock; name: string; on
             {count(s.pointsN, game.scores[game.turn])}
           </span>
         </p>
-        <span role="timer" className={`shrink-0 font-display text-3xl font-bold tabular-nums ${left <= 5 ? 'text-warn' : ''}`}>
+        <span
+          role="timer"
+          className={`shrink-0 font-display text-3xl font-bold tabular-nums ${left <= 5 ? 'text-warn' : ''}`}
+        >
           {fill(s.secondsN, { n: left })}
         </span>
       </div>

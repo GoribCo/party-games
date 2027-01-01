@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Roll and color circle after circle. Only the last one in a row brings the star, so do not set it up for the others!',
+  intro:
+    'Roll and color circle after circle. Only the last one in a row brings the star, so do not set it up for the others!',
   facts: ['2–4 players', 'Six stars to win'],
   rulesOf: {
     two: { title: 'Two dice', text: 'You choose one of the two numbers.' },
@@ -38,7 +39,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     rowOf: 'সারি {n}: তারাটা {name}-এর',
   },
   es: {
-    intro: 'Tira y pinta círculo tras círculo. Solo el último de una fila trae la estrella, ¡así que no se la prepares a los demás!',
+    intro:
+      'Tira y pinta círculo tras círculo. Solo el último de una fila trae la estrella, ¡así que no se la prepares a los demás!',
     facts: ['2–4 jugadores', 'Seis estrellas en juego'],
     rulesOf: {
       two: { title: 'Dos dados', text: 'Eliges uno de los dos números.' },
@@ -55,7 +57,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     rowOf: 'Fila {n}: la estrella es de {name}',
   },
   pt: {
-    intro: 'Jogue e pinte círculo após círculo. Só o último de cada fileira traz a estrela, então não prepare o caminho para os outros!',
+    intro:
+      'Jogue e pinte círculo após círculo. Só o último de cada fileira traz a estrela, então não prepare o caminho para os outros!',
     facts: ['2–4 jogadores', 'Seis estrelas em jogo'],
     rulesOf: {
       two: { title: 'Dois dados', text: 'Você escolhe um dos dois números.' },

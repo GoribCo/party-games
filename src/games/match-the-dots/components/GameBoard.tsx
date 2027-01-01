@@ -1,11 +1,22 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { boardsFor, draw, finishedBoards, isDone, isOver, join, newGame, next, type Game, type GameConfig } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  boardsFor,
+  draw,
+  finishedBoards,
+  isDone,
+  isOver,
+  join,
+  newGame,
+  next,
+  type Game,
+  type GameConfig,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import { CopyBoard } from './CopyBoard';
 import { PairsBoard } from './PairsBoard';
@@ -41,20 +52,26 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       active={over ? null : turn}
       value={(p) => `${num(boardsOf(p))}/${num(all / players)}`}
       valueLabel={(p) => fill(s.boardsOf, { n: boardsOf(p), all: all / players })}
-      title={over ? s.wellDone : players > 1 ? fill(s.turn, { name: names[turn] }) : fill(s.boardOf, { n: game.finished + 1, all })}
+      title={
+        over
+          ? s.wellDone
+          : players > 1
+            ? fill(s.turn, { name: names[turn] })
+            : fill(s.boardOf, { n: game.finished + 1, all })
+      }
       news={over ? s.allBoards : done ? s.right : wrong ? s.tryAgain : s.how[config.rule]}
       over={over}
       action={
         done ? (
-          <button
+          <Button
             onClick={() => {
               playSound('paper');
               setGame(next(game));
             }}
-            className={MAIN_BUTTON}
+            wide
           >
             {s.nextBoard} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
           <p className="text-center font-bold text-dim">{config.rule === 'copy' ? s.dragDots : s.dragPairs}</p>
         )
@@ -65,7 +82,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     >
       <div className="board-table">
         {board.kind === 'pairs' ? (
-          <PairsBoard key={game.finished} rule={config.rule === 'color' ? 'color' : 'count'} board={board} onJoin={(a, b) => attempt(join(game, a, b))} />
+          <PairsBoard
+            key={game.finished}
+            rule={config.rule === 'color' ? 'color' : 'count'}
+            board={board}
+            onJoin={(a, b) => attempt(join(game, a, b))}
+          />
         ) : (
           <CopyBoard key={game.finished} board={board} player={turn} onDraw={(a, b) => attempt(draw(game, a, b))} />
         )}

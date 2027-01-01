@@ -1,4 +1,4 @@
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 
 /** Warmer as the number gets higher. */
@@ -30,8 +30,15 @@ export function CardFace({ value }: { value: number }) {
       </g>
       {value === 6 && (
         <g fill="#fde68a" className="sparkle">
-          {[[46, 14, 0.9], [14, 70, 0.9]].map(([x, y, s]) => (
-            <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4 Z" />
+          {[
+            [46, 14, 0.9],
+            [14, 70, 0.9],
+          ].map(([x, y, s]) => (
+            <path
+              key={x}
+              transform={`translate(${x} ${y}) scale(${s})`}
+              d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4 Z"
+            />
           ))}
         </g>
       )}

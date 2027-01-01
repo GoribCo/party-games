@@ -1,5 +1,5 @@
-import { shuffle } from '../../shared/shuffle';
-import { between, toSegment, type Point } from '../../shared/strokes';
+import { shuffle } from '@/games/shared/logic/shuffle';
+import { between, toSegment, type Point } from '@/games/shared/logic/strokes';
 
 /** `points`: a point for each pair. `last`: a mistake puts a player out, and the last one left wins. */
 export type Rule = 'points' | 'last';
@@ -56,7 +56,10 @@ function placeDots(pairs: number, random: () => number): Dot[] {
   const cols = count > 16 ? 5 : 4;
   const rows = Math.ceil(count / cols);
   for (;;) {
-    const cells = shuffle(Array.from({ length: cols * rows }, (_, i) => i), random);
+    const cells = shuffle(
+      Array.from({ length: cols * rows }, (_, i) => i),
+      random
+    );
     const dots = Array.from({ length: count }, (_, i) => ({
       n: Math.floor(i / 2) + 1,
       x: 5 + (((cells[i] % cols) + 0.5 + (random() - 0.5) * 0.5) * (SIZE - 10)) / cols,
@@ -66,15 +69,31 @@ function placeDots(pairs: number, random: () => number): Dot[] {
   }
 }
 
-export function newGame({ rule, pairs }: Pick<GameConfig, 'rule' | 'pairs'>, players: number, first = 0, random: () => number = Math.random): Game {
+export function newGame(
+  { rule, pairs }: Pick<GameConfig, 'rule' | 'pairs'>,
+  players: number,
+  first = 0,
+  random: () => number = Math.random
+): Game {
   const each = <T>(value: T) => Array<T>(players).fill(value);
-  return { rule, dots: placeDots(pairs, random), lines: [], turn: first, scores: each(0), out: each(false), misses: 0, last: null, winners: [] };
+  return {
+    rule,
+    dots: placeDots(pairs, random),
+    lines: [],
+    turn: first,
+    scores: each(0),
+    out: each(false),
+    misses: 0,
+    last: null,
+    winners: [],
+  };
 }
 
 export const isJoined = (game: Game, n: number) => game.lines.some((line) => line.n === n);
 
 /** The number under a finger that can still be joined. */
-export const dotAt = (game: Game, p: Point) => game.dots.find((dot) => !isJoined(game, dot.n) && distance(dot, p) < RADIUS + 2);
+export const dotAt = (game: Game, p: Point) =>
+  game.dots.find((dot) => !isJoined(game, dot.n) && distance(dot, p) < RADIUS + 2);
 
 /** Whether this bit of a new line for `n` touches another line or another number. */
 export function touches(game: Pick<Game, 'dots' | 'lines'>, n: number, a: Point, b: Point): boolean {
@@ -85,7 +104,8 @@ export function touches(game: Pick<Game, 'dots' | 'lines'>, n: number, a: Point,
 }
 
 /** Whether a line that started on a number has come to its twin. */
-export const arrives = (game: Game, from: Dot, p: Point) => game.dots.some((dot) => dot !== from && dot.n === from.n && distance(dot, p) < RADIUS);
+export const arrives = (game: Game, from: Dot, p: Point) =>
+  game.dots.some((dot) => dot !== from && dot.n === from.n && distance(dot, p) < RADIUS);
 
 /** The next player who is still in the game, or the end. */
 function nextTurn(game: Game): Game {

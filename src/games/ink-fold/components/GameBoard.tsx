@@ -1,14 +1,14 @@
 import { useState } from 'react';
-import { BOARD_AREA, BOARD_SCREEN, Message } from '../../shared/BoardParts';
-import { Confetti } from '../../shared/Confetti';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { playSound, vibrate } from '../../shared/sound';
-import { useDelay } from '../../shared/useDelay';
-import { useSideways } from '../../shared/useSideways';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useSideways } from '@/games/shared/board/useSideways';
+import { useGameTexts } from '@/games/shared/texts';
 import { dropInk, menLeft, newGame, winner, type GameConfig, type Place, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Half } from './Half';
@@ -53,8 +53,16 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     <GameFrame over={over} onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
-        <PlayerList names={names} active={over ? won : turn} value={(p) => num(menLeft(game, p as Player))} valueLabel={(p) => count(s.menLeft, menLeft(game, p as Player))} />
-        <Message title={over ? (won === null ? s.itsDraw : winTitle([names[won]])) : fill(s.turn, { name: names[turn] })} warn={!wet && !!last && last.own > 0}>
+        <PlayerList
+          names={names}
+          active={over ? won : turn}
+          value={(p) => num(menLeft(game, p as Player))}
+          valueLabel={(p) => count(s.menLeft, menLeft(game, p as Player))}
+        />
+        <Message
+          title={over ? (won === null ? s.itsDraw : winTitle([names[won]])) : fill(s.turn, { name: names[turn] })}
+          warn={!wet && !!last && last.own > 0}
+        >
           {news}
         </Message>
         <div className={`${BOARD_AREA} ink-room`}>

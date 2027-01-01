@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /**
  * `next`: three cards at a time, and they have to follow one after the other.
@@ -41,16 +41,32 @@ export interface Game {
 export const defaultConfig = (): GameConfig => ({ rule: 'next', names: ['', ''] });
 
 /** All the cards, often enough to last for a while. */
-const newPile = (rule: Rule, random: () => number) => shuffle(Array.from({ length: 4 * HIGHEST[rule] }, (_, i) => (i % HIGHEST[rule]) + 1), random);
+const newPile = (rule: Rule, random: () => number) =>
+  shuffle(
+    Array.from({ length: 4 * HIGHEST[rule] }, (_, i) => (i % HIGHEST[rule]) + 1),
+    random
+  );
 
 export function newGame(rule: Rule, players: number, first = 0, random: () => number = Math.random): Game {
   // everybody counts down from a number of their own
   const starts = shuffle([5, 6, 7, 8, 9], random).slice(0, players);
-  return { rule, rows: Array.from({ length: players }, () => []), starts, pile: newPile(rule, random), first, turn: first, rounds: 0, card: null, last: null, winners: [] };
+  return {
+    rule,
+    rows: Array.from({ length: players }, () => []),
+    starts,
+    pile: newPile(rule, random),
+    first,
+    turn: first,
+    rounds: 0,
+    card: null,
+    last: null,
+    winners: [],
+  };
 }
 
 /** With `next`, the only card that fits; null when all places are taken. */
-export const needed = (game: Game, player: number) => (game.rows[player].length === PLACES ? null : game.starts[player] - game.rows[player].length);
+export const needed = (game: Game, player: number) =>
+  game.rows[player].length === PLACES ? null : game.starts[player] - game.rows[player].length;
 
 export function fits(game: Game, card: number): boolean {
   const row = game.rows[game.turn];
@@ -67,7 +83,9 @@ export function draw(game: Game, random: () => number = Math.random): Game {
   const next = { ...game, pile: pile.slice(count) };
   if (game.rule === 'any') return fits(game, cards[0]) ? { ...next, card: cards[0] } : endTurn(next, cards, []);
   const laid: number[] = [];
-  for (const card of cards.toSorted((a, b) => b - a)) if (game.rows[game.turn].length + laid.length < PLACES && card === needed(game, game.turn)! - laid.length) laid.push(card);
+  for (const card of cards.toSorted((a, b) => b - a))
+    if (game.rows[game.turn].length + laid.length < PLACES && card === needed(game, game.turn)! - laid.length)
+      laid.push(card);
   return endTurn(next, cards, laid);
 }
 
@@ -84,5 +102,9 @@ function endTurn(game: Game, cards: number[], laid: number[]): Game {
   if (turn !== game.first) return next;
   const rounds = game.rounds + 1;
   const most = Math.max(...rows.map((row) => row.length));
-  return { ...next, rounds, winners: most === PLACES || rounds === ROUNDS ? rows.flatMap((row, p) => (row.length === most ? [p] : [])) : [] };
+  return {
+    ...next,
+    rounds,
+    winners: most === PLACES || rounds === ROUNDS ? rows.flatMap((row, p) => (row.length === most ? [p] : [])) : [],
+  };
 }

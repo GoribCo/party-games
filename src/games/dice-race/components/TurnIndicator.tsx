@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import type { Player } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { currentTotal } from '../logic/engine';
 

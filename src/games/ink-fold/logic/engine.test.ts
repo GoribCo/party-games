@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { DEPTH, dropInk, MEN, menLeft, MOST_DROPS, newGame, winner, type Game } from './engine';
 
 const target = (game: Game) => game.men[game.turn === 0 ? 1 : 0].find((m) => !m.out);
@@ -9,7 +9,8 @@ test('the men stand apart, also after folding', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const all = newGame({ men }, 0, seeded(seed)).men.flat();
       expect(all).toHaveLength(2 * men);
-      for (const a of all) for (const b of all) if (a !== b) expect(Math.hypot(a.along - b.along, a.away - b.away)).toBeGreaterThan(0.119);
+      for (const a of all)
+        for (const b of all) if (a !== b) expect(Math.hypot(a.along - b.along, a.away - b.away)).toBeGreaterThan(0.119);
     }
 });
 

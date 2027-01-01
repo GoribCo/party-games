@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
 import { endOf, newGame, rolled, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Chain } from './Chain';
@@ -27,7 +27,17 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     setGame(next);
   };
   const need = fill(s.need, { n: endOf(game.chains[game.turn]) });
-  const news = over ? s.full : !last ? need : waiting ? (last.fits ? s.fits : s.noFit) : game.tries === 1 ? `${s.noFit} ${s.again}` : need;
+  const news = over
+    ? s.full
+    : !last
+      ? need
+      : waiting
+        ? last.fits
+          ? s.fits
+          : s.noFit
+        : game.tries === 1
+          ? `${s.noFit} ${s.again}`
+          : need;
 
   return (
     <BoardLayout

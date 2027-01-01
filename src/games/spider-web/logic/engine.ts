@@ -1,4 +1,4 @@
-import type { DiceFace } from '../../shared/rollDice';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
 
 /** `one`: one die decides. `two`: two dice, and the player takes one of them. */
 export type Rule = 'one' | 'two';
@@ -44,7 +44,8 @@ export const newGame = (rule: Rule, players: number, first = 0, random: () => nu
 
 /** Whoever draws the last piece of a ring catches its fly. */
 export const flyOf = (game: Game, ring: number): number | null => game.drawn[(ring + 1) * THREADS - 1] ?? null;
-export const fliesOf = (game: Game, player: number) => Array.from({ length: RINGS }, (_, ring) => flyOf(game, ring)).filter((p) => p === player).length;
+export const fliesOf = (game: Game, player: number) =>
+  Array.from({ length: RINGS }, (_, ring) => flyOf(game, ring)).filter((p) => p === player).length;
 
 export function rolled(game: Game, dice: DiceFace[]): Game {
   if (game.dice || game.winners.length > 0) return game;
@@ -58,7 +59,13 @@ export function draw(game: Game, value: DiceFace): Game {
   const before = Math.floor(game.drawn.length / THREADS);
   const drawn = [...game.drawn, ...Array<number>(pieces).fill(game.turn)];
   const after = Math.floor(drawn.length / THREADS);
-  const next: Game = { ...game, drawn, dice: null, last: { player: game.turn, pieces, ring: after > before ? before : null }, turn: (game.turn + 1) % game.players };
+  const next: Game = {
+    ...game,
+    drawn,
+    dice: null,
+    last: { player: game.turn, pieces, ring: after > before ? before : null },
+    turn: (game.turn + 1) % game.players,
+  };
   if (drawn.length < PIECES) return next;
   const flies = Array.from({ length: game.players }, (_, p) => fliesOf(next, p));
   return { ...next, winners: flies.flatMap((n, p) => (n === Math.max(...flies) ? [p] : [])) };

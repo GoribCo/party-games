@@ -6,9 +6,18 @@ import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from '@/site';
 import './globals.css';
 
 // next/font downloads these at build time and serves them from this site
-const hind = Hind_Siliguri({ subsets: ['latin', 'bengali'], weight: ['400', '500', '600', '700'], variable: '--font-hind' });
+const hind = Hind_Siliguri({
+  subsets: ['latin', 'bengali'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-hind',
+});
 // the same design for Hindi letters
-const hindi = Hind({ subsets: ['devanagari'], weight: ['400', '500', '600', '700'], variable: '--font-hindi', preload: false });
+const hindi = Hind({
+  subsets: ['devanagari'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-hindi',
+  preload: false,
+});
 // used inside the games, so only loaded when a game needs them
 const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', preload: false });
 const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', preload: false });
@@ -45,7 +54,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${hind.variable} ${hindi.variable} ${fredoka.variable} ${nunito.variable} ${patrick.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${hind.variable} ${hindi.variable} ${fredoka.variable} ${nunito.variable} ${patrick.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: SETTINGS_SCRIPT }} />
       </head>

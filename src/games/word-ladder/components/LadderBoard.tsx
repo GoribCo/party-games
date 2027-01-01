@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Lang } from '@/i18n/strings';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { wordNow, type Ladder } from '../logic/engine';
 import { choicesAt, netOf, optionsAt } from '../logic/net';
 import { TEXTS } from '../texts';
@@ -69,7 +69,12 @@ export function LadderBoard({ lang, ladder, hint, onStep }: LadderBoardProps) {
       </div>
       <div className="ladder-options">
         {options.map(({ letter, word }) => (
-          <button key={word} onClick={() => onStep?.(word)} aria-label={net.words[word]} className={`ladder-option ${letter === goal[place!] ? 'ladder-right' : ''}`}>
+          <button
+            key={word}
+            onClick={() => onStep?.(word)}
+            aria-label={net.words[word]}
+            className={`ladder-option ${letter === goal[place!] ? 'ladder-right' : ''}`}
+          >
             {letter}
           </button>
         ))}

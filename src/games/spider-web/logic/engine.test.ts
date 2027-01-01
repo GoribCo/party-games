@@ -1,10 +1,16 @@
 import { expect, test } from 'vitest';
-import type { DiceFace } from '../../shared/rollDice';
-import { seeded } from '../../shared/testRandom';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { draw, fliesOf, MAX_PLAYERS, newGame, PIECES, rolled, THREADS, type Game } from './engine';
 
 test('whoever closes a ring catches its fly', () => {
-  let game = rolled(rolled(newGame('one', 2, 0, () => 0), [5]), [4]);
+  let game = rolled(
+    rolled(
+      newGame('one', 2, 0, () => 0),
+      [5]
+    ),
+    [4]
+  );
   expect([game.drawn.length, game.last, fliesOf(game, 1)]).toEqual([9, { player: 1, pieces: 4, ring: 0 }, 1]);
   game = { ...game, drawn: Array(PIECES - 2).fill(0) };
   game = rolled(game, [6]);
@@ -13,10 +19,18 @@ test('whoever closes a ring catches its fly', () => {
 });
 
 test('with two dice the player takes one', () => {
-  const game = rolled(newGame('two', 2, 0, () => 0), [2, 6]);
+  const game = rolled(
+    newGame('two', 2, 0, () => 0),
+    [2, 6]
+  );
   expect(draw(game, 3)).toBe(game);
   expect(draw(game, 6).drawn).toHaveLength(6);
-  expect(rolled(newGame('two', 2, 0, () => 0), [3, 3]).drawn).toHaveLength(3);
+  expect(
+    rolled(
+      newGame('two', 2, 0, () => 0),
+      [3, 3]
+    ).drawn
+  ).toHaveLength(3);
 });
 
 test('every game ends, and the start gives no great advantage', () => {

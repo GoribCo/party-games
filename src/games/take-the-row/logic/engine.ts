@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** Whether everybody may see the cards of the player whose turn it is, or the phone is handed over. */
 export type Hands = 'open' | 'secret';
@@ -39,7 +39,12 @@ export const defaultConfig = (): GameConfig => ({ hands: 'open', names: ['', '']
 const NEW_ROW = [false, true, false, false];
 
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
-  const pile = shuffle(Array.from({ length: ROUNDS }, () => [0, 1, 2, 3].flatMap((color) => [1, 3, 4].map((value) => ({ color, value })))).flat(), random);
+  const pile = shuffle(
+    Array.from({ length: ROUNDS }, () =>
+      [0, 1, 2, 3].flatMap((color) => [1, 3, 4].map((value) => ({ color, value })))
+    ).flat(),
+    random
+  );
   return {
     rows: [0, 1, 2, 3].map(() => NEW_ROW),
     more: Array(4).fill(ROUNDS - 1),
@@ -64,7 +69,12 @@ export function play(game: Game, index: number): Game {
   const player = game.turn;
   if (mustSwap(game)) {
     const [next, ...rest] = game.pile;
-    return goOn({ ...game, pile: [...rest, card], hands: game.hands.with(player, hand.with(index, next)), last: { player, card, how: 'swapped' } });
+    return goOn({
+      ...game,
+      pile: [...rest, card],
+      hands: game.hands.with(player, hand.with(index, next)),
+      last: { player, card, how: 'swapped' },
+    });
   }
   if (!fits(game, card)) return game;
   const row = game.rows[card.color]!.with(card.value - 1, true);

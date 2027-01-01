@@ -59,7 +59,8 @@ interface Texts {
 export const TEXTS: Record<Lang, Texts> = {
   en: {
     roles: { babu: 'Boss', police: 'Police', dakat: 'Robber', chor: 'Thief' },
-    intro: 'Take a folded paper and keep it secret. The Boss and the Police show theirs. Can the Police find the Thief?',
+    intro:
+      'Take a folded paper and keep it secret. The Boss and the Police show theirs. Can the Police find the Thief?',
     facts: ['1–4 people', 'Computer fills empty seats', 'One phone', 'Works offline'],
     newGame: 'New Game',
     continueGame: 'Continue',
@@ -75,17 +76,31 @@ export const TEXTS: Record<Lang, Texts> = {
     takeAlone: 'Tap one to open it.',
     takeSecret: 'Only {name} may look at the phone now.',
     computerFair: 'The computer cannot see the others either.',
-    round: { chor: 'Round {n} of {total}: the Police look for the Thief', dakat: 'Round {n} of {total}: the Police look for the Robber' },
-    youAre: { babu: '{name}, you are the Boss', police: '{name}, you are the Police', dakat: '{name}, you are the Robber', chor: '{name}, you are the Thief' },
+    round: {
+      chor: 'Round {n} of {total}: the Police look for the Thief',
+      dakat: 'Round {n} of {total}: the Police look for the Robber',
+    },
+    youAre: {
+      babu: '{name}, you are the Boss',
+      police: '{name}, you are the Police',
+      dakat: '{name}, you are the Robber',
+      chor: '{name}, you are the Thief',
+    },
     safe: 'You are safe. You will show your paper.',
     youLookFor: { chor: 'You will look for the Thief.', dakat: 'You will look for the Robber.' },
     hunted: 'The Police look for you. Keep a straight face!',
-    notYou: { chor: 'The Police look for the Thief, not for you.', dakat: 'The Police look for the Robber, not for you.' },
+    notYou: {
+      chor: 'The Police look for the Thief, not for you.',
+      dakat: 'The Police look for the Robber, not for you.',
+    },
     hide: 'Hide my paper',
     find: { chor: '{name}, find the Thief!', dakat: '{name}, find the Robber!' },
     showAll: 'Show everyone the phone, then tap the one you suspect.',
     thinking: '{name} is thinking…',
-    scoring: { chor: 'Right: Police 80, Thief 0. Wrong: Police 0.', dakat: 'Right: Police 80, Robber 0. Wrong: Police 0.' },
+    scoring: {
+      chor: 'Right: Police 80, Thief 0. Wrong: Police 0.',
+      dakat: 'Right: Police 80, Robber 0. Wrong: Police 0.',
+    },
     found: { chor: '{name} found the Thief!', dakat: '{name} found the Robber!' },
     nothing: '{name} gets nothing this round.',
     escaped: { chor: 'Wrong! The Thief got away', dakat: 'Wrong! The Robber got away' },
@@ -100,7 +115,10 @@ export const TEXTS: Record<Lang, Texts> = {
     playAgain: 'Play Again',
     quit: 'Quit this game?',
     lookFor: 'Whom the Police look for',
-    lookForOptions: { turns: { title: 'Taking turns', text: 'The Thief in one round, the Robber in the next.' }, chor: { title: 'Always the Thief', text: 'The Robber is never hunted, but can be blamed by mistake.' } },
+    lookForOptions: {
+      turns: { title: 'Taking turns', text: 'The Thief in one round, the Robber in the next.' },
+      chor: { title: 'Always the Thief', text: 'The Robber is never hunted, but can be blamed by mistake.' },
+    },
     takeChit: 'Take paper {n}',
     takenBy: 'Paper {n}, taken by {name}',
     accuse: 'Accuse {name}',
@@ -125,7 +143,12 @@ export const TEXTS: Record<Lang, Texts> = {
     takeSecret: 'এখন শুধু {name} ফোন দেখবে।',
     computerFair: 'কম্পিউটারও অন্যদের চিরকুট দেখতে পায় না।',
     round: { chor: 'রাউন্ড {n}/{total}: পুলিশ চোর খুঁজছে', dakat: 'রাউন্ড {n}/{total}: পুলিশ ডাকাত খুঁজছে' },
-    youAre: { babu: '{name}, আপনি বাবু', police: '{name}, আপনি পুলিশ', dakat: '{name}, আপনি ডাকাত', chor: '{name}, আপনি চোর' },
+    youAre: {
+      babu: '{name}, আপনি বাবু',
+      police: '{name}, আপনি পুলিশ',
+      dakat: '{name}, আপনি ডাকাত',
+      chor: '{name}, আপনি চোর',
+    },
     safe: 'আপনার ভয় নেই। আপনি চিরকুট দেখাবেন।',
     youLookFor: { chor: 'আপনাকে চোর খুঁজতে হবে।', dakat: 'আপনাকে ডাকাত খুঁজতে হবে।' },
     hunted: 'পুলিশ আপনাকেই খুঁজছে। মুখ দেখে যেন বোঝা না যায়!',
@@ -149,7 +172,10 @@ export const TEXTS: Record<Lang, Texts> = {
     playAgain: 'আবার খেলুন',
     quit: 'এই খেলা ছেড়ে দেবেন?',
     lookFor: 'পুলিশ কাকে খুঁজবে',
-    lookForOptions: { turns: { title: 'পালা করে', text: 'এক রাউন্ডে চোর, পরের রাউন্ডে ডাকাত।' }, chor: { title: 'সব সময় চোর', text: 'ডাকাতকে কেউ খোঁজে না, তবে ভুল করে তাকেও ধরা হতে পারে।' } },
+    lookForOptions: {
+      turns: { title: 'পালা করে', text: 'এক রাউন্ডে চোর, পরের রাউন্ডে ডাকাত।' },
+      chor: { title: 'সব সময় চোর', text: 'ডাকাতকে কেউ খোঁজে না, তবে ভুল করে তাকেও ধরা হতে পারে।' },
+    },
     takeChit: '{n} নম্বর চিরকুট তুলুন',
     takenBy: '{n} নম্বর চিরকুট {name} নিয়েছে',
     accuse: '{name}-কে ধরুন',
@@ -157,7 +183,8 @@ export const TEXTS: Record<Lang, Texts> = {
   },
   es: {
     roles: { babu: 'Señor', police: 'Policía', dakat: 'Bandido', chor: 'Ladrón' },
-    intro: 'Toma un papelito doblado y guárdalo en secreto. El Señor y la Policía enseñan el suyo. ¿Encontrará la Policía al Ladrón?',
+    intro:
+      'Toma un papelito doblado y guárdalo en secreto. El Señor y la Policía enseñan el suyo. ¿Encontrará la Policía al Ladrón?',
     facts: ['1–4 personas', 'La máquina ocupa los sitios libres', 'Un teléfono', 'Funciona sin internet'],
     newGame: 'Nueva partida',
     continueGame: 'Continuar',
@@ -173,8 +200,16 @@ export const TEXTS: Record<Lang, Texts> = {
     takeAlone: 'Toca uno para abrirlo.',
     takeSecret: 'Ahora solo {name} puede mirar el teléfono.',
     computerFair: 'La máquina tampoco puede ver los demás.',
-    round: { chor: 'Ronda {n} de {total}: la Policía busca al Ladrón', dakat: 'Ronda {n} de {total}: la Policía busca al Bandido' },
-    youAre: { babu: '{name}, eres el Señor', police: '{name}, eres la Policía', dakat: '{name}, eres el Bandido', chor: '{name}, eres el Ladrón' },
+    round: {
+      chor: 'Ronda {n} de {total}: la Policía busca al Ladrón',
+      dakat: 'Ronda {n} de {total}: la Policía busca al Bandido',
+    },
+    youAre: {
+      babu: '{name}, eres el Señor',
+      police: '{name}, eres la Policía',
+      dakat: '{name}, eres el Bandido',
+      chor: '{name}, eres el Ladrón',
+    },
     safe: 'No corres peligro. Enseñarás tu papelito.',
     youLookFor: { chor: 'Tendrás que buscar al Ladrón.', dakat: 'Tendrás que buscar al Bandido.' },
     hunted: 'La Policía te busca. ¡Que no se te note!',
@@ -183,7 +218,10 @@ export const TEXTS: Record<Lang, Texts> = {
     find: { chor: '{name}, ¡encuentra al Ladrón!', dakat: '{name}, ¡encuentra al Bandido!' },
     showAll: 'Enseña el teléfono a todos y toca a quien creas que es.',
     thinking: '{name} está pensando…',
-    scoring: { chor: 'Si acierta: Policía 80, Ladrón 0. Si falla: Policía 0.', dakat: 'Si acierta: Policía 80, Bandido 0. Si falla: Policía 0.' },
+    scoring: {
+      chor: 'Si acierta: Policía 80, Ladrón 0. Si falla: Policía 0.',
+      dakat: 'Si acierta: Policía 80, Bandido 0. Si falla: Policía 0.',
+    },
     found: { chor: '¡{name} encontró al Ladrón!', dakat: '¡{name} encontró al Bandido!' },
     nothing: '{name} no gana nada en esta ronda.',
     escaped: { chor: '¡No! El Ladrón se escapó', dakat: '¡No! El Bandido se escapó' },
@@ -198,7 +236,10 @@ export const TEXTS: Record<Lang, Texts> = {
     playAgain: 'Jugar otra vez',
     quit: '¿Dejar esta partida?',
     lookFor: 'A quién busca la Policía',
-    lookForOptions: { turns: { title: 'Por turnos', text: 'En una ronda al Ladrón, en la siguiente al Bandido.' }, chor: { title: 'Siempre al Ladrón', text: 'Al Bandido nadie lo busca, pero pueden culparlo por error.' } },
+    lookForOptions: {
+      turns: { title: 'Por turnos', text: 'En una ronda al Ladrón, en la siguiente al Bandido.' },
+      chor: { title: 'Siempre al Ladrón', text: 'Al Bandido nadie lo busca, pero pueden culparlo por error.' },
+    },
     takeChit: 'Tomar el papelito {n}',
     takenBy: 'Papelito {n}, de {name}',
     accuse: 'Acusar a {name}',
@@ -206,7 +247,8 @@ export const TEXTS: Record<Lang, Texts> = {
   },
   pt: {
     roles: { babu: 'Senhor', police: 'Polícia', dakat: 'Bandido', chor: 'Ladrão' },
-    intro: 'Pegue um papel dobrado e guarde segredo. O Senhor e a Polícia mostram o seu. Será que a Polícia encontra o Ladrão?',
+    intro:
+      'Pegue um papel dobrado e guarde segredo. O Senhor e a Polícia mostram o seu. Será que a Polícia encontra o Ladrão?',
     facts: ['1–4 pessoas', 'O computador ocupa os lugares vazios', 'Um telefone', 'Funciona sem internet'],
     newGame: 'Novo jogo',
     continueGame: 'Continuar',
@@ -222,8 +264,16 @@ export const TEXTS: Record<Lang, Texts> = {
     takeAlone: 'Toque em um para abrir.',
     takeSecret: 'Agora só {name} pode olhar o telefone.',
     computerFair: 'O computador também não vê os outros.',
-    round: { chor: 'Rodada {n} de {total}: a Polícia procura o Ladrão', dakat: 'Rodada {n} de {total}: a Polícia procura o Bandido' },
-    youAre: { babu: '{name}, você é o Senhor', police: '{name}, você é a Polícia', dakat: '{name}, você é o Bandido', chor: '{name}, você é o Ladrão' },
+    round: {
+      chor: 'Rodada {n} de {total}: a Polícia procura o Ladrão',
+      dakat: 'Rodada {n} de {total}: a Polícia procura o Bandido',
+    },
+    youAre: {
+      babu: '{name}, você é o Senhor',
+      police: '{name}, você é a Polícia',
+      dakat: '{name}, você é o Bandido',
+      chor: '{name}, você é o Ladrão',
+    },
     safe: 'Você não corre perigo. Vai mostrar o seu papel.',
     youLookFor: { chor: 'Você vai procurar o Ladrão.', dakat: 'Você vai procurar o Bandido.' },
     hunted: 'A Polícia procura você. Não deixe ninguém perceber!',
@@ -232,7 +282,10 @@ export const TEXTS: Record<Lang, Texts> = {
     find: { chor: '{name}, encontre o Ladrão!', dakat: '{name}, encontre o Bandido!' },
     showAll: 'Mostre o telefone a todos e toque em quem você acha que é.',
     thinking: '{name} está pensando…',
-    scoring: { chor: 'Se acertar: Polícia 80, Ladrão 0. Se errar: Polícia 0.', dakat: 'Se acertar: Polícia 80, Bandido 0. Se errar: Polícia 0.' },
+    scoring: {
+      chor: 'Se acertar: Polícia 80, Ladrão 0. Se errar: Polícia 0.',
+      dakat: 'Se acertar: Polícia 80, Bandido 0. Se errar: Polícia 0.',
+    },
     found: { chor: '{name} encontrou o Ladrão!', dakat: '{name} encontrou o Bandido!' },
     nothing: '{name} não ganha nada nesta rodada.',
     escaped: { chor: 'Errado! O Ladrão escapou', dakat: 'Errado! O Bandido escapou' },
@@ -247,7 +300,10 @@ export const TEXTS: Record<Lang, Texts> = {
     playAgain: 'Jogar de novo',
     quit: 'Sair deste jogo?',
     lookFor: 'Quem a Polícia procura',
-    lookForOptions: { turns: { title: 'Um de cada vez', text: 'Em uma rodada o Ladrão, na seguinte o Bandido.' }, chor: { title: 'Sempre o Ladrão', text: 'Ninguém procura o Bandido, mas ele pode ser acusado por engano.' } },
+    lookForOptions: {
+      turns: { title: 'Um de cada vez', text: 'Em uma rodada o Ladrão, na seguinte o Bandido.' },
+      chor: { title: 'Sempre o Ladrão', text: 'Ninguém procura o Bandido, mas ele pode ser acusado por engano.' },
+    },
     takeChit: 'Pegar o papel {n}',
     takenBy: 'Papel {n}, de {name}',
     accuse: 'Acusar {name}',
@@ -272,7 +328,12 @@ export const TEXTS: Record<Lang, Texts> = {
     takeSecret: 'अभी सिर्फ़ {name} फ़ोन देखे।',
     computerFair: 'कंप्यूटर भी दूसरों की पर्ची नहीं देख सकता।',
     round: { chor: 'राउंड {n}/{total}: पुलिस चोर को ढूँढ रही है', dakat: 'राउंड {n}/{total}: पुलिस डाकू को ढूँढ रही है' },
-    youAre: { babu: '{name}, आप बाबू हैं', police: '{name}, आप पुलिस हैं', dakat: '{name}, आप डाकू हैं', chor: '{name}, आप चोर हैं' },
+    youAre: {
+      babu: '{name}, आप बाबू हैं',
+      police: '{name}, आप पुलिस हैं',
+      dakat: '{name}, आप डाकू हैं',
+      chor: '{name}, आप चोर हैं',
+    },
     safe: 'आपको कोई ख़तरा नहीं। आप अपनी पर्ची दिखाएँगे।',
     youLookFor: { chor: 'आपको चोर ढूँढना है।', dakat: 'आपको डाकू ढूँढना है।' },
     hunted: 'पुलिस आपको ही ढूँढ रही है। चेहरे से पता न चलने दें!',
@@ -296,7 +357,10 @@ export const TEXTS: Record<Lang, Texts> = {
     playAgain: 'फिर से खेलें',
     quit: 'यह खेल छोड़ें?',
     lookFor: 'पुलिस किसे ढूँढे',
-    lookForOptions: { turns: { title: 'बारी-बारी से', text: 'एक राउंड में चोर, अगले में डाकू।' }, chor: { title: 'हमेशा चोर को', text: 'डाकू को कोई नहीं ढूँढता, पर ग़लती से वह भी पकड़ा जा सकता है।' } },
+    lookForOptions: {
+      turns: { title: 'बारी-बारी से', text: 'एक राउंड में चोर, अगले में डाकू।' },
+      chor: { title: 'हमेशा चोर को', text: 'डाकू को कोई नहीं ढूँढता, पर ग़लती से वह भी पकड़ा जा सकता है।' },
+    },
     takeChit: 'पर्ची {n} उठाएँ',
     takenBy: 'पर्ची {n}, {name} के पास',
     accuse: '{name} को पकड़ें',
@@ -314,7 +378,8 @@ export function useTexts() {
     const s = TEXTS[lang];
     const fill = (text: string, vars: Record<string, string | number>) =>
       text.replace(/\{(\w+)\}/g, (_, key: string) => (typeof vars[key] === 'number' ? num(vars[key]) : vars[key]));
-    const defaultName = (player: Player, kind: Seat['kind']) => fill(kind === 'human' ? s.player : s.computer, { n: player + 1 });
+    const defaultName = (player: Player, kind: Seat['kind']) =>
+      fill(kind === 'human' ? s.player : s.computer, { n: player + 1 });
     /** The role as it was first called, or null where that adds nothing. */
     const original = (role: Role) => (lang === 'bn' || lang === 'hi' ? null : ORIGINAL[role]);
     return { s, fill, num, defaultName, original };

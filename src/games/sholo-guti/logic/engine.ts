@@ -35,8 +35,18 @@ export const MAX_QUIET = 40;
 
 export const defaultConfig = (): GameConfig => ({ board: 'sixteen', names: ['', ''] });
 export const other = (player: Player): Player => (player === 0 ? 1 : 0);
-export const newGame = (board: BoardName, first: Player = 0): Game => ({ board, places: BOARDS[board].start, turn: first, jumping: null, moves: 0, quiet: 0, last: null, end: null });
-export const piecesOf = ({ places }: Pick<Game, 'places'>, player: Player) => places.reduce<number>((n, p) => n + (p === player ? 1 : 0), 0);
+export const newGame = (board: BoardName, first: Player = 0): Game => ({
+  board,
+  places: BOARDS[board].start,
+  turn: first,
+  jumping: null,
+  moves: 0,
+  quiet: 0,
+  last: null,
+  end: null,
+});
+export const piecesOf = ({ places }: Pick<Game, 'places'>, player: Player) =>
+  places.reduce<number>((n, p) => n + (p === player ? 1 : 0), 0);
 
 /** Everything the player can do, jumps first. While a piece goes on jumping, only its jumps count. */
 export function movesOf({ board, places, turn, jumping }: Game): Move[] {
@@ -46,7 +56,8 @@ export function movesOf({ board, places, turn, jumping }: Game): Move[] {
   const plain: Move[] = [];
   for (let from = 0; from < places.length; from++) {
     if (places[from] !== turn || (jumping !== null && jumping !== from)) continue;
-    for (const [over, to] of jumps[from]) if (places[over] === enemy && places[to] === null) takes.push({ from, to, over });
+    for (const [over, to] of jumps[from])
+      if (places[over] === enemy && places[to] === null) takes.push({ from, to, over });
     if (jumping === null) for (const to of steps[from]) if (places[to] === null) plain.push({ from, to, over: null });
   }
   return takes.concat(plain);
@@ -56,7 +67,12 @@ export function movesOf({ board, places, turn, jumping }: Game): Move[] {
 function canMove({ board, places, turn }: Game): boolean {
   const { steps, jumps } = BOARDS[board];
   const enemy = other(turn);
-  return places.some((owner, from) => owner === turn && (steps[from].some((to) => places[to] === null) || jumps[from].some(([over, to]) => places[to] === null && places[over] === enemy)));
+  return places.some(
+    (owner, from) =>
+      owner === turn &&
+      (steps[from].some((to) => places[to] === null) ||
+        jumps[from].some(([over, to]) => places[to] === null && places[over] === enemy))
+  );
 }
 
 /** The other player's turn, or the end. */
@@ -76,7 +92,14 @@ export function play(game: Game, { from, to }: Pick<Move, 'from' | 'to'>): Game 
   places[from] = null;
   places[to] = game.turn;
   if (move.over !== null) places[move.over] = null;
-  const next: Game = { ...game, places, moves: game.moves + 1, last: { ...move, player: game.turn }, quiet: move.over === null ? game.quiet + 1 : 0, jumping: move.over === null ? null : to };
+  const next: Game = {
+    ...game,
+    places,
+    moves: game.moves + 1,
+    last: { ...move, player: game.turn },
+    quiet: move.over === null ? game.quiet + 1 : 0,
+    jumping: move.over === null ? null : to,
+  };
   return next.jumping !== null && movesOf(next).length > 0 ? next : handOn(next);
 }
 

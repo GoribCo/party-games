@@ -1,13 +1,27 @@
 import { useState } from 'react';
 import { ArrowRight, Flag } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { playSound, vibrate } from '../../shared/sound';
-import { SUITS } from '../../shared/suits';
-import { useGameTexts } from '../../shared/texts';
-import { giveUp, matches, newGame, nextPlayer, PLACES, SIZE, swap, TOUCHES, turnTile, winnersOf, type Game, type GameConfig, type Tile } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { SUITS } from '@/games/shared/cards/suits';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  giveUp,
+  matches,
+  newGame,
+  nextPlayer,
+  PLACES,
+  SIZE,
+  swap,
+  TOUCHES,
+  turnTile,
+  winnersOf,
+  type Game,
+  type GameConfig,
+  type Tile,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../matching-sides.css';
 
@@ -67,34 +81,55 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
 
   const own = results[turn];
   const done = own === null ? s.stopped : s.finished;
-  const title = over ? (best.length === 0 ? s.nobody : alone ? s.finished : winTitle(best.map((p) => names[p]))) : finished ? done : alone ? fill(s.matched, { n: pairs.length, all: TOUCHES.length }) : fill(s.turn, { name: names[turn] });
-  const news = over && !alone && best.length > 0 ? s.fewest : finished ? (own === null ? s.nextTime : fill(s.solvedIn, { moves: count(s.moves, own) })) : config.rule === 'turn' ? s.howTurn : s.howAll;
+  const title = over
+    ? best.length === 0
+      ? s.nobody
+      : alone
+        ? s.finished
+        : winTitle(best.map((p) => names[p]))
+    : finished
+      ? done
+      : alone
+        ? fill(s.matched, { n: pairs.length, all: TOUCHES.length })
+        : fill(s.turn, { name: names[turn] });
+  const news =
+    over && !alone && best.length > 0
+      ? s.fewest
+      : finished
+        ? own === null
+          ? s.nextTime
+          : fill(s.solvedIn, { moves: count(s.moves, own) })
+        : config.rule === 'turn'
+          ? s.howTurn
+          : s.howAll;
 
   return (
     <BoardLayout
       names={names}
       active={over ? (best.length === 1 ? best[0] : null) : turn}
       value={(p) => (p < results.length ? (results[p] === null ? '–' : num(results[p])) : p === turn ? num(moves) : '')}
-      valueLabel={(p) => (results[p] === null ? s.stopped : count(s.moves, p < results.length ? results[p] : p === turn ? moves : 0))}
+      valueLabel={(p) =>
+        results[p] === null ? s.stopped : count(s.moves, p < results.length ? results[p] : p === turn ? moves : 0)
+      }
       title={title}
       news={news}
       over={over}
       joy={best.length > 0}
       action={
         finished ? (
-          <button
+          <Button
             onClick={() => {
               playSound('tap');
               setGame(nextPlayer(game));
             }}
-            className={MAIN_BUTTON}
+            wide
           >
             {fill(s.turn, { name: names[turn + 1] ?? '' })} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          </Button>
         ) : (
-          <button onClick={stop} className="flex items-center gap-2 rounded-full border border-ink/25 px-6 py-3 font-extrabold active:scale-95 sideways:py-2">
+          <Button onClick={stop} tone="outline" size="medium">
             <Flag className="h-5 w-5" aria-hidden="true" /> {s.giveUp}
-          </button>
+          </Button>
         )
       }
       onAgain={onAgain}
@@ -103,17 +138,37 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
     >
       <div className="board-table" style={{ '--player': PLAYER_COLORS[turn] } as React.CSSProperties}>
         <div className="fit-room">
-          <div className="fit-grid sides-board" style={{ '--columns': SIZE, '--rows': SIZE, '--largest': '9rem' } as React.CSSProperties}>
+          <div
+            className="fit-grid sides-board"
+            style={{ '--columns': SIZE, '--rows': SIZE, '--largest': '9rem' } as React.CSSProperties}
+          >
             {Array.from({ length: PLACES }, (_, at) => {
               const [a, b, c, d] = tiles[at].map((color) => s.suits[color]);
               return (
-                <button key={at} disabled={finished} onClick={() => tap(at)} aria-pressed={config.rule === 'all' ? chosen === at : undefined} aria-label={fill(s.tile, { n: at + 1, a, b, c, d })} className={`sides-tile ${chosen === at ? 'sides-chosen' : ''}`}>
+                <button
+                  key={at}
+                  disabled={finished}
+                  onClick={() => tap(at)}
+                  aria-pressed={config.rule === 'all' ? chosen === at : undefined}
+                  aria-label={fill(s.tile, { n: at + 1, a, b, c, d })}
+                  className={`sides-tile ${chosen === at ? 'sides-chosen' : ''}`}
+                >
                   <TilePicture tile={tiles[at]} />
                 </button>
               );
             })}
             {pairs.map(({ a, sideA }) => (
-              <span key={`${a}-${sideA}`} className="sides-check" aria-hidden="true" style={{ '--x': (a % SIZE) + (sideA === 1 ? 1 : 0.5), '--y': Math.floor(a / SIZE) + (sideA === 1 ? 0.5 : 1) } as React.CSSProperties}>
+              <span
+                key={`${a}-${sideA}`}
+                className="sides-check"
+                aria-hidden="true"
+                style={
+                  {
+                    '--x': (a % SIZE) + (sideA === 1 ? 1 : 0.5),
+                    '--y': Math.floor(a / SIZE) + (sideA === 1 ? 0.5 : 1),
+                  } as React.CSSProperties
+                }
+              >
                 ✓
               </span>
             ))}

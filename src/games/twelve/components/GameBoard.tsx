@@ -1,14 +1,25 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DiceRollAnimation } from '../../shared/DiceRollAnimation';
-import type { PlayProps } from '../../shared/GameFlow';
-import { OwnBoards } from '../../shared/OwnBoards';
-import { RollButton } from '../../shared/RollButton';
-import type { DiceFace } from '../../shared/rollDice';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
-import { cross, crossed, newGame, NUMBERS, numbersFor, rolled, ROUNDS, type Choice, type Game, type GameConfig } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { OwnBoards } from '@/games/shared/board/OwnBoards';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
+import {
+  cross,
+  crossed,
+  newGame,
+  NUMBERS,
+  numbersFor,
+  rolled,
+  ROUNDS,
+  type Choice,
+  type Game,
+  type GameConfig,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../twelve.css';
 
@@ -57,8 +68,18 @@ export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<G
             {(['pair', 'sum'] as Choice[]).map((choice) => {
               const numbers = numbersFor(game.boards[game.turn], dice, choice);
               return (
-                <button key={choice} disabled={numbers.length === 0} onClick={() => show(cross(game, choice))} className="twelve-choice" aria-label={fill(s.crossOut, { n: numbers.map((n) => num(n)).join(', ') })}>
-                  {numbers.length > 0 ? (choice === 'pair' ? numbers.map((n) => num(n)).join(' · ') : `${list(dice)} = ${num(dice[0] + dice[1])}`) : '–'}
+                <button
+                  key={choice}
+                  disabled={numbers.length === 0}
+                  onClick={() => show(cross(game, choice))}
+                  className="twelve-choice"
+                  aria-label={fill(s.crossOut, { n: numbers.map((n) => num(n)).join(', ') })}
+                >
+                  {numbers.length > 0
+                    ? choice === 'pair'
+                      ? numbers.map((n) => num(n)).join(' · ')
+                      : `${list(dice)} = ${num(dice[0] + dice[1])}`
+                    : '–'}
                 </button>
               );
             })}

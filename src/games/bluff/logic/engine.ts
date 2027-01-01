@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** One for each player; empty for a player without a name of their own. */
@@ -41,8 +41,21 @@ const sorted = (cards: number[]) => [...cards].sort((a, b) => a - b);
 /** Two players leave eight cards out, so nobody knows what the other one holds. */
 export function newGame(players: number, first = 0, random: () => number = Math.random): Game {
   const highest = players === 4 ? 8 : 6;
-  const cards = shuffle(Array.from({ length: highest * 4 }, (_, i) => (i % highest) + 1), random);
-  return { highest, hands: Array.from({ length: players }, (_, p) => sorted(cards.slice(p * HAND, (p + 1) * HAND))), under: [], number: null, claim: null, turn: first, shown: null, turns: 0, winners: [] };
+  const cards = shuffle(
+    Array.from({ length: highest * 4 }, (_, i) => (i % highest) + 1),
+    random
+  );
+  return {
+    highest,
+    hands: Array.from({ length: players }, (_, p) => sorted(cards.slice(p * HAND, (p + 1) * HAND))),
+    under: [],
+    number: null,
+    claim: null,
+    turn: first,
+    shown: null,
+    turns: 0,
+    winners: [],
+  };
 }
 
 /** Puts one to three cards face down. The number is chosen only when a new pile begins. */
@@ -53,7 +66,10 @@ export function put(game: Game, indexes: number[], number: number): Game {
   const hand = game.hands[player];
   const next: Game = {
     ...game,
-    hands: game.hands.with(player, hand.filter((_, i) => !indexes.includes(i))),
+    hands: game.hands.with(
+      player,
+      hand.filter((_, i) => !indexes.includes(i))
+    ),
     number: game.number ?? number,
     claim: { player, cards: indexes.map((i) => hand[i]) },
     shown: null,
@@ -69,7 +85,12 @@ export function put(game: Game, indexes: number[], number: number): Game {
 export function believe(game: Game): Game {
   if (!game.claim || game.winners.length > 0) return game;
   const { player, cards } = game.claim;
-  return { ...game, under: [...game.under, ...cards], claim: null, winners: game.hands[player].length === 0 ? [player] : [] };
+  return {
+    ...game,
+    under: [...game.under, ...cards],
+    claim: null,
+    winners: game.hands[player].length === 0 ? [player] : [],
+  };
 }
 
 /** Turns the latest cards over. Whoever was wrong takes the whole pile, and a new one begins. */

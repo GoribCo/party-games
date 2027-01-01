@@ -57,7 +57,11 @@ describe('engine', () => {
     expect(tick({ ...r, nextSpitAt: Infinity }, 29_999, rng).over).toBe(false);
     expect(tick({ ...r, nextSpitAt: Infinity }, 30_000, rng).over).toBe(true);
     const got = (score: number) => ({ ...r.stats, score });
-    expect(ranking([got(5), got(9), got(9)]).map((x) => [x.player, x.place])).toEqual([[1, 1], [2, 1], [0, 3]]);
+    expect(ranking([got(5), got(9), got(9)]).map((x) => [x.player, x.place])).toEqual([
+      [1, 1],
+      [2, 1],
+      [0, 3],
+    ]);
   });
 
   it('never overlaps spits', () => {

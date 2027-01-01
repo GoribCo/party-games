@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { leaveStones, movePiece, movesOf, moveStone, newGame, nextSquares, PLACES, TURNS, type Game } from './engine';
 
 test('an L can lie in 48 ways', () => {
@@ -33,7 +33,7 @@ test('choosing squares one after the other always leads to an L', () => {
 
 test('whoever cannot move has lost, every game ends, and the start gives no advantage', () => {
   const random = seeded(5);
-  const pick = <T,>(list: T[]) => list[Math.floor(random() * list.length)];
+  const pick = <T>(list: T[]) => list[Math.floor(random() * list.length)];
   /** Leaves the other player as little room as possible, out of a few tries. */
   const turn = (game: Game) => {
     const tries = Array.from({ length: 6 }, () => {

@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Five steps down, and every card has to be lower than the one before. Draw, count backwards and be the first at the bottom!',
+  intro:
+    'Five steps down, and every card has to be lower than the one before. Draw, count backwards and be the first at the bottom!',
   facts: ['2–4 players', '20 rounds at most'],
   rulesOf: {
     next: { title: 'One by one', text: 'Three cards a turn: 7, 6, 5, 4, 3. Pure luck.' },
@@ -48,7 +49,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     stepFree: 'ধাপ {n}: খালি',
   },
   es: {
-    intro: 'Cinco peldaños hacia abajo, y cada carta tiene que ser más baja que la anterior. ¡Saca, cuenta hacia atrás y llega antes al final!',
+    intro:
+      'Cinco peldaños hacia abajo, y cada carta tiene que ser más baja que la anterior. ¡Saca, cuenta hacia atrás y llega antes al final!',
     facts: ['2–4 jugadores', '20 rondas como máximo'],
     rulesOf: {
       next: { title: 'De uno en uno', text: 'Tres cartas por turno: 7, 6, 5, 4, 3. Pura suerte.' },
@@ -70,7 +72,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     stepFree: 'Peldaño {n}: libre',
   },
   pt: {
-    intro: 'Cinco degraus para baixo, e cada carta tem que ser menor que a anterior. Tire, conte para trás e chegue primeiro ao fim!',
+    intro:
+      'Cinco degraus para baixo, e cada carta tem que ser menor que a anterior. Tire, conte para trás e chegue primeiro ao fim!',
     facts: ['2–4 jogadores', '20 rodadas no máximo'],
     rulesOf: {
       next: { title: 'De um em um', text: 'Três cartas por vez: 7, 6, 5, 4, 3. Pura sorte.' },

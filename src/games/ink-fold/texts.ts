@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Drop ink on your half of the paper and fold it. Where does it land on the other side? Hit all the figures there!',
+  intro:
+    'Drop ink on your half of the paper and fold it. Where does it land on the other side? Hit all the figures there!',
   facts: ['2 players', '3 or 5 figures'],
   men: 'Figures for each player',
   menLeft: { one: '{n} figure left', many: '{n} figures left' },
@@ -32,7 +33,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     halfOf: 'খেলোয়াড় {n}-এর অর্ধেক',
   },
   es: {
-    intro: 'Deja caer tinta en tu mitad del papel y dóblalo. ¿Dónde caerá en el otro lado? ¡Acierta a todos los muñecos!',
+    intro:
+      'Deja caer tinta en tu mitad del papel y dóblalo. ¿Dónde caerá en el otro lado? ¡Acierta a todos los muñecos!',
     facts: ['2 jugadores', '3 o 5 muñecos'],
     men: 'Muñecos por jugador',
     menLeft: { one: 'Queda {n} muñeco', many: 'Quedan {n} muñecos' },

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { LANGUAGES, type Lang } from '@/i18n/strings';
-import { seeded } from '../../shared/testRandom';
-import { wordAt, WORD_COUNT } from '../../shared/words';
+import { seeded } from '@/games/shared/logic/testRandom';
+import { wordAt, WORD_COUNT } from '@/games/shared/logic/words';
 import { artistOf, draw, judge, MAX_PLAYERS, newGame, toName, wordToDraw, WORDS, type Game } from './engine';
 
 test('every word is there in all languages, and only once', () => {

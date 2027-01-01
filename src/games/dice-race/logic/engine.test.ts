@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { applyRoll, computeRankings, createPlayers, currentTotal } from './engine';
 
-const start = () => createPlayers({ rule: 'classic', playerCount: 3, stackSize: 3, playerNames: ['A', 'B', 'C'] });
+const start = () => createPlayers({ rule: 'classic', stackSize: 3, names: ['A', 'B', 'C'] });
 
 test('scoops hold running totals and a full cone is finished', () => {
   let [p] = start();
@@ -12,8 +12,16 @@ test('scoops hold running totals and a full cone is finished', () => {
 
 test('the highest total wins and equal totals share a place', () => {
   const [a, b, c] = start();
-  const ranked = computeRankings([applyRoll(a, [2], 3, 'classic'), applyRoll(b, [5], 3, 'classic'), applyRoll(c, [5], 3, 'classic')]);
-  expect(ranked.map((r) => [r.player.name, currentTotal(r.player), r.rank])).toEqual([['B', 5, 1], ['C', 5, 1], ['A', 2, 3]]);
+  const ranked = computeRankings([
+    applyRoll(a, [2], 3, 'classic'),
+    applyRoll(b, [5], 3, 'classic'),
+    applyRoll(c, [5], 3, 'classic'),
+  ]);
+  expect(ranked.map((r) => [r.player.name, currentTotal(r.player), r.rank])).toEqual([
+    ['B', 5, 1],
+    ['C', 5, 1],
+    ['A', 2, 3],
+  ]);
 });
 
 test('two dice are added together', () => {

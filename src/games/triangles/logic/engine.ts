@@ -1,4 +1,4 @@
-import { toSegment, type Point } from '../../shared/strokes';
+import { toSegment, type Point } from '@/games/shared/logic/strokes';
 
 /** `die`: the die says how many lines. `one`: one line, and another one after every triangle. */
 export type Rule = 'die' | 'one';
@@ -70,14 +70,17 @@ export const newGame = (rule: Rule, players: number, first = 0, random: () => nu
 });
 
 const side = (a: Point, b: Point, p: Point) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
-const cross = (a: Point, b: Point, c: Point, d: Point) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+const cross = (a: Point, b: Point, c: Point, d: Point) =>
+  side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 const isLine = (line: Line, a: number, b: number) => line.ends.includes(a) && line.ends.includes(b);
 
 /** A line may not cross another one, nor run over a dot. */
 export function canJoin({ dots, lines }: Game, a: number, b: number): boolean {
   if (a === b || lines.some((line) => isLine(line, a, b))) return false;
   if (dots.some((dot, i) => i !== a && i !== b && toSegment(dot, dots[a], dots[b]) < GAP)) return false;
-  return !lines.some(({ ends: [c, d] }) => c !== a && c !== b && d !== a && d !== b && cross(dots[a], dots[b], dots[c], dots[d]));
+  return !lines.some(
+    ({ ends: [c, d] }) => c !== a && c !== b && d !== a && d !== b && cross(dots[a], dots[b], dots[c], dots[d])
+  );
 }
 
 export const partners = (game: Game, a: number) => game.dots.flatMap((_, b) => (canJoin(game, a, b) ? [b] : []));
@@ -90,7 +93,8 @@ const inside = (p: Point, [a, b, c]: Point[]) => {
 
 export const pointsOf = (game: Game, player: number) => game.triangles.filter((t) => t.player === player).length;
 
-export const rolled = (game: Game, value: number): Game => (game.rule !== 'die' || game.left > 0 || game.winners.length > 0 ? game : { ...game, left: value, closed: 0 });
+export const rolled = (game: Game, value: number): Game =>
+  game.rule !== 'die' || game.left > 0 || game.winners.length > 0 ? game : { ...game, left: value, closed: 0 };
 
 /** Draws a line. Every triangle it closes, with no dot inside, belongs to the player. */
 export function join(game: Game, a: number, b: number): Game {
@@ -100,9 +104,23 @@ export function join(game: Game, a: number, b: number): Game {
   const closed = dots.flatMap((_, c): Triangle[] => {
     if (!joined(a, c) || !joined(b, c)) return [];
     const corners: [number, number, number] = [a, b, c];
-    return dots.some((dot, i) => !corners.includes(i) && inside(dot, corners.map((k) => dots[k]))) ? [] : [{ corners, player: turn }];
+    return dots.some(
+      (dot, i) =>
+        !corners.includes(i) &&
+        inside(
+          dot,
+          corners.map((k) => dots[k])
+        )
+    )
+      ? []
+      : [{ corners, player: turn }];
   });
-  const next: Game = { ...game, lines: [...game.lines, { ends: [a, b], player: turn }], triangles: [...game.triangles, ...closed], closed: closed.length };
+  const next: Game = {
+    ...game,
+    lines: [...game.lines, { ends: [a, b], player: turn }],
+    triangles: [...game.triangles, ...closed],
+    closed: closed.length,
+  };
   if (!anyLine(next)) {
     const points = Array.from({ length: game.players }, (_, p) => pointsOf(next, p));
     return { ...next, left: 0, winners: points.flatMap((n, p) => (n === Math.max(...points) ? [p] : [])) };

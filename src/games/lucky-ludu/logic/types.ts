@@ -1,6 +1,6 @@
-import type { DiceFace } from '../../shared/rollDice';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
 
-export type GameStatus = 'home' | 'setup' | 'playing' | 'results';
+export type GameStatus = 'playing' | 'results';
 
 export type { DiceFace };
 
@@ -31,8 +31,6 @@ export interface Player {
   /** Total dice rolls taken by this player. */
   rollsTaken: number;
 }
-
-export type Screen = Exclude<GameStatus, 'home'> | 'home';
 
 export interface PlayerRanking {
   player: Player;
@@ -88,7 +86,6 @@ export type Rule = DiceRule | CardRule;
 
 export interface GameConfig {
   rule: Rule;
-  playerCount: number;
   foldCount: number;
-  playerNames: string[];
+  names: string[];
 }

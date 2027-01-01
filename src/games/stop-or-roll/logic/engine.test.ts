@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import type { DiceFace } from '../../shared/rollDice';
-import { seeded } from '../../shared/testRandom';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { MAX_ROUNDS, newGame, rolled, stop, type Rule } from './engine';
 
 test('points are safe only after stopping, and a 1 loses them', () => {
@@ -25,10 +25,17 @@ test('the round is finished, and everybody at the goal wins', () => {
   expect([end.winners, end.turn]).toEqual([[], 1]);
   expect(stop(rolled(end, [6])).winners).toEqual([0, 1]);
   expect(rolled(end, [1]).winners).toEqual([0]);
-  expect(rolled({ ...newGame('one', 30, 2), turn: 1, totals: [4, 2], rounds: MAX_ROUNDS - 1 }, [1]).winners).toEqual([0]);
+  expect(rolled({ ...newGame('one', 30, 2), turn: 1, totals: [4, 2], rounds: MAX_ROUNDS - 1 }, [1]).winners).toEqual([
+    0,
+  ]);
 });
 
-test.each([['one', 2], ['one', 4], ['two', 2], ['two', 3]] as [Rule, number][])('%s with %i players: games end, and no seat wins much more often', (rule, players) => {
+test.each([
+  ['one', 2],
+  ['one', 4],
+  ['two', 2],
+  ['two', 3],
+] as [Rule, number][])('%s with %i players: games end, and no seat wins much more often', (rule, players) => {
   const random = seeded(8);
   const die = () => (Math.floor(random() * 6) + 1) as DiceFace;
   const wins = Array(players).fill(0);

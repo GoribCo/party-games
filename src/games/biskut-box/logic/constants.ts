@@ -23,7 +23,11 @@ const SMALL_SIZES: Record<BoardSizeName, BoardSize> = {
   large: { rows: 5, cols: 5, shape: 'small' },
 };
 
-export const SIZES_OF: Record<Shape, Record<BoardSizeName, BoardSize>> = { squares: BOARD_SIZES, triangles: TRIANGLE_SIZES, small: SMALL_SIZES };
+export const SIZES_OF: Record<Shape, Record<BoardSizeName, BoardSize>> = {
+  squares: BOARD_SIZES,
+  triangles: TRIANGLE_SIZES,
+  small: SMALL_SIZES,
+};
 export const boardOf = ({ shape, size }: Pick<GameConfig, 'shape' | 'size'>) => SIZES_OF[shape][size];
 
 /** The deck holds COPIES of each card from 1 to MAX_CARD. */

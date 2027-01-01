@@ -42,7 +42,13 @@ export function validConfig(value: unknown): GameConfig | null {
   // earlier versions wrote the English default name down; without it the name follows the language
   const own = (s: Seat, i: number) => s.name !== `${s.kind === 'human' ? 'Player' : 'Bot'} ${i + 1}`;
   // the boards of triangles, the way without cards and the die came later
-  return { ...c, shape: Object.keys(SIZES_OF).includes(c.shape) ? c.shape : 'squares', cards: c.cards !== false, die: c.die === true, seats: c.seats.map((s, i) => (own(s, i) ? s : { ...s, name: '' })) };
+  return {
+    ...c,
+    shape: Object.keys(SIZES_OF).includes(c.shape) ? c.shape : 'squares',
+    cards: c.cards !== false,
+    die: c.die === true,
+    seats: c.seats.map((s, i) => (own(s, i) ? s : { ...s, name: '' })),
+  };
 }
 
 /** Guards against data from an older version of the game. */

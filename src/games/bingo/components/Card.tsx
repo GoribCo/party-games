@@ -1,5 +1,5 @@
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 
 const LETTERS = [...'BINGO'];
@@ -22,7 +22,11 @@ export function Card({ player, name, numbers, called, lines, small = false, onCa
   const { s, num, fill } = useGameTexts(TEXTS);
   const inLine = new Set(lines.flat());
   return (
-    <section className={`bingo-room ${small ? 'bingo-small' : ''}`} aria-label={fill(s.boardOf, { name })} style={{ '--player': PLAYER_COLORS[player] } as React.CSSProperties}>
+    <section
+      className={`bingo-room ${small ? 'bingo-small' : ''}`}
+      aria-label={fill(s.boardOf, { name })}
+      style={{ '--player': PLAYER_COLORS[player] } as React.CSSProperties}
+    >
       <div className="bingo-card">
         {LETTERS.map((letter, i) => (
           <span key={letter} className={`bingo-letter ${i < lines.length ? 'bingo-lit' : ''}`} aria-hidden="true">

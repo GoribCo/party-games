@@ -1,73 +1,107 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
-import { MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { GameActions, QuitButton } from '../../shared/GameActions';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultButtons } from '../../shared/ResultButtons';
-import { ResultList } from '../../shared/ResultList';
-import { useGameTexts } from '../../shared/texts';
-import { ranking, winners, type Game, type Picture } from '../logic/engine';
+import { Message } from '@/games/shared/board/BoardParts';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultButtons } from '@/games/shared/results/ResultButtons';
+import { ResultList } from '@/games/shared/results/ResultList';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { Confetti } from '@/games/shared/results/Confetti';
+import { playSound, vibrate, type Sound } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  finish,
+  hide,
+  newGame,
+  nextRound,
+  put,
+  ranking,
+  show,
+  takePhone,
+  winners,
+  type Game,
+  type GameConfig,
+  type Picture,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
+import '../remember-the-pictures.css';
 import { Answers } from './Answers';
 import { PicturePlaces } from './PicturePlaces';
 import { PictureTile } from './PictureTile';
 
-interface GameBoardProps {
-  game: Game;
-  names: string[];
-  /** How long everybody may look. */
-  seconds: number;
-  onShow: () => void;
-  onHide: () => void;
-  onPhone: () => void;
-  onPut: (place: number, picture: Picture | null) => void;
-  onDone: () => void;
-  onNext: () => void;
-  onAgain: () => void;
-  onHome: () => void;
-  onQuit: () => void;
-}
-
-export function GameBoard({ game, names, seconds, onShow, onHide, onPhone, onPut, onDone, onNext, onAgain, onHome, onQuit }: GameBoardProps) {
+export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
+  const [game, setGame] = useState(() => newGame(config, first));
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const { phase, turn, round, rounds, scores, table } = game;
   const alone = names.length === 1;
   const over = phase === 'over';
-  const quit = () => {
-    if (over || window.confirm(s.quitAsk)) onQuit();
+
+  const go = (next: Game, sound: Sound) => {
+    playSound(sound);
+    setGame(next);
+  };
+  const hideTable = () => {
+    vibrate(40);
+    go(hide(game), 'card');
+  };
+  const goOn = () => {
+    const next = nextRound(game);
+    go(next, next.phase === 'over' ? 'win' : 'card');
   };
 
   let screen: React.ReactNode;
   if (phase === 'pass') {
     screen = (
-      <PassPhone name={names[turn]} color={PLAYER_COLORS[turn]} onReady={onPhone}>
+      <PassPhone name={names[turn]} color={PLAYER_COLORS[turn]} onReady={() => setGame(takePhone(game))}>
         {s.secret}
       </PassPhone>
     );
   } else if (phase === 'place') {
-    screen = <PicturePlaces key={`${round} ${turn}`} game={game} name={names[turn]} onPut={onPut} onDone={onDone} />;
+    screen = (
+      <PicturePlaces
+        key={`${round} ${turn}`}
+        game={game}
+        name={names[turn]}
+        onPut={(place, picture) => go(put(game, place, picture), 'paper')}
+        onDone={() => go(finish(game), 'good')}
+      />
+    );
   } else if (phase === 'look') {
-    screen = <Look table={table} seconds={seconds} onHide={onHide} />;
+    screen = <Look table={table} seconds={config.seconds} onHide={hideTable} />;
   } else if (phase === 'shown') {
     screen = (
       <div className="picture-screen">
         <Message title={s.answers}>{fill(s.round, { n: round, all: rounds })}</Message>
         <Answers game={game} names={names} />
-        <button onClick={onNext} className={MAIN_BUTTON}>
+        <Button onClick={goOn} wide>
           {round === rounds ? s.result : s.nextRound} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-        </button>
+        </Button>
       </div>
     );
   } else if (over) {
     const best = winners(game);
     screen = (
       <div className="mx-auto grid h-full max-w-md content-center gap-4 p-4 sideways:gap-2 sideways:p-2">
-        <Message title={alone ? s.finished : fill(best.length > 1 ? s.winTogether : s.wins, { name: best.map((p) => names[p]).join(' & ') })}>
+        <Message
+          title={
+            alone
+              ? s.finished
+              : fill(best.length > 1 ? s.winTogether : s.wins, { name: best.map((p) => names[p]).join(' & ') })
+          }
+        >
           {fill(s.most, { n: rounds * table.length })}
         </Message>
-        <ResultList names={names} rows={ranking(game).map((player) => ({ player, won: best.includes(player), text: count(s.points, scores[player]) }))} />
+        <ResultList
+          names={names}
+          rows={ranking(game).map((player) => ({
+            player,
+            won: best.includes(player),
+            text: count(s.points, scores[player]),
+          }))}
+        />
         <ResultButtons onAgain={onAgain} onHome={onHome} />
       </div>
     );
@@ -75,24 +109,27 @@ export function GameBoard({ game, names, seconds, onShow, onHide, onPhone, onPut
     screen = (
       <div className="picture-screen">
         <div className="grid gap-3 sideways:gap-2">
-          <PlayerList names={names} active={null} value={(p) => num(scores[p])} valueLabel={(p) => count(s.points, scores[p])} />
+          <PlayerList
+            names={names}
+            active={null}
+            value={(p) => num(scores[p])}
+            valueLabel={(p) => count(s.points, scores[p])}
+          />
           <Message title={fill(s.round, { n: round, all: rounds })}>{alone ? s.readyAlone : s.ready}</Message>
         </div>
         <Table table={table} back />
-        <button onClick={onShow} className={MAIN_BUTTON}>
+        <Button onClick={() => go(show(game), 'card')} wide>
           <Eye className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.show}
-        </button>
+        </Button>
       </div>
     );
   }
 
   return (
-    <div className="bg-paper text-ink">
-      <GameActions unsaved={!over}>
-        <QuitButton onClick={quit} />
-      </GameActions>
+    <GameFrame over={over} onQuit={onQuit}>
+      {over && <Confetti />}
       <div className={over ? 'min-h-(--screen)' : 'h-(--screen)'}>{screen}</div>
-    </div>
+    </GameFrame>
   );
 }
 
@@ -130,9 +167,9 @@ function Look({ table, seconds, onHide }: { table: Picture[]; seconds: number; o
         </p>
       </div>
       <Table table={table} />
-      <button onClick={onHide} className={MAIN_BUTTON}>
+      <Button onClick={onHide} wide>
         <EyeOff className="h-5 w-5 shrink-0" aria-hidden="true" /> {s.hide}
-      </button>
+      </Button>
     </div>
   );
 }

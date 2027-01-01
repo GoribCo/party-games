@@ -1,4 +1,4 @@
-import { WORD_COUNT, wordAt } from '../../shared/words';
+import { WORD_COUNT, wordAt } from '@/games/shared/logic/words';
 
 /** Words of one kind, by their English names. They come from the list all word games share, so every language has them. */
 const NAMES = {
@@ -23,4 +23,6 @@ export const KINDS = Object.keys(NAMES) as Kind[];
 
 const number = new Map(Array.from({ length: WORD_COUNT }, (_, i) => [wordAt(i, 'en'), i]));
 /** The numbers of the words in the shared list. */
-export const WORDS = Object.fromEntries(KINDS.map((kind) => [kind, NAMES[kind].map((name) => number.get(name)!)])) as Record<Kind, number[]>;
+export const WORDS = Object.fromEntries(
+  KINDS.map((kind) => [kind, NAMES[kind].map((name) => number.get(name)!)])
+) as Record<Kind, number[]>;

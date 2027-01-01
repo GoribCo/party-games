@@ -1,27 +1,45 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { playSound, vibrate } from '../../shared/sound';
-import { SUITS } from '../../shared/suits';
-import { BOARD_AREA, BOARD_SCREEN, Message } from '../../shared/BoardParts';
-import { useGameTexts } from '../../shared/texts';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { SUITS } from '@/games/shared/cards/suits';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { useGameTexts } from '@/games/shared/texts';
 import { isOver, newGame, PENALTY, SEEN, sort, timeOf, type Piece, type Shape, type Side } from '../logic/engine';
 import { TEXTS } from '../texts';
 
-const Picture = ({ shape, color = 'currentColor', className }: { shape: Shape; color?: string; className?: string }) => (
+const Picture = ({
+  shape,
+  color = 'currentColor',
+  className,
+}: {
+  shape: Shape;
+  color?: string;
+  className?: string;
+}) => (
   <svg viewBox="0 0 24 24" className={className} fill={color} aria-hidden="true">
     {shape === 'circle' ? <circle cx="12" cy="12" r="11" /> : <rect x="2" y="2" width="20" height="20" rx="3" />}
   </svg>
 );
 
 /** One player sorts the whole row. The clock runs from the first moment on. */
-export function SortRun({ name, pieces, onDone }: { name: string; pieces: Piece[]; onDone: (time: number, mistakes: number) => void }) {
+export function SortRun({
+  name,
+  pieces,
+  onDone,
+}: {
+  name: string;
+  pieces: Piece[];
+  onDone: (time: number, mistakes: number) => void;
+}) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const [game, setGame] = useState(() => newGame(pieces));
   const [now, setNow] = useState(0);
   const start = useRef(0);
   const { at, mistakes, last } = game;
   const piece = pieces[Math.min(at, pieces.length - 1)];
-  const sides: Record<Side, Shape> = piece.changed ? { left: 'square', right: 'circle' } : { left: 'circle', right: 'square' };
+  const sides: Record<Side, Shape> = piece.changed
+    ? { left: 'square', right: 'circle' }
+    : { left: 'circle', right: 'square' };
 
   useEffect(() => {
     start.current = performance.now();
@@ -76,9 +94,19 @@ export function SortRun({ name, pieces, onDone }: { name: string; pieces: Piece[
       </div>
       <div className="flex w-full max-w-md gap-3 justify-self-center">
         {(['left', 'right'] as const).map((side) => (
-          <button key={side} onPointerDown={() => press(side)} onClick={(e) => e.detail === 0 && press(side)} aria-label={fill(s[side], { shape: s[sides[side]] })} className={`sort-button ${piece.changed ? 'sort-changed' : ''}`}>
+          <button
+            key={side}
+            onPointerDown={() => press(side)}
+            onClick={(e) => e.detail === 0 && press(side)}
+            aria-label={fill(s[side], { shape: s[sides[side]] })}
+            className={`sort-button ${piece.changed ? 'sort-changed' : ''}`}
+          >
             <Picture shape={sides[side]} />
-            {side === 'left' ? <ArrowLeft className="h-5! w-5!" aria-hidden="true" /> : <ArrowRight className="h-5! w-5!" aria-hidden="true" />}
+            {side === 'left' ? (
+              <ArrowLeft className="h-5! w-5!" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="h-5! w-5!" aria-hidden="true" />
+            )}
           </button>
         ))}
       </div>

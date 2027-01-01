@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** Cards in front of each player. */
@@ -31,13 +31,27 @@ export const defaultConfig = (): GameConfig => ({ cards: 3, names: ['', ''] });
 
 /** One round more than there are cards, so there is always a card too many. */
 export function newGame(cards: number, players: number, first = 0, random: () => number = Math.random): Game {
-  const all = shuffle(Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1), random);
-  return { hands: Array.from({ length: players }, (_, p) => all.slice(p * cards, (p + 1) * cards)), pile: all.slice(players * cards), first, turn: first, round: 0, rounds: cards + 1, drawn: null, last: null, winners: [] };
+  const all = shuffle(
+    Array.from({ length: HIGHEST * 4 }, (_, i) => (i % HIGHEST) + 1),
+    random
+  );
+  return {
+    hands: Array.from({ length: players }, (_, p) => all.slice(p * cards, (p + 1) * cards)),
+    pile: all.slice(players * cards),
+    first,
+    turn: first,
+    round: 0,
+    rounds: cards + 1,
+    drawn: null,
+    last: null,
+    winners: [],
+  };
 }
 
 export const total = (hand: number[]) => hand.reduce((a, b) => a + b, 0);
 
-export const draw = (game: Game): Game => (game.drawn !== null || game.winners.length > 0 ? game : { ...game, drawn: game.pile[0], pile: game.pile.slice(1) });
+export const draw = (game: Game): Game =>
+  game.drawn !== null || game.winners.length > 0 ? game : { ...game, drawn: game.pile[0], pile: game.pile.slice(1) };
 
 /** Puts the drawn card at this place and throws away the one that lay there, or throws away the drawn card itself. */
 export function choose(game: Game, place: number | null): Game {

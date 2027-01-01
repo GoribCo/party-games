@@ -1,4 +1,4 @@
-import type { PlayProps } from '../../shared/GameFlow';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import type { GameConfig } from '../logic/engine';
 import { SpiralGame } from './SpiralGame';
 import { StarGame } from './StarGame';

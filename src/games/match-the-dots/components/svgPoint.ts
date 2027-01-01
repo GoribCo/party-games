@@ -1,4 +1,4 @@
-import type { Point } from '../../shared/strokes';
+import type { Point } from '@/games/shared/logic/strokes';
 
 /** Where the finger is, in the units of the drawing. */
 export function svgPoint(svg: SVGSVGElement, e: { clientX: number; clientY: number }): Point {

@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
 import { Play } from 'lucide-react';
-import { BOARD_AREA, BOARD_SCREEN, MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PlayerList } from '../../shared/PlayerList';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound, vibrate } from '../../shared/sound';
-import { useCountdown } from '../../shared/useCountdown';
-import { useDelay } from '../../shared/useDelay';
-import { useGameTexts } from '../../shared/texts';
+import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PlayerList } from '@/games/shared/board/PlayerList';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useCountdown } from '@/games/shared/hooks/useCountdown';
+import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { find, newClock, startHunt, timeUp, type Clock } from '../logic/clock';
 import { PENALTY, type GameConfig } from '../logic/config';
 import { TEXTS } from '../texts';
@@ -33,10 +34,16 @@ export function ClockGame({ config, names, first, onAgain, onHome, onQuit }: Pla
     return (
       <GameFrame over onQuit={onQuit}>
         <ResultScreen
-          title={names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))}
+          title={
+            names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))
+          }
           note={fill(s.inSeconds, { n: config.seconds })}
           names={names}
-          rows={order.map((player) => ({ player, won: scores[player] === most, text: count(s.numbersN, scores[player]) }))}
+          rows={order.map((player) => ({
+            player,
+            won: scores[player] === most,
+            text: count(s.numbersN, scores[player]),
+          }))}
           onAgain={onAgain}
           onHome={onHome}
         />
@@ -47,11 +54,18 @@ export function ClockGame({ config, names, first, onAgain, onHome, onQuit }: Pla
     <GameFrame over={false} onQuit={onQuit}>
       {phase === 'ready' ? (
         <div className="mx-auto grid h-(--screen) max-w-md content-center gap-6 p-4 sideways:gap-3">
-          <PlayerList names={names} active={turn} value={(p) => num(scores[p])} valueLabel={(p) => count(s.numbersN, scores[p])} />
-          <Message title={fill(s.turn, { name: names[turn] })}>{fill(s.clockHow, { n: config.seconds, less: PENALTY })}</Message>
-          <button onClick={() => change(startHunt(now.current))} className={MAIN_BUTTON}>
+          <PlayerList
+            names={names}
+            active={turn}
+            value={(p) => num(scores[p])}
+            valueLabel={(p) => count(s.numbersN, scores[p])}
+          />
+          <Message title={fill(s.turn, { name: names[turn] })}>
+            {fill(s.clockHow, { n: config.seconds, less: PENALTY })}
+          </Message>
+          <Button onClick={() => change(startHunt(now.current))} wide>
             <Play className="h-5 w-5" aria-hidden="true" /> {s.go}
-          </button>
+          </Button>
         </div>
       ) : (
         <Hunt
@@ -115,7 +129,10 @@ function Hunt({ game, name, seconds, onNumber, onTimeUp }: HuntProps) {
           {num(game.target)}
         </span>
         <p className="flex-1 text-right leading-tight sideways:text-center">
-          <span role="timer" className={`block font-display text-2xl font-bold tabular-nums ${left <= 5 ? 'text-warn' : ''}`}>
+          <span
+            role="timer"
+            className={`block font-display text-2xl font-bold tabular-nums ${left <= 5 ? 'text-warn' : ''}`}
+          >
             {fill(s.secondsN, { n: Math.max(0, left) })}
           </span>
           <span className="font-bold text-dim tabular-nums">{fill(s.foundN, { n: game.scores[game.turn] })}</span>

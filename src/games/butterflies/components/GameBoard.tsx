@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
 import { caughtBy, isOver, newGame, rolled, take, winnersOf, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../butterflies.css';
@@ -36,7 +36,11 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         ? s.anyOne
         : fill(s.find, { a: dice[0], b: dice[1] })
       : last
-        ? fill(last.butterfly === null ? s.gone : s.caught, { name: names[last.player], a: last.dice[0], b: last.dice[1] })
+        ? fill(last.butterfly === null ? s.gone : s.caught, {
+            name: names[last.player],
+            a: last.dice[0],
+            b: last.dice[1],
+          })
         : s.start;
 
   return (
@@ -45,7 +49,13 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       active={over ? (winners.length === 1 ? winners[0] : null) : game.turn}
       value={(p) => num(caughtBy(game, p))}
       valueLabel={(p) => count(s.butterfliesN, caughtBy(game, p))}
-      title={!over ? fill(s.turn, { name: names[game.turn] }) : winners.length === names.length ? s.itsDraw : winTitle(winners.map((p) => names[p]))}
+      title={
+        !over
+          ? fill(s.turn, { name: names[game.turn] })
+          : winners.length === names.length
+            ? s.itsDraw
+            : winTitle(winners.map((p) => names[p]))
+      }
       news={news}
       over={over}
       action={
@@ -74,9 +84,15 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
                     key={wrong?.i === i ? wrong.times : 0}
                     disabled={!dice || owner !== null}
                     onClick={() => choose(i)}
-                    aria-label={owner === null ? fill(s.butterfly, { a, b }) : fill(s.butterflyOf, { a, b, name: names[owner] })}
+                    aria-label={
+                      owner === null ? fill(s.butterfly, { a, b }) : fill(s.butterflyOf, { a, b, name: names[owner] })
+                    }
                     className={`butterfly ${owner !== null ? 'butterfly-caught' : ''} ${wrong?.i === i ? 'shake-no' : ''}`}
-                    style={owner === null ? undefined : ({ '--wing': PLAYER_COLORS[owner], '--on-wing': '#fff' } as React.CSSProperties)}
+                    style={
+                      owner === null
+                        ? undefined
+                        : ({ '--wing': PLAYER_COLORS[owner], '--on-wing': '#fff' } as React.CSSProperties)
+                    }
                   >
                     <Butterfly a={num(a)} b={num(b)} owner={owner === null ? null : num(owner + 1)} />
                   </button>
@@ -101,10 +117,20 @@ function Butterfly({ a, b, owner }: { a: string; b: string; owner: string | null
         <path d="M33 31c13 1 22 7 18 16s-16 4-18-10z" />
       </g>
       <path d="M32 21v24" stroke="#17203a" strokeWidth="4" strokeLinecap="round" />
-      <path d="M31 19C30 12 27 9 23 8M33 19c1-7 4-10 8-11" fill="none" stroke="#17203a" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M31 19C30 12 27 9 23 8M33 19c1-7 4-10 8-11"
+        fill="none"
+        stroke="#17203a"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
       <g fill="var(--on-wing)" fontSize="17" fontWeight="700" textAnchor="middle" className="font-display">
-        <text x="16" y="25">{a}</text>
-        <text x="48" y="25">{b}</text>
+        <text x="16" y="25">
+          {a}
+        </text>
+        <text x="48" y="25">
+          {b}
+        </text>
       </g>
       {owner !== null && (
         <g>

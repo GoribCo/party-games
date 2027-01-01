@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { newGame, ROUNDS, turnCards } from './engine';
 
 test('the highest card takes all, and equal cards are turned again', () => {

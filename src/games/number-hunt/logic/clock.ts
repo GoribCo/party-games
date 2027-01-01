@@ -20,7 +20,12 @@ const nextTarget = (found: number[], random: () => number) => {
 };
 
 /** Every player gets a map of their own, so that watching the others does not help. */
-const freshTurn = (random: () => number) => ({ phase: 'ready' as const, map: scatter(NUMBERS, random), found: [], target: nextTarget([], random) });
+const freshTurn = (random: () => number) => ({
+  phase: 'ready' as const,
+  map: scatter(NUMBERS, random),
+  found: [],
+  target: nextTarget([], random),
+});
 
 export function newClock(players: number, first = 0, random: () => number = Math.random): Clock {
   return { ...freshTurn(random), turn: first, played: 0, scores: Array(players).fill(0) };

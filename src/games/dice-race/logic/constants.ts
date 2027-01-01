@@ -31,7 +31,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-violet-400',
     fill: 'bg-violet-600',
     solid: '#8b5cf6',
-    border: 'border-violet-300'
+    border: 'border-violet-300',
   },
   {
     name: 'Orange',
@@ -41,7 +41,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-orange-400',
     fill: 'bg-orange-700',
     solid: '#f97316',
-    border: 'border-orange-300'
+    border: 'border-orange-300',
   },
   {
     name: 'Sky',
@@ -51,7 +51,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-sky-400',
     fill: 'bg-sky-700',
     solid: '#0ea5e9',
-    border: 'border-sky-300'
+    border: 'border-sky-300',
   },
   {
     name: 'Coral',
@@ -61,7 +61,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-lucky-400',
     fill: 'bg-lucky-600',
     solid: '#f43f6a',
-    border: 'border-lucky-300'
+    border: 'border-lucky-300',
   },
   {
     name: 'Emerald',
@@ -71,7 +71,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-leaf-400',
     fill: 'bg-leaf-600',
     solid: '#229c6a',
-    border: 'border-leaf-300'
+    border: 'border-leaf-300',
   },
   {
     name: 'Gold',
@@ -81,7 +81,7 @@ export const PLAYER_COLORS: PlayerColor[] = [
     ring: 'ring-gold-400',
     fill: 'bg-gold-700',
     solid: '#efad1f',
-    border: 'border-gold-300'
+    border: 'border-gold-300',
   },
 ];
 

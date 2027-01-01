@@ -1,16 +1,28 @@
 import { useState } from 'react';
 import { ArrowRight, EyeOff, MessageCircle, Pointer } from 'lucide-react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON, Message } from '../../shared/BoardParts';
-import { GameFrame } from '../../shared/GameFrame';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PassPhone } from '../../shared/PassPhone';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { ResultScreen } from '../../shared/ResultScreen';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { wordAt } from '../../shared/words';
-import { accuse, guessWord, looked, lookerOf, newGame, nextRound, oddWon, wordOf, type Game, type GameConfig } from '../logic/engine';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { Message } from '@/games/shared/board/BoardParts';
+import { GameFrame } from '@/games/shared/flow/GameFrame';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PassPhone } from '@/games/shared/flow/PassPhone';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { ResultScreen } from '@/games/shared/results/ResultScreen';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { wordAt } from '@/games/shared/logic/words';
+import { Button } from '@/games/shared/ui/Button';
+import {
+  accuse,
+  guessWord,
+  looked,
+  lookerOf,
+  newGame,
+  nextRound,
+  oddWon,
+  wordOf,
+  type Game,
+  type GameConfig,
+} from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../odd-one-out.css';
 
@@ -38,7 +50,18 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
     const order = scores.map((_, p) => p).sort((a, b) => scores[b] - scores[a]);
     return (
       <GameFrame over onQuit={onQuit}>
-        <ResultScreen title={winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))} note={s.most} names={names} rows={order.map((player) => ({ player, won: scores[player] === most, text: count(s.pointsN, scores[player]) }))} onAgain={onAgain} onHome={onHome} />
+        <ResultScreen
+          title={winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))}
+          note={s.most}
+          names={names}
+          rows={order.map((player) => ({
+            player,
+            won: scores[player] === most,
+            text: count(s.pointsN, scores[player]),
+          }))}
+          onAgain={onAgain}
+          onHome={onHome}
+        />
       </GameFrame>
     );
   }
@@ -57,9 +80,9 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
                 <strong>{word === null ? kind : wordAt(word, lang)}</strong>
                 <span>{word === null ? s.youAreOdd : fill(s.kind, { kind })}</span>
               </div>
-              <button onClick={() => show(looked(game))} className={MAIN_BUTTON}>
+              <Button onClick={() => show(looked(game))} wide>
                 <EyeOff className="h-5 w-5" aria-hidden="true" /> {s.hide}
-              </button>
+              </Button>
             </div>
           ) : (
             <PassPhone
@@ -80,8 +103,26 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
   }
 
   const found = game.accused === odd;
-  const title = phase === 'talk' ? (pointing ? s.who : fill(s.starts, { name: names[first] })) : phase === 'guess' ? fill(s.found, { name: names[odd] }) : fill(!found ? s.escaped : game.guess === round.word ? s.guessed : s.found, { name: names[odd] });
-  const news = phase === 'talk' ? (pointing ? s.mostFingers : s.hints) : phase === 'guess' ? fill(s.chooseWord, { name: names[odd] }) : !found ? s.escapedText : game.guess === round.word ? s.guessedText : s.othersWin;
+  const title =
+    phase === 'talk'
+      ? pointing
+        ? s.who
+        : fill(s.starts, { name: names[first] })
+      : phase === 'guess'
+        ? fill(s.found, { name: names[odd] })
+        : fill(!found ? s.escaped : game.guess === round.word ? s.guessed : s.found, { name: names[odd] });
+  const news =
+    phase === 'talk'
+      ? pointing
+        ? s.mostFingers
+        : s.hints
+      : phase === 'guess'
+        ? fill(s.chooseWord, { name: names[odd] })
+        : !found
+          ? s.escapedText
+          : game.guess === round.word
+            ? s.guessedText
+            : s.othersWin;
 
   return (
     <BoardLayout
@@ -94,19 +135,25 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
       over={false}
       action={
         phase === 'talk' ? (
-          <button
+          <Button
             onClick={() => {
               playSound('tap');
               setPointing(!pointing);
             }}
-            className={MAIN_BUTTON}
+            wide
           >
-            {pointing ? <MessageCircle className="h-5 w-5" aria-hidden="true" /> : <Pointer className="h-5 w-5" aria-hidden="true" />} {pointing ? s.talkMore : s.point}
-          </button>
+            {pointing ? (
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Pointer className="h-5 w-5" aria-hidden="true" />
+            )}{' '}
+            {pointing ? s.talkMore : s.point}
+          </Button>
         ) : phase === 'shown' ? (
-          <button onClick={() => show(nextRound(game))} className={MAIN_BUTTON}>
-            {game.played === game.rounds ? s.seeResult : s.nextRound} <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+          <Button onClick={() => show(nextRound(game))} wide>
+            {game.played === game.rounds ? s.seeResult : s.nextRound}{' '}
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Button>
         ) : null
       }
       onAgain={onAgain}
@@ -133,7 +180,13 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
         {phase === 'talk' && pointing && (
           <div className={grid}>
             {names.map((name, p) => (
-              <button key={p} onClick={() => show(accuse(game, p))} className="odd-person odd-tap" aria-label={fill(s.accuse, { name })} style={{ '--player': PLAYER_COLORS[p] } as React.CSSProperties}>
+              <button
+                key={p}
+                onClick={() => show(accuse(game, p))}
+                className="odd-person odd-tap"
+                aria-label={fill(s.accuse, { name })}
+                style={{ '--player': PLAYER_COLORS[p] } as React.CSSProperties}
+              >
                 <b>?</b> <span>{name}</span>
               </button>
             ))}

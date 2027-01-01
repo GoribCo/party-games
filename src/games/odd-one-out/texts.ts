@@ -108,7 +108,10 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['3–8 jugadores', 'Mejor con cinco o más'],
     rulesOf: {
       blank: { title: 'Sin palabra', text: 'El intruso lo sabe, y solo conoce el tipo de palabra.' },
-      other: { title: 'Otra palabra', text: 'El intruso recibe una palabra parecida. Nadie sabe quién es, ¡ni siquiera él!' },
+      other: {
+        title: 'Otra palabra',
+        text: 'El intruso recibe una palabra parecida. Nadie sabe quién es, ¡ni siquiera él!',
+      },
     },
     rounds: 'Rondas',
     lookAlone: 'Mira tu palabra. Nadie más puede verla.',

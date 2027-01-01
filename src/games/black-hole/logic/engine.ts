@@ -28,7 +28,13 @@ export const circlesIn = (rows: number) => (rows * (rows + 1)) / 2;
 /** Everybody writes the numbers from 1 to this one. */
 export const numbersIn = (rows: number) => (circlesIn(rows) - 1) / 2;
 
-export const newGame = (rows: number, first = 0): Game => ({ rows, circles: Array(circlesIn(rows)).fill(null), turn: first, hole: null, winners: [] });
+export const newGame = (rows: number, first = 0): Game => ({
+  rows,
+  circles: Array(circlesIn(rows)).fill(null),
+  turn: first,
+  hole: null,
+  winners: [],
+});
 
 export const nextNumber = (game: Game) => Math.floor(game.circles.filter(Boolean).length / 2) + 1;
 
@@ -41,14 +47,24 @@ export function placeOf(i: number): { row: number; column: number } {
 /** The circles that touch this one: up to six. */
 export function around(i: number, rows: number): number[] {
   const { row, column } = placeOf(i);
-  return [[0, -1], [0, 1], [-1, -1], [-1, 0], [1, 0], [1, 1]]
+  return [
+    [0, -1],
+    [0, 1],
+    [-1, -1],
+    [-1, 0],
+    [1, 0],
+    [1, 1],
+  ]
     .map(([r, c]) => [row + r, column + c])
     .filter(([r, c]) => r >= 0 && r < rows && c >= 0 && c <= r)
     .map(([r, c]) => circlesIn(r) + c);
 }
 
 /** What the hole takes from each player. */
-export const lost = (game: Game, hole: number) => [0, 1].map((p) => around(hole, game.rows).reduce((sum, i) => sum + (game.circles[i]?.player === p ? game.circles[i].number : 0), 0));
+export const lost = (game: Game, hole: number) =>
+  [0, 1].map((p) =>
+    around(hole, game.rows).reduce((sum, i) => sum + (game.circles[i]?.player === p ? game.circles[i].number : 0), 0)
+  );
 
 export function write(game: Game, i: number): Game {
   if (game.hole !== null || game.circles[i] !== null) return game;

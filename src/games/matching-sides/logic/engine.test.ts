@@ -1,6 +1,19 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
-import { giveUp, isSolved, matches, newGame, newPuzzle, nextPlayer, swap, turned, turnTile, winnersOf, type Rule, type Tile } from './engine';
+import { seeded } from '@/games/shared/logic/testRandom';
+import {
+  giveUp,
+  isSolved,
+  matches,
+  newGame,
+  newPuzzle,
+  nextPlayer,
+  swap,
+  turned,
+  turnTile,
+  winnersOf,
+  type Rule,
+  type Tile,
+} from './engine';
 
 /** Tries every place and every turn. */
 function solve(rule: Rule, tiles: Tile[], laid: Tile[] = [], used = new Set<number>()): Tile[] | null {

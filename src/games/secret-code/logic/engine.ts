@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** Digits of the code. */
@@ -53,5 +53,12 @@ export function draw(game: Game): Game {
   const found = at < 0 ? game.found : game.found.with(player, game.found[player].with(at, true));
   const turn = (player + 1) % found.length;
   const winners = turn === game.first ? found.flatMap((f, p) => (f.every(Boolean) ? [p] : [])) : [];
-  return { ...game, found, piles: game.piles.with(player, pile), turn, last: { player, card, place: at < 0 ? null : at }, winners };
+  return {
+    ...game,
+    found,
+    piles: game.piles.with(player, pile),
+    turn,
+    last: { player, card, place: at < 0 ? null : at },
+    winners,
+  };
 }

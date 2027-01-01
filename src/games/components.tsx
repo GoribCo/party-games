@@ -5,7 +5,11 @@ import type { ComponentType } from 'react';
 import { T } from '@/i18n/T';
 import type { GameSlug } from './catalogue';
 
-const loading = () => <p className="grid min-h-(--screen) place-items-center text-white/70"><T k="loading" /></p>;
+const loading = () => (
+  <p className="grid min-h-(--screen) place-items-center text-white/70">
+    <T k="loading" />
+  </p>
+);
 
 // Each game is its own download and runs only in the browser, so it can use localStorage, sound and so on freely.
 // next/dynamic needs these options written out for every game.

@@ -28,7 +28,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     cards: { one: '{n}টা কার্ড জিতেছে', many: '{n}টা কার্ড জিতেছে' },
   },
   es: {
-    intro: 'Cada persona da la vuelta a una carta, y la más alta se las lleva todas. ¡Con cartas iguales se pone emocionante!',
+    intro:
+      'Cada persona da la vuelta a una carta, y la más alta se las lleva todas. ¡Con cartas iguales se pone emocionante!',
     facts: ['2–4 jugadores', 'Bueno para los más pequeños'],
     roundsTitle: 'Rondas',
     begin: '¡A dar la vuelta a las cartas!',

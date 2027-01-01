@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Home, RotateCcw, Share2, Trophy } from 'lucide-react';
 import type { Game, Seat } from '../logic/types';
 import { useText } from '@/i18n/settings';
-import { BigNumber } from '../../shared/BigNumber';
-import { useGameTexts } from '../../shared/texts';
+import { BigNumber } from '@/games/shared/ui/BigNumber';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { biskutBox } from '../info';
 import { playerStyle } from '../logic/constants';
@@ -35,13 +35,15 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
     const title = info(biskutBox).name;
     const names = list(won.map((p) => seats[p].name));
     const scores = ranking(game).map(({ player, cookies }) => `${seats[player].name} ${num(cookies)}`);
-    const result = await shareResult(title, `🍪 ${fill(draw ? s.shareTie : s.shareWon, { names, game: title })}\n${scores.join(', ')}`);
+    const result = await shareResult(
+      title,
+      `🍪 ${fill(draw ? s.shareTie : s.shareWon, { names, game: title })}\n${scores.join(', ')}`
+    );
     setShared(result === 'cancelled' ? 'idle' : result);
   };
 
   return (
     <div className="relative min-h-(--screen) overflow-hidden bg-paper px-4 py-8">
-
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center gap-6">
         <div className="flex items-center gap-2 text-accent animate-bannerIn">
           <Trophy className="h-7 w-7" />
@@ -57,7 +59,11 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
           <div className="text-xs font-bold text-white/80">{draw ? s.tie : s.winner}</div>
           <div className="break-words font-display text-3xl font-bold">{list(won.map((p) => seats[p].name))}</div>
           <div className="mt-2 inline-block rounded-full bg-black/20 px-4 py-1 font-bold">
-            <BigNumber text={most === 1 ? each.one : each.many} value={num(most)} className="font-hand text-3xl leading-none" />
+            <BigNumber
+              text={most === 1 ? each.one : each.many}
+              value={num(most)}
+              className="font-hand text-3xl leading-none"
+            />
           </div>
         </div>
 
@@ -71,7 +77,9 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
               <span className="w-4 text-center font-display text-lg font-bold text-accent">{num(place)}</span>
               <MarkBadge player={player} />
               <div className="min-w-0 flex-1">
-                <div className="truncate font-extrabold" style={{ color: playerStyle(player).name }}>{seats[player].name}</div>
+                <div className="truncate font-extrabold" style={{ color: playerStyle(player).name }}>
+                  {seats[player].name}
+                </div>
                 <div className="mt-1 flex flex-wrap pl-1.5" aria-hidden="true">
                   {Array.from({ length: cookies }, (_, j) => (
                     <CookieIcon key={j} className="-ml-1.5 h-5 w-5" />
@@ -79,7 +87,11 @@ export function GameResults({ game, seats, onPlayAgain, onNewGame }: GameResults
                 </div>
               </div>
               <span className="shrink-0 text-right text-xs font-bold text-ink/70">
-                <BigNumber text={cookies === 1 ? s.cookies.one : s.cookies.many} value={num(cookies)} className="font-hand text-2xl text-ink tabular-nums" />
+                <BigNumber
+                  text={cookies === 1 ? s.cookies.one : s.cookies.many}
+                  value={num(cookies)}
+                  className="font-hand text-2xl text-ink tabular-nums"
+                />
               </span>
             </li>
           ))}

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { COLUMNS, findTen, isTen, newBoard, ROWS, tap, type Board } from './board';
 import { newClock, start, take as takeOnClock, timeUp } from './clock';
 import { best, newTurns, pass, take } from './turns';

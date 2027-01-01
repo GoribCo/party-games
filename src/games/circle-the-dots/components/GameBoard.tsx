@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { MAIN_BUTTON } from '../../shared/BoardParts';
-import type { PlayProps } from '../../shared/GameFlow';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { Button } from '@/games/shared/ui/Button';
 import { besides, circle, newGame, nextDots, pointsOf, rolled, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../circle-the-dots.css';
@@ -13,7 +13,15 @@ import '../circle-the-dots.css';
 /** One line through all neighboring dots of a group; drawn very thick, it goes around them. */
 const around = (dots: number[], size: number) => {
   const at = (i: number) => `${(i % size) + 0.5} ${Math.floor(i / size) + 0.5}`;
-  return dots.map((a) => `M${at(a)}h.001${besides(a, size).filter((b) => b > a && dots.includes(b)).map((b) => `M${at(a)}L${at(b)}`).join('')}`).join('');
+  return dots
+    .map(
+      (a) =>
+        `M${at(a)}h.001${besides(a, size)
+          .filter((b) => b > a && dots.includes(b))
+          .map((b) => `M${at(a)}L${at(b)}`)
+          .join('')}`
+    )
+    .join('');
 };
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
@@ -67,9 +75,9 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       over={over}
       action={
         chosen.length > 0 ? (
-          <button onClick={() => setChosen([])} className={MAIN_BUTTON}>
+          <Button onClick={() => setChosen([])} wide>
             {s.clear}
-          </button>
+          </Button>
         ) : (
           <RollButton disabled={die > 0} onRolled={([value]) => roll(value)} />
         )
@@ -80,8 +88,17 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     >
       <div className="board-table" style={{ '--player': PLAYER_COLORS[turn] } as React.CSSProperties}>
         <div className="fit-room">
-          <div className="fit-grid circle-board" style={{ '--columns': size, '--rows': size, '--largest': '4.5rem' } as React.CSSProperties}>
-            <svg viewBox={`0 0 ${size} ${size}`} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <div
+            className="fit-grid circle-board"
+            style={{ '--columns': size, '--rows': size, '--largest': '4.5rem' } as React.CSSProperties}
+          >
+            <svg
+              viewBox={`0 0 ${size} ${size}`}
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               {groups.map(({ dots, player }) => (
                 <g key={dots[0]}>
                   <path d={around(dots, size)} stroke={PLAYER_COLORS[player]} strokeWidth="0.88" />
@@ -94,12 +111,24 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
               const player = owner.get(i);
               if (player !== undefined)
                 return (
-                  <span key={i} role="img" aria-label={fill(s.dotOf, { n: i + 1, name: names[player] })} className="circle-dot circle-taken">
+                  <span
+                    key={i}
+                    role="img"
+                    aria-label={fill(s.dotOf, { n: i + 1, name: names[player] })}
+                    className="circle-dot circle-taken"
+                  >
                     {num(player + 1)}
                   </span>
                 );
               return (
-                <button key={i} disabled={!open.includes(i)} onClick={() => tap(i)} aria-pressed={chosen.includes(i)} aria-label={fill(s.dot, { n: i + 1 })} className={`circle-dot ${chosen.includes(i) ? 'circle-chosen' : chosen.length > 0 && open.includes(i) ? 'circle-open' : ''}`}>
+                <button
+                  key={i}
+                  disabled={!open.includes(i)}
+                  onClick={() => tap(i)}
+                  aria-pressed={chosen.includes(i)}
+                  aria-label={fill(s.dot, { n: i + 1 })}
+                  className={`circle-dot ${chosen.includes(i) ? 'circle-chosen' : chosen.length > 0 && open.includes(i) ? 'circle-open' : ''}`}
+                >
                   <i />
                 </button>
               );

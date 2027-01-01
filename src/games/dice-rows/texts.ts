@@ -5,9 +5,15 @@ const en = {
   facts: ['2–4 players', '4 ways to play'],
   rulesOf: {
     three: { title: 'Three in a row', text: 'Three of your own marks in a row are a point.' },
-    pattern: { title: 'Round, square, round', text: 'Choose your sign too. Whoever finishes round–square–round gets the point.' },
+    pattern: {
+      title: 'Round, square, round',
+      text: 'Choose your sign too. Whoever finishes round–square–round gets the point.',
+    },
     most: { title: 'Most marks', text: 'No rows, only marks. A full column costs your turn.' },
-    boards: { title: 'Two boards', text: 'For two: take any free square in the column. The first three in a row wins.' },
+    boards: {
+      title: 'Two boards',
+      text: 'For two: take any free square in the column. The first three in a row wins.',
+    },
   },
   start: 'Roll the die: it gives the column.',
   placed: '{name} took a square in column {n}.',
@@ -52,9 +58,15 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['2–4 jugadores', '4 formas de jugar'],
     rulesOf: {
       three: { title: 'Tres en raya', text: 'Tres marcas tuyas seguidas valen un punto.' },
-      pattern: { title: 'Círculo, cuadrado, círculo', text: 'Elige también el signo. Quien completa círculo–cuadrado–círculo se lleva el punto.' },
+      pattern: {
+        title: 'Círculo, cuadrado, círculo',
+        text: 'Elige también el signo. Quien completa círculo–cuadrado–círculo se lleva el punto.',
+      },
       most: { title: 'Más marcas', text: 'Sin líneas: solo cuentan las marcas. Una columna llena te cuesta el turno.' },
-      boards: { title: 'Dos tableros', text: 'Para dos: elige cualquier casilla libre de la columna. Gana el primer tres en raya.' },
+      boards: {
+        title: 'Dos tableros',
+        text: 'Para dos: elige cualquier casilla libre de la columna. Gana el primer tres en raya.',
+      },
     },
     start: 'Tira el dado: él da la columna.',
     placed: '{name} ocupa una casilla en la columna {n}.',
@@ -74,9 +86,15 @@ export const TEXTS: Record<Lang, typeof en> = {
     facts: ['2–4 jogadores', '4 modos de jogar'],
     rulesOf: {
       three: { title: 'Três seguidas', text: 'Três marcas suas seguidas valem um ponto.' },
-      pattern: { title: 'Círculo, quadrado, círculo', text: 'Escolha também o sinal. Quem completa círculo–quadrado–círculo ganha o ponto.' },
+      pattern: {
+        title: 'Círculo, quadrado, círculo',
+        text: 'Escolha também o sinal. Quem completa círculo–quadrado–círculo ganha o ponto.',
+      },
       most: { title: 'Mais marcas', text: 'Sem linhas: só contam as marcas. Uma coluna cheia custa a sua vez.' },
-      boards: { title: 'Dois tabuleiros', text: 'Para dois: escolha qualquer casa livre da coluna. Vence o primeiro três em linha.' },
+      boards: {
+        title: 'Dois tabuleiros',
+        text: 'Para dois: escolha qualquer casa livre da coluna. Vence o primeiro três em linha.',
+      },
     },
     start: 'Jogue o dado: ele dá a coluna.',
     placed: '{name} ocupou uma casa na coluna {n}.',

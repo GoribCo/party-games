@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 import { scatter, type Spot } from './map';
 
 export type Player = 0 | 1;
@@ -41,7 +41,17 @@ const newDeck = (random: () => number) => shuffle([...upTo(CARDS), ...upTo(CARDS
 export function newDuel(seeker: Player = 0, random: () => number = Math.random, cards = false): Duel {
   const filled: Duel['filled'] = [[], []];
   filled[seeker] = shuffle(upTo(SQUARES), random).slice(0, HEAD_START);
-  return { map: scatter(NUMBERS, random), found: [], deck: cards ? newDeck(random) : null, card: null, target: pick(upTo(cards ? CARDS : NUMBERS), random) + 1, seeker, filled, lit: pick(upTo(SQUARES), random), winner: null };
+  return {
+    map: scatter(NUMBERS, random),
+    found: [],
+    deck: cards ? newDeck(random) : null,
+    card: null,
+    target: pick(upTo(cards ? CARDS : NUMBERS), random) + 1,
+    seeker,
+    filled,
+    lit: pick(upTo(SQUARES), random),
+    winner: null,
+  };
 }
 
 function addSquare(game: Duel, random: () => number): Duel {
@@ -70,7 +80,12 @@ export function seek(game: Duel, n: number, random: () => number = Math.random):
     ...game,
     map: fresh ? scatter(NUMBERS, random) : game.map,
     found,
-    target: pick(upTo(NUMBERS).map((i) => i + 1).filter((i) => !found.includes(i)), random),
+    target: pick(
+      upTo(NUMBERS)
+        .map((i) => i + 1)
+        .filter((i) => !found.includes(i)),
+      random
+    ),
     seeker,
     lit: pick(openSquares(game.filled[game.seeker]), random),
   };
@@ -86,7 +101,12 @@ export function turnCard(game: Duel, random: () => number = Math.random): Duel {
     deck: newDeck(random),
     card,
     // never the same number twice in a row, so that the card on the table is not the right one already
-    target: pick(upTo(CARDS).map((i) => i + 1).filter((n) => n !== card), random),
+    target: pick(
+      upTo(CARDS)
+        .map((i) => i + 1)
+        .filter((n) => n !== card),
+      random
+    ),
     seeker: other(game.seeker),
     lit: pick(openSquares(game.filled[game.seeker]), random),
   };

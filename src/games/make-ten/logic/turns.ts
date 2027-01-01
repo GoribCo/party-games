@@ -21,7 +21,18 @@ export interface Turns {
 const ROUNDS: Record<number, number> = { 2: 8, 3: 5, 4: 4 };
 
 export function newTurns(players: number, first = 0, random: () => number = Math.random): Turns {
-  return { board: newBoard(random), scores: Array(players).fill(0), first, turn: first, round: 1, rounds: ROUNDS[players], passes: 0, hint: [], last: null, over: false };
+  return {
+    board: newBoard(random),
+    scores: Array(players).fill(0),
+    first,
+    turn: first,
+    round: 1,
+    rounds: ROUNDS[players],
+    passes: 0,
+    hint: [],
+    last: null,
+    over: false,
+  };
 }
 
 /** The next player; after the last round the game is over. */

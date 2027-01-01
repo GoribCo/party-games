@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { build, drawCard, FLOORS, newGame, signOf, topOf } from './engine';
 
 test('going down starts at 100 and takes away', () => {

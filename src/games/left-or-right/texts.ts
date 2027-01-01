@@ -50,7 +50,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     fastest: 'যার সময় সবচেয়ে কম, সে জেতে।',
   },
   es: {
-    intro: 'Círculo a la izquierda, cuadrado a la derecha, círculo, círculo, cuadrado … ¡Mantén la calma y ordena más rápido que nadie!',
+    intro:
+      'Círculo a la izquierda, cuadrado a la derecha, círculo, círculo, cuadrado … ¡Mantén la calma y ordena más rápido que nadie!',
     facts: ['1–6 jugadores', 'Menos de un minuto cada uno'],
     rulesOf: {
       shape: { title: 'Dos lados', text: 'Los círculos siempre a la izquierda, los cuadrados siempre a la derecha.' },
@@ -73,7 +74,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     fastest: 'Gana el tiempo más corto.',
   },
   pt: {
-    intro: 'Círculo à esquerda, quadrado à direita, círculo, círculo, quadrado … Mantenha a calma e arrume mais rápido que todos!',
+    intro:
+      'Círculo à esquerda, quadrado à direita, círculo, círculo, quadrado … Mantenha a calma e arrume mais rápido que todos!',
     facts: ['1–6 jogadores', 'Menos de um minuto cada'],
     rulesOf: {
       shape: { title: 'Dois lados', text: 'Círculos sempre à esquerda, quadrados sempre à direita.' },

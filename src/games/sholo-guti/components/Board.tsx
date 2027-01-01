@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { PLAYER_COLORS } from '../../shared/playerColors';
-import { useGameTexts } from '../../shared/texts';
-import { useSideways } from '../../shared/useSideways';
+import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
+import { useGameTexts } from '@/games/shared/texts';
+import { useSideways } from '@/games/shared/board/useSideways';
 import { BOARDS } from '../logic/boards';
 import { movesOf, type Game, type Move } from '../logic/engine';
 import { TEXTS } from '../texts';
@@ -42,12 +42,23 @@ export function Board({ game, names, onMove }: BoardProps) {
             <span key={place} className="guti-dot" style={spot(place)} />
           ))}
           {last && <span className="guti-from" style={spot(last.from)} />}
-          {last && last.over !== null && <span key={`gone-${game.moves}`} className="guti-gone" style={{ ...spot(last.over), '--piece': PLAYER_COLORS[1 - last.player] } as React.CSSProperties} />}
+          {last && last.over !== null && (
+            <span
+              key={`gone-${game.moves}`}
+              className="guti-gone"
+              style={{ ...spot(last.over), '--piece': PLAYER_COLORS[1 - last.player] } as React.CSSProperties}
+            />
+          )}
           {game.places.map((owner, place) => {
             if (owner === null) return null;
             const mine = movable.has(place);
             const moved = last?.to === place;
-            const way = moved && ({ '--dx': at(last.from)[0] - at(place)[0], '--dy': at(last.from)[1] - at(place)[1] } as React.CSSProperties);
+            const way =
+              moved &&
+              ({
+                '--dx': at(last.from)[0] - at(place)[0],
+                '--dy': at(last.from)[1] - at(place)[1],
+              } as React.CSSProperties);
             return (
               <button
                 key={moved ? `moved-${game.moves}` : place}
@@ -65,7 +76,13 @@ export function Board({ game, names, onMove }: BoardProps) {
           {moves
             .filter((m) => m.from === from)
             .map((move) => (
-              <button key={`to-${move.to}`} className={`guti-to ${move.over !== null ? 'guti-take' : ''}`} style={spot(move.to)} aria-label={fill(move.over === null ? s.goTo : s.jumpTo, words(move.to))} onClick={() => onMove?.(move)} />
+              <button
+                key={`to-${move.to}`}
+                className={`guti-to ${move.over !== null ? 'guti-take' : ''}`}
+                style={spot(move.to)}
+                aria-label={fill(move.over === null ? s.goTo : s.jumpTo, words(move.to))}
+                onClick={() => onMove?.(move)}
+              />
             ))}
         </div>
       </div>

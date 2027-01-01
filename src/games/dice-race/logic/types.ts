@@ -1,6 +1,6 @@
-import type { DiceFace } from '../../shared/rollDice';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
 
-export type GameStatus = 'home' | 'setup' | 'playing' | 'results';
+export type GameStatus = 'playing' | 'results';
 
 export type { DiceFace };
 
@@ -51,7 +51,6 @@ export type Rule = 'classic' | 'two' | 'melt';
 
 export interface GameConfig {
   rule: Rule;
-  playerCount: number;
   stackSize: number;
-  playerNames: string[];
+  names: string[];
 }

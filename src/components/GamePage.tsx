@@ -5,12 +5,13 @@ import { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CircleHelp, Maximize, Minimize, X } from 'lucide-react';
 import { findGame, type GameSlug } from '@/games/catalogue';
 import { GAME_COMPONENTS } from '@/games/components';
-import { GameBarContext } from '@/games/shared/GameActions';
-import { useFullScreen } from '@/games/shared/fullScreen';
+import { GameBarContext } from '@/games/shared/flow/GameActions';
+import { useFullScreen } from '@/games/shared/flow/fullScreen';
 import { useText } from '@/i18n/settings';
 import { SettingsMenu } from './SettingsMenu';
 
-const barButton = 'flex h-10 items-center gap-2 rounded-lg px-2.5 max-[22rem]:px-1.5 text-[0.9375rem] font-medium hover:bg-white/10';
+const barButton =
+  'flex h-10 items-center gap-2 rounded-lg px-2.5 max-[22rem]:px-1.5 text-[0.9375rem] font-medium hover:bg-white/10';
 
 /** The bar every game shares, with the game filling the screen under it. */
 export function GamePage({ slug }: { slug: GameSlug }) {
@@ -30,7 +31,10 @@ export function GamePage({ slug }: { slug: GameSlug }) {
 
   return (
     <div className="game-page bg-navy">
-      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-2 max-[22rem]:gap-0 max-[22rem]:px-1 font-site text-white">
+      <header
+        data-game-bar
+        className="flex h-(--bar) items-center gap-1 px-2 max-[22rem]:gap-0 max-[22rem]:px-1 font-site text-white"
+      >
         <Link href="/" onClick={leave} className={barButton}>
           <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
           <span className="max-sm:sr-only">{t('allGames')}</span>
@@ -43,8 +47,19 @@ export function GamePage({ slug }: { slug: GameSlug }) {
         </button>
 
         {fullScreen.possible && (
-          <button type="button" onClick={fullScreen.toggle} aria-label={t('fullScreen')} aria-pressed={fullScreen.on} title={t('fullScreen')} className={barButton}>
-            {fullScreen.on ? <Minimize className="h-4.5 w-4.5" aria-hidden="true" /> : <Maximize className="h-4.5 w-4.5" aria-hidden="true" />}
+          <button
+            type="button"
+            onClick={fullScreen.toggle}
+            aria-label={t('fullScreen')}
+            aria-pressed={fullScreen.on}
+            title={t('fullScreen')}
+            className={barButton}
+          >
+            {fullScreen.on ? (
+              <Minimize className="h-4.5 w-4.5" aria-hidden="true" />
+            ) : (
+              <Maximize className="h-4.5 w-4.5" aria-hidden="true" />
+            )}
           </button>
         )}
         <SettingsMenu inGame />
@@ -60,7 +75,12 @@ export function GamePage({ slug }: { slug: GameSlug }) {
               <h2 id="rules-title" className="text-2xl font-semibold tracking-tight">
                 {t('howToPlay')}: {game.name}
               </h2>
-              <button type="button" onClick={() => rules.current?.close()} aria-label={t('close')} className="-mt-1 -mr-2 rounded-lg p-2 hover:bg-tint">
+              <button
+                type="button"
+                onClick={() => rules.current?.close()}
+                aria-label={t('close')}
+                className="-mt-1 -mr-2 rounded-lg p-2 hover:bg-tint"
+              >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>

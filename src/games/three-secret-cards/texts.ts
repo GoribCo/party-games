@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'Your cards lie face down, and not even you know them. Swap wisely, remember well, and have the highest total!',
+  intro:
+    'Your cards lie face down, and not even you know them. Swap wisely, remember well, and have the highest total!',
   facts: ['2–4 players', 'Secret cards'],
   cardsTitle: 'Cards for each player',
   threw: '{name} threw away the {n} just drawn.',
@@ -36,7 +37,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     highest: 'যার যোগফল বড়, সে জেতে।',
   },
   es: {
-    intro: 'Tus cartas están boca abajo y ni tú las conoces. Cambia con cabeza, recuerda bien y consigue la suma más alta.',
+    intro:
+      'Tus cartas están boca abajo y ni tú las conoces. Cambia con cabeza, recuerda bien y consigue la suma más alta.',
     facts: ['2–4 jugadores', 'Cartas secretas'],
     cardsTitle: 'Cartas por jugador',
     threw: '{name} descartó el {n} que acababa de robar.',
@@ -52,7 +54,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     highest: 'Gana la suma más alta.',
   },
   pt: {
-    intro: 'Suas cartas estão viradas para baixo, e nem você as conhece. Troque com cuidado, lembre bem e tenha a maior soma!',
+    intro:
+      'Suas cartas estão viradas para baixo, e nem você as conhece. Troque com cuidado, lembre bem e tenha a maior soma!',
     facts: ['2–4 jogadores', 'Cartas secretas'],
     cardsTitle: 'Cartas por jogador',
     threw: '{name} jogou fora o {n} que comprou.',

@@ -18,12 +18,28 @@
   margin: 2px;
   border-radius: 22%;
   background: #fff;
-  color: #17203a;
+  color: var(--color-navy);
   box-shadow: 0 1px 2px rgb(23 32 58 / 0.2);
-  font: 700 calc(var(--cell) * 0.5) / 1 var(--font-fredoka), var(--font-hind), var(--font-hindi), sans-serif;
+  font:
+    700 calc(var(--cell) * 0.5) / 1 var(--font-fredoka),
+    var(--font-hind),
+    var(--font-hindi),
+    sans-serif;
   touch-action: manipulation;
 }
-.ten-chosen { background: var(--player); color: #fff; }
-.ten-wrong { background: #b3261e; }
-.ten-hint { box-shadow: 0 0 0 3px var(--player); }
-.ten-gone { margin: 32%; border-radius: 50%; background: var(--ink); opacity: 0.12; }
+.ten-chosen {
+  background: var(--player);
+  color: #fff;
+}
+.ten-wrong {
+  background: #b3261e;
+}
+.ten-hint {
+  box-shadow: 0 0 0 3px var(--player);
+}
+.ten-gone {
+  margin: 32%;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.12;
+}

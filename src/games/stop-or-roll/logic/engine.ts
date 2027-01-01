@@ -1,4 +1,4 @@
-import type { DiceFace } from '../../shared/rollDice';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
 
 /** `one`: one die, and a 1 loses what the turn has brought. `two`: two dice; a 1 does the same, and two of them lose everything. */
 export type Rule = 'one' | 'two';
@@ -53,7 +53,15 @@ function endTurn(game: Game, totals: number[], last: NonNullable<Game['last']>):
   const most = Math.max(...totals);
   const over = roundOver && (most >= game.goal || rounds === MAX_ROUNDS);
   const enough = Math.min(game.goal, most);
-  return { ...game, totals, turn, rounds, pot: 0, last, winners: over ? totals.flatMap((n, p) => (n >= enough ? [p] : [])) : [] };
+  return {
+    ...game,
+    totals,
+    turn,
+    rounds,
+    pot: 0,
+    last,
+    winners: over ? totals.flatMap((n, p) => (n >= enough ? [p] : [])) : [],
+  };
 }
 
 export function rolled(game: Game, dice: DiceFace[]): Game {
@@ -61,11 +69,19 @@ export function rolled(game: Game, dice: DiceFace[]): Game {
   const ones = dice.filter((d) => d === 1).length;
   if (ones === 0) return { ...game, pot: game.pot + dice.reduce((sum, d) => sum + d, 0), last: null };
   if (ones === 1) return endTurn(game, game.totals, { player: game.turn, kind: 'lost', points: game.pot });
-  return endTurn(game, game.totals.with(game.turn, 0), { player: game.turn, kind: 'all', points: game.totals[game.turn] + game.pot });
+  return endTurn(game, game.totals.with(game.turn, 0), {
+    player: game.turn,
+    kind: 'all',
+    points: game.totals[game.turn] + game.pot,
+  });
 }
 
 /** Puts the points of this turn away. */
 export function stop(game: Game): Game {
   if (game.pot === 0 || game.winners.length > 0) return game;
-  return endTurn(game, game.totals.with(game.turn, game.totals[game.turn] + game.pot), { player: game.turn, kind: 'kept', points: game.pot });
+  return endTurn(game, game.totals.with(game.turn, game.totals[game.turn] + game.pot), {
+    player: game.turn,
+    kind: 'kept',
+    points: game.pot,
+  });
 }

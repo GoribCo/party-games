@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { circle, MAX_PLAYERS, newGame, nextDots, pointsOf, rolled, roomOf, SIZES } from './engine';
 
 test('as many dots as the die says, and all side by side', () => {

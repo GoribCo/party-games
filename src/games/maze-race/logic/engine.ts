@@ -1,5 +1,5 @@
-import type { DiceFace } from '../../shared/rollDice';
-import { shuffle } from '../../shared/shuffle';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 export interface GameConfig {
   /** Squares in a row, and rows. */
@@ -36,7 +36,12 @@ export interface Game {
 export const defaultConfig = (): GameConfig => ({ size: 6, names: ['', ''] });
 export const finishOf = ({ size }: Maze) => size * size - 1;
 
-const around = (at: number, size: number) => [...(at >= size ? [at - size] : []), ...(at % size > 0 ? [at - 1] : []), ...(at % size < size - 1 ? [at + 1] : []), ...(at < size * (size - 1) ? [at + size] : [])];
+const around = (at: number, size: number) => [
+  ...(at >= size ? [at - size] : []),
+  ...(at % size > 0 ? [at - 1] : []),
+  ...(at % size < size - 1 ? [at + 1] : []),
+  ...(at < size * (size - 1) ? [at + size] : []),
+];
 
 /** Walks by chance through the whole square and leaves a wall wherever it did not walk. */
 export function newMaze(size: number, random: () => number = Math.random): Maze {
@@ -49,7 +54,10 @@ export function newMaze(size: number, random: () => number = Math.random): Maze 
   const walk = [0];
   while (walk.length > 0) {
     const at = walk.at(-1)!;
-    const [next] = shuffle(around(at, size).filter((to) => !seen.has(to)), random);
+    const [next] = shuffle(
+      around(at, size).filter((to) => !seen.has(to)),
+      random
+    );
     if (next === undefined) {
       walk.pop();
       continue;
@@ -58,7 +66,11 @@ export function newMaze(size: number, random: () => number = Math.random): Maze 
     seen.add(next);
     walk.push(next);
   }
-  const walls = ways.flatMap((to, a) => around(a, size).filter((b) => b > a && !to.includes(b)).map((b) => [a, b]));
+  const walls = ways.flatMap((to, a) =>
+    around(a, size)
+      .filter((b) => b > a && !to.includes(b))
+      .map((b) => [a, b])
+  );
   for (const [a, b] of shuffle(walls, random).slice(0, EXTRA[size])) open(a, b);
   return { size, ways };
 }
@@ -84,14 +96,20 @@ export const newGame = (size: number, players: number, first = 0, random: () => 
   winners: [],
 });
 
-export const rolled = (game: Game, value: DiceFace): Game => (game.steps > 0 || game.winners.length > 0 ? game : { ...game, steps: value, path: [game.places[game.turn]] });
+export const rolled = (game: Game, value: DiceFace): Game =>
+  game.steps > 0 || game.winners.length > 0 ? game : { ...game, steps: value, path: [game.places[game.turn]] };
 
 /** One step further. Going back within a turn is fine, but costs steps as well. At the finish the turn is over. */
 export function walk(game: Game, to: number): Game {
   const at = game.places[game.turn];
   if (game.steps === 0 || !game.maze.ways[at].includes(to)) return game;
   const finish = finishOf(game.maze);
-  const next: Game = { ...game, places: game.places.with(game.turn, to), steps: to === finish ? 0 : game.steps - 1, path: [...game.path, to] };
+  const next: Game = {
+    ...game,
+    places: game.places.with(game.turn, to),
+    steps: to === finish ? 0 : game.steps - 1,
+    path: [...game.path, to],
+  };
   return next.steps > 0 ? next : endTurn(next);
 }
 
@@ -100,7 +118,8 @@ export function routes(game: Game): Map<number, number[]> {
   const from = game.places[game.turn];
   const ways = new Map<number, number[]>([[from, []]]);
   for (const [at, way] of ways)
-    if (way.length < game.steps && at !== finishOf(game.maze)) for (const to of game.maze.ways[at]) if (!ways.has(to)) ways.set(to, [...way, to]);
+    if (way.length < game.steps && at !== finishOf(game.maze))
+      for (const to of game.maze.ways[at]) if (!ways.has(to)) ways.set(to, [...way, to]);
   ways.delete(from);
   return ways;
 }

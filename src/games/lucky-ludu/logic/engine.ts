@@ -1,13 +1,4 @@
-import type {
-  CardRule,
-  Drawn,
-  Fold,
-  GameConfig,
-  Player,
-  PlayerRanking,
-  Rule,
-  Slot,
-} from './types';
+import type { CardRule, Drawn, Fold, GameConfig, Player, PlayerRanking, Rule, Slot } from './types';
 import { FOLD_VALUES, MAX_FOLDS, MAX_PLAYERS, MIN_FOLDS, MIN_PLAYERS } from './constants';
 
 let idCounter = 0;
@@ -44,25 +35,34 @@ const cardSlots = (values: Drawn[]): Slot[] => values.map((value) => ({ value, f
 /** All ten numbers in two rows, 1 to 9 in three rows, or a number of five different digits. */
 export function createCardBoard(rule: Rule, random: () => number = Math.random): Fold[] {
   if (rule === 'ten') return [1, 4, 7].map((n, id) => ({ id, slots: cardSlots([n, n + 1, n + 2]) }));
-  if (rule !== 'own' && rule !== 'same') return [{ id: 0, slots: cardSlots([0, 1, 2, 3, 4]) }, { id: 1, slots: cardSlots([5, 6, 7, 8, 9]) }];
+  if (rule !== 'own' && rule !== 'same')
+    return [
+      { id: 0, slots: cardSlots([0, 1, 2, 3, 4]) },
+      { id: 1, slots: cardSlots([5, 6, 7, 8, 9]) },
+    ];
   const left = Array.from({ length: 10 }, (_, i) => i);
   const digits = Array.from({ length: OWN_DIGITS }, () => left.splice(Math.floor(random() * left.length), 1)[0]);
   return [{ id: 0, slots: cardSlots(digits) }];
 }
 
 /** The deck never runs out: every number is always as likely as the others. */
-export const drawNumber = (random: () => number = Math.random, rule: Rule = 'draw'): Drawn => (rule === 'ten' ? 1 + Math.floor(random() * 9) : Math.floor(random() * 10));
+export const drawNumber = (random: () => number = Math.random, rule: Rule = 'draw'): Drawn =>
+  rule === 'ten' ? 1 + Math.floor(random() * 9) : Math.floor(random() * 10);
 
 export function createPlayers(config: GameConfig): Player[] {
-  const safeCount = clamp(config.playerCount, MIN_PLAYERS, MAX_PLAYERS);
+  const safeCount = clamp(config.names.length, MIN_PLAYERS, MAX_PLAYERS);
   const safeFolds = clamp(config.foldCount, MIN_FOLDS, MAX_FOLDS);
   // everybody covers the same number, on a board of their own
   const same = config.rule === 'same' ? createCardBoard('same') : null;
   return Array.from({ length: safeCount }, (_, i) => ({
     id: uid('p'),
-    name: config.playerNames[i]?.trim() ?? '',
+    name: config.names[i]?.trim() ?? '',
     colorIndex: i,
-    folds: same ? structuredClone(same) : usesCards(config.rule) ? createCardBoard(config.rule) : createFolds(safeFolds),
+    folds: same
+      ? structuredClone(same)
+      : usesCards(config.rule)
+        ? createCardBoard(config.rule)
+        : createFolds(safeFolds),
     finished: false,
     finishedAtTurn: null,
     coinsPlaced: 0,
@@ -74,7 +74,7 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
-export { rollDice } from '../../shared/rollDice';
+export { rollDice } from '@/games/shared/dice/rollDice';
 
 /**
  * First available matching slot scanning folds left-to-right, slots in order.
@@ -217,8 +217,7 @@ export function computeRankings(players: Player[]): PlayerRanking[] {
 export function defaultConfig(): GameConfig {
   return {
     rule: 'classic',
-    playerCount: 2,
     foldCount: 3,
-    playerNames: ['', ''],
+    names: ['', ''],
   };
 }

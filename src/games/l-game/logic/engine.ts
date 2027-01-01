@@ -26,7 +26,12 @@ export const defaultConfig = (): GameConfig => ({ names: ['', ''] });
 /** Every way an L can lie on the board: eight ways round, in six places each. */
 export const PLACES: number[][] = (() => {
   const found = new Map<string, number[]>();
-  const shape = [[0, 0], [0, 1], [0, 2], [1, 2]];
+  const shape = [
+    [0, 0],
+    [0, 1],
+    [0, 2],
+    [1, 2],
+  ];
   for (let way = 0; way < 8; way++) {
     let cells = shape.map(([x, y]) => (way >= 4 ? [-x, y] : [x, y]));
     for (let i = 0; i < way % 4; i++) cells = cells.map(([x, y]) => [-y, x]);
@@ -41,7 +46,17 @@ export const PLACES: number[][] = (() => {
   return [...found.values()];
 })();
 
-export const newGame = (first = 0): Game => ({ pieces: [[1, 2, 6, 10], [5, 9, 13, 14]], stones: [0, 15], turn: first, turns: 0, step: 'piece', winners: [] });
+export const newGame = (first = 0): Game => ({
+  pieces: [
+    [1, 2, 6, 10],
+    [5, 9, 13, 14],
+  ],
+  stones: [0, 15],
+  turn: first,
+  turns: 0,
+  step: 'piece',
+  winners: [],
+});
 
 const same = (a: number[], b: number[]) => a.every((cell, i) => cell === b[i]);
 
@@ -53,23 +68,36 @@ export function movesOf({ pieces, stones }: Game, player: number): number[][] {
 
 /** The squares that can still be added to the ones already chosen. */
 export const nextSquares = (game: Game, chosen: number[]) => [
-  ...new Set(movesOf(game, game.turn).filter((place) => chosen.every((cell) => place.includes(cell))).flat().filter((cell) => !chosen.includes(cell))),
+  ...new Set(
+    movesOf(game, game.turn)
+      .filter((place) => chosen.every((cell) => place.includes(cell)))
+      .flat()
+      .filter((cell) => !chosen.includes(cell))
+  ),
 ];
 
 export function movePiece(game: Game, squares: number[]): Game {
   const to = [...squares].sort((a, b) => a - b);
-  if (game.winners.length > 0 || game.step !== 'piece' || to.length !== 4 || !movesOf(game, game.turn).some((place) => same(place, to))) return game;
+  if (
+    game.winners.length > 0 ||
+    game.step !== 'piece' ||
+    to.length !== 4 ||
+    !movesOf(game, game.turn).some((place) => same(place, to))
+  )
+    return game;
   return { ...game, pieces: game.pieces.with(game.turn, to) as Game['pieces'], step: 'stone' };
 }
 
-export const isFree = ({ pieces, stones }: Game, square: number) => !pieces.flat().includes(square) && !(stones as number[]).includes(square);
+export const isFree = ({ pieces, stones }: Game, square: number) =>
+  !pieces.flat().includes(square) && !(stones as number[]).includes(square);
 
 export function moveStone(game: Game, stone: number, to: number): Game {
   if (game.step !== 'stone' || game.winners.length > 0 || !isFree(game, to)) return game;
   return endTurn({ ...game, stones: game.stones.with(stone, to) as Game['stones'] });
 }
 
-export const leaveStones = (game: Game): Game => (game.step !== 'stone' || game.winners.length > 0 ? game : endTurn(game));
+export const leaveStones = (game: Game): Game =>
+  game.step !== 'stone' || game.winners.length > 0 ? game : endTurn(game);
 
 /** Whoever cannot move their L any more has lost. */
 function endTurn(game: Game): Game {

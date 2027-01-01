@@ -27,7 +27,15 @@ export const START: Domino = [3, 6];
 
 export const defaultConfig = (): GameConfig => ({ dominoes: 5, names: ['', ''] });
 
-export const newGame = (dominoes: number, players: number, first = 0): Game => ({ dominoes, chains: Array.from({ length: players }, () => []), first, turn: first, tries: TRIES, last: null, winners: [] });
+export const newGame = (dominoes: number, players: number, first = 0): Game => ({
+  dominoes,
+  chains: Array.from({ length: players }, () => []),
+  first,
+  turn: first,
+  tries: TRIES,
+  last: null,
+  winners: [],
+});
 
 /** The number at the end of a chain: the next domino must have it. */
 export const endOf = (chain: Domino[]) => (chain.at(-1) ?? START)[1];
@@ -45,5 +53,12 @@ export function rolled(game: Game, dice: Domino): Game {
   const chains = domino ? game.chains.with(player, [...game.chains[player], domino]) : game.chains;
   const turn = (player + 1) % chains.length;
   // the round is always finished, so that everybody has had equally many turns
-  return { ...game, chains, turn, tries: TRIES, last, winners: turn === game.first ? chains.flatMap((chain, p) => (chain.length === game.dominoes ? [p] : [])) : [] };
+  return {
+    ...game,
+    chains,
+    turn,
+    tries: TRIES,
+    last,
+    winners: turn === game.first ? chains.flatMap((chain, p) => (chain.length === game.dominoes ? [p] : [])) : [],
+  };
 }

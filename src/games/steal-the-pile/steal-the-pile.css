@@ -1,6 +1,42 @@
-.stp-piles { display: flex; justify-content: center; gap: min(1rem, 4cqw); min-height: 0; container-type: size; }
-.stp-piles li { display: grid; grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 0.35rem; width: min(4.5rem, 29cqw); min-width: 0; }
-.stp-card { --h: min(100cqh - 1.8rem, 5.6rem, 34cqw); height: var(--h); width: calc(var(--h) / 1.4); }
-.stp-piles .number-card { box-shadow: 3px 3px 0 #fff, 4px 4px 0 var(--player), 7px 7px 0 #fff, 8px 8px 0 var(--player); }
-.stp-none { border: 2px dashed var(--player); border-radius: 14% / 10%; }
-.stp-name { width: 100%; margin-top: 4px; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; font-weight: 700; }
+.stp-piles {
+  display: flex;
+  justify-content: center;
+  gap: min(1rem, 4cqw);
+  min-height: 0;
+  container-type: size;
+}
+.stp-piles li {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  width: min(4.5rem, 29cqw);
+  min-width: 0;
+}
+.stp-card {
+  --h: min(100cqh - 1.8rem, 5.6rem, 34cqw);
+  height: var(--h);
+  width: calc(var(--h) / 1.4);
+}
+.stp-piles .number-card {
+  box-shadow:
+    3px 3px 0 #fff,
+    4px 4px 0 var(--player),
+    7px 7px 0 #fff,
+    8px 8px 0 var(--player);
+}
+.stp-none {
+  border: 2px dashed var(--player);
+  border-radius: 14% / 10%;
+}
+.stp-name {
+  width: 100%;
+  margin-top: 4px;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 700;
+}

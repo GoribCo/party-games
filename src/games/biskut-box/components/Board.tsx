@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import type { Game } from '../logic/types';
 import { playerStyle } from '../logic/constants';
 import { boxCentre, dots, extent, lineAt, lineEnds, linePlace } from '../logic/board';
-import { useGameTexts } from '../../shared/texts';
+import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { CookieShape } from './Cookie';
 import { MarkShape } from './Mark';
@@ -138,7 +138,8 @@ export function Board({ game, canPlay, onLine }: BoardProps) {
       ))}
 
       {/* counting aloud: 1, 2, 3… */}
-      {game.cards && lastLine !== null &&
+      {game.cards &&
+        lastLine !== null &&
         (() => {
           const [[ax, ay], [bx, by]] = lineEnds(game, lastLine);
           return (

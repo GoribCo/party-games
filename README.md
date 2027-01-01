@@ -10,53 +10,112 @@ Use Node.js 22 or newer and [pnpm](https://pnpm.io/installation).
 ```sh
 pnpm install
 pnpm dev      # http://localhost:3000
-pnpm check    # lint, types and tests
+pnpm format   # tidy up the code with Prettier
+pnpm check    # format, lint, types and tests
 pnpm build    # static site in out/
 ```
 
 To try it on a phone in the same Wi-Fi, run `pnpm dev` and open the "Network" address it prints. After changing to
 another Wi-Fi, start `pnpm dev` again.
 
+## Where things are
+
+```
+src/
+  app/             pages of the site (Next.js)
+  components/      parts of the site: list of games, settings, the bar around a game
+  i18n/            languages and the site's own texts
+  styles/          look of the site and of everything the games share
+    theme.css      colors, fonts, shadows
+    animations.css movements, and their reduced version
+    base.css       basics for every page
+    parts/         dice, number cards, boards, the page around a game
+  games/
+    catalogue.ts   the list of games
+    components.tsx loads a game when somebody opens it
+    types.ts       what the site knows about a game
+    shared/        parts for all games, see below
+    <slug>/        one folder for each game
+```
+
+A game's folder:
+
+```
+Game.tsx           joins the parts below; about ten lines
+info.ts            name, players, kinds, and the description and rules in each language
+texts.ts           the words on its screens, in each language
+<slug>.css         only what no other game needs
+logic/             the rules, without React, with tests next to them
+components/
+  GameSetup.tsx    what to choose before a game
+  GameBoard.tsx    the game itself (GamePlay.tsx where it has several screens)
+```
+
+Two rules are checked by `pnpm lint`: `logic/` does not use React, and a game does not import from another game.
+What two games need goes to `src/games/shared/`.
+
+## Change the look
+
+| To change | Go to |
+|---|---|
+| Colors, fonts, shadows, light and dark | `src/styles/theme.css` |
+| All buttons of the games | `src/games/shared/ui/Button.tsx` |
+| The colors of the players | `src/games/shared/players/playerColors.ts` |
+| The first screen of every game | `src/games/shared/flow/GameHome.tsx` |
+| The setup screen | `src/games/shared/setup/` |
+| The screen around a board: points, message, button | `src/games/shared/board/BoardLayout.tsx` and `BoardParts.tsx` |
+| The end of a game | `src/games/shared/results/` |
+| Dice, number cards, boards | `src/styles/parts/` |
+| Words all games share | `src/games/shared/texts.ts` |
+
+Lucky Ludu, Dice Race and Cap Flick have player colors of their own in `logic/constants.ts`.
+
 ## Add a game
 
-1. Make a folder `src/games/<slug>/` with:
-   - `Game.tsx`: the game, as the default export. It runs only in the browser.
-   - `info.ts`: name, player count, what the homepage chooses and shows games by (kinds, level, age, what it trains: see `types.ts`), and the description and rules in each language. English is needed;
-     a missing language falls back to it.
-   - `texts.ts`: the words on the game's screens, in each language. Add it to the list in `src/games/shared/texts.test.ts`.
+The quickest way is to copy the folder of a similar game. `twelve` is a small one with dice, `stop-or-roll` has choices in its
+setup, `sholo-guti` has a computer player.
+
+1. Make the folder `src/games/<slug>/` with the files above. `Game.tsx` is only this:
+
+   ```tsx
+   export default function Twelve() {
+     return <GameFlow info={twelve} texts={TEXTS} setup={GameSetup} play={GameBoard} defaultConfig={defaultConfig} />;
+   }
+   ```
+
+   `GameFlow` shows the first screen, the setup and the game, and starts a new one with somebody else. The first screen uses `intro`
+   and `facts` from `texts.ts`. Chor Dakat and Biskut Box do without `GameFlow`, because they can go on with a saved game.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
 4. Add its pictures to `public/games/`: `<slug>.webp` (960×720), `<slug>-tall.webp` (930×1100, for the homepage) and
    `<slug>.jpg` (1200×630, for link previews). See below.
 
-The list, the page at `/<slug>/`, the sitemap and offline play follow from that.
+The list, the page at `/<slug>/`, the sitemap, offline play and the check of its texts follow from that.
+English is needed in `info.ts`; a missing language falls back to it. `texts.ts` needs every language.
 
-Useful parts for a game:
+One game with several variations is one card on the homepage; the variation is chosen in the setup and kept as `rule` in the
+game's config. Every config has `names`, one for each player.
 
-- `min-h-(--screen)`: the height under the top bar.
-- `shared/GameActions`: puts the game's own buttons, such as Quit, in the top bar.
-- `shared/SetupScreen`: the setup screen with players and names, and `RulePicker` for the ways to play. One game with several
-  variations is one card on the homepage; the variation is chosen here and kept as `rule` in the game's config.
-- `shared/names`: `useNames`, the players' names. They are saved in the browser and shared by all games.
-- `shared/GameFlow`: the way from the first screen through the setup to the game and back. `shared/GameFrame` puts the paper
-  background and the Quit button around a game, and `shared/ResultScreen` is an end without a board.
-- `shared/BoardParts`: a board on one screen without scrolling, upright and sideways (`BOARD_SCREEN`, `BOARD_AREA`), the message
-  above it and the large button under it.
-- `shared/BoardLayout`: the usual screen of a game made of these: points, message, board, and what to do now under it.
-  `shared/OwnBoards` shows a board for each player, and `shared/SimpleSetup` is a setup screen with players and a few choices.
-- `shared/RollButton` and `shared/DrawButton`: roll one or two dice, or draw cards, each with its animation.
-- `shared/useCountdown` and `shared/useLag`: a clock that runs down, and a value as it was a moment ago, so that a move can be seen.
-- `shared/playerColors` and `shared/ResultButtons`: six player colours that suit white text, and "Play Again" with "New Game".
-- `shared/PlayerList` and `shared/ResultList`: everybody's points during a game, and the final order with the winners.
-- `shared/NumberCard`, `shared/suits` and `shared/shuffle`: number cards, their four colours with a sign each, and a fair shuffle.
-- `shared/strokes`: lines drawn with a finger, and how close two lines come to each other.
-- `shared/words`: easy words in five languages, and `lettersOf`, which splits a word into letters.
-- `shared/testRandom`: `seeded`, repeatable random numbers for tests that play whole games.
-- `shared/PassPhone`: "Give the phone to …", for games where people play one after the other or in secret on one phone.
-- `shared/sound`: `playSound` and `vibrate`. Sound is switched off in the settings, for all games at once.
-- `shared/`: dice and confetti. The table colour `bg-table` is the blue of the pictures.
-- Keep rules in `logic/`, free of React, with tests next to them.
-- Give localStorage keys the game's name as a prefix, because all games share one origin.
+### Shared parts
+
+- `flow/`: the way through a game. `GameFlow`; `GameFrame` puts the paper background and Quit around a game; `PassPhone` and
+  `HandOver` say "Give the phone to …"; `GameActions` puts a game's own buttons in the top bar.
+- `setup/`: `SimpleSetup` asks for the players and a list of choices: ways to play, numbers, a number to count up and down, or
+  anything else. `SetupScreen` has the pieces it is made of.
+- `board/`: `BoardLayout` is the usual screen of a game: points, message, board, and what to do now under it, without scrolling,
+  upright and sideways. `OwnBoards` shows a board for each player, `PlayerList` everybody's points.
+- `results/`: "Play Again" with "New Game", the final order, and an end without a board.
+- `cards/`: number cards, a hand of cards, drawing cards, and the four colors with a sign each.
+- `dice/`: rolling one or two dice, with the animation.
+- `players/`: the names, saved in the browser for all games, and eight colors that suit white text.
+- `ui/`: `Button` and `BigNumber`.
+- `hooks/`: `useCountdown`, `useDelay`, and `useLag`, a value as it was a moment ago, so that a move can be seen.
+- `logic/`: `shuffle`, `words` (easy words in five languages), `strokes` (lines drawn with a finger), and `testRandom`,
+  repeatable random numbers for tests that play whole games.
+- `sound.ts`: `playSound` and `vibrate`. `texts.ts`: `useGameTexts` for a game, `useCommonTexts` for a shared part.
+
+`min-h-(--screen)` is the height under the top bar. Give localStorage keys the game's name as a prefix, because all games
+share one origin.
 
 ## Pictures
 

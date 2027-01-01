@@ -35,7 +35,11 @@ function build(wings: boolean): Board {
     if (inSquare(y1) && inSquare(y2)) return Math.max(dx, dy) === 1 && (dx + dy === 1 || (x1 + y1 - top) % 2 === 0);
     // along an edge of the triangle the places lie one or two columns apart
     if (dy === 0) return dx === (y1 === 0 || y1 === rows - 1 ? 2 : 1);
-    return dy === 1 && dx <= 1 && (dx === 0 ? x1 === 2 : Math.abs(x1 - 2) === outside(y1) && Math.abs(x2 - 2) === outside(y2));
+    return (
+      dy === 1 &&
+      dx <= 1 &&
+      (dx === 0 ? x1 === 2 : Math.abs(x1 - 2) === outside(y1) && Math.abs(x2 - 2) === outside(y2))
+    );
   };
   const all = places.map((_, i) => i);
   const steps = all.map((a) => all.filter((b) => b !== a && joined(a, b)));
@@ -47,7 +51,14 @@ function build(wings: boolean): Board {
   );
   // the middle row is empty
   const start = places.map(([, y]) => (y === top + 2 ? null : y < top + 2 ? 1 : 0));
-  return { places, steps, jumps, lines: all.flatMap((a) => steps[a].filter((b) => b > a).map((b) => [a, b] as const)), start, rows };
+  return {
+    places,
+    steps,
+    jumps,
+    lines: all.flatMap((a) => steps[a].filter((b) => b > a).map((b) => [a, b] as const)),
+    start,
+    rows,
+  };
 }
 
 /** `sixteen`: Sholo Guti. `ten`: the square alone. With twelve each and one free place, as some play it, whoever starts nearly always loses. */

@@ -1,9 +1,12 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { around, circlesIn, lost, newGame, nextNumber, numbersIn, ROWS, write, type Game } from './engine';
 
 test('the triangle has one circle more than there are numbers', () => {
-  expect(ROWS.map((rows) => [circlesIn(rows), numbersIn(rows)])).toEqual([[15, 7], [21, 10]]);
+  expect(ROWS.map((rows) => [circlesIn(rows), numbersIn(rows)])).toEqual([
+    [15, 7],
+    [21, 10],
+  ]);
   expect(around(0, 6)).toEqual([1, 2]);
   expect(around(4, 6).sort((a, b) => a - b)).toEqual([1, 2, 3, 5, 7, 8]);
   for (let i = 0; i < 21; i++) for (const j of around(i, 6)) expect(around(j, 6)).toContain(i);

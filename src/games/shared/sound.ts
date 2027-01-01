@@ -1,13 +1,22 @@
 import { soundIsOn } from '@/i18n/settings';
 
 // Small synthesised sounds, so there are no audio files to download. Browsers keep audio silent until the first tap.
-type Sound =
-  | 'tap' | 'roll' | 'good' | 'bad' | 'win' // any game
-  | 'card' | 'line' | 'cookie' // Biskut Box
+export type Sound =
+  | 'tap'
+  | 'roll'
+  | 'good'
+  | 'bad'
+  | 'win' // any game
+  | 'card'
+  | 'line'
+  | 'cookie' // Biskut Box
   | 'paper' // Chor Dakat
-  | 'flick' | 'bump' // Cap Flick
-  | 'tick' | 'bang' // Hot Potato
-  | 'spit' | 'slap'; // Jutai
+  | 'flick'
+  | 'bump' // Cap Flick
+  | 'tick'
+  | 'bang' // Hot Potato
+  | 'spit'
+  | 'slap'; // Jutai
 
 let ctx: AudioContext | null = null;
 
@@ -41,7 +50,8 @@ function noise(ac: AudioContext, at: number, length: number, freq: number, volum
 
 const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void> = {
   tap: (ac, at) => tone(ac, at, 440, 0.08, 0.15),
-  roll: (ac, at) => [0, 0.09, 0.2, 0.33, 0.5, 0.72, 0.95].forEach((d, i) => noise(ac, at + d, 0.04, 1500 + (i % 3) * 500, 0.8)),
+  roll: (ac, at) =>
+    [0, 0.09, 0.2, 0.33, 0.5, 0.72, 0.95].forEach((d, i) => noise(ac, at + d, 0.04, 1500 + (i % 3) * 500, 0.8)),
   good: (ac, at) => [523, 784].forEach((f, i) => tone(ac, at + i * 0.12, f, 0.3)),
   bad: (ac, at) => [330, 220].forEach((f, i) => tone(ac, at + i * 0.18, f, 0.35)),
   win: (ac, at) => [523, 659, 784, 1047].forEach((f, i) => tone(ac, at + i * 0.13, f, 0.35)),

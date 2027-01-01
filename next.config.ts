@@ -5,7 +5,9 @@ import type { NextConfig } from 'next';
 const basePath = (process.env.PAGES_BASE_PATH ?? '').replace(/\/$/, '');
 
 // This computer's own addresses, so that `pnpm dev` also works on a phone in the same Wi-Fi.
-const ownAddresses = Object.values(networkInterfaces()).flatMap((list) => (list ?? []).filter((a) => a.family === 'IPv4').map((a) => a.address));
+const ownAddresses = Object.values(networkInterfaces()).flatMap((list) =>
+  (list ?? []).filter((a) => a.family === 'IPv4').map((a) => a.address)
+);
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: [...ownAddresses, hostname().toLowerCase()],

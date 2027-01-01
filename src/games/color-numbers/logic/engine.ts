@@ -1,4 +1,4 @@
-import { shuffle } from '../../shared/shuffle';
+import { shuffle } from '@/games/shared/logic/shuffle';
 
 /** Two players with two colors each, 2–6 or 1–9, or face-down cards in four colors. */
 export type Rule = 'few' | 'many' | 'places';
@@ -29,13 +29,22 @@ export interface Draws {
 /** Every number once in each of the four colors. */
 export function newDraws(rule: 'few' | 'many', random: () => number = Math.random): Draws {
   const [from, to] = RANGE[rule];
-  return { pile: shuffle(Array.from({ length: (to - from + 1) * 4 }, (_, i) => ({ color: i % 4, value: from + Math.floor(i / 4) })), random), drawn: 0, winner: null };
+  return {
+    pile: shuffle(
+      Array.from({ length: (to - from + 1) * 4 }, (_, i) => ({ color: i % 4, value: from + Math.floor(i / 4) })),
+      random
+    ),
+    drawn: 0,
+    winner: null,
+  };
 }
 
 /** The first player has the first two colors, the second player the others. */
 export const ownerOf = (color: number) => Math.floor(color / 2);
-export const isOut = (game: Draws, color: number, value: number) => game.pile.slice(0, game.drawn).some((c) => c.color === color && c.value === value);
-export const left = (game: Draws, player: number) => game.pile.slice(game.drawn).filter((c) => ownerOf(c.color) === player).length;
+export const isOut = (game: Draws, color: number, value: number) =>
+  game.pile.slice(0, game.drawn).some((c) => c.color === color && c.value === value);
+export const left = (game: Draws, player: number) =>
+  game.pile.slice(game.drawn).filter((c) => ownerOf(c.color) === player).length;
 
 export function draw(game: Draws): Draws {
   if (game.winner !== null) return game;

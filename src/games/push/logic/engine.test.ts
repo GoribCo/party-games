@@ -1,6 +1,6 @@
 import { appendFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { newGame, nextRow, pairsOf, push, RULES, type Game, type Rule } from './engine';
 
 test('the first turn has one push, every other turn two', () => {
@@ -42,7 +42,11 @@ test.each(['dice', 'cards'] as Rule[])('every %s game ends, about as often for e
     lengths.push(n);
   }
   lengths.sort((a, b) => a - b);
-  if (process.env.MEASURE) appendFileSync(process.env.MEASURE, `push ${rule} median ${lengths[1000]} 95% ${lengths[1900]} first ${first / 20}%\n`);
+  if (process.env.MEASURE)
+    appendFileSync(
+      process.env.MEASURE,
+      `push ${rule} median ${lengths[1000]} 95% ${lengths[1900]} first ${first / 20}%\n`
+    );
   expect(first / 2000).toBeGreaterThan(0.46);
   expect(first / 2000).toBeLessThan(0.54);
 });

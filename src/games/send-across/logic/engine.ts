@@ -1,4 +1,4 @@
-import type { DiceFace } from '../../shared/rollDice';
+import type { DiceFace } from '@/games/shared/dice/rollDice';
 
 export type Player = 0 | 1;
 /** `one`: a die decides. `choose`: two dice, and the player takes one of them. */
@@ -36,7 +36,15 @@ export const other = (player: Player): Player => (player === 0 ? 1 : 0);
 export function newGame({ rule, discs }: Pick<GameConfig, 'rule' | 'discs'>, first: Player = 0): Game {
   const all = Array.from({ length: 2 * discs + 1 }, (_, i) => i);
   const start = discs + (first === 0 ? 1 : 0);
-  return { rule, sides: [all.slice(0, start), all.slice(start)], turn: first, dice: null, rolls: 0, last: null, winner: null };
+  return {
+    rule,
+    sides: [all.slice(0, start), all.slice(start)],
+    turn: first,
+    dice: null,
+    rolls: 0,
+    last: null,
+    winner: null,
+  };
 }
 
 export const diceCount = (rule: Rule) => (rule === 'one' ? 1 : 2);

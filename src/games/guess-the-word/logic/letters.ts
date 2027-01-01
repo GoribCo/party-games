@@ -1,5 +1,5 @@
 import type { Lang } from '@/i18n/strings';
-import { lettersOf } from '../../shared/words';
+import { lettersOf } from '@/games/shared/logic/words';
 
 /**
  * What a guess says about a letter: at the `right` place, somewhere else (`other`), or not in the word (`absent`).
@@ -27,13 +27,19 @@ const consonant = (key: string) => key[0];
 export function readWord(text: string, lang: Lang): string[] | null {
   const word = text.trim().normalize('NFC');
   const letters = lettersOf(word, lang);
-  return /^[\p{L}\p{M}\u200c\u200d]+$/u.test(word) && letters.length >= minLetters(lang) && letters.length <= MAX_LETTERS ? letters : null;
+  return /^[\p{L}\p{M}\u200c\u200d]+$/u.test(word) &&
+    letters.length >= minLetters(lang) &&
+    letters.length <= MAX_LETTERS
+    ? letters
+    : null;
 }
 
 export function compare(guess: string[], secret: string[], lang: Lang): Mark[] {
   const g = guess.map((l) => sameKey(l, lang));
   const s = secret.map((l) => sameKey(l, lang));
-  const marks: Mark[] = g.map((l, i) => (l === s[i] ? 'right' : hasSigns(lang) && consonant(l) === consonant(s[i]) ? 'near' : 'absent'));
+  const marks: Mark[] = g.map((l, i) =>
+    l === s[i] ? 'right' : hasSigns(lang) && consonant(l) === consonant(s[i]) ? 'near' : 'absent'
+  );
   // every letter of the secret word explains one letter of the guess at most
   const free = s.filter((_, i) => marks[i] === 'absent');
   g.forEach((l, i) => {

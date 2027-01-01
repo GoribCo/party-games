@@ -1,5 +1,5 @@
 import type { Lang } from '@/i18n/strings';
-import { lettersOf } from '../../shared/words';
+import { lettersOf } from '@/games/shared/logic/words';
 import { WORDS } from './words';
 
 /** All words of a language, and which of them are one letter apart. A word is known by its number. */

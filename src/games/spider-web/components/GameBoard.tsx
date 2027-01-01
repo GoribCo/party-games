@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BoardLayout } from '../../shared/BoardLayout';
-import { DiceChoice } from '../../shared/DiceChoice';
-import type { PlayProps } from '../../shared/GameFlow';
-import { RollButton } from '../../shared/RollButton';
-import { playSound, vibrate } from '../../shared/sound';
-import { useGameTexts } from '../../shared/texts';
-import { useLag } from '../../shared/useLag';
+import { BoardLayout } from '@/games/shared/board/BoardLayout';
+import { DiceChoice } from '@/games/shared/dice/DiceChoice';
+import type { PlayProps } from '@/games/shared/flow/GameFlow';
+import { RollButton } from '@/games/shared/dice/RollButton';
+import { playSound, vibrate } from '@/games/shared/sound';
+import { useGameTexts } from '@/games/shared/texts';
+import { useLag } from '@/games/shared/hooks/useLag';
 import { draw, fliesOf, newGame, PIECES, rolled, THREADS, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Web } from './Web';
@@ -47,7 +47,11 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         dice ? (
           <DiceChoice dice={dice} label={(n) => count(s.piecesN, n)} onChoose={(value) => show(draw(game, value))} />
         ) : (
-          <RollButton dice={config.rule === 'two' ? 2 : 1} disabled={shown !== game.turn} onRolled={(values) => show(rolled(game, values))} />
+          <RollButton
+            dice={config.rule === 'two' ? 2 : 1}
+            disabled={shown !== game.turn}
+            onRolled={(values) => show(rolled(game, values))}
+          />
         )
       }
       onAgain={onAgain}

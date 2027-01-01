@@ -1,7 +1,8 @@
 import type { Lang } from '@/i18n/strings';
 
 const en = {
-  intro: 'You know tic-tac-toe, but here the cards say where you go. Draw, take the square, and get three in a row first!',
+  intro:
+    'You know tic-tac-toe, but here the cards say where you go. Draw, take the square, and get three in a row first!',
   facts: ['2 players', '4 kinds of board'],
   board: 'Board',
   boards: {
@@ -76,7 +77,8 @@ export const TEXTS: Record<Lang, typeof en> = {
     squareOf: 'বোর্ড {n}, ঘর {i}',
   },
   es: {
-    intro: 'Ya conoces el tres en raya, pero aquí las cartas dicen dónde juegas. ¡Roba, toma la casilla y haz tres seguidas antes que nadie!',
+    intro:
+      'Ya conoces el tres en raya, pero aquí las cartas dicen dónde juegas. ¡Roba, toma la casilla y haz tres seguidas antes que nadie!',
     facts: ['2 jugadores', '4 tipos de tablero'],
     board: 'Tablero',
     boards: {
@@ -112,14 +114,18 @@ export const TEXTS: Record<Lang, typeof en> = {
     squareOf: 'Tablero {n}, casilla {i}',
   },
   pt: {
-    intro: 'Você conhece o jogo da velha, mas aqui as cartas dizem onde jogar. Compre, pegue a casa e faça três seguidas primeiro!',
+    intro:
+      'Você conhece o jogo da velha, mas aqui as cartas dizem onde jogar. Compre, pegue a casa e faça três seguidas primeiro!',
     facts: ['2 jogadores', '4 tipos de tabuleiro'],
     board: 'Tabuleiro',
     boards: {
       numbers: { title: 'Números de 1 a 9', text: 'Três por três casas. Acaba em um minuto.' },
       colors: { title: 'Cores e números', text: 'Quatro cores, números de 1 a 6. Mais jeitos de vencer.' },
       three: { title: 'Três tabuleiros', text: 'A carta diz a coluna. Vença dois dos três tabuleiros.' },
-      nine: { title: 'Nove tabuleiros', text: 'A carta diz o tabuleiro e você escolhe a casa. Mais tabuleiros vencem.' },
+      nine: {
+        title: 'Nove tabuleiros',
+        text: 'A carta diz o tabuleiro e você escolhe a casa. Mais tabuleiros vencem.',
+      },
     },
     cards: 'Cartas por vez',
     choices: {

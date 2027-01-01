@@ -16,7 +16,15 @@ const hash = createHash('sha256');
 for (const file of files) hash.update(file).update(await readFile(`${OUT}/${file}`));
 
 // pages are saved under the address people visit; relative, so the site works at any path
-const urls = files.map((file) => './' + file.replace(/(^|\/)index\.html$/, '$1').split('/').map(encodeURIComponent).join('/'));
+const urls = files.map(
+  (file) =>
+    './' +
+    file
+      .replace(/(^|\/)index\.html$/, '$1')
+      .split('/')
+      .map(encodeURIComponent)
+      .join('/')
+);
 
 const worker = `// Made by scripts/build-sw.mjs
 const PREFIX = 'goribco-games-';

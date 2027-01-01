@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { seeded } from '../../shared/testRandom';
+import { seeded } from '@/games/shared/logic/testRandom';
 import { cross, crossed, newGame, numbersFor, rolled, ROUNDS } from './engine';
 
 test('a roll crosses out both numbers or their sum', () => {
@@ -28,7 +28,9 @@ test('every game ends after the last round at the latest, and the start gives no
     while (game.winners.length === 0) {
       game = rolled(game, [die(), die()]);
       if (!game.dice) continue;
-      const [pair, sum] = (['pair', 'sum'] as const).map((c) => numbersFor(game.boards[game.turn], game.dice!, c).length);
+      const [pair, sum] = (['pair', 'sum'] as const).map(
+        (c) => numbersFor(game.boards[game.turn], game.dice!, c).length
+      );
       game = cross(game, sum === 0 || (pair === 2 && random() < 0.7) ? 'pair' : 'sum');
     }
     expect(game.rounds).toBeLessThanOrEqual(ROUNDS);
