@@ -6,6 +6,7 @@ play for 4 games that were already on the site. All of them are built.
 Videos 94 and 97–188 give 34–56: 15 new games, and new ways to play for 8 games. They were watched in the browser, not downloaded;
 what was seen is in [sample-games/reel-notes.csv](sample-games/reel-notes.csv).
 Videos 189–235 give 57–71: 12 new games, and new ways to play for 3 games.
+72–75 do not come from a video. They were added to have more games for larger groups, and a traditional board game.
 What is done and what comes next is in [new-games-tasks.md](new-games-tasks.md).
 
 ## Rules for every game
@@ -112,6 +113,10 @@ Not covered by these checks, and still to be done by a person: a real phone, and
 | 69 | Sliding Numbers: two more ways | 199, 200, 216, 234 | Puzzle | Roofs; The red disc | New ways to play in the existing game |
 | 70 | Spiral Race: the star | 190 | Luck | Two roads of six numbers | Only for two |
 | 71 | Color It: into the box | 201 | Dice | 50 squares | Two of three dice land in the box |
+| 72 | Stop or Roll | – | Dice, courage | One die; Two dice; 30, 50 or 100 points | At most 30 rounds |
+| 73 | Hot Potato | – | Words, fun | Two hearts; Everybody stays | Up to eight players; 48 topics |
+| 74 | Odd One Out | – | Words, bluffing | Without a word; Another word | Three to eight players, secret looks |
+| 75 | Sholo Guti | – | Strategy | Sixteen each; Ten each | With a computer player |
 
 15, 16 and 17 were the hardest to make good on one phone. Each started with a small trial before the full game.
 
@@ -250,6 +255,20 @@ Again only the pictures were read. Where they leave something open, the choice m
 
 Left out: the two Swap Sides boards. The one in video 218 is "Ladders", which is there already. The one in video 212 was tried: with the rules used here pieces
 can slide between a corner and the corridor for ever, and whoever starts nearly always loses.
+
+### How 72–75 are played
+
+- **Stop or Roll**: a round is always finished, and everybody who reaches the goal in it wins. If only the highest total won, whoever goes last
+  would win too often, because they know what they need.
+- **Hot Potato**: the fuse burns for 15 to 45 seconds, and nobody knows how long. The ticking gets faster. People decide whether a word counts.
+- **Odd One Out**: the words come from the list all word games share, in 14 kinds. Voting is done by pointing, so that the phone does not go
+  round a second time. Hiding brings 2 points, and a found odd one can still get 1 for naming the word.
+- **Sholo Guti**: taking a piece is never a must. After 40 moves without a piece being taken, more pieces win. The small board has ten pieces each:
+  with twelve and a single free place, as some people play it, whoever starts nearly always loses.
+
+Up to eight people can play 73 and 74, so names are now kept for eight, and there are eight player colors.
+
+Ideas that were suggested and not built: Forehead Words, Who of Us?, Bagh Bondi, Mancala, Nine Men's Morris, Hidden Ships, Four in a Row, Fast Finger.
 
 ### Videos that need no new work
 

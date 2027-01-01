@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const KEY = 'party-games:names';
 /** The most people any game takes. */
-export const MAX_NAMES = 6;
+export const MAX_NAMES = 8;
 export const NAME_LENGTH = 14;
 
 /** One name for every possible player, '' where nobody typed any. Null when nothing usable was saved. */

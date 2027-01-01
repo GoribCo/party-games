@@ -23,6 +23,7 @@ import { goFish } from './go-fish/info';
 import { guessMyNumber } from './guess-my-number/info';
 import { guessTheWord } from './guess-the-word/info';
 import { higherCard } from './higher-card/info';
+import { hotPotato } from './hot-potato/info';
 import { inkFold } from './ink-fold/info';
 import { jutai } from './jutai/info';
 import { lGame } from './l-game/info';
@@ -36,6 +37,7 @@ import { mazeRace } from './maze-race/info';
 import { numberHunt } from './number-hunt/info';
 import { numberTicTacToe } from './number-tic-tac-toe/info';
 import { numberTower } from './number-tower/info';
+import { oddOneOut } from './odd-one-out/info';
 import { oddAndEven } from './odd-and-even/info';
 import { plusOrMinus } from './plus-or-minus/info';
 import { poisonCandy } from './poison-candy/info';
@@ -43,6 +45,7 @@ import { push } from './push/info';
 import { rememberThePictures } from './remember-the-pictures/info';
 import { roundJump } from './round-jump/info';
 import { secretCode } from './secret-code/info';
+import { sholoGuti } from './sholo-guti/info';
 import { sendAcross } from './send-across/info';
 import { sixLanes } from './six-lanes/info';
 import { slidingNumbers } from './sliding-numbers/info';
@@ -50,6 +53,7 @@ import { snowballFight } from './snowball-fight/info';
 import { spiderWeb } from './spider-web/info';
 import { spiralRace } from './spiral-race/info';
 import { starRows } from './star-rows/info';
+import { stopOrRoll } from './stop-or-roll/info';
 import { stealThePile } from './steal-the-pile/info';
 import { swapSides } from './swap-sides/info';
 import { takeTheRow } from './take-the-row/info';
@@ -61,7 +65,7 @@ import { twelve } from './twelve/info';
 import { wordLadder } from './word-ladder/info';
 
 /** Every game on the site, in the order of the list. Add the game itself in components.tsx. */
-const games = [beforeAndAfter, bingo, biskutBox, blackHole, bluff, butterflies, capFlick, chorDakat, circleTheDots, colorCode, colorIt, colorNumbers, connectTheNumbers, countdown, diceRows, dominoChain, drawAndRemember, emptyYourHand, findInOrder, goFish, guessMyNumber, guessTheWord, diceRace, higherCard, inkFold, jutai, leftOrRight, lGame, luckyLudu, makeSeven, makeTen, matchingSides, matchTheDots, mazeRace, numberHunt, numberTicTacToe, numberTower, oddAndEven, plusOrMinus, poisonCandy, push, rememberThePictures, roundJump, secretCode, sendAcross, sixLanes, slidingNumbers, snowballFight, spiderWeb, spiralRace, starRows, stealThePile, swapSides, takeTheRow, theWitch, threeSecretCards, triangles, tugOfWar, twelve, wordLadder] as const satisfies readonly GameInfo[];
+const games = [beforeAndAfter, bingo, biskutBox, blackHole, bluff, butterflies, capFlick, chorDakat, circleTheDots, colorCode, colorIt, colorNumbers, connectTheNumbers, countdown, diceRows, dominoChain, drawAndRemember, emptyYourHand, findInOrder, goFish, guessMyNumber, guessTheWord, diceRace, higherCard, hotPotato, inkFold, jutai, leftOrRight, lGame, luckyLudu, makeSeven, makeTen, matchingSides, matchTheDots, mazeRace, numberHunt, numberTicTacToe, numberTower, oddOneOut, oddAndEven, plusOrMinus, poisonCandy, push, rememberThePictures, roundJump, secretCode, sholoGuti, sendAcross, sixLanes, slidingNumbers, snowballFight, spiderWeb, spiralRace, starRows, stopOrRoll, stealThePile, swapSides, takeTheRow, theWitch, threeSecretCards, triangles, tugOfWar, twelve, wordLadder] as const satisfies readonly GameInfo[];
 
 export type GameSlug = (typeof games)[number]['slug'];
 

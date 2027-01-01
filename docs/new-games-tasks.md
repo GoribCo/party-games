@@ -412,6 +412,30 @@ One game at a time, in this order. The rules and what "done" means are in [new-g
   - [x] Screens and texts in five languages
   - [x] Played and checked in the browser
   - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **72. Stop or Roll**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **73. Hot Potato**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **74. Odd One Out**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
+- [x] **75. Sholo Guti**
+  - [x] Rules and tests
+  - [x] Screens and texts in five languages, and a computer player
+  - [x] Cover pictures
+  - [x] Played and checked in the browser
+  - [ ] Tried on a real phone; Bangla, Spanish, Portuguese and Hindi read by a native speaker
 - [x] Sort videos 46–93, 95 and 96
 - [x] Sort videos 94 and 97–188
 - [x] Sort videos 189–235

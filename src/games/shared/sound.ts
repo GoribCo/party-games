@@ -6,6 +6,7 @@ type Sound =
   | 'card' | 'line' | 'cookie' // Biskut Box
   | 'paper' // Chor Dakat
   | 'flick' | 'bump' // Cap Flick
+  | 'tick' | 'bang' // Hot Potato
   | 'spit' | 'slap'; // Jutai
 
 let ctx: AudioContext | null = null;
@@ -60,6 +61,12 @@ const PLAY: Record<Sound, (ac: AudioContext, at: number, level: number) => void>
     noise(ac, at + 0.02, 0.45, 900, 0.18); // sliding over the board
   },
   bump: (ac, at) => tone(ac, at, 1900, 0.06, 0.18, 1300),
+  tick: (ac, at, level) => tone(ac, at, 900 + level * 300, 0.04, 0.16),
+  bang: (ac, at) => {
+    noise(ac, at, 0.7, 320, 2);
+    noise(ac, at, 0.25, 1400, 1);
+    tone(ac, at, 160, 0.6, 0.5, 40);
+  },
   spit: (ac, at) => noise(ac, at, 0.12, 2200, 0.5),
   slap: (ac, at) => {
     noise(ac, at, 0.07, 1400, 1.4);
