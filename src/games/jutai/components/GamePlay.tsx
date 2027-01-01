@@ -60,6 +60,7 @@ export function GamePlay({ config, names, onAgain, onHome, onQuit }: PlayProps<G
           onQuit={onQuit}
         />
       )}
+      {view === 'results' && <BarBack playing onBack={onHome} />}
       {view === 'results' &&
         (alone ? (
           <ResultScreen stats={results[0]} best={loadBest(config)} isNew={isNew} onAgain={onAgain} onHome={onHome} />

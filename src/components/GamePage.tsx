@@ -1,14 +1,16 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CircleHelp, X } from 'lucide-react';
-import { findGame, type GameSlug } from '@/games/catalogue';
+import { findGame, gamePath, type GameSlug } from '@/games/catalogue';
 import { GAME_COMPONENTS } from '@/games/components';
 import { rememberPlayed } from '@/games/myGames';
 import { GameBarContext, type BarStep } from '@/games/shared/flow/BarBack';
+import { pauseGame } from '@/games/shared/clock';
 import { useText } from '@/i18n/settings';
 import { GameMenu } from './GameMenu';
 import { LocalLink } from './LocalLink';
+import { useBackGesture } from './useBackGesture';
 
 const barButton = 'flex h-11 min-w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/10';
 
@@ -25,7 +27,37 @@ export function GamePage({ slug }: { slug: GameSlug }) {
   const [step, setStep] = useState<BarStep | null>(null);
   const barContext = useMemo(() => ({ setStep, onPlay: () => rememberPlayed(slug) }), [slug]);
 
-  const mayLeave = () => !step?.unsaved || window.confirm(t('leave'));
+  /** The bar, and with it the menu and the rules. */
+  const header = useRef<HTMLElement>(null);
+  const main = useRef<HTMLElement>(null);
+  const openPanel = () => header.current?.querySelector<HTMLDialogElement>('dialog[open]') ?? null;
+  // the game stands still behind an open menu, and behind the rules
+  useEffect(() => {
+    const update = () => {
+      const paused = openPanel() !== null;
+      pauseGame(paused);
+      main.current?.toggleAttribute('data-paused', paused);
+    };
+    const observer = new MutationObserver(update);
+    observer.observe(header.current!, { subtree: true, attributeFilter: ['open'] });
+    return () => {
+      observer.disconnect();
+      pauseGame(false);
+    };
+  }, []);
+
+  const mayLeave = () => {
+    if (!step?.unsaved) return true;
+    pauseGame(true);
+    const yes = window.confirm(t('leave'));
+    pauseGame(openPanel() !== null);
+    return yes;
+  };
+  useBackGesture(gamePath(slug), step, mayLeave, () => {
+    const panel = openPanel();
+    panel?.close();
+    return panel !== null;
+  });
   const back = (
     <>
       <ArrowLeft className="h-6 w-6" aria-hidden="true" />
@@ -35,7 +67,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
 
   return (
     <div className="game-page bg-navy">
-      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-1.5 font-site text-white">
+      <header ref={header} data-game-bar className="flex h-(--bar) items-center gap-1 px-1.5 font-site text-white">
         {step ? (
           <button type="button" onClick={() => mayLeave() && step.back()} className={barButton}>
             {back}
@@ -84,7 +116,7 @@ export function GamePage({ slug }: { slug: GameSlug }) {
         </dialog>
       </header>
 
-      <main className="min-h-(--screen) font-sans">
+      <main ref={main} className="min-h-(--screen) font-sans">
         <GameBarContext value={barContext}>
           <Game />
         </GameBarContext>

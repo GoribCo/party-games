@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameEvent, Spitter } from '../logic/engine';
 import { useGameTexts } from '@/games/shared/texts';
+import { later } from '@/games/shared/clock';
 import { TEXTS } from '../texts';
 import { Head, Sandal, type CharState } from './Character';
 
@@ -50,11 +51,11 @@ export function Scene({ spitter, innocent, event, onSpitterTap }: SceneProps) {
   const hitId = event?.type === 'hit' || event?.type === 'oops' ? event.id : null;
   useEffect(() => {
     if (hitId === null) return;
-    const t1 = setTimeout(() => setPhase({ id: hitId, landed: true, done: false }), 150);
-    const t2 = setTimeout(() => setPhase({ id: hitId, landed: true, done: true }), 650);
+    const stop1 = later(() => setPhase({ id: hitId, landed: true, done: false }), 150);
+    const stop2 = later(() => setPhase({ id: hitId, landed: true, done: true }), 650);
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      stop1();
+      stop2();
     };
   }, [hitId]);
   const current = phase.id === hitId ? phase : null;

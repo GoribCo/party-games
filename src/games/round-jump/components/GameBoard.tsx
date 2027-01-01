@@ -4,6 +4,7 @@ import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import { computerMove } from '../logic/computer';
 import {
   isOver,
@@ -49,8 +50,7 @@ export function GameBoard({ names: people, first, onAgain, onHome, onQuit }: Pla
   );
   useEffect(() => {
     if (!thinking) return;
-    const t = window.setTimeout(() => move(game, computerMove(game)), COMPUTER_MS);
-    return () => window.clearTimeout(t);
+    return later(() => move(game, computerMove(game)), COMPUTER_MS);
   }, [thinking, game, move]);
 
   const news = over

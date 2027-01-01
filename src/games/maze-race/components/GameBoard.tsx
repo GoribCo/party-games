@@ -6,6 +6,7 @@ import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { byWinners, useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import { finishOf, newGame, rolled, routes, stepsToFinish, walk, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../maze-race.css';
@@ -35,13 +36,12 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
 
   useEffect(() => {
     if (!walking) return;
-    const id = window.setTimeout(() => {
+    return later(() => {
       const next = walk(game, way[0]);
       playSound(next.winners.length > 0 ? 'win' : way[0] === finish ? 'good' : 'tap');
       setGame(next);
       setWay(way.slice(1));
     }, STEP_MS);
-    return () => window.clearTimeout(id);
   }, [walking, way, game, finish, setGame]);
 
   const walls = useMemo(() => {

@@ -13,6 +13,7 @@ import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
 import { byWinners, useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import { BOARDS, newGame, roll, type GameConfig, type Move, type SpiralRoad } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { KeyBoard } from './KeyBoard';
@@ -54,7 +55,7 @@ export function SpiralGame({
   useEffect(() => {
     if (step === null) return;
     const jumpNext = jumps && step === way.length - 2;
-    const id = window.setTimeout(
+    return later(
       () => {
         if (step < way.length - 1) {
           const jumping = jumps && step === way.length - 2;
@@ -67,7 +68,6 @@ export function SpiralGame({
       },
       jumpNext ? JUMP_MS : STEP_MS
     );
-    return () => window.clearTimeout(id);
     // `way` and `jumps` belong to the same game as `step`
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);

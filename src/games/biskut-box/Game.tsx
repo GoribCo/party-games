@@ -25,6 +25,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { countGame } from '@/games/shared/evening';
 import { useGameTexts } from '@/games/shared/texts';
 import { useDelay } from '@/games/shared/hooks/useDelay';
+import { later } from '@/games/shared/clock';
 import { TEXTS } from './texts';
 
 const ROLL_MS = 700;
@@ -102,29 +103,26 @@ export default function BiskutBox() {
     const { kind } = config.seats[game.turn];
     if (kind === 'human') return;
     const drawing = game.phase === 'draw';
-    const t = window.setTimeout(
+    return later(
       () => (drawing ? takeCard(game) : putLine(game, chooseLine(game, kind))),
       drawing || game.turnLines.length === 0 ? COMPUTER_CARD_MS : COMPUTER_LINE_MS
     );
-    return () => window.clearTimeout(t);
   }, [status, game, config, takeCard, putLine]);
 
   // A card that is too big stays on show for a moment, then the next player tries.
   useEffect(() => {
     if (status !== 'playing' || game?.phase !== 'toobig') return;
-    const t = window.setTimeout(() => setGame(passTurn(game)), TOO_BIG_MS);
-    return () => window.clearTimeout(t);
+    return later(() => setGame(passTurn(game)), TOO_BIG_MS);
   }, [status, game]);
 
   // Leave the full board on screen for a moment before the results.
   const over = status === 'playing' && game?.phase === 'over';
   useEffect(() => {
     if (!over) return;
-    const t = window.setTimeout(() => {
+    return later(() => {
       playSound('win');
       setStatus('results');
     }, GAME_OVER_MS);
-    return () => window.clearTimeout(t);
   }, [over]);
 
   const goHome = () => {

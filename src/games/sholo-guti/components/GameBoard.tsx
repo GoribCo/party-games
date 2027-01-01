@@ -6,6 +6,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
 import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import { computerMove } from '../logic/computer';
 import {
   MAX_QUIET,
@@ -49,8 +50,7 @@ export function GameBoard({ config, names: people, first, onAgain, onHome, onQui
   });
   useEffect(() => {
     if (!thinking) return;
-    const id = window.setTimeout(think, COMPUTER_MS);
-    return () => window.clearTimeout(id);
+    return later(think, COMPUTER_MS);
   }, [thinking, moves, jumping]);
 
   const left = MAX_QUIET - game.quiet;

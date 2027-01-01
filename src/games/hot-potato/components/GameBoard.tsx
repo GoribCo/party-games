@@ -8,6 +8,7 @@ import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
 import { Button } from '@/games/shared/ui/Button';
 import { useKept } from '@/games/shared/flow/useKept';
+import { gameNow, later } from '@/games/shared/clock';
 import {
   bang,
   fuse,
@@ -58,18 +59,18 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   useEffect(() => {
     if (!running) return;
     const length = fuse() * 1000;
-    const start = performance.now();
-    const end = window.setTimeout(explode, length);
-    let id = 0;
+    const start = gameNow();
+    const stopFuse = later(explode, length);
+    let stopTick = () => {};
     const tick = (n: number) => {
-      const burnt = Math.min(1, (performance.now() - start) / length);
+      const burnt = Math.min(1, (gameNow() - start) / length);
       playSound('tick', n % 2);
-      id = window.setTimeout(() => tick(n + 1), SLOW_TICK + (FAST_TICK - SLOW_TICK) * burnt);
+      stopTick = later(() => tick(n + 1), SLOW_TICK + (FAST_TICK - SLOW_TICK) * burnt);
     };
     tick(0);
     return () => {
-      window.clearTimeout(end);
-      window.clearTimeout(id);
+      stopFuse();
+      stopTick();
     };
   }, [running]);
 

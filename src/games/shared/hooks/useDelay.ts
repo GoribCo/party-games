@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { later } from '../clock';
 
 /** One pending timeout. Starting a new one, calling cancel or leaving the game stops the old one. */
 export function useDelay() {
-  const id = useRef(0);
-  const cancel = useCallback(() => window.clearTimeout(id.current), []);
+  const stop = useRef(() => {});
+  const cancel = useCallback(() => stop.current(), []);
   const run = useCallback(
     (action: () => void, ms: number) => {
       cancel();
-      id.current = window.setTimeout(action, ms);
+      stop.current = later(action, ms);
     },
     [cancel]
   );

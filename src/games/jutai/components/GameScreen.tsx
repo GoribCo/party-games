@@ -5,6 +5,7 @@ import { BarBack, isBarKey } from '@/games/shared/flow/BarBack';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { everyFrame, gameNow } from '@/games/shared/clock';
 import { TEXTS } from '../texts';
 import { Sandal } from './Character';
 import { Scene } from './Scene';
@@ -21,7 +22,7 @@ interface GameScreenProps {
 export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenProps) {
   const { s, fill, num } = useGameTexts(TEXTS);
   const [round, setRound] = useState<Round>(() =>
-    startRound(performance.now(), Math.random, config.rule, config.seconds * 1000)
+    startRound(gameNow(), Math.random, config.rule, config.seconds * 1000)
   );
   const roundRef = useRef(round);
   const [shaking, setShaking] = useState(false);
@@ -30,8 +31,7 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
 
   // Single rAF loop; state is only set when the round actually changed (tick returns the same object otherwise).
   useEffect(() => {
-    let raf = 0;
-    const loop = (now: number) => {
+    return everyFrame((now) => {
       const next = tick(roundRef.current, now);
       if (next !== roundRef.current) {
         roundRef.current = next;
@@ -40,10 +40,8 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
       setSecondsLeft(
         Math.min(next.lengthMs / 1000, Math.max(0, Math.ceil((next.lengthMs - (now - next.startedAt)) / 1000)))
       );
-      if (!next.over) raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+      return !next.over;
+    });
   }, []);
 
   const finished = useRef(false);
@@ -55,7 +53,7 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
   }, [round, onFinish]);
 
   const onTap = useCallback(() => {
-    const next = tap(roundRef.current, performance.now());
+    const next = tap(roundRef.current, gameNow());
     if (next !== roundRef.current) {
       roundRef.current = next;
       setRound(next);

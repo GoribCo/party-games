@@ -10,6 +10,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
 import { byWinner, useKept } from '@/games/shared/flow/useKept';
+import { gameNow } from '@/games/shared/clock';
 import type { GameConfig } from '../logic/config';
 import { fillSquare, FULL_DECK, newDuel, seek, SQUARES, turnCard, type Duel, type Player } from '../logic/duel';
 import { TEXTS } from '../texts';
@@ -67,8 +68,8 @@ export function DuelGame({ config, names, first, onAgain, onHome, onQuit }: Play
     change(next);
   };
   const onCard = () => {
-    if (swapping || performance.now() - turnedAt.current < CARD_MS) return;
-    turnedAt.current = performance.now();
+    if (swapping || gameNow() - turnedAt.current < CARD_MS) return;
+    turnedAt.current = gameNow();
     const next = turnCard(now.current);
     if (next === now.current) return;
     if (next.seeker === now.current.seeker) playSound('paper');

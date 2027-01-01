@@ -13,6 +13,7 @@ import { playSound, vibrate, type Sound } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
 import { useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import {
   finish,
   hide,
@@ -157,8 +158,7 @@ function Look({ table, seconds, onHide }: { table: Picture[]; seconds: number; o
   const { s, num } = useGameTexts(TEXTS);
   const [left, setLeft] = useState(seconds);
   useEffect(() => {
-    const id = window.setTimeout(() => (left > 1 ? setLeft(left - 1) : onHide()), 1000);
-    return () => window.clearTimeout(id);
+    return later(() => (left > 1 ? setLeft(left - 1) : onHide()), 1000);
     // onHide is new on every render, and must not start the second again
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left]);

@@ -3,6 +3,7 @@ import { Check, Eraser } from 'lucide-react';
 import { BOARD_AREA, BOARD_SCREEN } from '@/games/shared/board/BoardParts';
 import { pointOf } from '@/games/shared/logic/strokes';
 import { useGameTexts } from '@/games/shared/texts';
+import { later } from '@/games/shared/clock';
 import type { Drawing } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { SIZE, Sketch } from './Sketch';
@@ -25,8 +26,7 @@ export function DrawTurn({ word, progress, seconds, onDone }: DrawTurnProps) {
   // when the time is over, whatever is on the paper counts
   const tick = useEffectEvent(() => (left > 1 ? setLeft(left - 1) : onDone(drawing)));
   useEffect(() => {
-    const id = window.setTimeout(tick, 1000);
-    return () => window.clearTimeout(id);
+    return later(tick, 1000);
   }, [left]);
 
   return (

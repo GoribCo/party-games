@@ -4,6 +4,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SUITS } from '@/games/shared/cards/suits';
 import { BOARD_AREA, BOARD_SCREEN, Message } from '@/games/shared/board/BoardParts';
 import { useGameTexts } from '@/games/shared/texts';
+import { every, gameNow } from '@/games/shared/clock';
 import { isOver, newGame, PENALTY, SEEN, sort, timeOf, type Piece, type Shape, type Side } from '../logic/engine';
 import { TEXTS } from '../texts';
 
@@ -42,9 +43,8 @@ export function SortRun({
     : { left: 'circle', right: 'square' };
 
   useEffect(() => {
-    start.current = performance.now();
-    const id = window.setInterval(() => setNow(performance.now() - start.current), 100);
-    return () => window.clearInterval(id);
+    start.current = gameNow();
+    return every(() => setNow(gameNow() - start.current), 100);
   }, []);
 
   const press = (side: Side) => {
@@ -53,7 +53,7 @@ export function SortRun({
     playSound(next.last!.good ? 'tap' : 'bad');
     vibrate(next.last!.good ? 10 : [40, 40, 40]);
     setGame(next);
-    if (isOver(next)) onDone(timeOf(performance.now() - start.current, next.mistakes), next.mistakes);
+    if (isOver(next)) onDone(timeOf(gameNow() - start.current, next.mistakes), next.mistakes);
   };
   // the arrow keys do the same as the buttons
   const keys = useRef(press);

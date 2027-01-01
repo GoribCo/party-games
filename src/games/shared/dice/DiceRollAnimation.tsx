@@ -1,4 +1,5 @@
 import { memo, useEffect, useState } from 'react';
+import { every } from '../clock';
 import { Dice } from './Dice';
 import { rollDice, type DiceFace } from './rollDice';
 
@@ -14,8 +15,7 @@ function DiceRollAnimationBase({ rolling, value, size = 140 }: DiceRollAnimation
 
   useEffect(() => {
     if (!rolling) return;
-    const interval = window.setInterval(() => setShuffled(rollDice()), 80);
-    return () => window.clearInterval(interval);
+    return every(() => setShuffled(rollDice()), 80);
   }, [rolling]);
 
   return (

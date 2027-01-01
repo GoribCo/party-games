@@ -7,6 +7,7 @@ import { TEXTS } from '../texts';
 import { FlipCard } from './Card';
 import { MarkBadge } from './Mark';
 import { BarBack } from '@/games/shared/flow/BarBack';
+import { later } from '@/games/shared/clock';
 
 interface HighCardScreenProps {
   seats: Seat[];
@@ -36,11 +37,10 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
 
   useEffect(() => {
     if (!computerNext) return;
-    const t = window.setTimeout(() => {
+    return later(() => {
       onFlip();
       setShown((n) => n + 1);
     }, COMPUTER_CARD_MS);
-    return () => window.clearTimeout(t);
   }, [computerNext, shown, roundNo, onFlip]);
 
   const message = done

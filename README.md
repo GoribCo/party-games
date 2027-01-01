@@ -116,6 +116,8 @@ game's config. Every config has `names`, one for each player.
 - `hooks/`: `useCountdown`, `useDelay`, and `useLag`, a value as it was a moment ago, so that a move can be seen.
 - `logic/`: `shuffle`, `words` (easy words in five languages), `strokes` (lines drawn with a finger), and `testRandom`,
   repeatable random numbers for tests that play whole games.
+- `clock.ts`: the time in the games, which stands still while the menu or the rules are open. Use `later`, `every`, `everyFrame`
+  and `gameNow` instead of `setTimeout` and `performance.now()`.
 - `sound.ts`: `playSound` and `vibrate`. Every button, link and choice clicks softly by itself (`components/TapSounds.tsx`), unless the tap has just played another sound. `texts.ts`: `useGameTexts` for a game, `useCommonTexts` for a shared part.
 
 `min-h-(--screen)` is the height under the top bar. Give localStorage keys the game's name as a prefix, because all games

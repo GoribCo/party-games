@@ -8,6 +8,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
+import { later } from '@/games/shared/clock';
 import { computerMove } from '../logic/computer';
 import {
   across,
@@ -52,8 +53,7 @@ export function GameBoard({ config, names: people, first, onAgain, onHome, onQui
   );
   useEffect(() => {
     if (!thinking) return;
-    const timer = window.setTimeout(() => move(computerMove(game)), COMPUTER_MS);
-    return () => window.clearTimeout(timer);
+    return later(() => move(computerMove(game)), COMPUTER_MS);
   }, [thinking, game, move]);
 
   const news = over

@@ -75,13 +75,24 @@ export function useLang() {
   return useSyncExternalStore(subscribe, readLang, () => built);
 }
 
+let chosen: Lang | null = null;
+/** What the visitor has chosen since the page was loaded. */
+export const chosenLang = () => chosen;
+
 /** Saves the language and changes the address to it, without loading the page again: a game goes on. */
 export function changeLang(lang: Lang) {
+  chosen = lang;
   try {
     localStorage.setItem('uiLang', lang);
   } catch {} // storage is blocked: the address still says it, except for English
   const { search, hash } = location;
-  window.history.replaceState(null, '', `${BASE_PATH}${localPath(lang, addressNow().path)}${search}${hash}`);
+  // without the router's own part, or it would not notice the new address
+  const ours = Object.entries(window.history.state ?? {}).filter(([key]) => !key.startsWith('__'));
+  window.history.replaceState(
+    Object.fromEntries(ours),
+    '',
+    `${BASE_PATH}${localPath(lang, addressNow().path)}${search}${hash}`
+  );
   window.dispatchEvent(new Event(CHANGED));
 }
 

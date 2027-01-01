@@ -9,6 +9,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { useGameTexts } from '@/games/shared/texts';
 import { useKept } from '@/games/shared/flow/useKept';
+import { everyFrame, gameNow, later } from '@/games/shared/clock';
 import { TEXTS } from '../texts';
 import '../cap-flick.css';
 
@@ -37,19 +38,15 @@ export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConf
     state.status === 'playing' && !state.lastResult && (state.rule === 'moving' || state.caps.some((c) => c.moving));
   useEffect(() => {
     if (!moving) return;
-    let raf = 0;
-    let last = performance.now();
+    let last = gameNow();
     let acc = 0;
-    const frame = (now: number) => {
+    return everyFrame((now) => {
       acc += Math.min((now - last) / 1000, 0.1); // clamp so a background tab does not jump
       last = now;
       const steps = Math.floor(acc / DT);
       acc -= steps * DT;
       setState((s) => advance(s, steps));
-      raf = requestAnimationFrame(frame);
-    };
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    });
   }, [moving, setState]);
 
   // Show the result, then score it and pass the turn (FR-16, FR-17).
@@ -58,8 +55,7 @@ export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConf
     if (!lastResult) return;
     playSound(lastResult === 'miss' ? 'tap' : 'good');
     if (lastResult !== 'miss') vibrate(40);
-    const t = window.setTimeout(() => setState((s) => applyResult(s, lastResult === 'hit')), RESULT_MS);
-    return () => window.clearTimeout(t);
+    return later(() => setState((s) => applyResult(s, lastResult === 'hit')), RESULT_MS);
   }, [lastResult, setState]);
 
   const { bumps, status, stillIn } = state;

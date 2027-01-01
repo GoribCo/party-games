@@ -17,3 +17,8 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* the menu or the rules are open */
+.game-page [data-paused] * {
+  animation-play-state: paused !important;
+}

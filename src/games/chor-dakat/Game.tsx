@@ -3,6 +3,7 @@ import { countGame } from '@/games/shared/evening';
 import { BarBack } from '@/games/shared/flow/BarBack';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
+import { later } from '@/games/shared/clock';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import { GameSetup } from './components/GameSetup';
@@ -76,11 +77,10 @@ export default function ChorDakat() {
     if (status !== 'playing' || !game || viewing !== null || game.guess !== null) return;
     const picker = nextPicker(game, config.seats);
     if (config.seats[picker ?? playerWith(game, 'police')].kind === 'human') return;
-    const t = window.setTimeout(
+    return later(
       () => (picker === null ? point(game, computerGuess(game)) : take(game, picker, computerChit(game))),
       picker === null ? COMPUTER_GUESS_MS : COMPUTER_CHIT_MS
     );
-    return () => window.clearTimeout(t);
   }, [status, game, config, viewing, take, point]);
 
   const goHome = () => {
