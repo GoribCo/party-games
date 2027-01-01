@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest';
 import type { DiceFace } from '../../shared/rollDice';
 import { seeded } from '../../shared/testRandom';
-import { BOARDS, maxPlayers, newGame, PARTS, roll, type Road } from './engine';
+import { BOARDS, maxPlayers, newGame, PARTS, roll, type SpiralRoad } from './engine';
 import { fieldRadius, GOAL_RADIUS, KEY_RADIUS, spiral, twoSpirals } from './spiral';
 
-const ROADS = Object.keys(BOARDS) as Road[];
+const ROADS = Object.keys(BOARDS) as SpiralRoad[];
 /** The most rolls for each player in half of the games. */
-const ROLLS: Record<Road, number> = { short: 10, long: 18, numbers: 10, key: 12 };
+const ROLLS: Record<SpiralRoad, number> = { short: 10, long: 18, numbers: 10, key: 12 };
 
 test('a jump always ends on a plain field', () => {
   for (const { goal, jumps } of Object.values(BOARDS))

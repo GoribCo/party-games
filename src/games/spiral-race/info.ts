@@ -18,6 +18,7 @@ export const spiralRace = {
         'Whoever reaches the middle first wins. More than you need is fine too. The round is always finished, so several players can win together.',
         'Next number: on this road the die does not count fields. Move to the next field that shows your number. If it does not come any more, you go straight into the middle.',
         'The key: two players start at two ends. Every field has one to four parts, and the die says how many parts you color. Whoever reaches the key first wins.',
+        'The star: two players have a road with the numbers 1 to 6 each. Roll, and cross out that number on your own road. If it is gone already, nothing happens. The first with all six gets the star.',
       ],
     },
     bn: {
@@ -29,6 +30,7 @@ export const spiralRace = {
         'যে আগে মাঝখানে পৌঁছায়, সে জেতে। দরকারের চেয়ে বেশি পড়লেও চলবে। রাউন্ড সবসময় শেষ হয়, তাই কয়েকজন একসাথেও জিততে পারে।',
         'পরের সংখ্যা: এই পথে ঘর গুনতে হয় না। ছক্কায় যে সংখ্যা পড়ে, সেই সংখ্যা লেখা পরের ঘরে যান। সামনে আর সেই সংখ্যা না থাকলে সোজা মাঝখানে।',
         'চাবি: দুজন দুই মাথা থেকে শুরু করে। প্রতিটা ঘরে এক থেকে চারটা টুকরো, আর ছক্কা বলে কয় টুকরো রং করবেন। চাবির কাছে যে আগে পৌঁছায়, সে জেতে।',
+        'তারা: দুজনের প্রত্যেকের পথে ১ থেকে ৬ লেখা। ছক্কা চালুন, আর নিজের পথে সেই সংখ্যাটা কাটুন। আগেই কাটা থাকলে কিছু হয় না। যার ছয়টাই আগে কাটা হয়, তারা তার।',
       ],
     },
     es: {
@@ -41,6 +43,7 @@ export const spiralRace = {
         'Gana quien llega antes al centro. También vale si sale más de lo necesario. La ronda siempre se termina, así que pueden ganar varios juntos.',
         'El siguiente número: en este camino no se cuentan casillas. Ve a la siguiente casilla que tenga tu número. Si ya no aparece, vas directo al centro.',
         'La llave: dos jugadores salen de dos extremos. Cada casilla tiene de una a cuatro partes, y el dado dice cuántas pintas. Gana quien llega antes a la llave.',
+        'La estrella: dos jugadores tienen cada uno un camino con los números del 1 al 6. Tira y tacha ese número en tu camino. Si ya está tachado, no pasa nada. Quien tacha antes los seis se lleva la estrella.',
       ],
     },
     pt: {
@@ -53,6 +56,7 @@ export const spiralRace = {
         'Vence quem chegar primeiro ao centro. Tirar mais do que precisa também vale. A rodada sempre termina, então vários podem vencer juntos.',
         'O próximo número: neste caminho não se contam casas. Vá até a próxima casa com o seu número. Se ele não aparecer mais, você vai direto ao centro.',
         'A chave: dois jogadores saem de duas pontas. Cada casa tem de uma a quatro partes, e o dado diz quantas você pinta. Vence quem chegar primeiro à chave.',
+        'A estrela: dois jogadores têm, cada um, um caminho com os números de 1 a 6. Jogue e risque esse número no seu caminho. Se já foi riscado, nada acontece. Quem riscar os seis primeiro leva a estrela.',
       ],
     },
     hi: {
@@ -65,6 +69,7 @@ export const spiralRace = {
         'जो पहले बीच में पहुँचे, वह जीतता है। ज़रूरत से ज़्यादा आए तो भी चलेगा। राउंड हमेशा पूरा होता है, इसलिए कई लोग साथ जीत सकते हैं।',
         'अगला अंक: इस रास्ते पर खाने नहीं गिने जाते। जो अंक आए, उसी अंक वाले अगले खाने तक जाएँ। आगे वह अंक न हो, तो सीधे बीच में।',
         'चाबी: दो खिलाड़ी दो सिरों से शुरू करते हैं। हर खाने में एक से चार हिस्से हैं, और पासा बताता है कि कितने हिस्से रंगने हैं। चाबी तक जो पहले पहुँचे, वह जीतता है।',
+        'तारा: दो खिलाड़ियों के अपने-अपने रास्ते पर 1 से 6 तक अंक हैं। पासा फेंकें और अपने रास्ते पर वह अंक काटें। पहले ही कट चुका हो तो कुछ नहीं होता। जिसके छहों पहले कटें, तारा उसका।',
       ],
     },
   },

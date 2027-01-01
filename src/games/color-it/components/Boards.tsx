@@ -1,6 +1,6 @@
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { SUITS } from '../../shared/suits';
-import { CANDIES, CATERPILLARS, CIRCLES, linesIn, partsOf, PRESENT, TREE } from '../logic/fill';
+import { CANDIES, CATERPILLARS, CIRCLES, linesIn, partsOf, PRESENT, SQUARES, TREE } from '../logic/fill';
 
 const GREEN = '#7fbf6a';
 
@@ -132,6 +132,40 @@ export function Present({ filled }: { filled: number[] }) {
             <rect x={x} y={y} width="10.7" height="10.8" rx="1.5" fill={owner === null ? '#eef1f7' : PLAYER_COLORS[owner]} className="transition-[fill] duration-300" />
             {owner === 0 && <path d={`M${x + 3.35} ${y + 3.4}l4 4m0-4-4 4`} stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />}
             {owner === 1 && <circle cx={x + 5.35} cy={y + 5.4} r="2.3" fill="none" stroke="#fff" strokeWidth="1.3" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Where the two dice come to rest: in the box, or beside it. */
+const INSIDE = [{ x: 20, y: 11, turn: -8 }, { x: 32, y: 12, turn: 12 }];
+const BESIDE = [{ x: 4.5, y: 14, turn: 24 }, { x: 47.5, y: 15, turn: -20 }];
+
+/** One player's squares, and above them the box with the dice of the last throw. */
+export function Box({ filled, thrown, num }: { filled: number; thrown: { dice: number[]; inside: boolean[] } | null; num: (n: number) => string }) {
+  return (
+    <svg viewBox="0 0 52 110" className="h-full w-full" aria-hidden="true">
+      <rect x="11" y="2" width="30" height="18" rx="2.5" fill="#8a5a33" stroke={INK} strokeWidth="0.9" />
+      <rect x="13.5" y="4.5" width="25" height="13" rx="1.5" fill="#c99a6b" />
+      {thrown?.dice.map((n, i) => {
+        const { x, y, turn } = (thrown.inside[i] ? INSIDE : BESIDE)[i];
+        return (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${turn})`} opacity={thrown.inside[i] ? 1 : 0.6}>
+            <rect x="-4" y="-4" width="8" height="8" rx="1.6" fill="#fff" stroke={INK} strokeWidth="0.7" />
+            <text textAnchor="middle" dy="0.35em" fontSize="6" fontWeight="800" fill={INK}>
+              {num(n)}
+            </text>
+          </g>
+        );
+      })}
+      {Array.from({ length: SQUARES.columns * SQUARES.rows }, (_, i) => {
+        const [x, y] = [(i % SQUARES.columns) * 8.4 + 5.2, Math.floor(i / SQUARES.columns) * 8.4 + 25];
+        return (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <rect width="7.6" height="7.6" rx="1.2" fill="#fff" stroke={INK} strokeWidth="0.6" />
+            {i < filled && <path d="M1.6 1.6 6 6M6 1.6 1.6 6" stroke="var(--player)" strokeWidth="1.7" strokeLinecap="round" />}
           </g>
         );
       })}

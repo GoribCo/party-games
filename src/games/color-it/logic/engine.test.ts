@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { seeded } from '../../shared/testRandom';
-import { CANDIES, drawCard, newFill, partsOf, rollOne, rollPair, usesCards, type FillRule } from './fill';
+import { CANDIES, drawCard, newFill, partsOf, rollOne, rollPair, throwPair, usesCards, type FillRule } from './fill';
 import { color, isOver, kitesOf, newKites, PARTS, rolled, winnersOf, type Kites } from './kites';
 
 test('kites: the die gives parts, and the last part gives the kite', () => {
@@ -85,7 +85,15 @@ test('present: one sheet from both ends, most boxes win, and the start gives no 
   expect(Math.max(...wins) / Math.min(...wins)).toBeLessThan(1.2);
 });
 
-test.each(['caterpillars', 'lines', 'trees', 'circles', 'candies'] as FillRule[])('%s: every game ends, and nobody waits for ever', (rule) => {
+test('box: only the dice that land in it count', () => {
+  const chances = (...list: number[]) => () => list.shift()!;
+  const game = throwPair(newFill('box', 2), 5, 3, chances(0.1, 0.9));
+  expect([game.filled, game.last?.inside, game.turn]).toEqual([[5, 0], [true, false], 1]);
+  expect(throwPair(newFill('box', 2), 5, 3, chances(0.1, 0.1)).filled[0]).toBe(8);
+  expect(throwPair(newFill('box', 2), 5, 3, chances(0.9, 0.9)).last?.added).toBe(0);
+});
+
+test.each(['caterpillars', 'lines', 'trees', 'circles', 'candies', 'box'] as FillRule[])('%s: every game ends, and nobody waits for ever', (rule) => {
   const random = seeded(5);
   for (const players of [2, 4]) {
     const wins = Array(players).fill(0);
@@ -95,7 +103,7 @@ test.each(['caterpillars', 'lines', 'trees', 'circles', 'candies'] as FillRule[]
       let turns = 0;
       while (game.winners.length === 0) {
         const die = () => Math.floor(random() * 6) + 1;
-        game = usesCards(rule) ? drawCard(game, random) : rule === 'caterpillars' ? rollPair(game, die(), die()) : rollOne(game, die());
+        game = usesCards(rule) ? drawCard(game, random) : rule === 'caterpillars' ? rollPair(game, die(), die()) : rule === 'box' ? throwPair(game, die(), die(), random) : rollOne(game, die());
         turns++;
       }
       if (rule === 'candies') expect(game.taken[game.winners[0]]).toEqual(CANDIES);

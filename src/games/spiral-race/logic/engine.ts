@@ -6,7 +6,9 @@ import { shuffle } from '../../shared/shuffle';
  * `numbers`: move to the next field with the number of the die.
  * `key`: two players on two paths into the middle. A field has one to four parts, and the die says how many to color.
  */
-export type Road = 'short' | 'long' | 'numbers' | 'key';
+export type SpiralRoad = 'short' | 'long' | 'numbers' | 'key';
+/** `star`: two players cross out the numbers of their own road; its rules are in star.ts. */
+export type Road = SpiralRoad | 'star';
 
 export interface GameConfig {
   road: Road;
@@ -26,7 +28,7 @@ export interface Board {
 /** The parts of the fields on each of the two paths to the key. */
 export const PARTS = [1, 2, 1, 3, 2, 4, 1, 2, 3, 2, 4, 1, 3, 2, 4, 1];
 
-export const BOARDS: Record<Road, Board> = {
+export const BOARDS: Record<SpiralRoad, Board> = {
   short: { goal: 24, jumps: { 4: 3, 8: -3, 11: 2, 14: -4, 17: 3, 21: 'start' } },
   long: { goal: 40, jumps: { 5: 4, 8: -4, 12: 5, 16: -5, 20: 3, 24: 'start', 27: -5, 30: 4, 33: -5, 36: 2, 37: 'start' } },
   numbers: { goal: 34, jumps: {} },
@@ -43,7 +45,7 @@ export interface Move {
 }
 
 export interface Game {
-  road: Road;
+  road: SpiralRoad;
   /** The number on every field of the `numbers` road, from the first one on; empty on the others. */
   numbers: number[];
   places: number[];
@@ -54,7 +56,7 @@ export interface Game {
   winners: number[];
 }
 
-export const maxPlayers = (road: Road) => (road === 'key' ? 2 : 6);
+export const maxPlayers = (road: Road) => (road === 'key' || road === 'star' ? 2 : 6);
 export const defaultConfig = (): GameConfig => ({ road: 'short', names: ['', ''] });
 
 /** Every number comes once in six fields, and never twice in a row. */
@@ -67,7 +69,7 @@ function newNumbers(count: number, random: () => number): number[] {
   return numbers.slice(0, count);
 }
 
-export function newGame(road: Road, players: number, first = 0, random: () => number = Math.random): Game {
+export function newGame(road: SpiralRoad, players: number, first = 0, random: () => number = Math.random): Game {
   const numbers = road === 'numbers' ? newNumbers(BOARDS.numbers.goal - 1, random) : [];
   return { road, numbers, places: Array(players).fill(0), first, turn: first, last: null, winners: [] };
 }

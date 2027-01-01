@@ -22,7 +22,7 @@ export interface Fill {
   /** Rolls or cards left in this turn. */
   left: number;
   /** The dice or the card of the latest turn, and how many parts they filled. */
-  last: { player: number; shown: number[]; color: number; added: number } | null;
+  last: { player: number; shown: number[]; color: number; added: number; /** Only for the box: which of the dice landed in it. */ inside?: boolean[] } | null;
   /** Everybody who has won; empty while the game goes on. */
   winners: number[];
 }
@@ -37,6 +37,9 @@ export const linesIn = (dots: number) => (dots * (dots - 1)) / 2;
 /** How many candies of each color. */
 export const CANDIES = [4, 4, 4, 3];
 export const PRESENT = { columns: 7, rows: 7 };
+/** The squares to cross out when dice are thrown into the box, and how often a die lands in it. */
+export const SQUARES = { columns: 5, rows: 10 };
+const HITS = 2 / 3;
 
 const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
 const PARTS: Record<FillRule, number> = {
@@ -45,6 +48,7 @@ const PARTS: Record<FillRule, number> = {
   trees: sum(TREE),
   circles: sum(CIRCLES.map(linesIn)),
   candies: sum(CANDIES),
+  box: SQUARES.columns * SQUARES.rows,
   present: PRESENT.columns * PRESENT.rows,
 };
 export const partsOf = (rule: FillRule) => PARTS[rule];
@@ -76,6 +80,14 @@ const room = (game: Fill) => partsOf(game.rule) - (game.rule === 'present' ? sum
 export function rollPair(game: Fill, a: number, b: number): Fill {
   if (game.winners.length > 0) return game;
   return add(game, [Math.max(a, b), Math.min(a, b)], Math.min(Math.abs(a - b), room(game)));
+}
+
+/** Two dice thrown at the box: only what lands in it counts. */
+export function throwPair(game: Fill, a: number, b: number, random: () => number = Math.random): Fill {
+  if (game.winners.length > 0) return game;
+  const inside = [random() < HITS, random() < HITS];
+  const next = add(game, [a, b], Math.min((inside[0] ? a : 0) + (inside[1] ? b : 0), room(game)));
+  return { ...next, last: { ...next.last!, inside } };
 }
 
 /** One die: that many parts are colored. More than there is room for is fine. */

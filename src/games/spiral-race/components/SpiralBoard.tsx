@@ -1,12 +1,12 @@
 import { memo } from 'react';
 import { PLAYER_COLORS } from '../../shared/playerColors';
 import { useGameTexts } from '../../shared/texts';
-import { BOARDS, type Road } from '../logic/engine';
+import { BOARDS, type SpiralRoad } from '../logic/engine';
 import { fieldRadius, GOAL_RADIUS, SIZE, spiral, type Point } from '../logic/spiral';
 import { TEXTS } from '../texts';
 
-type SpiralRoad = Exclude<Road, 'key'>;
-const FIELDS: Record<SpiralRoad, Point[]> = { short: spiral(BOARDS.short.goal), long: spiral(BOARDS.long.goal), numbers: spiral(BOARDS.numbers.goal) };
+type DrawnRoad = Exclude<SpiralRoad, 'key'>;
+const FIELDS: Record<DrawnRoad, Point[]> = { short: spiral(BOARDS.short.goal), long: spiral(BOARDS.long.goal), numbers: spiral(BOARDS.numbers.goal) };
 
 /** Where the pieces on one field stand, so that all of them can be seen. */
 function spread(count: number, i: number, r: number): Point {
@@ -16,7 +16,7 @@ function spread(count: number, i: number, r: number): Point {
 }
 
 interface SpiralBoardProps {
-  road: SpiralRoad;
+  road: DrawnRoad;
   /** What is written on the fields, when it is not their place on the road. */
   numbers: number[];
   /** Where each piece is drawn. */

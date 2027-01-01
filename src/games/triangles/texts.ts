@@ -1,0 +1,86 @@
+import type { Lang } from '@/i18n/strings';
+
+const en = {
+  intro: 'Join the dots, close triangles and fill them with your color. Watch out what you leave for the others!',
+  facts: ['2–4 players', 'New dots every time'],
+  rulesOf: {
+    die: { title: 'With the die', text: 'It says how many lines you draw.' },
+    one: { title: 'One line', text: 'One more after every triangle. No luck at all.' },
+  },
+  rollFirst: 'Roll: that is how many lines you draw.',
+  lines: { one: '{n} line to draw.', many: '{n} lines to draw.' },
+  tapTwo: 'Tap two dots.',
+  second: 'Now tap the second dot.',
+  closed: { one: 'A triangle!', many: '{n} triangles at once!' },
+  full: 'No more lines fit.',
+  has: { one: '{n} triangle', many: '{n} triangles' },
+  dot: 'Dot {n}',
+};
+
+export const TEXTS: Record<Lang, typeof en> = {
+  en,
+  bn: {
+    intro: 'বিন্দু জুড়ুন, ত্রিভুজ বন্ধ করুন, নিজের রঙে ভরুন। অন্যদের জন্য কী রেখে যাচ্ছেন, খেয়াল রাখুন!',
+    facts: ['২–৪ জন', 'প্রতিবার নতুন বিন্দু'],
+    rulesOf: {
+      die: { title: 'ছক্কাসহ', text: 'ছক্কা বলে কয়টা দাগ টানবেন।' },
+      one: { title: 'একটা দাগ', text: 'ত্রিভুজ হলে আরেকটা। ভাগ্যের কিছু নেই।' },
+    },
+    rollFirst: 'ছক্কা চালুন: যত উঠবে, তত দাগ।',
+    lines: { one: 'আর {n}টা দাগ।', many: 'আর {n}টা দাগ।' },
+    tapTwo: 'দুটো বিন্দুতে চাপ দিন।',
+    second: 'এবার দ্বিতীয় বিন্দুতে চাপ দিন।',
+    closed: { one: 'একটা ত্রিভুজ!', many: 'একসঙ্গে {n}টা ত্রিভুজ!' },
+    full: 'আর কোনো দাগ আঁটে না।',
+    has: { one: '{n}টা ত্রিভুজ', many: '{n}টা ত্রিভুজ' },
+    dot: 'বিন্দু {n}',
+  },
+  es: {
+    intro: 'Une los puntos, cierra triángulos y llénalos con tu color. ¡Cuidado con lo que dejas a los demás!',
+    facts: ['2–4 jugadores', 'Puntos nuevos cada vez'],
+    rulesOf: {
+      die: { title: 'Con dado', text: 'Dice cuántas líneas dibujas.' },
+      one: { title: 'Una línea', text: 'Y otra por cada triángulo. Nada de suerte.' },
+    },
+    rollFirst: 'Tira: esas son las líneas que dibujas.',
+    lines: { one: 'Te queda {n} línea.', many: 'Te quedan {n} líneas.' },
+    tapTwo: 'Toca dos puntos.',
+    second: 'Ahora toca el segundo punto.',
+    closed: { one: '¡Un triángulo!', many: '¡{n} triángulos de golpe!' },
+    full: 'Ya no caben más líneas.',
+    has: { one: '{n} triángulo', many: '{n} triángulos' },
+    dot: 'Punto {n}',
+  },
+  pt: {
+    intro: 'Ligue os pontos, feche triângulos e encha-os com a sua cor. Cuidado com o que você deixa para os outros!',
+    facts: ['2–4 jogadores', 'Pontos novos a cada vez'],
+    rulesOf: {
+      die: { title: 'Com dado', text: 'Ele diz quantas linhas você desenha.' },
+      one: { title: 'Uma linha', text: 'E mais uma a cada triângulo. Sem sorte nenhuma.' },
+    },
+    rollFirst: 'Jogue: é essa a quantidade de linhas.',
+    lines: { one: 'Falta {n} linha.', many: 'Faltam {n} linhas.' },
+    tapTwo: 'Toque em dois pontos.',
+    second: 'Agora toque no segundo ponto.',
+    closed: { one: 'Um triângulo!', many: '{n} triângulos de uma vez!' },
+    full: 'Não cabem mais linhas.',
+    has: { one: '{n} triângulo', many: '{n} triângulos' },
+    dot: 'Ponto {n}',
+  },
+  hi: {
+    intro: 'बिंदु जोड़ें, त्रिभुज बंद करें और अपने रंग से भरें। ध्यान रखें कि दूसरों के लिए क्या छोड़ रहे हैं!',
+    facts: ['2–4 खिलाड़ी', 'हर बार नए बिंदु'],
+    rulesOf: {
+      die: { title: 'पासे के साथ', text: 'पासा बताता है कितनी रेखाएँ खींचनी हैं।' },
+      one: { title: 'एक रेखा', text: 'हर त्रिभुज पर एक और। क़िस्मत का कोई काम नहीं।' },
+    },
+    rollFirst: 'पासा फेंकें: जितना आए, उतनी रेखाएँ।',
+    lines: { one: '{n} रेखा बाक़ी।', many: '{n} रेखाएँ बाक़ी।' },
+    tapTwo: 'दो बिंदु छुएँ।',
+    second: 'अब दूसरा बिंदु छुएँ।',
+    closed: { one: 'एक त्रिभुज!', many: 'एक साथ {n} त्रिभुज!' },
+    full: 'अब और रेखाएँ नहीं आतीं।',
+    has: { one: '{n} त्रिभुज', many: '{n} त्रिभुज' },
+    dot: 'बिंदु {n}',
+  },
+};

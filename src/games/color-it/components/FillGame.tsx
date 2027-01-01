@@ -9,9 +9,9 @@ import { SuitMark, SUITS } from '../../shared/suits';
 import { useGameTexts } from '../../shared/texts';
 import { useLag } from '../../shared/useLag';
 import type { GameConfig } from '../logic/config';
-import { drawCard, newFill, partsOf, rollOne, rollPair, usesCards, type Fill, type FillRule } from '../logic/fill';
+import { drawCard, newFill, partsOf, rollOne, rollPair, throwPair, usesCards, type Fill, type FillRule } from '../logic/fill';
 import { TEXTS } from '../texts';
-import { Candies, Caterpillars, Circles, Lines, Present, Tree } from './Boards';
+import { Box, Candies, Caterpillars, Circles, Lines, Present, Tree } from './Boards';
 
 export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig> & { rule: FillRule }) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
@@ -34,6 +34,7 @@ export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayPr
     if (rule === 'caterpillars') return fill(s.difference, { a: last.shown[0], b: last.shown[1], n: last.shown[0] - last.shown[1] });
     if (rule === 'lines') return last.added === 0 && last.shown[0] > 0 ? fill(s.tooHigh, { n: last.shown[0] }) : fill(s.crossed, { name: names[last.player], n: last.added });
     if (rule === 'candies') return last.added === 0 ? s.noCandy : fill(s.takes, { name: names[last.player], n: last.added });
+    if (rule === 'box' && last.inside!.includes(false)) return last.inside!.includes(true) ? fill(s.oneOut, { n: last.shown[last.inside!.indexOf(false)], name: names[last.player], all: last.added }) : s.bothOut;
     if (rule === 'present' && game.left === 2) return s.twice;
     return fill(s.colored, { name: names[last.player], n: last.added });
   };
@@ -42,6 +43,7 @@ export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayPr
     if (rule === 'trees') return <Tree filled={game.filled[p]} />;
     if (rule === 'circles') return <Circles filled={game.filled[p]} />;
     if (rule === 'candies') return <Candies taken={game.taken[p]} />;
+    if (rule === 'box') return <Box filled={game.filled[p]} thrown={last?.player === p && last.inside ? { dice: last.shown, inside: last.inside } : null} num={num} />;
     return <Caterpillars filled={game.filled[p]} />;
   };
 
@@ -59,9 +61,9 @@ export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayPr
           <DrawButton cards={[last ? last.shown[0] : null]} color={rule === 'candies' && last ? SUITS[last.color].color : undefined} mark={rule === 'candies' && last ? <SuitMark suit={last.color} /> : undefined} disabled={waiting} onDraw={() => show(drawCard(game))} />
         ) : (
           <RollButton
-            dice={rule === 'caterpillars' ? 2 : 1}
+            dice={rule === 'caterpillars' || rule === 'box' ? 2 : 1}
             disabled={waiting}
-            onRolled={([a, b]) => show(rule === 'caterpillars' ? rollPair(game, a, b) : rollOne(game, a))}
+            onRolled={([a, b]) => show(rule === 'caterpillars' ? rollPair(game, a, b) : rule === 'box' ? throwPair(game, a, b) : rollOne(game, a))}
           />
         )
       }
