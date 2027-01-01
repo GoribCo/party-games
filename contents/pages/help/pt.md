@@ -1,0 +1,34 @@
+---
+title: "Ajuda"
+description: "Como escolher e começar um jogo, passar o celular, mudar as configurações e o que fazer quando algo não funciona."
+---
+
+## Começar um jogo
+
+1. Escolha o que combina agora, por exemplo “Sozinho” ou “Com crianças”, e toque em um jogo.
+2. Toque em “Novo jogo”, escolha quantos jogam e digite os nomes se quiser.
+3. Escolha o jeito de jogar e toque em “Começar”.
+4. As regras estão em “Como jogar”, no alto de cada jogo.
+
+## Um celular para todos
+
+Na maioria dos jogos o celular fica na mesa e todos olham. Quando há segredos, o jogo diz quem recebe o celular. Toque no botão só quando ele estiver na sua mão.
+
+## Idioma, tema e som
+
+O botão com a paleta abre as configurações: idioma, tema claro ou escuro e tamanho do texto. Com um jogo aberto, ali também se desliga o som. Todos os jogos lembram disso.
+
+## Usar como um app
+
+No Android e no computador, toque em “Instalar o app” no alto quando o navegador oferecer. No iPhone, abra o site no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.
+
+## Jogar sem internet
+
+Abra o site uma vez com internet e espere um momento. O navegador guarda todos os jogos, e depois eles abrem também sem internet.
+
+## Quando algo não funciona
+
+- Sem som: veja o volume e o modo silencioso do celular, e o som nas configurações.
+- Um jogo aparece errado ou travou: carregue a página de novo. A maioria dos jogos então recomeça do início.
+- O tabuleiro está pequeno: gire o celular ou use a tela cheia se o navegador oferecer.
+- Ainda com problema? [Escreva para nós](/contact/).

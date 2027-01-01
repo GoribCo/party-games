@@ -137,3 +137,9 @@ export type GameSlug = (typeof games)[number]['slug'];
 export const GAMES: readonly (GameInfo & { slug: GameSlug })[] = games;
 
 export const findGame = (slug: string) => GAMES.find((game) => game.slug === slug);
+
+/** The fewest people a game needs; the computer can be the second player. */
+export const fewestPlayers = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
+
+/** The address of a game on the site. */
+export const gamePath = (slug: string) => `/g/${slug}/`;

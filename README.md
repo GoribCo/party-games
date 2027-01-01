@@ -1,7 +1,7 @@
 # Gorib Party Games
 
 All GoribCo games on one site: browse them, then play in the browser. No server, database or account.
-Built with Next.js (static export), TypeScript and Tailwind CSS. The site lives at https://goribco.github.io/games/.
+Built with Next.js (static export), TypeScript and Tailwind CSS. The site lives at https://goribco.github.io/party-games/.
 
 ## Work on it
 
@@ -90,7 +90,7 @@ setup, `sholo-guti` has a computer player.
 4. Add its pictures to `public/games/`: `<slug>.webp` (960×720), `<slug>-tall.webp` (930×1100, for the homepage) and
    `<slug>.jpg` (1200×630, for link previews). See below.
 
-The list, the page at `/<slug>/`, the sitemap, offline play and the check of its texts follow from that.
+The list, the page at `/g/<slug>/`, the sitemap, offline play and the check of its texts follow from that.
 English is needed in `info.ts`; a missing language falls back to it. `texts.ts` needs every language.
 
 One game with several variations is one card on the homepage; the variation is chosen in the setup and kept as `rule` in the
@@ -134,13 +134,58 @@ This needs Google Chrome. Set `CHROME` to its path if it is not in the usual pla
 The button at the top right sets theme, font size and language. It saves them as `theme`, `fontSize` and `uiLang`,
 the same names as gorib.tech, so on goribco.github.io both sites share the choice.
 
-The site's texts are in `src/i18n/strings.ts`. To add a language, add it to `LANGUAGES` and `STRINGS` there.
+The site's texts are in `contents/`. To add a language, add its files there and the language to `src/i18n/strings.ts`.
 The screens inside the games follow the language too: each game has its words in `src/games/<slug>/texts.ts`, and the words
 they share are in `src/games/shared/texts.ts`. A test checks that no language misses a text.
 
+## Contents
+
+The texts of the site are in `contents/`, in the same style as gorib.tech:
+
+- `contents/site.md`: name, title, description, email and links. With an `email`, the Contact page shows it.
+- `contents/pages/<page>/<lang>.md`: About, Help, FAQ, Contact, Privacy and Terms, in Markdown.
+- `contents/ui/<lang>.json`: the words of the site itself, such as buttons and settings.
+
+```markdown
+---
+title: "Help"
+description: "One or two sentences: the first lines of the page, and the text in search results."
+updated: 2027-01-01        # only in en.md: change it when the meaning of the page changes
+---
+
+## A heading
+
+Text in Markdown, with links such as [Contact](/contact/); the base path is added by itself.
+```
+
+`{games}`, `{alone}` (games for one person) and `{most}` (players) are counted from the list of games. In the FAQ every `##`
+heading is a question, which search engines get too. All languages have the same headings, lists and links in the same
+order; `pnpm test` checks that.
+
+Keep Privacy true: when the site stores something new or loads anything from another server, write it there.
+
+To add a page: add its name to `PAGE_IDS` in `src/content/pageIds.ts` and to `contents/ui/`, write
+`contents/pages/<page>/` in every language, and copy a `src/app/<page>/page.tsx`, and choose an icon in
+`src/components/MoreMenu.tsx`. The footer, sitemap and `llms.txt` follow.
+
+The rules of each game stay with the game, in `src/games/<slug>/info.ts`.
+
+## Search engines
+
+A game is at `/g/<slug>/`. Until January 2027 it was at `/<slug>/`; `scripts/old-addresses.mjs` makes a small page there that
+leads to the new address, so old links and bookmarks still work.
+
+Each page has its own title, description, address and link preview (`src/seo/metadata.ts`) and structured data
+(`src/seo/jsonLd.ts`). The build also writes `sitemap.xml`, `robots.txt`, and `llms.txt` for AI answer engines.
+
+Crawlers read `robots.txt` only at the root of a domain. So the one that counts is in the repository
+`GoribCo/goribco.github.io`, and it should name `https://goribco.github.io/party-games/sitemap.xml`.
+
+A page has one address for all languages and is stored in English, so search engines mostly find the English texts.
+
 ## Deploy
 
-The repository must be `GoribCo/games`, with **Settings → Pages → Source** set to **GitHub Actions**.
+The repository is `GoribCo/party-games`, with **Settings → Pages → Source** set to **GitHub Actions**.
 Each push to `main` runs the checks, builds and deploys.
 
 On another domain, set it in **Settings → Pages**; the base path follows by itself. Then add

@@ -1,10 +1,15 @@
 import type { MetadataRoute } from 'next';
-import { GAMES } from '@/games/catalogue';
-import { BASE_PATH, SITE_ORIGIN } from '@/site';
+import { getPage } from '@/content';
+import { PAGE_IDS } from '@/content/pageIds';
+import { GAMES, gamePath } from '@/games/catalogue';
+import { absoluteUrl } from '@/seo/jsonLd';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const root = `${SITE_ORIGIN}${BASE_PATH}/`;
-  return [{ url: root }, ...GAMES.map((game) => ({ url: `${root}${game.slug}/` }))];
+  return [
+    { url: absoluteUrl('/') },
+    ...GAMES.map(({ slug }) => ({ url: absoluteUrl(gamePath(slug)), images: [absoluteUrl(`/games/${slug}.jpg`)] })),
+    ...PAGE_IDS.map((id) => ({ url: absoluteUrl(`/${id}/`), lastModified: getPage(id).updated })),
+  ];
 }

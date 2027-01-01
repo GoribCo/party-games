@@ -2,17 +2,14 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { GAMES } from '@/games/catalogue';
+import { GAMES, fewestPlayers, gamePath } from '@/games/catalogue';
 import type { GameInfo } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
 
-/** The fewest people a game needs; the computer can be the second player. */
-const fewest = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
-
 /** One tap each, named after the moment. Of the first three only one can be on; all others go together. */
 const MOMENTS = {
-  alone: (g) => fewest(g) === 1,
+  alone: (g) => fewestPlayers(g) === 1,
   forTwo: (g) => g.players.max === 2,
   group: (g) => g.players.max > 2,
   kids: (g) => g.level === 'easy' && g.age <= 6,
@@ -93,7 +90,7 @@ export function Catalogue() {
             return (
               <li key={game.slug} className={`lg:border-t lg:border-line ${wide ? 'max-lg:col-span-2' : ''}`}>
                 <Link
-                  href={`/${game.slug}/`}
+                  href={gamePath(game.slug)}
                   onPointerEnter={() => setPointed(game.slug)}
                   onFocus={() => setPointed(game.slug)}
                   className={`max-lg:block max-lg:h-full max-lg:overflow-hidden max-lg:rounded-2xl max-lg:bg-tint max-lg:transition-transform max-lg:active:scale-[0.97] lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-baseline lg:gap-6 lg:pt-2 lg:pb-1.5 lg:transition-colors ${
@@ -123,7 +120,7 @@ export function Catalogue() {
                     )}
                   </span>
                   <span className="max-lg:block max-lg:px-3.5 max-lg:pb-3 max-lg:text-[0.9375rem] max-lg:text-dim lg:text-right">
-                    {players(fewest(game), game.players.max)}
+                    {players(fewestPlayers(game), game.players.max)}
                     <span className="block lg:hidden">{suits(game)}</span>
                   </span>
                   <span className="sr-only">{about}</span>
@@ -136,7 +133,7 @@ export function Catalogue() {
 
       {/* the same link again for the mouse, so it is hidden from keyboards and screen readers */}
       <Link
-        href={`/${active.slug}/`}
+        href={gamePath(active.slug)}
         tabIndex={-1}
         aria-hidden="true"
         className="picture group relative isolate flex flex-col self-start lg:sticky lg:top-4 lg:h-[clamp(30rem,calc(100dvh-7rem),50rem)] justify-end overflow-hidden rounded-lg max-lg:hidden"

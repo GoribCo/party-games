@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: [...ownAddresses, hostname().toLowerCase()],
   output: 'export',
   basePath,
-  trailingSlash: true, // /cap-flick/ → cap-flick/index.html, which every static host understands
+  trailingSlash: true, // /help/ → help/index.html, which every static host understands
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
   turbopack: {
     rules: {

@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Fredoka, Hind, Hind_Siliguri, Nunito, Patrick_Hand } from 'next/font/google';
 import { ApplySettings, SETTINGS_SCRIPT } from '@/components/ApplySettings';
 import { ServiceWorker } from '@/components/ServiceWorker';
-import { BASE_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from '@/site';
+import { SITE } from '@/content';
+import { BASE_PATH, SITE_ORIGIN } from '@/site';
 import './globals.css';
 
 // next/font downloads these at build time and serves them from this site
@@ -25,18 +26,18 @@ const patrick = Patrick_Hand({ subsets: ['latin'], weight: '400', variable: '--f
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: { default: `${SITE_NAME}: free games for one phone`, template: `%s | ${SITE_NAME}` },
-  description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
   manifest: `${BASE_PATH}/manifest.json`,
-  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: SITE.name, statusBarStyle: 'default' },
   icons: { apple: `${BASE_PATH}/apple-touch-icon.png` },
   alternates: { canonical: `${BASE_PATH}/` },
   openGraph: {
     type: 'website',
-    siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
     url: `${BASE_PATH}/`,
     images: [{ url: `${BASE_PATH}/og.png`, width: 1200, height: 630 }],
   },

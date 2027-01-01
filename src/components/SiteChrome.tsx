@@ -1,13 +1,9 @@
-'use client';
-
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { LayoutGrid, Shuffle } from 'lucide-react';
-import { GAMES } from '@/games/catalogue';
-import { SITE_NAME } from '@/site';
-import { useText } from '@/i18n/settings';
+import { SITE } from '@/content';
+import { T } from '@/i18n/T';
 import { InstallButton } from './InstallButton';
-import { SettingsMenu, TAB } from './SettingsMenu';
+import { SettingsMenu } from './SettingsMenu';
+import { FooterNav, PageLink, TabBar } from './SiteNav';
 
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -22,10 +18,7 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-const navLink = 'py-2 font-medium underline-offset-4 hover:underline';
-
 export function SiteHeader() {
-  const { t } = useText();
   return (
     <header className="z-30 bg-paper pt-[env(safe-area-inset-top)] max-lg:sticky max-lg:top-0">
       <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-3 sm:gap-5">
@@ -34,12 +27,11 @@ export function SiteHeader() {
           className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
         >
           <BrandMark className="h-8 w-8" />
-          {SITE_NAME}
+          {SITE.name}
         </Link>
         <InstallButton />
-        <a href="https://goribco.github.io/" className={`${navLink} max-sm:hidden`}>
-          {t('about')}
-        </a>
+        <PageLink id="about" className="max-sm:hidden" />
+        <PageLink id="help" className="max-sm:hidden" />
         <div className="max-lg:hidden">
           <SettingsMenu />
         </div>
@@ -48,44 +40,16 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
-  const { t } = useText();
-  return (
-    <>
-      <footer>
-        <div className="site-wrap flex flex-wrap items-center gap-x-7 gap-y-2 py-5 text-dim">
-          <p className="mr-auto">
-            © {new Date().getFullYear()} GoribCo. {t('footer')}
-          </p>
-          <a href="https://goribco.github.io/" className={navLink}>
-            GoribCo
-          </a>
-          <a href="https://github.com/GoribCo" target="_blank" rel="noopener" className={navLink}>
-            GitHub
-          </a>
-        </div>
-      </footer>
-      <TabBar />
-    </>
-  );
-}
-
-/** The bar at the bottom of the site on phones, as in an app. */
-function TabBar() {
-  const { t } = useText();
-  const router = useRouter();
-  const surprise = () => router.push(`/${GAMES[Math.floor(Math.random() * GAMES.length)].slug}/`);
-  return (
-    <nav className="sticky bottom-0 z-30 grid grid-cols-3 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <Link href="/" aria-current="page" className={TAB}>
-        <LayoutGrid className="h-6 w-6" aria-hidden="true" />
-        {t('games')}
-      </Link>
-      <button type="button" onClick={surprise} className={TAB}>
-        <Shuffle className="h-6 w-6" aria-hidden="true" />
-        {t('surprise')}
-      </button>
-      <SettingsMenu tab />
-    </nav>
-  );
-}
+export const SiteFooter = () => (
+  <>
+    <footer>
+      <div className="site-wrap py-5 text-dim">
+        <FooterNav links={SITE.links} />
+        <p className="mt-2">
+          © {new Date().getFullYear()} GoribCo. <T k="footer" />
+        </p>
+      </div>
+    </footer>
+    <TabBar links={SITE.links} />
+  </>
+);

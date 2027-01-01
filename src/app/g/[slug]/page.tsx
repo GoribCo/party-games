@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { GamePage } from '@/components/GamePage';
-import { GAMES, findGame } from '@/games/catalogue';
-import { BASE_PATH } from '@/site';
+import { JsonLd } from '@/components/JsonLd';
+import { GAMES, findGame, gamePath } from '@/games/catalogue';
+import { gameData } from '@/seo/jsonLd';
+import { pageMetadata } from '@/seo/metadata';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,18 +14,12 @@ export const generateStaticParams = () => GAMES.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = findGame((await params).slug);
   if (!game) return {};
-  const url = `${BASE_PATH}/${game.slug}/`;
-  return {
+  return pageMetadata({
     title: game.name,
     description: `${game.text.en.about} Free, in the browser.`,
-    alternates: { canonical: url },
-    openGraph: {
-      title: game.name,
-      description: game.text.en.about,
-      url,
-      images: [`${BASE_PATH}/games/${game.slug}.jpg`],
-    },
-  };
+    path: gamePath(game.slug),
+    image: `/games/${game.slug}.jpg`,
+  });
 }
 
 // Double taps and pinches are moves in a game, so they must not zoom the page.
@@ -32,5 +28,10 @@ export const viewport: Viewport = { themeColor: '#17203a', viewportFit: 'cover',
 export default async function Page({ params }: Props) {
   const game = findGame((await params).slug);
   if (!game) notFound();
-  return <GamePage slug={game.slug} />;
+  return (
+    <>
+      <JsonLd data={gameData(game)} />
+      <GamePage slug={game.slug} />
+    </>
+  );
 }
