@@ -209,31 +209,57 @@ How they were built, where the videos or the lines above left a choice open:
 
 | Already on the site as | Videos |
 |---|---|
-| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90, 100, 106, 122, 124, 131, 136, 138, 139, 140, 148, 150, 151, 155, 156, 157, 164, 178, 187 |
+| Lucky Ludu | 48, 62, 64, 66, 70, 71, 73, 76, 78, 80, 82, 90, 100, 106, 122, 124, 131, 136, 138, 139, 140, 148, 150, 151, 155, 156, 157, 164, 178, 187, 191, 210, 225 |
 | Find in Order | 63, 81, 121 |
-| Spiral Race | 61, 91, 123 |
+| Spiral Race | 61, 91, 123, 195, 214 |
 | Guess the Word | 55, 96 |
 | Poison Candy | 54 |
 | Draw and Remember | 53 |
 | Connect the Numbers | 56 |
-| Number Tic-Tac-Toe | 97, 125, 134, 176 |
-| Biskut Box | 102 |
+| Number Tic-Tac-Toe | 97, 125, 134, 176, 198, 213 |
+| Biskut Box | 102, 208, 228 |
 | Make Seven | 111, 119 |
 | Word Ladder | 112 |
-| Match the Dots | 117 |
-| Six Lanes | 128, 169 |
-| Swap Sides | 129, 162 |
-| Plus or Minus | 135 |
+| Match the Dots | 117, 204, 205, 206, 209, 230 |
+| Six Lanes | 128, 169, 226, 233 |
+| Swap Sides | 129, 162, 189, 224 |
+| Plus or Minus | 135, 229 |
 | Before and After | 159 |
 | Number Hunt | 167, 170, 183 |
+| Color It | 193, 211, 219 |
+| Color Code | 207 |
 
 Video 70 plays with two dice and the numbers 2–12. That is left out: one player needs about 60 rolls for it.
 
 Not planned: 67 (crosses on a grid; the video stops before it shows how to win), 72 (a single riddle, not a game), 98 (an exercise with
-bottle caps for both hands), and 104, 143 and 172 (not games).
+bottle caps for both hands), and 104, 143, 172, 220, 221, 227 and 235
+(not games).
 
 Videos 1–93, 95 and 96 are done and lie in `docs/sample-games/processed/`. A video in `docs/sample-games/reels/` moves there once it is
 sorted into this table, and its path in the CSV changes with it.
+
+### Found in videos 189–235, not built yet
+
+These are candidates. They get a number in the table of games once it is decided to build them.
+
+| Candidate | Videos | Kind |
+|---|---|---|
+| L-Game | 192 | New, strategy |
+| Black Hole | 222 | New, strategy |
+| Triangles from free dots | 217 | New, strategy |
+| Circle the Dots | 223 | New, dice |
+| Star Rows | 203 | New, dice |
+| Spider Web | 197 | New, dice |
+| Maze Race | 196 | New, dice |
+| Secret Code: lay the four digits | 202 | New, cards |
+| Countdown | 194 | New, cards |
+| Odd and Even | 215 | New, cards |
+| Matching Sides | 232 | New, puzzle |
+| Left or Right | 231 | New, speed |
+| Sliding Numbers: colors, shapes, red disc | 199, 200, 216, 234 | New ways |
+| Swap Sides: two more boards | 212, 218 | New boards |
+| Spiral Race: two number roads to a star | 190 | New way |
+| Color It: dice must land in the box | 201 | New way |
 
 ### When more reels are added
 
