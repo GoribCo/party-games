@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Message } from '@/games/shared/board/BoardParts';
 import { GameFrame } from '@/games/shared/flow/GameFrame';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
@@ -7,6 +7,7 @@ import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import { computerMove } from '../logic/computer';
 import {
   across,
@@ -28,7 +29,10 @@ const COMPUTER_MS = 900;
 
 export function GameBoard({ config, names: people, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.board, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config.board, first as Player),
+    (g) => (isOver(g) ? oneOrNobody(winnerOf(g)) : null)
+  );
   /** The side the computer plays, if any. */
   const computer: Player | null = people.length === 1 ? 1 : null;
   const names = computer === null ? people : [people[0], s.computer];
@@ -44,7 +48,7 @@ export function GameBoard({ config, names: people, first, onAgain, onHome, onQui
       if (isOver(next)) vibrate(40);
       setGame(next);
     },
-    [game, computer]
+    [game, computer, setGame]
   );
   useEffect(() => {
     if (!thinking) return;
@@ -65,7 +69,7 @@ export function GameBoard({ config, names: people, first, onAgain, onHome, onQui
         : s.howTo;
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {winner !== null && winner !== computer && <Confetti />}
       {/* one screen without scrolling; on a phone held sideways the board is on the right, over the full height */}
       <div className="mx-auto grid h-(--screen) max-w-4xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 p-3 sm:p-4 sideways:max-w-none sideways:grid-cols-[14rem_minmax(0,1fr)] sideways:grid-rows-[auto_minmax(0,1fr)_auto] sideways:gap-2 sideways:p-2">

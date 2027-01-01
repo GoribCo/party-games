@@ -9,13 +9,14 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { ask, endTurn, newGame, type Ask, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../go-fish.css';
 
 export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const [ready, setReady] = useState(false);
   const [number, setNumber] = useState<number | null>(null);
   const [from, setFrom] = useState<number | null>(null);

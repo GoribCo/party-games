@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -6,13 +5,14 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { SuitMark, SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import { draw, isOut, left, newDraws, ownerOf, RANGE, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 
 /** Two colors for each of two players: a card crosses out its number for whoever has the color. */
 export function DrawGame({ rule, names, onAgain, onHome, onQuit }: PlayProps<GameConfig> & { rule: 'few' | 'many' }) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newDraws(rule));
+  const [game, setGame] = useKept(() => newDraws(rule), byWinner);
   const { winner } = game;
   const over = winner !== null;
   const card = game.drawn > 0 ? game.pile[game.drawn - 1] : null;

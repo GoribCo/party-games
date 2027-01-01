@@ -9,6 +9,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import {
   choosePoison,
   isOver,
@@ -28,7 +29,10 @@ import { CandyTable } from './CandyTable';
 import { GameResults } from './GameResults';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first));
+  const [game, setGame] = useKept(
+    () => newGame(config, first),
+    (g) => (isOver(g) ? playersLeft(g) : null)
+  );
   // the last poison is looked at before the winner is shown
   const [results, setResults] = useState(false);
   const chooser = nextChooser(game);
@@ -57,7 +61,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     );
   }
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {/* one screen without scrolling */}
       <div className="mx-auto h-(--screen) max-w-3xl p-3 sm:p-4 sideways:p-2">
         {chooser !== null ? (

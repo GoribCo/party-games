@@ -43,7 +43,7 @@ export function BoardLayout({
   onQuit,
 }: BoardLayoutProps) {
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && joy && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList names={names} active={active} value={value} valueLabel={valueLabel} />

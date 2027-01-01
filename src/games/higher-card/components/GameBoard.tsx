@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Layers2 } from 'lucide-react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -7,13 +6,14 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { newGame, turnCards, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../higher-card.css';
 
 export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rounds, names.length));
+  const [game, setGame] = useKept(() => newGame(config.rounds, names.length), byWinners);
   const { winners, taker, stake, playing } = game;
   const over = winners.length > 0;
   const tie = stake > 0;

@@ -12,6 +12,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { BOARDS, newGame, roll, type GameConfig, type Move, type SpiralRoad } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { KeyBoard } from './KeyBoard';
@@ -37,7 +38,7 @@ export function SpiralGame({
   onQuit,
 }: PlayProps<GameConfig> & { road: SpiralRoad }) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(road, names.length, first));
+  const [game, setGame] = useKept(() => newGame(road, names.length, first), byWinners);
   const [die, setDie] = useState<DiceFace>(6);
   const [rolling, setRolling] = useState(false);
   // how far the last move is drawn; null when the piece has arrived
@@ -106,7 +107,7 @@ export function SpiralGame({
                 : count(last.to > last.landed ? s.forward : s.back, Math.abs(last.to - last.landed), { name });
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList

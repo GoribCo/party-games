@@ -84,7 +84,11 @@ setup, `sholo-guti` has a computer player.
    ```
 
    `GameFlow` shows the first screen, the setup and the game, and starts a new one with somebody else. The first screen uses `intro`
-   and `facts` from `texts.ts`. Chor Dakat and Biskut Box do without `GameFlow`, because they can go on with a saved game.
+   and `facts` from `texts.ts`. Chor Dakat and Biskut Box do without `GameFlow`, because they have computers at the table and a saving of their own.
+
+   The state of the game goes in `useKept` instead of `useState`. Then an unfinished game is kept after every move, and the
+   winners count for the evening. When the form of a state changes, raise `VERSION` in `flow/kept.ts`, so that nobody goes on
+   with a game the new code cannot read.
 2. Add its info to the list in `src/games/catalogue.ts`.
 3. Add one line to `src/games/components.tsx`. TypeScript reports an error until you do.
 4. Add its pictures to `public/games/`: `<slug>.webp` (960×720), `<slug>-tall.webp` (930×1100, for the homepage) and
@@ -98,8 +102,8 @@ game's config. Every config has `names`, one for each player.
 
 ### Shared parts
 
-- `flow/`: the way through a game. `GameFlow`; `GameFrame` puts the paper background and Quit around a game; `PassPhone` and
-  `HandOver` say "Give the phone to …"; `GameActions` puts a game's own buttons in the top bar.
+- `flow/`: the way through a game. `GameFlow`; `GameFrame` puts the paper background around a game; `PassPhone` and
+  `HandOver` say "Give the phone to …"; `BarBack` tells the Back button in the top bar where a screen came from.
 - `setup/`: `SimpleSetup` asks for the players and a list of choices: ways to play, numbers, a number to count up and down, or
   anything else. `SetupScreen` has the pieces it is made of.
 - `board/`: `BoardLayout` is the usual screen of a game: points, message, board, and what to do now under it, without scrolling,
@@ -135,7 +139,7 @@ The button at the top right sets theme, font size and language. It saves them as
 the same names as gorib.tech, so on goribco.github.io both sites share the choice.
 
 The home page keeps two lists in the browser, the favorites and the last six games played (`src/games/myGames.ts`). A game
-counts as played when it starts, not when its page opens. The search is in `src/games/search.ts`.
+counts as played when it starts, not when its page opens. The score of the evening is in `src/games/shared/evening.ts`. The search is in `src/games/search.ts`.
 
 The site's texts are in `contents/`. To add a language, add its files there and the language to `src/i18n/strings.ts`.
 The screens inside the games follow the language too: each game has its words in `src/games/<slug>/texts.ts`, and the words
@@ -168,7 +172,7 @@ order; `pnpm test` checks that.
 Keep Privacy true: when the site stores something new or loads anything from another server, write it there.
 
 To add a page: add its name to `PAGE_IDS` in `src/content/pageIds.ts` and to `contents/ui/`, write
-`contents/pages/<page>/` in every language, and copy a `src/app/<page>/page.tsx`, and choose an icon in
+`contents/pages/<page>/` in every language, and copy a `src/app/(en)/<page>/page.tsx`, and choose an icon in
 `src/components/MoreMenu.tsx`. The footer, sitemap and `llms.txt` follow.
 
 The rules of each game stay with the game, in `src/games/<slug>/info.ts`.
@@ -184,7 +188,12 @@ Each page has its own title, description, address and link preview (`src/seo/met
 Crawlers read `robots.txt` only at the root of a domain. So the one that counts is in the repository
 `GoribCo/goribco.github.io`, and it should name `https://goribco.github.io/party-games/sitemap.xml`.
 
-A page has one address for all languages and is stored in English, so search engines mostly find the English texts.
+Every page has an address in each language: `/help/` in English, `/bn/help/` in Bangla. Each names the others with
+`hreflang`, in its head and in the sitemap. An address without a language shows the language the visitor has chosen, or that
+of the browser; choosing another one in the settings changes the address too. English is in `src/app/(en)/`, all others in
+`src/app/[lang]/`. Links inside the site go through `LocalLink`, which keeps the language.
+
+For offline play only the pages without a language are saved; without internet the others lead to them.
 
 ## Deploy
 

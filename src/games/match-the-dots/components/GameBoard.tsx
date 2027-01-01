@@ -5,6 +5,7 @@ import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import {
   boardsFor,
   draw,
@@ -24,7 +25,10 @@ import '../match-the-dots.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, names.length, first),
+    (g) => (isOver(g) ? [] : null)
+  );
   const [wrong, setWrong] = useState(false);
   const { board, players, turn } = game;
   const over = isOver(game);

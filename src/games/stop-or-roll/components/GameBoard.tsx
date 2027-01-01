@@ -9,6 +9,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { newGame, rolled, stop, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../stop-or-roll.css';
@@ -17,7 +18,7 @@ const ROLL_MS = 650;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, config.goal, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, config.goal, names.length, first), byWinners);
   const [dice, setDice] = useState<DiceFace[]>(() => Array(config.rule === 'two' ? 2 : 1).fill(6));
   const [rolling, setRolling] = useState(false);
   const { run } = useDelay();

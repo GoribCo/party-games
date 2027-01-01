@@ -5,6 +5,7 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { finishOf, newGame, rolled, routes, stepsToFinish, walk, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../maze-race.css';
@@ -20,7 +21,7 @@ const CORNERS = [
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.size, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.size, names.length, first), byWinners);
   /** The squares a piece still walks to by itself. */
   const [way, setWay] = useState<number[]>([]);
   const { maze, places, turn, steps, winners } = game;
@@ -41,7 +42,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
       setWay(way.slice(1));
     }, STEP_MS);
     return () => window.clearTimeout(id);
-  }, [walking, way, game, finish]);
+  }, [walking, way, game, finish, setGame]);
 
   const walls = useMemo(() => {
     const lines: string[] = [];

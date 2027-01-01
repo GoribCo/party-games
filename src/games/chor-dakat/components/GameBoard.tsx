@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, EyeOff } from 'lucide-react';
-import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import { PassPhone } from '@/games/shared/flow/PassPhone';
 import {
   everyoneHasChit,
@@ -43,15 +43,10 @@ export function GameBoard({ game, config, viewing, onTake, onHide, onAccuse, onN
   const handover = `${game.round}-${picker}`;
   const several = seats.filter((seat) => seat.kind === 'human').length > 1;
   const passing = several && picker !== null && seats[picker].kind === 'human' && arrived !== handover;
-  const quit = () => {
-    if (window.confirm(s.quit)) onQuit();
-  };
 
   return (
     <div className="bg-paper text-ink">
-      <GameActions>
-        <QuitButton onClick={quit} />
-      </GameActions>
+      <BarBack playing onBack={onQuit} />
 
       {/* one screen without scrolling */}
       <div className="mx-auto grid h-(--screen) max-w-3xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-3 p-3 sm:p-4 sideways:gap-2 sideways:p-2">

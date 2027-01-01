@@ -11,12 +11,16 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import { flip, isFaceUp, isOver, isSecret, newGame, turnBack, winners, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../find-in-order.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first));
+  const [game, setGame] = useKept(
+    () => newGame(config, first),
+    (g) => (isOver(g) ? winners(g) : null)
+  );
   // with secret turns, the board stays hidden until the next player has the phone
   const [here, setHere] = useState(false);
   const { s, fill, num, count } = useGameTexts(TEXTS);
@@ -55,7 +59,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
 
   if (isSecret(game) && !over && !here) {
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="h-(--screen)">
           <PassPhone
             key={game.mistakes}
@@ -71,7 +75,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   }
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList

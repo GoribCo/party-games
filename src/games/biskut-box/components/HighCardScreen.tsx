@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import type { HighCard, Seat } from '../logic/types';
 import { COMPUTER_CARD_MS, playerStyle } from '../logic/constants';
 import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { FlipCard } from './Card';
 import { MarkBadge } from './Mark';
+import { BarBack } from '@/games/shared/flow/BarBack';
 
 interface HighCardScreenProps {
   seats: Seat[];
@@ -50,16 +51,10 @@ export function HighCardScreen({ seats, highCard, onFlip, onCancel, onStart }: H
 
   return (
     <div className="flex min-h-(--screen) flex-col items-center gap-3 bg-paper px-4 py-4 sideways:gap-1 sideways:py-2 text-ink">
-      <header className="flex w-full max-w-lg items-center justify-between">
-        <button
-          onClick={onCancel}
-          className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold transition hover:bg-ink/20 active:scale-95"
-        >
-          <ArrowLeft className="h-4 w-4" /> {s.back}
-        </button>
-        <h1 className="whitespace-nowrap font-display text-xl font-bold min-[360px]:text-2xl">{s.highCard}</h1>
-        <span className="w-4 min-[360px]:w-16" />
-      </header>
+      <BarBack onBack={onCancel} />
+      <h1 className="text-center whitespace-nowrap font-display text-xl font-bold min-[360px]:text-2xl">
+        {s.highCard}
+      </h1>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-4 sideways:gap-1.5">
         <div className="flex flex-wrap items-start justify-center gap-x-3 gap-y-4">

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Layers2 } from 'lucide-react';
 import { BOARD_SCREEN_NARROW, Message } from '@/games/shared/board/BoardParts';
 import { GameFrame } from '@/games/shared/flow/GameFrame';
@@ -11,6 +10,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import {
   boardsWon,
   claim,
@@ -32,7 +32,11 @@ import { Squares, suitOf } from './Squares';
 const SHOW_MS = 700;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config, first as Player),
+    (g) => (isOver(g) ? oneOrNobody(winnerOf(g)) : null), // a card that is out may be about to land by itself
+    (g) => g.drawn.length === 0
+  );
   const { run } = useDelay();
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const over = isOver(game);
@@ -98,7 +102,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   const shown = game.drawn.length > 0 ? game.drawn : game.last ? [game.last.square] : [];
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {winner !== null && <Confetti />}
       <div className={BOARD_SCREEN_NARROW}>
         <ul className="grid grid-cols-2 gap-1.5 sideways:grid-cols-1">

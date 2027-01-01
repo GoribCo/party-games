@@ -5,6 +5,7 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import {
   isFree,
   leaveStones,
@@ -47,7 +48,7 @@ function Piece({ squares, player, label, old }: { squares: number[]; player: num
 
 export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(first));
+  const [game, setGame] = useKept(() => newGame(first), byWinners);
   const [chosen, setChosen] = useState<number[]>([]);
   const [stone, setStone] = useState<number | null>(null);
   const { turn, step, winners, pieces, stones } = game;

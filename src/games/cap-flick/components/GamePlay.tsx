@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import type { GameConfig, Vec } from '../logic/types';
 import { advance, applyResult, launchVelocity, newGame } from '../logic/engine';
 import { DT, RESULT_MS } from '../logic/constants';
@@ -8,12 +8,17 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import { TEXTS } from '../texts';
 import '../cap-flick.css';
 
 /** The game and its end; the setup comes before it. */
 export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [state, setState] = useState(() => newGame(config));
+  const [state, setState] = useKept(
+    () => newGame(config),
+    (g) => (g.status === 'results' ? [g.active] : null), // between two flicks
+    (g, kept) => g.players !== kept.players && !g.lastResult && !g.caps.some((c) => c.moving)
+  );
 
   const handleFlick = (drag: Vec) => {
     const vel = launchVelocity(drag);
@@ -45,7 +50,7 @@ export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConf
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [moving]);
+  }, [moving, setState]);
 
   // Show the result, then score it and pass the turn (FR-16, FR-17).
   const lastResult = state.lastResult;
@@ -55,7 +60,7 @@ export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConf
     if (lastResult !== 'miss') vibrate(40);
     const t = window.setTimeout(() => setState((s) => applyResult(s, lastResult === 'hit')), RESULT_MS);
     return () => window.clearTimeout(t);
-  }, [lastResult]);
+  }, [lastResult, setState]);
 
   const { bumps, status, stillIn } = state;
   useEffect(() => {

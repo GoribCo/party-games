@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { call, drawNumber, fullLines, LINES_TO_WIN, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Card } from './Card';
@@ -12,7 +12,7 @@ import '../bingo.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const over = game.winners.length > 0;
   const inTurn = config.rule === 'turns';
   // after a call the caller sees their own board for a moment

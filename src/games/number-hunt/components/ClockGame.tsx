@@ -10,6 +10,7 @@ import { useCountdown } from '@/games/shared/hooks/useCountdown';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { highest, useKept } from '@/games/shared/flow/useKept';
 import { find, newClock, startHunt, timeUp, type Clock } from '../logic/clock';
 import { PENALTY, type GameConfig } from '../logic/config';
 import { TEXTS } from '../texts';
@@ -18,7 +19,11 @@ import { NumberMap } from './NumberMap';
 /** One after the other: as many numbers as possible before the time is over. */
 export function ClockGame({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newClock(names.length, first));
+  const [game, setGame] = useKept(
+    () => newClock(names.length, first),
+    (g) => (g.phase === 'over' ? highest(g.scores) : null),
+    (g) => g.phase === 'ready'
+  );
   const { phase, turn, scores } = game;
   // a tap can come at the very moment the time is over, so both start from the newest state
   const now = useRef(game);
@@ -32,7 +37,7 @@ export function ClockGame({ config, names, first, onAgain, onHome, onQuit }: Pla
     const most = Math.max(...scores);
     const order = scores.map((_, p) => p).sort((a, b) => scores[b] - scores[a]);
     return (
-      <GameFrame over onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <ResultScreen
           title={
             names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))
@@ -51,7 +56,7 @@ export function ClockGame({ config, names, first, onAgain, onHome, onQuit }: Pla
     );
   }
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {phase === 'ready' ? (
         <div className="mx-auto grid h-(--screen) max-w-md content-center gap-6 p-4 sideways:gap-3">
           <PlayerList

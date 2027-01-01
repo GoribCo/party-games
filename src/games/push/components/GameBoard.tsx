@@ -13,6 +13,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import { isOff, newGame, nextRow, pairsOf, push, RULES, type GameConfig, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../push.css';
@@ -22,7 +23,7 @@ const ROLL_MS = 800;
 const CARD_MS = 350;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config.rule, first as Player));
+  const [game, setGame] = useKept(() => newGame(config.rule, first as Player), byWinner);
   /** The number that is on its way, while the die rolls or the card turns. */
   const [coming, setComing] = useState<number | null>(null);
   const { run } = useDelay();
@@ -58,7 +59,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         });
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN_NARROW}>
         <PlayerList

@@ -10,14 +10,13 @@ import { Local } from './Local';
 import { Markdown } from './Markdown';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 
-/** Title and description for search engines, in English like the stored page. */
-export function contentMetadata(id: PageId): Metadata {
-  const { title, description } = getPage(id).text.en;
-  return pageMetadata({ title, description, path: `/${id}/` });
+export function contentMetadata(id: PageId, lang: Lang): Metadata {
+  const { title, description } = getPage(id).text[lang];
+  return pageMetadata({ lang, title, description, path: `/${id}/` });
 }
 
 /** A page to read, from contents/pages/<id>/. */
-export function ContentRoute({ id }: { id: PageId }) {
+export function ContentRoute({ id, lang: address }: { id: PageId; lang: Lang }) {
   const { text, updated } = getPage(id);
   const article = (lang: Lang, { title, description, body }: Page) => {
     const date = new Date(updated).toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' });
@@ -39,7 +38,7 @@ export function ContentRoute({ id }: { id: PageId }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <JsonLd data={contentPageData(id)} />
+      <JsonLd data={contentPageData(id, address)} />
       <SiteHeader />
       <main className="site-wrap flex-1 pt-6 pb-10 lg:pt-10">
         <Local v={all as Record<Lang, ReactNode>} />

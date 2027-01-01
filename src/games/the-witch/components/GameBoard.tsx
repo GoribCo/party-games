@@ -8,13 +8,17 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import { drawFrom, endTurn, newGame, source, WITCH, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { WitchFace } from './WitchFace';
 
 export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(names.length, first),
+    (g) => (g.loser === null ? null : g.hands.flatMap((_, p) => (p === g.loser ? [] : [p])))
+  );
   const [ready, setReady] = useState(false);
   const { turn, drawn, last, loser } = game;
   const over = loser !== null;

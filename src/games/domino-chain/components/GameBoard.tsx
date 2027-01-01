@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { OwnBoards } from '@/games/shared/board/OwnBoards';
@@ -6,6 +5,7 @@ import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { endOf, newGame, rolled, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Chain } from './Chain';
@@ -13,7 +13,7 @@ import '../domino-chain.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.dominoes, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.dominoes, names.length, first), byWinners);
   const { last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 1000);

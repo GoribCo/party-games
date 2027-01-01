@@ -5,13 +5,14 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { join, newGame, partners, pointsOf, rolled, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../triangles.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, names.length, first), byWinners);
   const [from, setFrom] = useState<number | null>(null);
   const { dots, lines, triangles, turn, left, winners, closed } = game;
   const over = winners.length > 0;

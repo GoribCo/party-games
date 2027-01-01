@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { ArrowRight, Flame, Shuffle } from 'lucide-react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -7,6 +7,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import {
   bang,
   fuse,
@@ -35,7 +36,11 @@ const HAND_MS = 450;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, s.topics.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, names.length, s.topics.length, first),
+    (g) => (g.phase === 'over' ? winnersOf(g) : null),
+    (g) => g.phase !== 'running'
+  );
   const { rule, bangs, holder, phase } = game;
   const over = phase === 'over';
   const running = phase === 'running';

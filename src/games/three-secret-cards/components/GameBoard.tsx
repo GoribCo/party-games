@@ -9,12 +9,13 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { choose, draw, newGame, total, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.cards, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.cards, names.length, first), byWinners);
   const [ready, setReady] = useState(false);
   // the end is shown only when everybody is looking
   const [open, setOpen] = useState(false);

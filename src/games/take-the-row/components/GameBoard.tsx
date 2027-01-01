@@ -8,13 +8,14 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SuitMark, SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { fits, mustSwap, newGame, play, type Card, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../take-the-row.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const secret = config.hands === 'secret';
   const [ready, setReady] = useState(false);
   const { winners, turn, last } = game;

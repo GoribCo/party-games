@@ -7,6 +7,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import {
   giveUp,
   matches,
@@ -48,7 +49,10 @@ const TilePicture = ({ tile }: { tile: Tile }) => (
 
 export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule),
+    (g) => (g.results.length === names.length ? winnersOf(g.results) : null)
+  );
   const [chosen, setChosen] = useState<number | null>(null);
   const { tiles, turn, results, moves } = game;
   const finished = results.length > turn;

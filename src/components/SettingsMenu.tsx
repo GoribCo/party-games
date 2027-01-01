@@ -2,32 +2,28 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Palette } from 'lucide-react';
-import { LANGUAGES } from '@/i18n/strings';
+import { LANGUAGES, type Lang } from '@/i18n/strings';
 import { playSound } from '@/games/shared/sound';
-import { useLang, useSetting, useText } from '@/i18n/settings';
+import { changeLang, useLang, useSetting, useText } from '@/i18n/settings';
 
 const never = () => () => {};
 /** An iPhone or iPad where the site is not installed yet; Safari never offers it by itself. */
 const onIphone = () =>
   /iPhone|iPad/.test(navigator.userAgent) && !window.matchMedia('(display-mode: standalone)').matches;
 
-/** Theme, font size and language, like the button on gorib.tech. Games keep one font size, because they fit the screen exactly. */
+/** iPhones cannot vibrate for a website, and computers only pretend to. */
+const onVibratingPhone = () => 'vibrate' in navigator && window.matchMedia('(pointer: coarse)').matches;
+
+/** The settings behind one button, like on gorib.tech. */
 export function SettingsMenu({
-  inGame = false,
   tab = false,
 }: {
-  inGame?: boolean;
-  /** Drawn as a tab of the bar at the bottom. */ tab?: boolean;
+  /** Drawn as a tab of the bar at the bottom. */
+  tab?: boolean;
 }) {
-  const canInstall = useSyncExternalStore(never, onIphone, () => false);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const [theme, setTheme] = useSetting('theme');
-  const [fontSize, setFontSize] = useSetting('fontSize');
-  const [sound, setSound] = useSetting('gameSound');
-  const [, setLang] = useSetting('uiLang');
-  const lang = useLang();
   const { t } = useText();
 
   useEffect(() => {
@@ -75,31 +71,67 @@ export function SettingsMenu({
           aria-label={t('settings')}
           className="z-50 space-y-5 border-line bg-paper p-5 font-site text-base text-ink shadow-2xl max-lg:sheet lg:motion-safe:animate-rise lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:w-80 lg:rounded-lg lg:border"
         >
-          <Choice
-            label={t('sound')}
-            value={sound ?? 'on'}
-            options={{ on: t('on'), off: t('off') }}
-            onChange={(v) => setSound(v === 'on' ? null : v)}
-          />
-          <Choice
-            label={t('theme')}
-            value={theme ?? 'system'}
-            options={{ system: t('system'), light: t('light'), dark: t('dark') }}
-            onChange={(v) => setTheme(v === 'system' ? null : v)}
-          />
-          {!inGame && (
-            <Choice
-              label={t('fontSize')}
-              value={fontSize ?? 'medium'}
-              options={{ small: t('small'), medium: t('medium'), large: t('large') }}
-              onChange={(v) => setFontSize(v === 'medium' ? null : v)}
-            />
-          )}
-          <Choice label={t('language')} value={lang} options={LANGUAGES} onChange={setLang} ownLanguage />
-          {canInstall && <p className="text-[0.9375rem] text-dim">{t('iosInstall')}</p>}
+          <SettingsChoices />
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * The settings themselves. In a game the menu has its own button for the sound, and the font size stays as it is, because
+ * games fit the screen exactly.
+ */
+export function SettingsChoices({ inGame = false }: { inGame?: boolean }) {
+  const canVibrate = useSyncExternalStore(never, onVibratingPhone, () => false);
+  const canInstall = useSyncExternalStore(never, onIphone, () => false);
+  const [theme, setTheme] = useSetting('theme');
+  const [fontSize, setFontSize] = useSetting('fontSize');
+  const [sound, setSound] = useSetting('gameSound');
+  const [vibration, setVibration] = useSetting('vibration');
+  const lang = useLang();
+  const { t } = useText();
+  return (
+    <>
+      {!inGame && (
+        <Choice
+          label={t('sound')}
+          value={sound ?? 'on'}
+          options={{ on: t('on'), off: t('off') }}
+          onChange={(v) => setSound(v === 'on' ? null : v)}
+        />
+      )}
+      {canVibrate && (
+        <Choice
+          label={t('vibration')}
+          value={vibration ?? 'on'}
+          options={{ on: t('on'), off: t('off') }}
+          onChange={(v) => setVibration(v === 'on' ? null : v)}
+        />
+      )}
+      <Choice
+        label={t('theme')}
+        value={theme ?? 'system'}
+        options={{ system: t('system'), light: t('light'), dark: t('dark') }}
+        onChange={(v) => setTheme(v === 'system' ? null : v)}
+      />
+      {!inGame && (
+        <Choice
+          label={t('fontSize')}
+          value={fontSize ?? 'medium'}
+          options={{ small: t('small'), medium: t('medium'), large: t('large') }}
+          onChange={(v) => setFontSize(v === 'medium' ? null : v)}
+        />
+      )}
+      <Choice
+        label={t('language')}
+        value={lang}
+        options={LANGUAGES}
+        onChange={(v) => changeLang(v as Lang)}
+        ownLanguage
+      />
+      {canInstall && <p className="text-[0.9375rem] text-dim">{t('iosInstall')}</p>}
+    </>
   );
 }
 

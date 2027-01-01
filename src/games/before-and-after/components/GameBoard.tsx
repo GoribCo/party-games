@@ -6,6 +6,7 @@ import { OwnBoards } from '@/games/shared/board/OwnBoards';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { draw, filled, newGame, put, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Column } from './Column';
@@ -13,7 +14,7 @@ import '../before-and-after.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.numbers, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.numbers, names.length, first), byWinners);
   // a place that was tapped by mistake
   const [wrong, setWrong] = useState<{ place: number; times: number } | null>(null);
   const over = game.winners.length > 0;

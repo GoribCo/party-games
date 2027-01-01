@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react';
-import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PassPhone } from '@/games/shared/flow/PassPhone';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import { ranking, type GameConfig, type Stats } from '../logic/engine';
 import { loadBest, saveScore } from '../logic/storage';
 import { TEXTS } from '../texts';
@@ -19,7 +20,10 @@ export function GamePlay({ config, names, onAgain, onHome, onQuit }: PlayProps<G
   const { s, fill } = useGameTexts(TEXTS);
   const alone = names.length === 1;
   const [view, setView] = useState<'pass' | 'round' | 'results'>(alone ? 'round' : 'pass');
-  const [results, setResults] = useState<Stats[]>([]);
+  const [results, setResults] = useKept(
+    (): Stats[] => [],
+    (all) => (all.length === names.length ? ranking(all).flatMap((r) => (r.place === 1 ? [r.player] : [])) : null)
+  );
   const [isNew, setIsNew] = useState(false);
   const turn = results.length;
 
@@ -31,7 +35,7 @@ export function GamePlay({ config, names, onAgain, onHome, onQuit }: PlayProps<G
       if (over) playSound('win');
       setView(over ? 'results' : 'pass');
     },
-    [config, results]
+    [config, results, setResults]
   );
 
   const leader = ranking(results)[0];
@@ -39,9 +43,7 @@ export function GamePlay({ config, names, onAgain, onHome, onQuit }: PlayProps<G
     <div className="jutai bg-paper text-ink">
       {view === 'pass' && (
         <div className="h-(--screen)">
-          <GameActions unsaved>
-            <QuitButton onClick={onQuit} />
-          </GameActions>
+          <BarBack playing onBack={onQuit} />
           <PassPhone key={turn} name={names[turn]} color={PLAYER_COLORS[turn]} onReady={() => setView('round')}>
             {leader && `${fill(s.leads, { name: names[leader.player], n: leader.stats.score })} `}
             {fill(s.ready, { n: config.seconds })}

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -8,6 +7,7 @@ import type { DiceFace } from '@/games/shared/dice/rollDice';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import {
   cross,
   crossed,
@@ -25,7 +25,7 @@ import '../twelve.css';
 
 export function GameBoard({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(names.length, first));
+  const [game, setGame] = useKept(() => newGame(names.length, first), byWinners);
   const { last, winners, dice } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 900);

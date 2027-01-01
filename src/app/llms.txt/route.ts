@@ -2,10 +2,13 @@ import { SITE, getPage } from '@/content';
 import { PAGE_IDS, type PageId } from '@/content/pageIds';
 import { GAMES, fewestPlayers, gamePath } from '@/games/catalogue';
 import type { GameInfo } from '@/games/types';
+import { MAIN_LANG } from '@/i18n/paths';
 import { LANGUAGES } from '@/i18n/strings';
 import { absoluteUrl } from '@/seo/jsonLd';
 
 export const dynamic = 'force-static';
+
+const OTHERS = Object.keys(LANGUAGES).filter((lang) => lang !== MAIN_LANG);
 
 const link = (name: string, path: string, text: string) => `- [${name}](${absoluteUrl(path)}): ${text}`;
 
@@ -33,7 +36,7 @@ export function GET() {
 - One phone, tablet or computer is enough for the whole group
 - Free, without ads, accounts or visitor statistics
 - Works without internet after the first visit
-- Languages: ${Object.values(LANGUAGES).join(', ')}. Every page has one address and follows the language of the browser
+- Languages: ${Object.values(LANGUAGES).join(', ')}. The addresses below are in English; with ${OTHERS.map((lang) => `/${lang}/`).join(', ')} after ${absoluteUrl('')} they are in the other languages
 
 Made by [GoribCo](${SITE.links.GoribCo}). The code is on [GitHub](${SITE.repository}). The rules of a game are on its page.
 

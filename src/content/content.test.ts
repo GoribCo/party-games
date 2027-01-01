@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { GAMES } from '@/games/catalogue';
 import { LANGUAGES, STRINGS, type Lang, type StringKey } from '@/i18n/strings';
-import { SITE, getPage, plainText, sections } from '.';
+import { SITE, getPage, plainText, sections, siteText } from '.';
 import { PAGE_IDS, type PageId } from './pageIds';
 
 const LANGS = Object.keys(LANGUAGES) as Lang[];
@@ -32,7 +32,7 @@ test('contents/pages/ has the pages of the site and nothing else', () => {
 
 describe.each(PAGE_IDS)('%s', (id) => {
   test('has a route, a real date and an address no game uses', () => {
-    expect(existsSync(`src/app/${id}/page.tsx`)).toBe(true);
+    expect(existsSync(`src/app/(en)/${id}/page.tsx`)).toBe(true);
     // YAML quietly turns 2027-02-30 into the second of March
     expect(/^updated: (.*)$/m.exec(raw(id, 'en'))?.[1]).toBe(getPage(id).updated);
     // the old address of a game, see scripts/old-addresses.mjs
@@ -68,6 +68,7 @@ test.each(LANGS)('contents/ui/%s.json has the same words and blanks as the Engli
 
 test('contents/site.md is complete', () => {
   for (const key of ['name', 'title', 'description'] as const) expect(SITE[key], key).toBeTruthy();
+  for (const lang of LANGS) for (const text of Object.values(siteText(lang))) expect(text, lang).toBeTruthy();
   for (const href of [SITE.repository, ...Object.values(SITE.links)]) expect(href).toMatch(/^https:\/\//);
   expect(SITE.email).toMatch(/^$|^[^@\s]+@[^@\s]+$/);
 });

@@ -5,7 +5,7 @@ import { extent } from '../logic/board';
 import { openLines, scores } from '../logic/engine';
 import { MAX_CARD, playerStyle } from '../logic/constants';
 import { DiceRollAnimation } from '@/games/shared/dice/DiceRollAnimation';
-import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import type { DiceFace } from '@/games/shared/dice/rollDice';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
@@ -46,10 +46,6 @@ export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: Game
     if (won.length) setFlights((all) => [...all, ...won]);
   }, [game.boxes]);
 
-  const quit = () => {
-    if (window.confirm(s.quitAsk)) onQuit();
-  };
-
   const seat = seats[game.turn];
   const human = seat.kind === 'human';
   const over = game.phase === 'over';
@@ -79,9 +75,7 @@ export function GameBoard({ game, seats, rolling, onCard, onLine, onQuit }: Game
 
   return (
     <div ref={rootRef} className="flex min-h-(--screen) flex-col bg-paper">
-      <GameActions>
-        <QuitButton onClick={quit} />
-      </GameActions>
+      <BarBack playing onBack={onQuit} />
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-3 py-3">
         <ScoreBar seats={seats} scores={scores(game)} active={over ? null : game.turn} />

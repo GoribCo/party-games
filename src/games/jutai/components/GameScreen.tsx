@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SWING_MS, startRound, tap, tick, type GameConfig, type Round, type Stats } from '../logic/engine';
 import { Confetti } from '@/games/shared/results/Confetti';
-import { GameActions, isBarKey, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack, isBarKey } from '@/games/shared/flow/BarBack';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
@@ -99,9 +99,7 @@ export function GameScreen({ name, config, best, onFinish, onQuit }: GameScreenP
     { hit: s.shout, oops: s.oops, escaped: s.escaped, spit: null, talk: null, talked: null, early: null }[event.type];
   return (
     <div className="grid h-(--screen) grid-rows-[auto_minmax(0,1fr)_auto] sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[1fr_auto]">
-      <GameActions unsaved>
-        <QuitButton onClick={onQuit} />
-      </GameActions>
+      <BarBack playing unsaved onBack={onQuit} />
       <div className="px-3 py-2 sideways:col-start-2 sideways:row-start-1 sideways:self-center">
         {name && <p className="mb-1 truncate text-center font-display text-xl leading-tight font-bold">{name}</p>}
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-2 text-center sideways:grid-cols-2">

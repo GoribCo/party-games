@@ -10,6 +10,7 @@ import { ResultScreen } from '@/games/shared/results/ResultScreen';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { highest, useKept } from '@/games/shared/flow/useKept';
 import {
   canHint,
   choose,
@@ -30,7 +31,10 @@ import { WordField } from './WordField';
 
 export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, lang, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config, lang, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config, lang, names.length, first),
+    (g) => (g.phase === 'over' ? highest(g.scores) : null)
+  );
   // whoever has to choose or to guess has the phone
   const [here, setHere] = useState(names.length === 1);
   const [text, setText] = useState('');
@@ -54,7 +58,7 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
     const most = Math.max(...scores);
     const order = scores.map((_, p) => p).sort((a, b) => scores[b] - scores[a]);
     return (
-      <GameFrame over onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <ResultScreen
           title={
             names.length === 1 ? s.finished : winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))
@@ -76,7 +80,7 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
   const holder = phase === 'choose' ? chooserOf(game) : turn;
   if (!here)
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="h-(--screen)">
           <PassPhone
             key={`${phase}${turn}`}
@@ -108,7 +112,7 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
       type(words[Math.floor(Math.random() * words.length)]);
     };
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="mx-auto grid min-h-(--screen) max-w-md content-start gap-5 px-4 pt-8 sideways:gap-3 sideways:pt-3">
           <Message title={fill(s.chooseFor, { name: names[turn] })} warn={wrong}>
             {fill(wrong ? s.badWord : s.onlyYou, limits)}
@@ -138,7 +142,7 @@ export function GamePlay({ config, names, first, onAgain, onHome, onQuit }: Play
   ].filter((l) => !inWord.has(l));
   const word = secret.join('');
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       <div className={BOARD_SCREEN}>
         <PlayerList
           names={names}

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import { computerMove } from '../logic/computer';
 import {
   isOver,
@@ -25,7 +26,10 @@ const COMPUTER_MS = 900;
 
 export function GameBoard({ names: people, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(first as Player),
+    (g) => (isOver(g) ? oneOrNobody(winnerOf(g)) : null)
+  );
   const computer: Player | null = people.length === 1 ? 1 : null;
   const names = computer === null ? people : [people[0], s.computer];
   const over = isOver(game);
@@ -41,7 +45,7 @@ export function GameBoard({ names: people, first, onAgain, onHome, onQuit }: Pla
       vibrate(next.last?.took ? 50 : 15);
       setGame(next);
     },
-    [computer]
+    [computer, setGame]
   );
   useEffect(() => {
     if (!thinking) return;

@@ -1,11 +1,14 @@
 'use client';
 
-import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react';
+import { gameName } from '@/games/catalogue';
 import type { GameInfo } from '@/games/types';
+import { BASE_PATH } from '@/site';
+import { localPath, splitPath } from './paths';
 import { STRINGS, isLang, type Lang, type StringKey } from './strings';
 
 // The names gorib.tech uses too. Both sites share an origin, so a choice made on one holds on the other.
-type Setting = 'theme' | 'fontSize' | 'uiLang' | 'gameSound';
+type Setting = 'theme' | 'fontSize' | 'uiLang' | 'gameSound' | 'vibration';
 const CHANGED = 'settings-changed';
 
 const read = (key: Setting) => {
@@ -19,9 +22,11 @@ const read = (key: Setting) => {
 const subscribe = (update: () => void) => {
   window.addEventListener(CHANGED, update);
   window.addEventListener('storage', update); // changed in another tab
+  window.addEventListener('popstate', update); // back to an address in another language
   return () => {
     window.removeEventListener(CHANGED, update);
     window.removeEventListener('storage', update);
+    window.removeEventListener('popstate', update);
   };
 };
 
@@ -47,14 +52,38 @@ export function useSetting(key: Setting) {
 
 /** Sound is on until somebody turns it off, for all games at once. */
 export const soundIsOn = () => read('gameSound') !== 'off';
+/** The same for vibration. */
+export const vibrationIsOn = () => read('vibration') !== 'off';
 
+const addressNow = () => splitPath(location.pathname.slice(BASE_PATH.length));
+
+/** The language in the address. Without one it is the saved language, and before that the one of the browser. */
 const readLang = (): Lang => {
+  const { lang } = addressNow();
+  if (lang) return lang;
   const saved = read('uiLang');
   return isLang(saved) ? saved : (navigator.languages.map((l) => l.slice(0, 2)).find(isLang) ?? 'en');
 };
 
-/** The visitor's language. The static pages are in English and switch as soon as they start. */
-export const useLang = () => useSyncExternalStore(subscribe, readLang, () => 'en' as const);
+/** The language a page was built in. */
+const BuiltLang = createContext<Lang>('en');
+export const AddressLang = BuiltLang.Provider;
+
+/** The visitor's language. Pages without a language in their address are in English and switch as soon as they start. */
+export function useLang() {
+  const built = useContext(BuiltLang);
+  return useSyncExternalStore(subscribe, readLang, () => built);
+}
+
+/** Saves the language and changes the address to it, without loading the page again: a game goes on. */
+export function changeLang(lang: Lang) {
+  try {
+    localStorage.setItem('uiLang', lang);
+  } catch {} // storage is blocked: the address still says it, except for English
+  const { search, hash } = location;
+  window.history.replaceState(null, '', `${BASE_PATH}${localPath(lang, addressNow().path)}${search}${hash}`);
+  window.dispatchEvent(new Event(CHANGED));
+}
 
 export function useText() {
   const lang = useLang();
@@ -74,7 +103,7 @@ export function useText() {
       const texts = info.text[lang] ?? info.text.en;
       return {
         ...texts,
-        name: texts.name ?? (lang === 'bn' ? info.bangla : info.name),
+        name: gameName(info, lang),
         players: info.computer ? t('orComputer', { players: range }) : range,
       };
     };

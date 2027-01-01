@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Game, GameConfig, GameStatus, HighCard, Player } from './logic/types';
 import { boardOf, COMPUTER_CARD_MS, COMPUTER_LINE_MS, GAME_OVER_MS, TOO_BIG_MS } from './logic/constants';
-import { defaultConfig, drawCard, drawHighCard, drawLine, newGame, passTurn, rematchStarter } from './logic/engine';
+import {
+  defaultConfig,
+  drawCard,
+  drawHighCard,
+  drawLine,
+  newGame,
+  passTurn,
+  rematchStarter,
+  winners,
+} from './logic/engine';
 import { chooseLine } from './logic/ai';
 import { loadConfig, loadGame, saveConfig, saveGame } from './logic/storage';
 import { HomeScreen } from './components/HomeScreen';
@@ -10,8 +19,10 @@ import { HighCardScreen } from './components/HighCardScreen';
 import { GameBoard } from './components/GameBoard';
 import { GameResults } from './components/GameResults';
 import './biskut-box.css';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
+import { countGame } from '@/games/shared/evening';
 import { useGameTexts } from '@/games/shared/texts';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { TEXTS } from './texts';
@@ -67,15 +78,23 @@ export default function BiskutBox() {
     },
     [run]
   );
-  const putLine = useCallback((g: Game, line: number) => {
-    const next = drawLine(g, line);
-    if (next === g) return;
-    const won = next.boxes.some((owner, box) => owner !== g.boxes[box]);
-    playSound('line', next.turnLines.length);
-    if (won) playSound('cookie');
-    vibrate(won ? 40 : 10);
-    setGame(next);
-  }, []);
+  const putLine = useCallback(
+    (g: Game, line: number) => {
+      const next = drawLine(g, line);
+      if (next === g) return;
+      const won = next.boxes.some((owner, box) => owner !== g.boxes[box]);
+      playSound('line', next.turnLines.length);
+      if (won) playSound('cookie');
+      vibrate(won ? 40 : 10);
+      setGame(next);
+      if (next.phase === 'over')
+        countGame(
+          config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
+          winners(next)
+        );
+    },
+    [config]
+  );
 
   // Computer players take their turn one step at a time, slowly enough to follow.
   useEffect(() => {
@@ -118,8 +137,7 @@ export default function BiskutBox() {
   const quit = () => {
     cancel();
     setRolling(null);
-    saveGame(null);
-    toSetup();
+    goHome();
   };
 
   const { s, fill, playerName } = useGameTexts(TEXTS);
@@ -159,6 +177,7 @@ export default function BiskutBox() {
       {status === 'results' && game && (
         <>
           <Confetti />
+          <BarBack onBack={goHome} />
           <GameResults
             game={game}
             seats={seats}

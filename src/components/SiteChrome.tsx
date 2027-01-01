@@ -1,10 +1,10 @@
-import Link from 'next/link';
 import { SITE } from '@/content';
 import { T } from '@/i18n/T';
 import { InstallButton } from './InstallButton';
 import { MuteButton } from './MuteButton';
 import { SettingsMenu } from './SettingsMenu';
 import { FooterNav, PageLink, TabBar } from './SiteNav';
+import { LocalLink } from './LocalLink';
 
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -23,13 +23,13 @@ export function SiteHeader() {
   return (
     <header className="z-30 bg-paper pt-[env(safe-area-inset-top)] max-lg:sticky max-lg:top-0">
       <div className="site-wrap flex min-h-14 lg:min-h-18 items-center gap-1 sm:gap-5">
-        <Link
+        <LocalLink
           href="/"
           className="group mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight whitespace-nowrap"
         >
           <BrandMark className="h-8 w-8 transition-transform group-hover:-rotate-6 group-active:-rotate-12 motion-reduce:transition-none" />
           {SITE.name}
-        </Link>
+        </LocalLink>
         <InstallButton />
         <PageLink id="about" className="max-sm:hidden" />
         <PageLink id="help" className="max-sm:hidden" />

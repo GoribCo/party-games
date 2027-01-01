@@ -9,6 +9,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import type { Point } from '@/games/shared/logic/strokes';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { join, miss, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { DrawBoard } from './DrawBoard';
@@ -18,7 +19,7 @@ const FAILED_MS = 1300;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config, names.length, first), byWinners);
   const [failed, setFailed] = useState<Point[] | null>(null);
   const { run } = useDelay();
   const { last, winners, turn, scores, out } = game;
@@ -57,7 +58,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           );
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList

@@ -8,6 +8,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { useGameTexts } from '@/games/shared/texts';
 import { useDelay } from '@/games/shared/hooks/useDelay';
+import { useKept } from '@/games/shared/flow/useKept';
 import { TEXTS } from '../texts';
 
 const ROLL_MS = 1000;
@@ -27,7 +28,11 @@ const newGame = (config: GameConfig): GameState => ({
 
 /** The game and its end; the setup comes before it. */
 export function GamePlay({ config, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [state, setState] = useState(() => newGame(config));
+  const [state, setState] = useKept(
+    () => newGame(config),
+    (g) => (g.status === 'results' ? g.rankings.filter((r) => r.rank === 1).map((r) => r.player.colorIndex) : null),
+    (g) => !g.rolling
+  );
   const rollEnd = useDelay();
   const [freshId, setFreshId] = useState<string | null>(null);
 

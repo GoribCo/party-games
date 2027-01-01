@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { canHit, costOf, hit, newGame, other, rolled, standing, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Snowman } from './Snowman';
@@ -12,7 +12,7 @@ import '../snowball-fight.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.snowmen, first));
+  const [game, setGame] = useKept(() => newGame(config.snowmen, first), byWinners);
   const { winners, turn, balls, last } = game;
   const over = winners.length > 0;
 

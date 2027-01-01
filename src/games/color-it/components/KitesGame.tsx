@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/config';
 import { color, isOver, kitesOf, newKites, ownerOf, PARTS, rolled, winnersOf } from '../logic/kites';
 import { TEXTS } from '../texts';
@@ -13,7 +13,10 @@ const TRIANGLES = ['M20 26V3L4 26z', 'M20 26V3L36 26z', 'M20 26V46L4 26z', 'M20 
 
 export function KitesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newKites(names.length, first));
+  const [game, setGame] = useKept(
+    () => newKites(names.length, first),
+    (g) => (isOver(g) ? winnersOf(g) : null)
+  );
   const over = isOver(game);
   const winners = winnersOf(game);
   const { last } = game;

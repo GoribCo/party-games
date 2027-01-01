@@ -1,3 +1,4 @@
+import type { Lang } from '@/i18n/strings';
 import type { GameInfo } from './types';
 import { beforeAndAfter } from './before-and-after/info';
 import { bingo } from './bingo/info';
@@ -141,5 +142,8 @@ export const findGame = (slug: string) => GAMES.find((game) => game.slug === slu
 /** The fewest people a game needs; the computer can be the second player. */
 export const fewestPlayers = ({ players, computer }: GameInfo) => (computer ? 1 : players.min);
 
-/** The address of a game on the site. */
+export const gameName = (game: GameInfo, lang: Lang) =>
+  game.text[lang]?.name ?? (lang === 'bn' ? game.bangla : game.name);
+
+/** The address of a game on the site, in English; see `localPath`. */
 export const gamePath = (slug: string) => `/g/${slug}/`;

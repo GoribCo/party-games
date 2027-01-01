@@ -9,6 +9,7 @@ import { ResultButtons } from '@/games/shared/results/ResultButtons';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/config';
 import { fillSquare, FULL_DECK, newDuel, seek, SQUARES, turnCard, type Duel, type Player } from '../logic/duel';
 import { TEXTS } from '../texts';
@@ -23,7 +24,7 @@ const CARD_MS = 220;
 export function DuelGame({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s } = useGameTexts(TEXTS);
   const [started, setStarted] = useState(false);
-  const [game, setGame] = useState(() => newDuel(first as Player, Math.random, config.rule === 'cards'));
+  const [game, setGame] = useKept(() => newDuel(first as Player, Math.random, config.rule === 'cards'), byWinner);
   const [turned, setTurned] = useState(true);
   const [wrong, setWrong] = useState<number | null>(null);
   const [swapping, setSwapping] = useState(false);
@@ -93,7 +94,7 @@ export function DuelGame({ config, names, first, onAgain, onHome, onQuit }: Play
   );
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className="hunt-duel">
         <div className={`hunt-half ${turned ? 'hunt-turned' : ''}`}>{half(1)}</div>

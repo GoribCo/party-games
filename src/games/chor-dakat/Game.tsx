@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { countGame } from '@/games/shared/evening';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { GameBoard } from './components/GameBoard';
@@ -16,6 +18,7 @@ import {
   nextPicker,
   nextRound,
   playerWith,
+  ranking,
   takeChit,
   type Game,
   type GameConfig,
@@ -84,15 +87,15 @@ export default function ChorDakat() {
     setSaved(loadGame());
     setStatus('home');
   };
-  const quit = () => {
-    saveGame(null);
-    setStatus('setup');
-  };
   const next = () => {
     if (!game) return;
     if (isLastRound(game, config)) {
       saveGame(null);
       playSound('win');
+      countGame(
+        config.seats.map(({ kind, name }) => (kind === 'human' ? name : null)),
+        ranking(game).flatMap((r) => (r.place === 1 ? [r.player] : []))
+      );
       setStatus('results');
     } else setGame(nextRound(game));
   };
@@ -123,12 +126,13 @@ export default function ChorDakat() {
           onHide={() => setViewing(null)}
           onAccuse={(suspect) => point(game, suspect)}
           onNext={next}
-          onQuit={quit}
+          onQuit={goHome}
         />
       )}
       {status === 'results' && game && (
         <>
           <Confetti />
+          <BarBack onBack={goHome} />
           <GameResults game={game} seats={named.seats} onPlayAgain={() => start(config)} onNewGame={goHome} />
         </>
       )}

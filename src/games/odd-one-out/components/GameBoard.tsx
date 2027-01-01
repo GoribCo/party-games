@@ -11,6 +11,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { wordAt } from '@/games/shared/logic/words';
 import { Button } from '@/games/shared/ui/Button';
+import { highest, useKept } from '@/games/shared/flow/useKept';
 import {
   accuse,
   guessWord,
@@ -28,7 +29,10 @@ import '../odd-one-out.css';
 
 export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, lang, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, config.rounds, names.length));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, config.rounds, names.length),
+    (g) => (g.phase === 'over' ? highest(g.scores) : null)
+  );
   /** The person whose turn it is to look has the phone. */
   const [here, setHere] = useState(false);
   const [pointing, setPointing] = useState(false);
@@ -49,7 +53,7 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
     const most = Math.max(...scores);
     const order = scores.map((_, p) => p).sort((a, b) => scores[b] - scores[a]);
     return (
-      <GameFrame over onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <ResultScreen
           title={winTitle(order.filter((p) => scores[p] === most).map((p) => names[p]))}
           note={s.most}
@@ -70,7 +74,7 @@ export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<
     const looker = lookerOf(game);
     const word = wordOf(game, looker);
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="h-(--screen)">
           {here ? (
             <div className="odd-look" style={{ '--player': PLAYER_COLORS[looker] } as React.CSSProperties}>

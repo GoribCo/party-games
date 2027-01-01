@@ -1,71 +1,58 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
-import { ArrowLeft, CircleHelp, Maximize, Minimize, X } from 'lucide-react';
+import { ArrowLeft, CircleHelp, X } from 'lucide-react';
 import { findGame, type GameSlug } from '@/games/catalogue';
 import { GAME_COMPONENTS } from '@/games/components';
 import { rememberPlayed } from '@/games/myGames';
-import { GameBarContext } from '@/games/shared/flow/GameActions';
-import { useFullScreen } from '@/games/shared/flow/fullScreen';
+import { GameBarContext, type BarStep } from '@/games/shared/flow/BarBack';
 import { useText } from '@/i18n/settings';
-import { MuteButton } from './MuteButton';
-import { SettingsMenu } from './SettingsMenu';
+import { GameMenu } from './GameMenu';
+import { LocalLink } from './LocalLink';
 
-const barButton =
-  'flex h-10 items-center gap-2 rounded-lg px-2.5 max-sm:px-1.5 text-[0.9375rem] font-medium hover:bg-white/10';
+const barButton = 'flex h-11 min-w-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/10';
 
-/** The bar every game shares, with the game filling the screen under it. */
+/**
+ * The bar every game shares, with the game filling the screen under it. During a game it has only Back, one step at a time,
+ * and the menu.
+ */
 export function GamePage({ slug }: { slug: GameSlug }) {
   const { t, game: texts } = useText();
   const game = texts(findGame(slug)!);
   const Game = GAME_COMPONENTS[slug];
   const rules = useRef<HTMLDialogElement>(null);
-  const [bar, setBar] = useState<HTMLElement | null>(null);
-  const [unsaved, setUnsaved] = useState(false);
-  const barContext = useMemo(() => ({ bar, setUnsaved, onPlay: () => rememberPlayed(slug) }), [bar, slug]);
+  const showRules = () => rules.current?.showModal();
+  const [step, setStep] = useState<BarStep | null>(null);
+  const barContext = useMemo(() => ({ setStep, onPlay: () => rememberPlayed(slug) }), [slug]);
 
-  const fullScreen = useFullScreen();
-
-  const leave = (e: React.MouseEvent) => {
-    if (unsaved && !window.confirm(t('leave'))) e.preventDefault();
-  };
+  const mayLeave = () => !step?.unsaved || window.confirm(t('leave'));
+  const back = (
+    <>
+      <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+      <span className="sr-only">{t(step ? 'back' : 'allGames')}</span>
+    </>
+  );
 
   return (
     <div className="game-page bg-navy">
-      <header
-        data-game-bar
-        className="flex h-(--bar) items-center gap-1 px-2 max-sm:gap-0 max-[22rem]:px-1 font-site text-white"
-      >
-        <Link href="/" onClick={leave} className={barButton}>
-          <ArrowLeft className="h-4.5 w-4.5" aria-hidden="true" />
-          <span className="max-sm:sr-only">{t('allGames')}</span>
-        </Link>
-        <h1 className="mr-auto truncate text-base font-semibold max-[22rem]:text-sm sm:ml-2 sm:text-lg">{game.name}</h1>
-        <div ref={setBar} className="flex items-center gap-1" />
-        <button type="button" onClick={() => rules.current?.showModal()} className={barButton}>
-          <CircleHelp className="h-4.5 w-4.5" aria-hidden="true" />
-          <span className="max-sm:sr-only">{t('howToPlay')}</span>
-        </button>
-
-        {fullScreen.possible && (
-          <button
-            type="button"
-            onClick={fullScreen.toggle}
-            aria-label={t('fullScreen')}
-            aria-pressed={fullScreen.on}
-            title={t('fullScreen')}
-            className={barButton}
-          >
-            {fullScreen.on ? (
-              <Minimize className="h-4.5 w-4.5" aria-hidden="true" />
-            ) : (
-              <Maximize className="h-4.5 w-4.5" aria-hidden="true" />
-            )}
+      <header data-game-bar className="flex h-(--bar) items-center gap-1 px-1.5 font-site text-white">
+        {step ? (
+          <button type="button" onClick={() => mayLeave() && step.back()} className={barButton}>
+            {back}
+          </button>
+        ) : (
+          <LocalLink href="/" className={barButton}>
+            {back}
+          </LocalLink>
+        )}
+        <h1 className="mr-auto truncate text-lg font-semibold">{game.name}</h1>
+        {!step?.playing && (
+          <button type="button" onClick={showRules} className={`${barButton} gap-2 px-2.5 font-medium`}>
+            <CircleHelp className="h-5 w-5" aria-hidden="true" />
+            <span className="max-[22rem]:sr-only">{t('howToPlay')}</span>
           </button>
         )}
-        <MuteButton className={barButton} />
-        <SettingsMenu inGame />
+        <GameMenu title={game.name} onRules={showRules} onLeave={(e) => mayLeave() || e.preventDefault()} />
 
         <dialog
           ref={rules}

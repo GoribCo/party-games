@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Lock, LockOpen } from 'lucide-react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
@@ -7,13 +6,14 @@ import { OwnBoards } from '@/games/shared/board/OwnBoards';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { draw, foundOf, newGame, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../secret-code.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.digits, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.digits, names.length, first), byWinners);
   const { code, found, last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 900);

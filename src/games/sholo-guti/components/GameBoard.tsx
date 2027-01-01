@@ -1,10 +1,11 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { Hand } from 'lucide-react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import { computerMove } from '../logic/computer';
 import {
   MAX_QUIET,
@@ -27,7 +28,10 @@ const WARN_QUIET = 10;
 
 export function GameBoard({ config, names: people, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.board, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config.board, first as Player),
+    (g) => (g.end ? oneOrNobody(g.end.winner) : null)
+  );
   const computer: Player | null = people.length === 1 ? 1 : null;
   const names = computer === null ? people : [people[0], s.computer];
   const { turn, end, last, jumping, moves } = game;

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DiceChoice } from '@/games/shared/dice/DiceChoice';
 import { Dice } from '@/games/shared/dice/Dice';
@@ -9,6 +8,7 @@ import type { DiceFace } from '@/games/shared/dice/rollDice';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import {
   color,
   LONGEST,
@@ -28,7 +28,7 @@ const STAR = 'M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7L12 17.7 5.7 21.1 7 14.1 1.8 9.
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, names.length, first), byWinners);
   const { rows, lengths, dice, last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 700);

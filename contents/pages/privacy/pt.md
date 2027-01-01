@@ -7,11 +7,12 @@ description: "O Gorib Party Games não tem contas, anúncios, cookies nem estat�
 
 Isto fica guardado só no seu próprio navegador. Não podemos ver, e nada é enviado a ninguém:
 
-- suas configurações: tema, tamanho do texto, idioma e som
+- suas configurações: tema, tamanho do texto, idioma, som e vibração
 - os nomes dos jogadores que você digitou
 - seus jogos favoritos e os últimos que você jogou
 - seus melhores resultados no Jutai
-- suas configurações e uma partida não terminada no Biskut Box e em O ladrão
+- as partidas não terminadas, e suas configurações no Biskut Box e em O ladrão
+- os nomes e as vitórias da noite
 - uma cópia das páginas e dos jogos, para abrirem sem internet
 
 ## Como apagar

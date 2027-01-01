@@ -9,7 +9,15 @@ updated: 2027-01-01
 1. Choose what fits right now, such as “Alone” or “With kids”, and tap a game.
 2. Tap “New Game”, choose how many play, and type names if you like.
 3. Choose the way to play and tap “Start Game”.
-4. The rules are behind “How to play” at the top of every game.
+4. The rules are behind “How to play” at the top, and during a game in the menu at the top right.
+
+## Go on with a game later
+
+Most games are kept after every move. Tap the arrow at the top left, close the page, or let the phone ring: “Continue” on the first screen of the game goes on where you stopped. A new game takes its place after the first move.
+
+## Score of the evening
+
+When two or more people play, the home page counts who has won how often, in all games together. Use the same names in every game. The score starts again by itself twelve hours after the last game.
 
 ## One phone for everybody
 
@@ -17,7 +25,11 @@ In most games the phone lies on the table and everybody looks at it. When a game
 
 ## Language, theme and sound
 
-The button with the palette opens the settings: sound, language, light or dark theme and font size. The speaker at the top switches the sound off and on with one tap, for the whole site and every game.
+The button with the palette opens the settings: sound, language, light or dark theme and font size. The speaker at the top switches the sound off and on with one tap, for the whole site and every game. In a game all of this is in the menu at the top right, together with the rules and full screen. On Android phones you can also switch the vibration off in the settings.
+
+## Share a game
+
+Tap “Share” on the picture of a game to send its address to friends. The heart in the list makes a game a favorite.
 
 ## Use it like an app
 
@@ -30,6 +42,6 @@ Open the website once with internet and wait a moment. Your browser then saves a
 ## When something does not work
 
 - No sound: look at the volume and the silent mode of the phone, and at the sound in the settings.
-- A game looks wrong or is stuck: load the page again. Most games then start from the beginning.
+- A game looks wrong or is stuck: load the page again. Then tap “Continue”; if that does not help, start a new game.
 - The board is too small: turn the phone, or use full screen where your browser offers it.
 - Still a problem? [Write to us](/contact/).

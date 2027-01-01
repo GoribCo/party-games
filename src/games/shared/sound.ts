@@ -1,4 +1,4 @@
-import { soundIsOn } from '@/i18n/settings';
+import { soundIsOn, vibrationIsOn } from '@/i18n/settings';
 
 // Small synthesised sounds, so there are no audio files to download. Browsers keep audio silent until the first tap.
 export type Sound =
@@ -108,5 +108,5 @@ export function playTap() {
 }
 
 export function vibrate(pattern: number | number[]) {
-  navigator.vibrate?.(pattern);
+  if (vibrationIsOn()) navigator.vibrate?.(pattern);
 }

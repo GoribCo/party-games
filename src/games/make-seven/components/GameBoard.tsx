@@ -9,6 +9,7 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import {
   draw,
   keep,
@@ -30,7 +31,7 @@ const SEVEN_COLOR = '#24407c';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, names.length, first), byWinners);
   // the hand is secret: between two turns the phone is handed over
   const [ready, setReady] = useState(false);
   const [chosen, setChosen] = useState<number[]>([]);
@@ -53,7 +54,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
 
   if (!ready && !over)
     return (
-      <GameFrame over={false} onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <div className="h-(--screen)">
           <PassPhone
             name={names[turn]}

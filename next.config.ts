@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true, // /help/ → help/index.html, which every static host understands
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  experimental: { globalNotFound: true }, // src/app/global-not-found.tsx; each language has a root layout of its own
   turbopack: {
     rules: {
       '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' },

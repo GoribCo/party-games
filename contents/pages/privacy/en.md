@@ -8,11 +8,12 @@ updated: 2027-01-01
 
 These things are stored only in your own browser. We cannot see them, and nothing of this is sent to anybody:
 
-- your settings: theme, font size, language and sound
+- your settings: theme, font size, language, sound and vibration
 - the names of the players you typed
 - your favorite games and the games you played last
 - your best scores in Jutai
-- your settings and a game you have not finished in Biskut Box and Chor Dakat
+- the games you have not finished, and your settings in Biskut Box and Chor Dakat
+- the names and wins of the evening
 - a copy of the pages and games, so that they open without internet
 
 ## How to delete it

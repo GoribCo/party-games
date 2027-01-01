@@ -1,7 +1,7 @@
 import { ContentRoute, contentMetadata } from '@/components/ContentRoute';
 
-export const metadata = contentMetadata('contact');
+export const metadata = contentMetadata('contact', 'en');
 
 export default function ContactPage() {
-  return <ContentRoute id="contact" />;
+  return <ContentRoute id="contact" lang="en" />;
 }

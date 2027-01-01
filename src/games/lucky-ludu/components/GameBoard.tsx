@@ -1,7 +1,7 @@
 import { Dices, Layers2 } from 'lucide-react';
 import type { DiceFace, GameState, Message } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { GameActions, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack } from '@/games/shared/flow/BarBack';
 import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { TurnIndicator } from './TurnIndicator';
@@ -64,9 +64,7 @@ export function GameBoard({ state, freshSlot, onRoll, onPass, onQuit }: GameBoar
 
   return (
     <div className="bg-paper">
-      <GameActions unsaved>
-        <QuitButton onClick={onQuit} />
-      </GameActions>
+      <BarBack playing onBack={onQuit} />
 
       {/* one screen without scrolling; a phone held sideways has the board on the left */}
       <div className="mx-auto grid h-(--screen) max-w-4xl grid-rows-[auto_auto_minmax(0,1fr)_auto] gap-2.5 p-3 sm:gap-3 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_auto_minmax(0,1fr)] sideways:gap-2 sideways:p-2">

@@ -1,16 +1,16 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { around, lost, newGame, nextNumber, numbersIn, placeOf, write, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../black-hole.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rows, first));
+  const [game, setGame] = useKept(() => newGame(config.rows, first), byWinners);
   const { rows, circles, turn, hole, winners } = game;
   const over = hole !== null;
   const sums = over ? lost(game, hole) : null;

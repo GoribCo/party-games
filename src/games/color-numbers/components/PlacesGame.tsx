@@ -7,6 +7,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SuitMark, SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/engine';
 import { colorOf, COLORS, doneCount, newPlaces, NUMBERS, numberOf, PLACES, tap } from '../logic/places';
 import { TEXTS } from '../texts';
@@ -14,7 +15,7 @@ import { TEXTS } from '../texts';
 /** Face-down cards: every card goes to its own place, and the card that lay there comes next. */
 export function PlacesGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newPlaces(names.length, first));
+  const [game, setGame] = useKept(() => newPlaces(names.length, first), byWinners);
   // a wrong tap: the place shakes
   const [miss, setMiss] = useState<{ place: number; n: number } | null>(null);
   const { winners, held, hole } = game;

@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { LocalLink } from './LocalLink';
 
 const link = 'font-medium underline underline-offset-4 hover:no-underline';
 const list = 'mt-3 space-y-1.5';
@@ -16,12 +16,12 @@ const COMPONENTS: Components = {
   ul: ({ children }) => <ul className={`${list} list-disc pl-5`}>{children}</ul>,
   ol: ({ children }) => <ol className={`${list} list-decimal pl-6`}>{children}</ol>,
   li: ({ children }) => <li className="pl-1">{children}</li>,
-  // next/link puts the base path before addresses of this site
+  // a link within the site gets the language and the base path
   a: ({ href = '', children }) =>
     href.startsWith('/') ? (
-      <Link href={href} className={link}>
+      <LocalLink href={href} className={link}>
         {children}
-      </Link>
+      </LocalLink>
     ) : (
       <a href={href} className={link}>
         {children}

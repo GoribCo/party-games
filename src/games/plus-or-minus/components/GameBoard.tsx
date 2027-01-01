@@ -6,13 +6,14 @@ import { OwnBoards } from '@/games/shared/board/OwnBoards';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { cross, draw, newGame, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../plus-or-minus.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.numbers, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.numbers, names.length, first), byWinners);
   // a number that was tapped by mistake
   const [wrong, setWrong] = useState<{ n: number; times: number } | null>(null);
   const over = game.winners.length > 0;

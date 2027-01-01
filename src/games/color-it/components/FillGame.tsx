@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -8,6 +7,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SuitMark, SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/config';
 import {
   drawCard,
@@ -25,7 +25,7 @@ import { Box, Candies, Caterpillars, Circles, Lines, Present, Tree } from './Boa
 
 export function FillGame({ rule, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig> & { rule: FillRule }) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newFill(rule, names.length, first));
+  const [game, setGame] = useKept(() => newFill(rule, names.length, first), byWinners);
   const over = game.winners.length > 0;
   const shown = useLag(game.turn, 900);
   const active = over && names.length > 2 ? game.winners[0] : shown;

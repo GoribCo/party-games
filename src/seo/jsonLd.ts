@@ -1,8 +1,9 @@
-import { SITE, getPage, plainText, sections } from '@/content';
+import { SITE, getPage, plainText, sections, siteText } from '@/content';
 import type { PageId } from '@/content/pageIds';
-import { GAMES, fewestPlayers, gamePath } from '@/games/catalogue';
+import { GAMES, fewestPlayers, gameName, gamePath } from '@/games/catalogue';
 import type { GameInfo } from '@/games/types';
-import { LANGUAGES } from '@/i18n/strings';
+import { localPath } from '@/i18n/paths';
+import { LANGUAGES, type Lang } from '@/i18n/strings';
 import { BASE_PATH, SITE_ORIGIN } from '@/site';
 
 /** The full address of a path such as /help/ */
@@ -14,35 +15,35 @@ const MAKER_URL = SITE.links.GoribCo;
 const maker = { '@type': 'Organization', '@id': `${MAKER_URL}#organization`, name: 'GoribCo', url: MAKER_URL };
 const website = { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: SITE.name, url: absoluteUrl('/') };
 
-const breadcrumbs = (name: string, path: string) => ({
+const breadcrumbs = (name: string, path: string, lang: Lang) => ({
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: SITE.name, item: absoluteUrl('/') },
-    { '@type': 'ListItem', position: 2, name, item: absoluteUrl(path) },
+    { '@type': 'ListItem', position: 1, name: SITE.name, item: absoluteUrl(localPath(lang, '/')) },
+    { '@type': 'ListItem', position: 2, name, item: absoluteUrl(localPath(lang, path)) },
   ],
 });
 
 /** The homepage: who makes the site, and the list of its games. */
-export const homeData = () => ({
+export const homeData = (lang: Lang) => ({
   ...context,
   '@graph': [
     { ...maker, logo: absoluteUrl('/icon-512.png'), sameAs: [SITE.links.GitHub] },
-    { ...website, description: SITE.description, inLanguage: languages, publisher: { '@id': maker['@id'] } },
+    { ...website, description: siteText(lang).description, inLanguage: languages, publisher: { '@id': maker['@id'] } },
     {
       '@type': 'ItemList',
       name: 'Games',
       numberOfItems: GAMES.length,
-      itemListElement: GAMES.map(({ slug, name }, i) => ({
+      itemListElement: GAMES.map((game, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name,
-        url: absoluteUrl(gamePath(slug)),
+        name: gameName(game, lang),
+        url: absoluteUrl(localPath(lang, gamePath(game.slug))),
       })),
     },
   ],
 });
 
-export function gameData(game: GameInfo) {
+export function gameData(game: GameInfo, lang: Lang) {
   const path = gamePath(game.slug);
   const fewest = fewestPlayers(game);
   return {
@@ -50,10 +51,10 @@ export function gameData(game: GameInfo) {
     '@graph': [
       {
         '@type': ['VideoGame', 'WebApplication'],
-        name: game.name,
-        alternateName: game.bangla,
-        description: game.text.en.about,
-        url: absoluteUrl(path),
+        name: gameName(game, lang),
+        alternateName: lang === 'bn' ? game.name : game.bangla,
+        description: (game.text[lang] ?? game.text.en).about,
+        url: absoluteUrl(localPath(lang, path)),
         image: absoluteUrl(`/games/${game.slug}.jpg`),
         inLanguage: Object.keys(game.text),
         numberOfPlayers: { '@type': 'QuantitativeValue', minValue: fewest, maxValue: game.players.max },
@@ -70,16 +71,16 @@ export function gameData(game: GameInfo) {
         isPartOf: website,
         publisher: maker,
       },
-      breadcrumbs(game.name, path),
+      breadcrumbs(gameName(game, lang), path, lang),
     ],
   };
 }
 
 const PAGE_TYPES: Partial<Record<PageId, string>> = { about: 'AboutPage', contact: 'ContactPage', faq: 'FAQPage' };
 
-export function contentPageData(id: PageId) {
+export function contentPageData(id: PageId, lang: Lang) {
   const { updated, text } = getPage(id);
-  const { title, description, body } = text.en;
+  const { title, description, body } = text[lang];
   const path = `/${id}/`;
   return {
     ...context,
@@ -88,9 +89,9 @@ export function contentPageData(id: PageId) {
         '@type': PAGE_TYPES[id] ?? 'WebPage',
         name: title,
         description,
-        url: absoluteUrl(path),
+        url: absoluteUrl(localPath(lang, path)),
         dateModified: updated,
-        inLanguage: languages,
+        inLanguage: lang,
         isPartOf: website,
         publisher: maker,
         ...(id === 'faq' && {
@@ -101,7 +102,7 @@ export function contentPageData(id: PageId) {
           })),
         }),
       },
-      breadcrumbs(title, path),
+      breadcrumbs(title, path, lang),
     ],
   };
 }

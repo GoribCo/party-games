@@ -15,10 +15,18 @@ interface Site {
   repository: string;
   email: string;
   links: Record<string, string>;
+  /** Title and description in the other languages. */
+  translations: Record<Exclude<Lang, 'en'>, { title: string; description: string }>;
 }
 
 /** contents/site.md */
 export const SITE = read('site.md').data as Site;
+
+/** Title and description of the home page. */
+export function siteText(lang: Lang) {
+  const { title, description } = lang === 'en' ? SITE : SITE.translations[lang];
+  return { title, description };
+}
 
 /** What {games}, {alone} and {most} stand for, so that the texts stay right when a game is added. */
 const COUNTS: Readonly<Record<string, number>> = {

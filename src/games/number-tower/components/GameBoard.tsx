@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -7,13 +6,14 @@ import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { build, drawCard, FLOORS, newGame, signOf, topOf, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../number-tower.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, names.length, first), byWinners);
   const { last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 900);

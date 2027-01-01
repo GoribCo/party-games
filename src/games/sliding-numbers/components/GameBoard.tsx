@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowRight, Flag } from 'lucide-react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -7,13 +6,17 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { SuitMark, SUITS } from '@/games/shared/cards/suits';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import { columnOf, DISC, giveUp, isOver, newGame, nextPlayer, slide, winners, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../sliding-numbers.css';
 
 export function GameBoard({ config, names, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, config.size, names.length));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, config.size, names.length),
+    (g) => (isOver(g) ? winners(g) : null)
+  );
   const { rule, size, tiles, turn, results } = game;
   const order = s.orders[rule];
   /** Roofs above the board take half a row. */

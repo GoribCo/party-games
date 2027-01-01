@@ -5,13 +5,17 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import { caughtBy, isOver, newGame, rolled, take, winnersOf, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../butterflies.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.size, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config.size, names.length, first),
+    (g) => (isOver(g) ? winnersOf(g) : null)
+  );
   // a butterfly that was tapped by mistake
   const [wrong, setWrong] = useState<{ i: number; times: number } | null>(null);
   const over = isOver(game);

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -7,13 +6,14 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { draw, DRAWN, newGame, PLACES, put, ROUNDS, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../countdown.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.rule, names.length, first), byWinners);
   const { rows, starts, card, last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 1100);

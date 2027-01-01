@@ -9,6 +9,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useSideways } from '@/games/shared/board/useSideways';
 import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import { dropInk, menLeft, newGame, winner, type GameConfig, type Place, type Player } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Half } from './Half';
@@ -19,7 +20,10 @@ const FOLD_MS = 1500;
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
   const sideways = useSideways();
-  const [game, setGame] = useState(() => newGame(config, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config, first as Player),
+    (g) => (g.over ? oneOrNobody(winner(g)) : null)
+  );
   // the new drop, from when it lands until the sheet is open again
   const [wet, setWet] = useState<Place | null>(null);
   const { run } = useDelay();
@@ -50,7 +54,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           : fill(s.miss, { name: names[last.player] });
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList

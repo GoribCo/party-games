@@ -1,8 +1,10 @@
-import { Play } from 'lucide-react';
+import { Play, RotateCcw } from 'lucide-react';
 import type { GameInfo } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
 import { COMMON } from '../texts';
+import { Button } from '../ui/Button';
+import { ShareButton } from './ShareButton';
 
 /** What a game's texts need for its first screen. */
 export interface HomeTexts {
@@ -18,20 +20,26 @@ interface GameHomeProps {
   intro?: string;
   facts: string[];
   onNewGame: () => void;
-  /** A second button beside "New Game". */
-  extra?: React.ReactNode;
+  /** Set when an unfinished game can be picked up again. */
+  onContinue?: () => void;
 }
 
 /** The first screen of a game: its picture, what it is, and the button to start. */
-export function GameHome({ info, intro, children, facts, onNewGame, extra }: GameHomeProps) {
+export function GameHome({ info, intro, children, facts, onNewGame, onContinue }: GameHomeProps) {
   const { lang, game } = useText();
   return (
     <div className="flex h-(--screen) flex-col bg-paper text-ink md:grid md:h-auto md:min-h-(--screen) md:grid-cols-2 sideways:grid sideways:h-(--screen) sideways:min-h-0 sideways:grid-cols-[2fr_3fr]">
-      <img
-        src={`${BASE_PATH}/games/${info.slug}.webp`}
-        alt=""
-        className="min-h-0 w-full flex-1 object-cover md:h-full md:min-h-(--screen) sideways:h-(--screen) sideways:min-h-0"
-      />
+      <div className="relative min-h-0 w-full flex-1 md:h-full md:min-h-(--screen) sideways:h-(--screen) sideways:min-h-0">
+        <img
+          src={`${BASE_PATH}/games/${info.slug}.webp`}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <ShareButton
+          info={info}
+          className="absolute top-3 right-3 flex min-h-11 items-center gap-2 rounded-full bg-paper/90 px-4 font-bold transition-transform active:scale-95"
+        />
+      </div>
       <div className="flex shrink-0 animate-rise flex-col justify-center px-6 pt-5 pb-6 sideways:py-2 md:py-7 md:px-[clamp(2rem,5vw,5rem)]">
         <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-6xl sideways:text-3xl">
           {game(info).name}
@@ -45,7 +53,12 @@ export function GameHome({ info, intro, children, facts, onNewGame, extra }: Gam
             <Play className="h-5 w-5" />
             {COMMON[lang].newGame}
           </button>
-          {extra}
+          {onContinue && (
+            <Button onClick={onContinue} tone="outline" size="large">
+              <RotateCcw className="h-5 w-5" aria-hidden="true" />
+              {COMMON[lang].continueGame}
+            </Button>
+          )}
         </div>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm sideways:hidden font-bold text-dim">
           {facts.map((fact) => (

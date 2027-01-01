@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/config';
 import { best, newTurns, pass, take } from '../logic/turns';
 import { TEXTS } from '../texts';
@@ -11,7 +11,10 @@ import { Numbers } from './Numbers';
 
 export function TurnsGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newTurns(names.length, first));
+  const [game, setGame] = useKept(
+    () => newTurns(names.length, first),
+    (g) => (g.over ? best(g.scores) : null)
+  );
   const { over, last, hint } = game;
   const winners = over ? best(game.scores) : [];
 

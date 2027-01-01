@@ -1,9 +1,10 @@
-import { ArrowLeft, Play, Users } from 'lucide-react';
+import { Play, Users } from 'lucide-react';
 import { useText } from '@/i18n/settings';
 import { NAME_LENGTH } from '../players/names';
 import { SectionTitle, Stepper } from './SetupControls';
 import { COMMON } from '../texts';
 import { Button } from '../ui/Button';
+import { BarBack } from '../flow/BarBack';
 
 interface SetupScreenProps {
   onBack: () => void;
@@ -18,16 +19,8 @@ export function SetupScreen({ onBack, onStart, children }: SetupScreenProps) {
   return (
     <div className="min-h-(--screen) bg-paper px-4 pt-4 sm:pt-6">
       <div className="mx-auto flex max-w-lg animate-rise flex-col gap-3 sm:gap-5">
-        <header className="flex items-center justify-between gap-2">
-          <button
-            onClick={onBack}
-            className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
-          >
-            <ArrowLeft className="h-4 w-4" /> {s.back}
-          </button>
-          <h1 className="font-display text-2xl font-bold text-ink">{s.setup}</h1>
-          <span className="w-16 max-sm:w-8" />
-        </header>
+        <BarBack onBack={onBack} />
+        <h1 className="text-center font-display text-2xl font-bold text-ink">{s.setup}</h1>
         {children}
         <div className="sticky bottom-0 bg-paper py-3 sm:pb-6">
           <Button onClick={onStart} size="large" className="w-full hover:scale-[1.02]">

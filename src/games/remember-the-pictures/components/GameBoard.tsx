@@ -12,6 +12,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate, type Sound } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { useKept } from '@/games/shared/flow/useKept';
 import {
   finish,
   hide,
@@ -33,7 +34,10 @@ import { PicturePlaces } from './PicturePlaces';
 import { PictureTile } from './PictureTile';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first));
+  const [game, setGame] = useKept(
+    () => newGame(config, first),
+    (g) => (g.phase === 'over' ? winners(g) : null)
+  );
   const { s, fill, num, count } = useGameTexts(TEXTS);
   const { phase, turn, round, rounds, scores, table } = game;
   const alone = names.length === 1;
@@ -126,7 +130,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   }
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={over ? 'min-h-(--screen)' : 'h-(--screen)'}>{screen}</div>
     </GameFrame>

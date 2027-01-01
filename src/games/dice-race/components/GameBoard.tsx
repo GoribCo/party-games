@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Dices } from 'lucide-react';
 import type { GameState } from '../logic/types';
 import { playerColor } from '../logic/constants';
-import { GameActions, isBarKey, QuitButton } from '@/games/shared/flow/GameActions';
+import { BarBack, isBarKey } from '@/games/shared/flow/BarBack';
 import { useGameTexts } from '@/games/shared/texts';
 import { TEXTS } from '../texts';
 import { TurnIndicator } from './TurnIndicator';
@@ -45,9 +45,7 @@ export function GameBoard({ state, freshId, onRoll, onQuit }: GameBoardProps) {
     // one screen without scrolling; a phone held sideways has the board on the left
     <div className="bg-paper">
       <div className="mx-auto grid h-(--screen) max-w-4xl grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] gap-2.5 p-3 sm:gap-4 sm:p-4 sideways:max-w-none sideways:grid-cols-[minmax(0,1fr)_17rem] sideways:grid-rows-[auto_1fr] sideways:gap-2 sideways:p-2">
-        <GameActions unsaved>
-          <QuitButton onClick={onQuit} />
-        </GameActions>
+        <BarBack playing onBack={onQuit} />
 
         <TurnIndicator player={active} stackSize={state.stackSize} rolling={state.rolling} />
 

@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useState } from 'react';
 import { Heart, Search } from 'lucide-react';
 import { GAMES, fewestPlayers, gamePath } from '@/games/catalogue';
@@ -9,8 +8,10 @@ import { matchesSearch } from '@/games/search';
 import type { GameInfo } from '@/games/types';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
+import { EveningScore } from './EveningScore';
 import { FavoriteButton } from './FavoriteButton';
 import { LastPlayed } from './LastPlayed';
+import { LocalLink } from './LocalLink';
 
 /** One tap each, named after the moment. Of the first three only one can be on; all others go together. */
 const MOMENTS = {
@@ -124,7 +125,12 @@ export function Catalogue() {
             );
           })}
         </div>
-        {!filtered && <LastPlayed />}
+        {!filtered && (
+          <>
+            <EveningScore />
+            <LastPlayed />
+          </>
+        )}
         <div className="flex min-h-11 items-center justify-between text-dim">
           <p aria-live="polite">{shown.length > 0 ? t('shown', { n: shown.length }) : t('noMatch')}</p>
           {filtered && (
@@ -149,7 +155,7 @@ export function Catalogue() {
                 style={{ animationDelay: `${i < 8 ? i * 35 : 0}ms` }}
                 className={`relative animate-rise lg:flex lg:items-center lg:gap-2 lg:border-t lg:border-line ${wide ? 'max-lg:col-span-2' : ''}`}
               >
-                <Link
+                <LocalLink
                   href={gamePath(game.slug)}
                   onPointerEnter={() => setPointed(game.slug)}
                   onFocus={() => setPointed(game.slug)}
@@ -184,7 +190,7 @@ export function Catalogue() {
                     <span className="block lg:hidden">{suits(game)}</span>
                   </span>
                   <span className="sr-only">{about}</span>
-                </Link>
+                </LocalLink>
                 <FavoriteButton slug={game.slug} name={name} on={favorites.includes(game.slug)} />
               </li>
             );
@@ -193,7 +199,7 @@ export function Catalogue() {
       </div>
 
       {/* the same link again for the mouse, so it is hidden from keyboards and screen readers */}
-      <Link
+      <LocalLink
         href={gamePath(active.slug)}
         tabIndex={-1}
         aria-hidden="true"
@@ -217,7 +223,7 @@ export function Catalogue() {
             {t('play')}
           </span>
         </span>
-      </Link>
+      </LocalLink>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import { answer, newGame, ROW, TABLE_NUMBERS, TASKS, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { Arrow, Cloud, Dots, Figure, Paint } from './Pictures';
@@ -11,7 +12,10 @@ import '../color-code.css';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.rule, names.length, first));
+  const [game, setGame] = useKept(
+    () => newGame(config.rule, names.length, first),
+    (g) => (g.done === TASKS ? [] : null)
+  );
   const [praise, setPraise] = useState<boolean | null>(null);
   const { rule, key, task, given, wrong, done, turn } = game;
   const over = done === TASKS;

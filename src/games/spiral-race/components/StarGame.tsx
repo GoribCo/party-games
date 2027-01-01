@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
@@ -6,6 +5,7 @@ import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import type { GameConfig } from '../logic/engine';
 import { newStar, openFields, rollStar } from '../logic/star';
 import { TEXTS } from '../texts';
@@ -19,7 +19,7 @@ const at = (player: number, field: number) => {
 
 export function StarGame({ names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newStar(first));
+  const [game, setGame] = useKept(() => newStar(first), byWinners);
   const { roads, crossed, last, winners } = game;
   const over = winners.length > 0;
   const shown = useLag(game.turn, 800);

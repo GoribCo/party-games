@@ -11,7 +11,6 @@ interface Texts {
   intro: string;
   facts: string[];
   newGame: string;
-  continueGame: string;
   back: string;
   setup: string;
   rounds: string;
@@ -47,7 +46,6 @@ interface Texts {
   winTogether: string;
   points: string;
   playAgain: string;
-  quit: string;
   lookFor: string;
   lookForOptions: Record<'turns' | 'chor', { title: string; text: string }>;
   takeChit: string;
@@ -63,7 +61,6 @@ export const TEXTS: Record<Lang, Texts> = {
       'Take a folded paper and keep it secret. The Boss and the Police show theirs. Can the Police find the Thief?',
     facts: ['1–4 people', 'Computer fills empty seats', 'One phone', 'Works offline'],
     newGame: 'New Game',
-    continueGame: 'Continue',
     back: 'Back',
     setup: 'Game Setup',
     rounds: 'Rounds',
@@ -113,7 +110,6 @@ export const TEXTS: Record<Lang, Texts> = {
     winTogether: '{name} win together!',
     points: '{n} points',
     playAgain: 'Play Again',
-    quit: 'Quit this game?',
     lookFor: 'Whom the Police look for',
     lookForOptions: {
       turns: { title: 'Taking turns', text: 'The Thief in one round, the Robber in the next.' },
@@ -129,7 +125,6 @@ export const TEXTS: Record<Lang, Texts> = {
     intro: 'একটা চিরকুট তুলে লুকিয়ে রাখুন। বাবু আর পুলিশ নিজেদেরটা দেখাবে। পুলিশ কি চোর ধরতে পারবে?',
     facts: ['১–৪ জন', 'খালি জায়গায় কম্পিউটার', 'এক ফোনেই', 'ইন্টারনেট ছাড়াও চলে'],
     newGame: 'নতুন খেলা',
-    continueGame: 'আগেরটা চালান',
     back: 'ফিরে যান',
     setup: 'খেলা সাজান',
     rounds: 'রাউন্ড',
@@ -170,7 +165,6 @@ export const TEXTS: Record<Lang, Texts> = {
     winTogether: '{name} একসঙ্গে জিতেছে!',
     points: '{n} পয়েন্ট',
     playAgain: 'আবার খেলুন',
-    quit: 'এই খেলা ছেড়ে দেবেন?',
     lookFor: 'পুলিশ কাকে খুঁজবে',
     lookForOptions: {
       turns: { title: 'পালা করে', text: 'এক রাউন্ডে চোর, পরের রাউন্ডে ডাকাত।' },
@@ -187,7 +181,6 @@ export const TEXTS: Record<Lang, Texts> = {
       'Toma un papelito doblado y guárdalo en secreto. El Señor y la Policía enseñan el suyo. ¿Encontrará la Policía al Ladrón?',
     facts: ['1–4 personas', 'La máquina ocupa los sitios libres', 'Un teléfono', 'Funciona sin internet'],
     newGame: 'Nueva partida',
-    continueGame: 'Continuar',
     back: 'Atrás',
     setup: 'Preparar partida',
     rounds: 'Rondas',
@@ -234,7 +227,6 @@ export const TEXTS: Record<Lang, Texts> = {
     winTogether: '¡Empate! Ganan {name}',
     points: '{n} puntos',
     playAgain: 'Jugar otra vez',
-    quit: '¿Dejar esta partida?',
     lookFor: 'A quién busca la Policía',
     lookForOptions: {
       turns: { title: 'Por turnos', text: 'En una ronda al Ladrón, en la siguiente al Bandido.' },
@@ -251,7 +243,6 @@ export const TEXTS: Record<Lang, Texts> = {
       'Pegue um papel dobrado e guarde segredo. O Senhor e a Polícia mostram o seu. Será que a Polícia encontra o Ladrão?',
     facts: ['1–4 pessoas', 'O computador ocupa os lugares vazios', 'Um telefone', 'Funciona sem internet'],
     newGame: 'Novo jogo',
-    continueGame: 'Continuar',
     back: 'Voltar',
     setup: 'Preparar jogo',
     rounds: 'Rodadas',
@@ -298,7 +289,6 @@ export const TEXTS: Record<Lang, Texts> = {
     winTogether: 'Empate! Venceram {name}',
     points: '{n} pontos',
     playAgain: 'Jogar de novo',
-    quit: 'Sair deste jogo?',
     lookFor: 'Quem a Polícia procura',
     lookForOptions: {
       turns: { title: 'Um de cada vez', text: 'Em uma rodada o Ladrão, na seguinte o Bandido.' },
@@ -314,7 +304,6 @@ export const TEXTS: Record<Lang, Texts> = {
     intro: 'एक मुड़ी हुई पर्ची उठाएँ और छिपाकर रखें। बाबू और पुलिस अपनी पर्ची दिखाते हैं। क्या पुलिस चोर को पकड़ पाएगी?',
     facts: ['1–4 लोग', 'ख़ाली जगह पर कंप्यूटर', 'एक फ़ोन', 'बिना इंटरनेट भी'],
     newGame: 'नया खेल',
-    continueGame: 'जारी रखें',
     back: 'वापस',
     setup: 'खेल की तैयारी',
     rounds: 'राउंड',
@@ -355,7 +344,6 @@ export const TEXTS: Record<Lang, Texts> = {
     winTogether: '{name} की बराबर जीत!',
     points: '{n} अंक',
     playAgain: 'फिर से खेलें',
-    quit: 'यह खेल छोड़ें?',
     lookFor: 'पुलिस किसे ढूँढे',
     lookForOptions: {
       turns: { title: 'बारी-बारी से', text: 'एक राउंड में चोर, अगले में डाकू।' },

@@ -8,6 +8,7 @@ import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import {
   chooseSecret,
   guess,
@@ -25,7 +26,7 @@ import { Guesses, Mark } from './Guesses';
 import { NumberPad } from './NumberPad';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first as Player));
+  const [game, setGame] = useKept(() => newGame(config, first as Player), byWinners);
   const over = game.winners.length > 0;
   const chooser = nextChooser(game);
 
@@ -42,7 +43,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   };
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       {/* one screen without scrolling; only a long list of guesses scrolls by itself */}
       <div className="mx-auto h-(--screen) max-w-3xl p-3 sm:p-4 sideways:max-w-none sideways:p-2">

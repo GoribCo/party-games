@@ -6,23 +6,33 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { ResultScreen } from '@/games/shared/results/ResultScreen';
 import { playSound } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { useKept } from '@/games/shared/flow/useKept';
 import { newPieces, winnersOf, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import { SortRun } from './SortRun';
 import '../left-or-right.css';
 
+interface Result {
+  player: number;
+  time: number;
+  mistakes: number;
+}
+const bestOf = (results: Result[]) => winnersOf(results.map((r) => r.time)).map((i) => results[i].player);
+
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  // the same row for everybody
-  const [pieces] = useState(() => newPieces(config.rule, config.size));
-  const [results, setResults] = useState<{ player: number; time: number; mistakes: number }[]>([]);
+  const [{ pieces, results }, setGame] = useKept(
+    // the same row for everybody
+    () => ({ pieces: newPieces(config.rule, config.size), results: [] as Result[] }),
+    (g) => (g.results.length === names.length ? bestOf(g.results) : null)
+  );
   const [running, setRunning] = useState(false);
   const player = (first + results.length) % names.length;
   const over = results.length === names.length;
   const seconds = (time: number) => fill(s.seconds, { n: num(time / 10) });
 
   if (over) {
-    const best = winnersOf(results.map((r) => r.time)).map((i) => results[i].player);
+    const best = bestOf(results);
     const rows = results
       .toSorted((a, b) => a.time - b.time)
       .map((r) => ({
@@ -31,7 +41,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
         text: `${seconds(r.time)} · ${count(s.mistakes, r.mistakes)}`,
       }));
     return (
-      <GameFrame over onQuit={onQuit}>
+      <GameFrame onQuit={onQuit}>
         <ResultScreen
           title={names.length === 1 ? s.finished : winTitle(best.map((p) => names[p]))}
           note={names.length === 1 ? fill(s.yourTime, { n: num(results[0].time / 10) }) : s.fastest}
@@ -44,7 +54,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
     );
   }
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {running ? (
         <SortRun
           key={player}
@@ -52,7 +62,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           pieces={pieces}
           onDone={(time, mistakes) => {
             playSound(results.length + 1 === names.length ? 'win' : 'good');
-            setResults([...results, { player, time, mistakes }]);
+            setGame({ pieces, results: [...results, { player, time, mistakes }] });
             setRunning(false);
           }}
         />

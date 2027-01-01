@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import { newGame, pull, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../tug-of-war.css';
@@ -24,7 +24,7 @@ function place(at: number): [number, number] {
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.road, first));
+  const [game, setGame] = useKept(() => newGame(config.road, first), byWinner);
   const { last, winner, road, candy } = game;
   const over = winner !== null;
   const steps = (p: number) => (p === 0 ? candy + road : road - candy);

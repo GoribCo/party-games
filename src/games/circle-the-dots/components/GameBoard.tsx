@@ -6,6 +6,7 @@ import { RollButton } from '@/games/shared/dice/RollButton';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { besides, circle, newGame, nextDots, pointsOf, rolled, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../circle-the-dots.css';
@@ -26,7 +27,7 @@ const around = (dots: number[], size: number) => {
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.size, names.length, first));
+  const [game, setGame] = useKept(() => newGame(config.size, names.length, first), byWinners);
   const [chosen, setChosen] = useState<number[]>([]);
   const { size, groups, die, turn, last, winners } = game;
   const over = winners.length > 0;

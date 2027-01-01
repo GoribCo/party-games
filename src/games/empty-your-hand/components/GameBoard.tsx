@@ -14,6 +14,7 @@ import { Confetti } from '@/games/shared/results/Confetti';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { call, newGame, play, ranking, type Game, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../empty-your-hand.css';
@@ -24,7 +25,7 @@ const ROLL_MS = 800;
 const SEE_MS = 1600;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
-  const [game, setGame] = useState(() => newGame(config, first));
+  const [game, setGame] = useKept(() => newGame(config, first), byWinners);
   /** The game before the roll that is being shown, so that thrown cards can still be seen. */
   const [before, setBefore] = useState<Game | null>(null);
   const [rolling, setRolling] = useState<DiceFace | null>(null);
@@ -78,7 +79,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
           : s.start;
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN_NARROW}>
         <PlayerList

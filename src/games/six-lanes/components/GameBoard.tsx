@@ -1,10 +1,10 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
 import { RollButton } from '@/games/shared/dice/RollButton';
 import type { DiceFace } from '@/games/shared/dice/rollDice';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
+import { oneOrNobody, useKept } from '@/games/shared/flow/useKept';
 import {
   isOver,
   newGame,
@@ -22,7 +22,10 @@ import { Lanes } from './Lanes';
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config.steps, first as Player));
+  const [game, setGame] = useKept(
+    () => newGame(config.steps, first as Player),
+    (g) => (isOver(g) ? oneOrNobody(winnerOf(g)) : null)
+  );
   const over = isOver(game);
   const winner = winnerOf(game);
   const { last, choice } = game;

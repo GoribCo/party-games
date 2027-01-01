@@ -13,6 +13,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useDelay } from '@/games/shared/hooks/useDelay';
 import { useGameTexts } from '@/games/shared/texts';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import {
   canMove,
   choose,
@@ -32,7 +33,7 @@ const MOVE_MS = 700;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config, first as Player));
+  const [game, setGame] = useKept(() => newGame(config, first as Player), byWinner);
   const [dice, setDice] = useState<DiceFace[]>(() => Array(diceCount(config.rule)).fill(6));
   const [busy, setBusy] = useState<'roll' | 'move' | null>(null);
   const { run } = useDelay();
@@ -70,7 +71,7 @@ export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: Pla
   const left = Math.ceil((2 * MOST_ROLLS - game.rolls) / 2);
 
   return (
-    <GameFrame over={over} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       {over && <Confetti />}
       <div className={BOARD_SCREEN}>
         <PlayerList

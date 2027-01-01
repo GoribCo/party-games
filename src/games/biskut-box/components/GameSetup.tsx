@@ -1,4 +1,4 @@
-import { ArrowLeft, LayoutGrid, Play, Spade, Users } from 'lucide-react';
+import { LayoutGrid, Play, Spade, Users } from 'lucide-react';
 import { useState } from 'react';
 import { NAME_LENGTH, useNames } from '@/games/shared/players/names';
 import { SectionTitle, Stepper } from '@/games/shared/setup/SetupControls';
@@ -12,6 +12,7 @@ import { Button } from '@/games/shared/ui/Button';
 import { TEXTS } from '../texts';
 import { clamp } from '../logic/engine';
 import { MarkBadge } from './Mark';
+import { BarBack } from '@/games/shared/flow/BarBack';
 
 interface GameSetupProps {
   initial: GameConfig;
@@ -62,16 +63,8 @@ export function GameSetup({ initial, onCancel, onStart }: GameSetupProps) {
   return (
     <div className="min-h-(--screen) bg-paper px-4 pt-4 sm:pt-6">
       <div className="mx-auto flex max-w-lg flex-col gap-3 sm:gap-5">
-        <header className="flex items-center justify-between">
-          <button
-            onClick={onCancel}
-            className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-2 text-sm font-bold text-ink transition hover:bg-ink/20 active:scale-95"
-          >
-            <ArrowLeft className="h-4 w-4" /> {s.back}
-          </button>
-          <h1 className="font-display text-2xl font-bold text-ink">{s.setup}</h1>
-          <span className="w-16" />
-        </header>
+        <BarBack onBack={onCancel} />
+        <h1 className="text-center font-display text-2xl font-bold text-ink">{s.setup}</h1>
 
         {/* Players */}
         <section className="rounded-2xl border border-line bg-tint p-4">

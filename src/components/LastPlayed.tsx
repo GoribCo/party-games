@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { findGame, gamePath } from '@/games/catalogue';
 import { useLastPlayed } from '@/games/myGames';
 import { useText } from '@/i18n/settings';
 import { BASE_PATH } from '@/site';
+import { LocalLink } from './LocalLink';
 
 /** The games played last in this browser, the newest first. Nothing before the first game. */
 export function LastPlayed() {
@@ -18,7 +18,7 @@ export function LastPlayed() {
       <ul className="-mx-(--site-edge) mt-2 flex snap-x scroll-px-(--site-edge) gap-3 overflow-x-auto px-(--site-edge) pb-2 scroll-area lg:mx-0 lg:scroll-px-0 lg:px-0">
         {played.map((slug) => (
           <li key={slug} className="w-24 shrink-0 animate-rise snap-start">
-            <Link href={gamePath(slug)} className="block transition-transform active:scale-[0.97]">
+            <LocalLink href={gamePath(slug)} className="block transition-transform active:scale-[0.97]">
               <img
                 src={`${BASE_PATH}/games/${slug}.webp`}
                 alt=""
@@ -27,7 +27,7 @@ export function LastPlayed() {
               <span className="mt-1 line-clamp-2 text-[0.9375rem] leading-tight in-lang-indic:leading-normal">
                 {texts(findGame(slug)!).name}
               </span>
-            </Link>
+            </LocalLink>
           </li>
         ))}
       </ul>

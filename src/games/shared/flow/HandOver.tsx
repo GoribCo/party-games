@@ -17,7 +17,7 @@ interface HandOverProps {
 export function HandOver({ name, player, news, onReady, onQuit }: HandOverProps) {
   const { s } = useCommonTexts();
   return (
-    <GameFrame over={false} onQuit={onQuit}>
+    <GameFrame onQuit={onQuit}>
       <div className="h-(--screen)">
         <PassPhone
           name={name}

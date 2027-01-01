@@ -6,6 +6,7 @@ import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useLag } from '@/games/shared/hooks/useLag';
 import { Button } from '@/games/shared/ui/Button';
+import { byWinners, useKept } from '@/games/shared/flow/useKept';
 import { climb, hintFor, ladderOf, newGame, stepsLeft, type GameConfig } from '../logic/engine';
 import { netOf } from '../logic/net';
 import { TEXTS } from '../texts';
@@ -17,7 +18,7 @@ const SEE_MS = 900;
 
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, lang, fill, num, count, winTitle } = useGameTexts(TEXTS);
-  const [game, setGame] = useState(() => newGame(config, names.length, lang, first));
+  const [game, setGame] = useKept(() => newGame(config, names.length, lang, first), byWinners);
   const [hint, setHint] = useState<{ turn: number; place: number } | null>(null);
   const race = game.rule === 'race';
   const seen = useLag(game.turns, race ? SEE_MS : 0);

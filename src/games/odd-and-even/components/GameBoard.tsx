@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BoardLayout } from '@/games/shared/board/BoardLayout';
 import { DrawButton } from '@/games/shared/cards/DrawButton';
 import type { PlayProps } from '@/games/shared/flow/GameFlow';
@@ -6,6 +5,7 @@ import { PLAYER_COLORS } from '@/games/shared/players/playerColors';
 import { playSound, vibrate } from '@/games/shared/sound';
 import { useGameTexts } from '@/games/shared/texts';
 import { useSideways } from '@/games/shared/board/useSideways';
+import { byWinner, useKept } from '@/games/shared/flow/useKept';
 import { circlesIn, draw, newGame, type GameConfig } from '../logic/engine';
 import { TEXTS } from '../texts';
 import '../odd-and-even.css';
@@ -21,7 +21,7 @@ const triangle = (rows: number) =>
 export function GameBoard({ config, names, first, onAgain, onHome, onQuit }: PlayProps<GameConfig>) {
   const { s, fill, num, winTitle } = useGameTexts(TEXTS);
   const sideways = useSideways();
-  const [game, setGame] = useState(() => newGame(config.rows, first));
+  const [game, setGame] = useKept(() => newGame(config.rows, first), byWinner);
   const { rows, colored, last, winner, turn } = game;
   const over = winner !== null;
   const all = circlesIn(rows);
